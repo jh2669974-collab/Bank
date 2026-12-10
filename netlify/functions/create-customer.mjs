@@ -19,7 +19,7 @@ export default async request => {
   let createdUserId=null;
   const admin=createClient(SUPABASE_URL,BANK_SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
   try {
-    const token=(request.headers.get('authorization')||'').replace(/^Bearer\\s+/i,'').trim();
+    const token=(request.headers.get('authorization')||'').replace(/^Bearer\s+/i,'').trim();
     if(!token) throw new Error('Sign-in required.');
     const {data:{user:adminUser},error:authError}=await admin.auth.getUser(token);
     if(authError||!adminUser) throw new Error('Your administrator session is invalid.');
@@ -31,7 +31,7 @@ export default async request => {
     const email=String(body.email||'').trim().toLowerCase();
     const country=String(body.country||'US');
     const region=regions[country];
-    if(!full_name||!email||!/^[-.\\w]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||!region) throw new Error('Enter a valid customer name, email and region.');
+    if(!full_name||!email||!/^[-.\w]+@[^\s@]+\.[^\s@]+$/.test(email)||!region) throw new Error('Enter a valid customer name, email and region.');
 
     const {data:created,error:createError}=await admin.auth.admin.createUser({
       email,email_confirm:true,
