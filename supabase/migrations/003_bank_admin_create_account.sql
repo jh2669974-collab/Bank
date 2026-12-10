@@ -12,7 +12,8 @@ declare
   v_account_id uuid;
   v_account_number text;
 begin
-  if auth.uid() is null or not public.bank_is_admin() then
+  if coalesce(auth.role(), '') <> 'service_role'
+     and (auth.uid() is null or not public.bank_is_admin()) then
     raise exception 'Administrator access required.';
   end if;
 
@@ -57,4 +58,25 @@ end;
 $$;
 
 revoke all on function public.bank_admin_create_account(uuid) from public;
-grant execute on function public.bank_admin_create_account(uuid) to authenticated;
+grant execute on function public.bank_admin_create_account(uuid) to service_role;
+
+-- Customer self-deposit is disabled. Administrators retain a separately guarded
+-- adjustment path for their own internal BANK account.
+revoke all on function public.bank_practice_deposit(numeric) from public, anon, authenticated;
+
+create or replace function public.bank_admin_deposit(p_amount numeric)
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $
+begin
+  if auth.uid() is null or not public.bank_is_admin() then
+    raise exception 'Administrator access required.';
+  end if;
+  perform public.bank_practice_deposit(p_amount);
+end;
+$;
+
+revoke all on function public.bank_admin_deposit(numeric) from public, anon;
+grant execute on function public.bank_admin_deposit(numeric) to authenticated;
