@@ -35,6 +35,7 @@ create or replace function public.bank_submit_transfer_request(
   p_recipient_account_name text,
   p_recipient_account_number text,
   p_recipient_email text,
+  p_recipient_currency text,
   p_amount numeric
 )
 returns uuid
@@ -63,6 +64,9 @@ begin
   where user_id = auth.uid()
   limit 1;
   if not found then raise exception 'BANK account not found.'; end if;
+  if upper(trim(coalesce(p_recipient_currency,''))) <> upper(v_account.currency) then
+    raise exception 'Transfers require the same currency.';
+  end if;
 
   insert into public.bank_transfer_requests (
     sender_user_id,sender_account_id,recipient_bank_name,recipient_account_name,
@@ -83,7 +87,7 @@ begin
 end;
 $$;
 
-revoke all on function public.bank_submit_transfer_request(text,text,text,text,numeric) from public, anon;
+revoke all on function public.bank_submit_transfer_request(text,text,text,text,text,numeric) from public, anon;
 grant execute on function public.bank_submit_transfer_request(text,text,text,text,numeric) to authenticated;
 
 -- Prevent use of the former transfer RPC from the browser.
