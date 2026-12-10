@@ -75,3 +75,6 @@ input,textarea,select{ -webkit-user-select:none!important; user-select:none!impo
 .copy-button,.copy-button *{ -webkit-user-select:none!important;user-select:none!important }
 button,a,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .copy-button{display:inline-block;background:#e8f2fc;color:#174a83;border:1px solid #c9d8e9;border-radius:7px;padding:5px 9px;font-size:12px;margin-left:6px}
+
+.admin-hold-button{background:#f2c94c;color:#2b260d;border:1px solid #d4a900;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:900;box-shadow:0 5px 16px #102b5526;touch-action:none}
+.admin-hold-button:active{background:#e6b900}
