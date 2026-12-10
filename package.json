@@ -1,1 +1,13 @@
-{"name":"bank-practice-portal","version":"1.0.0","private":true,"type":"module","scripts":{"build":"echo Static BANK site ready"},"dependencies":{"@supabase/supabase-js":"^2.49.1","nodemailer":"^6.10.0"}}
+{
+  "name": "bank-practice-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check app.js && node --check i18n.js && node --check netlify/functions/create-customer.mjs && node --check netlify/functions/send-account-welcome.mjs && node --check netlify/functions/send-customer-email.mjs && node --check netlify/functions/send-credit-alert.mjs && node --check netlify/functions/lib/auth.mjs && node --check netlify/functions/lib/email-brand.mjs && echo 'BANK JavaScript checks passed'"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "nodemailer": "^6.10.0"
+  }
+}
