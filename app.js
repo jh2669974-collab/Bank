@@ -22,12 +22,8 @@ if(adminHoldButton){
 }
 
 
-/* Block screen copying and browser text-selection menus. Copy is allowed only
-   through an explicit .copy-button control. */
-document.addEventListener('copy',e=>{if(!e.target.closest?.('.copy-button'))e.preventDefault()});
-document.addEventListener('cut',e=>{if(!e.target.closest?.('.copy-button'))e.preventDefault()});
-document.addEventListener('contextmenu',e=>{if(!e.target.closest?.('.copy-button'))e.preventDefault()});
-document.addEventListener('selectstart',e=>{if(!e.target.closest?.('.copy-button'))e.preventDefault()});
+/* Keep ordinary text and form-field selection available for accessibility.
+   Explicit copy controls still provide one-tap copying where present. */
 document.addEventListener('click',async e=>{
  const b=e.target.closest?.('.copy-button'); if(!b)return;
  const target=$(b.dataset.copyTarget); if(!target)return;
