@@ -1,5 +1,11 @@
 [build]
   publish = "."
   functions = "netlify/functions"
+
+[build.environment]
+  # Supabase project URL is public browser configuration, not a credential.
+  # Keep private keys/passwords out of this omission list.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL"
+
 [functions]
   node_bundler = "esbuild"
