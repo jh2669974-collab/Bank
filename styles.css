@@ -54,3 +54,10 @@ body[data-region="GB"] .region-dashboard{grid-template-columns:1fr 1fr;grid-temp
 .message-card.new{border-left:4px solid #2875c7}
 @media(max-width:520px){.region-choices{grid-template-columns:1fr}.region-choice{padding:12px}}
 #customerMessageForm{grid-column:1/-1;order:5}
+/* Persistent language switcher on the right side of every screen. */
+.language-dock{position:fixed;right:14px;top:42%;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.language-toggle{background:#fff;color:#174a83;border:1px solid #c9d8e9;box-shadow:0 8px 24px #102b5526;border-radius:999px;padding:12px 15px;font-size:13px;font-weight:800}
+.language-menu{display:flex;flex-direction:column;gap:4px;min-width:170px;padding:8px;background:#fff;border:1px solid #dce5f0;border-radius:14px;box-shadow:0 12px 34px #102b5526}
+.language-menu button{background:#fff;color:#20344f;text-align:left;padding:10px 12px;border-radius:8px;font-weight:650}
+.language-menu button:hover,.language-menu button:focus{background:#edf5fd;outline:2px solid #9dc8ee}
+@media(max-width:700px){.language-dock{right:8px;top:auto;bottom:18px}.language-toggle{padding:10px 12px}.language-menu{min-width:155px}.notice{padding-right:12px;padding-left:12px}}
