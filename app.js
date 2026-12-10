@@ -8,7 +8,22 @@ const money=(v,c)=>{try{return new Intl.NumberFormat(selectedLanguage,{style:'cu
 function view(id){['regionPicker','authView','customerView','adminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView'].includes(id))}
 function showRegionPicker(){view('regionPicker')}
 function chooseRegion(code){selectedRegion=code;selectedLanguage=regions[code][3];document.body.dataset.region=code;document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('signupCountry').value=code;$('signupRegionLabel').textContent='Selected region: '+regions[code][0]+' · '+regions[code][1];$('regionPicker').classList.add('hidden');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',i===0));$('authMessage').textContent=''}
+
 document.querySelectorAll('.region-choice').forEach(b=>b.addEventListener('click',()=>chooseRegion(b.dataset.region)));
+const languageToggle=$('languageToggle'),languageMenu=$('languageMenu');
+languageToggle?.addEventListener('click',()=>{
+  const opening=languageMenu.classList.contains('hidden');
+  languageMenu.classList.toggle('hidden',!opening);
+  languageToggle.setAttribute('aria-expanded',String(opening));
+});
+document.querySelectorAll('[data-locale]').forEach(button=>button.addEventListener('click',()=>{
+  const code=button.dataset.locale,region=regions[code]; if(!region)return;
+  selectedLanguage=region[3];
+  if(!current){selectedRegion=code;$('signupCountry').value=code;$('signupRegionLabel').textContent='Selected region: '+region[0]+' · '+region[1];}
+  document.documentElement.lang=selectedLanguage;
+  if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
+  languageMenu.classList.add('hidden');languageToggle.setAttribute('aria-expanded','false');
+}));
 if(!cfg.SUPABASE_URL||!cfg.SUPABASE_PUBLISHABLE_KEY||!window.supabase){$('regionIntro').textContent='BANK setup is incomplete. Supabase settings could not be loaded.';showRegionPicker();return}
 sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY);
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('loginForm').classList.toggle('hidden',b.dataset.tab!=='login');$('signupForm').classList.toggle('hidden',b.dataset.tab!=='signup')});
