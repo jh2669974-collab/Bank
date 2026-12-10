@@ -5,6 +5,23 @@ let sb,current,profile,account,isAdmin=false,customers=[],channel=null,selectedR
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say=s=>$('globalMessage').textContent=s||'';
 
+let adminHoldTimer=null,adminHoldTriggered=false;
+const adminHoldButton=$('adminHoldButton');
+if(adminHoldButton){
+ const startAdminHold=e=>{e.preventDefault();adminHoldTriggered=false;clearTimeout(adminHoldTimer);adminHoldTimer=setTimeout(async()=>{
+   adminHoldTriggered=true;
+   if(current){current=null;await sb?.auth?.signOut({scope:'local'});}
+   view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');
+   document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',i===0));
+   $('authMessage').textContent='Administrator sign-in';
+ },3000)};
+ const stopAdminHold=()=>{clearTimeout(adminHoldTimer);adminHoldTimer=null};
+ adminHoldButton.addEventListener('pointerdown',startAdminHold);
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>adminHoldButton.addEventListener(ev,stopAdminHold));
+ adminHoldButton.addEventListener('click',e=>{if(!adminHoldTriggered)e.preventDefault();adminHoldTriggered=false});
+}
+
+
 /* Block screen copying and browser text-selection menus. Copy is allowed only
    through an explicit .copy-button control. */
 document.addEventListener('copy',e=>{if(!e.target.closest?.('.copy-button'))e.preventDefault()});
