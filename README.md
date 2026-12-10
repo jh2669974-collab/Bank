@@ -26,6 +26,9 @@ Set these in Netlify Site configuration > Environment variables:
 
 Never place the service-role key, Gmail password or admin password in public website files or GitHub. Set the deployed Netlify URL in Supabase Authentication URL Configuration.
 
+### Secret-scanning exception
+The public browser configuration in `config.js` includes the Supabase project URL. Netlify secret scanning is configured in `netlify.toml` to omit only the `SUPABASE_URL` variable name, because the project URL is public by design and is not an authentication secret. Do not add `BANK_SUPABASE_SERVICE_ROLE_KEY`, `EMAIL_PASSWORD`, or any other private credential to `SECRETS_SCAN_OMIT_KEYS`. Those values must remain private and subject to secret scanning.
+
 ## Build and deploy
 The included `netlify.toml` publishes the project root and uses `netlify/functions` for serverless functions. The project build command is `npm run build`.
 
