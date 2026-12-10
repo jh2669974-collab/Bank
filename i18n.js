@@ -90,39 +90,56 @@
     }
   };
   let active = "en";
+  const originalText = new WeakMap(), renderedText = new WeakMap();
+  const originalAttrs = new WeakMap(), renderedAttrs = new WeakMap();
   const normalize = s => String(s).replace(/\s+/g," ").trim();
+  function translateValue(value) {
+    const dict = dictionaries[active];
+    if (!dict || active === "en") return value;
+    const key = normalize(value);
+    if (Object.prototype.hasOwnProperty.call(dict,key)) return value.replace(key,dict[key]);
+    for (const [en,translated] of Object.entries(dict)) {
+      if (en.length > 10 && key.startsWith(en)) return value.replace(en,translated);
+    }
+    return value;
+  }
   function translateTextNode(node) {
     if (!node || node.nodeType !== 3) return;
-    const original = normalize(node.nodeValue);
-    if (!original || !dictionaries[active]) return;
-    const dict = dictionaries[active];
-    if (dict[original]) { node.nodeValue = node.nodeValue.replace(original,dict[original]); return; }
-    for (const [en,translated] of Object.entries(dict)) {
-      if (en.length > 12 && original.startsWith(en)) {
-        node.nodeValue = node.nodeValue.replace(en,translated);
-        return;
-      }
-    }
+    const current = node.nodeValue, previous = renderedText.get(node);
+    if (!originalText.has(node) || (previous !== undefined && current !== previous)) originalText.set(node,current);
+    const source = originalText.get(node), next = active === "en" ? source : translateValue(source);
+    if (node.nodeValue !== next) node.nodeValue = next;
+    renderedText.set(node,next);
+  }
+  function translateAttributes(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll("input,textarea,select,option,button,[aria-label],[title]").forEach(el => {
+      let originals = originalAttrs.get(el); if (!originals) { originals = {}; originalAttrs.set(el,originals); }
+      let rendered = renderedAttrs.get(el); if (!rendered) { rendered = {}; renderedAttrs.set(el,rendered); }
+      ["placeholder","aria-label","title"].forEach(attr => {
+        if (!el.hasAttribute(attr)) return;
+        const current = el.getAttribute(attr);
+        if (!(attr in originals) || (attr in rendered && current !== rendered[attr])) originals[attr] = current;
+        const next = active === "en" ? originals[attr] : translateValue(originals[attr]);
+        if (current !== next) el.setAttribute(attr,next);
+        rendered[attr] = next;
+      });
+    });
   }
   function walk(root) {
     if (!root) return;
-    const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-    const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(translateTextNode);
-    if (root.querySelectorAll) root.querySelectorAll("input,textarea,select,option").forEach(el=>{
-      const d=dictionaries[active]; if(!d)return;
-      ["placeholder","aria-label","title"].forEach(a=>{if(el.hasAttribute(a)){const v=el.getAttribute(a);if(d[normalize(v)])el.setAttribute(a,d[normalize(v)])}});
-    });
+    const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(translateTextNode); translateAttributes(root);
   }
   function apply(language) {
     active = dictionaries[language] ? language : "en";
     document.documentElement.lang = active;
     document.title = active==="ja"?"BANK | アカウントポータル":active==="ko"?"BANK | 계정 포털":active==="th"?"BANK | พอร์ทัลบัญชี":active==="es"?"BANK | Portal de cuenta":"BANK | Account Portal";
-    if (active!=="en") walk(document.body);
+    walk(document.body); document.body.dataset.language = active;
   }
   window.BANK_I18N = {apply};
   const observer = new MutationObserver(records => {
-    if (active==="en") return;
     for (const record of records) {
       if (record.type==="characterData") translateTextNode(record.target);
       else record.addedNodes.forEach(n=>{if(n.nodeType===3)translateTextNode(n);else if(n.nodeType===1)walk(n)});
