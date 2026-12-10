@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b55">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#102b55">
 <title>BANK | Account Portal</title><link rel="stylesheet" href="/styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -38,8 +38,8 @@
 <div class="welcome-row"><div><p class="eyebrow">CUSTOMER OVERVIEW</p><h1 id="hello">Welcome</h1><p id="regionLabel" class="muted"></p></div><span class="pill">BANK account</span></div>
 <div class="profile-hero panel"><img id="profilePhoto" alt="Profile photo" class="avatar"><div class="profile-meta"><h2 id="holder">Customer</h2><p id="customerEmail" class="muted"></p><label class="photo-change">Change profile photo<input id="changePhoto" type="file" accept="image/jpeg,image/png,image/webp"></label><p id="photoMessage" class="small"></p></div></div>
 <div class="region-dashboard" id="regionDashboard"><div class="balance-card region-balance"><div class="balance-head"><span>Available balance</span><span id="currencyLabel">USD</span></div><div id="balance" class="balance">—</div></div>
-<div class="grid two region-details"><article class="panel"><h2>Account information</h2><dl><dt>Account holder</dt><dd id="accountHolder">—</dd><dt>Account reference</dt><dd id="accountRef">—</dd><dt>Registered email</dt><dd id="customerEmail2">—</dd><dt>Region</dt><dd id="customerRegion">—</dd></dl></article><article class="panel"><h2>Account activity</h2><div id="activity" class="activity muted">No activity yet.</div></article></div>
-<div class="grid two region-actions"><form id="depositForm" class="panel"><h2>Deposit</h2><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label><button class="primary">Deposit</button></form><form id="transferForm" class="panel"><h2>Transfer</h2><label>Recipient email<input name="email" type="email" required></label><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label><button class="primary">Transfer</button><p class="small">Transfers require the same currency.</p></form></div>
+<div class="grid two region-details"><article class="panel"><h2>Account information</h2><dl><dt>Account holder</dt><dd id="accountHolder">—</dd><dt>Account reference</dt><dd><span id="accountRef">—</span> <button class="copy-button" type="button" data-copy-target="accountRef">Copy</button></dd><dt>Registered email</dt><dd id="customerEmail2">—</dd><dt>Region</dt><dd id="customerRegion">—</dd></dl></article><article class="panel"><h2>Account activity</h2><div id="activity" class="activity muted">No activity yet.</div></article></div>
+<div class="grid two region-actions"><form id="transferForm" class="panel"><h2>Transfer</h2><label>Recipient email<input name="email" type="email" required></label><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label><button class="primary">Transfer</button><p class="small">Transfers require the same currency.</p></form></div>
 <form id="customerMessageForm" class="panel"><h2>Contact BANK administration</h2><p class="small">Send a message to the administrator. Your name, account and message date will be attached automatically.</p><label>Subject<input name="subject" maxlength="160" required></label><label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label><button class="primary">Send message</button><div id="customerMessages" class="activity muted"></div></form><article class="panel region-news"><h2>Announcements</h2><div id="announcements" class="muted">No announcements.</div></article></div>
 </section>
 <section id="adminView" class="hidden">
