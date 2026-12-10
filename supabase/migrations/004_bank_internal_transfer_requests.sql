@@ -92,3 +92,43 @@ grant execute on function public.bank_submit_transfer_request(text,text,text,tex
 
 -- Prevent use of the former transfer RPC from the browser.
 revoke all on function public.bank_practice_transfer(numeric,text) from public, anon, authenticated;
+
+
+create or replace function public.bank_admin_transfer_list()
+returns table (
+  request_id uuid,
+  sender_name text,
+  sender_email text,
+  sender_country text,
+  recipient_bank_name text,
+  recipient_account_name text,
+  recipient_account_number text,
+  recipient_email text,
+  amount numeric,
+  currency text,
+  status text,
+  created_at timestamptz
+)
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $transfer_admin$
+begin
+  if auth.uid() is null or not public.bank_is_admin() then
+    raise exception 'Administrator access required.';
+  end if;
+  return query
+  select r.id, coalesce(p.full_name,'Customer'), coalesce(u.email,''),
+         coalesce(p.country,''), r.recipient_bank_name, r.recipient_account_name,
+         r.recipient_account_number, r.recipient_email, r.amount, r.currency,
+         r.status, r.created_at
+  from public.bank_transfer_requests r
+  left join public.bank_profiles p on p.id = r.sender_user_id
+  left join auth.users u on u.id = r.sender_user_id
+  order by r.created_at desc
+  limit 200;
+end;
+$transfer_admin$;
+
+revoke all on function public.bank_admin_transfer_list() from public, anon;
+grant execute on function public.bank_admin_transfer_list() to authenticated;
