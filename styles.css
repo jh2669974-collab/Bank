@@ -78,3 +78,6 @@ button,a,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:t
 
 .admin-hold-button{background:#f2c94c;color:#2b260d;border:1px solid #d4a900;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:900;box-shadow:0 5px 16px #102b5526;touch-action:none}
 .admin-hold-button:active{background:#e6b900}
+
+/* Five-second regional BANK identity welcome screen. This is BANK's own branding, not a real bank's trademark or logo. */
+.brand-splash{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:linear-gradient(145deg,var(--region-navy,#102b55),var(--region-accent,#2875c7));color:#fff;padding:24px}.brand-splash.hidden{display:none!important}.splash-brand-card{text-align:center;animation:brandReveal .55s ease-out both}.splash-brand-mark{width:112px;height:112px;margin:0 auto 22px;border:3px solid rgba(255,255,255,.88);border-radius:28px;display:grid;place-items:center;font-size:27px;font-weight:950;letter-spacing:2px;box-shadow:0 16px 45px rgba(0,0,0,.2)}.splash-brand-name{font-size:clamp(22px,5vw,34px);font-weight:900;letter-spacing:2px}.splash-brand-region{margin-top:10px;font-size:14px;letter-spacing:1px;color:rgba(255,255,255,.84)}@keyframes brandReveal{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
