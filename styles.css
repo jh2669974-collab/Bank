@@ -61,3 +61,7 @@ body[data-region="GB"] .region-dashboard{grid-template-columns:1fr 1fr;grid-temp
 .language-menu button{background:#fff;color:#20344f;text-align:left;padding:10px 12px;border-radius:8px;font-weight:650}
 .language-menu button:hover,.language-menu button:focus{background:#edf5fd;outline:2px solid #9dc8ee}
 @media(max-width:700px){.language-dock{right:8px;top:auto;bottom:18px}.language-toggle{padding:10px 12px}.language-menu{min-width:155px}.notice{padding-right:12px;padding-left:12px}}
+
+/* Mobile usability: prevent focus zoom and blue tap flash without disabling page zoom. */
+input,select,textarea,button{font-size:16px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
