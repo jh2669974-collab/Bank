@@ -88,7 +88,7 @@ end;
 $$;
 
 revoke all on function public.bank_submit_transfer_request(text,text,text,text,text,numeric) from public, anon;
-grant execute on function public.bank_submit_transfer_request(text,text,text,text,numeric) to authenticated;
+grant execute on function public.bank_submit_transfer_request(text,text,text,text,text,numeric) to authenticated;
 
 -- Prevent use of the former transfer RPC from the browser.
 revoke all on function public.bank_practice_transfer(numeric,text) from public, anon, authenticated;
