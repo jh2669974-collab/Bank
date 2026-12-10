@@ -51,7 +51,7 @@ export default async request => {
     let emailSent=false;
     let emailNote=' Email delivery is not configured.';
     if(env.EMAIL_USERNAME&&env.EMAIL_PASSWORD) {
-      const redirectTo=(env.URL||'https://bank-l5qw.netlify.app')+'/';
+      const redirectTo=(env.URL||'https://bank-t1vx.netlify.app')+'/';
       const {data:linkData,error:linkError}=await admin.auth.admin.generateLink({
         type:'recovery',email,options:{redirectTo}
       });
