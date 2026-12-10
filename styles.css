@@ -67,13 +67,12 @@ input,select,textarea,button{font-size:16px;-webkit-tap-highlight-color:transpar
 button,a,[role="button"]{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 
 
-/* BANK screen interaction rules: no page zoom, text selection, or context-menu copying.
-   Explicit .copy-button controls remain selectable and usable. */
+/* Mobile usability: keep browser zoom and normal text selection available.
+   16px form controls prevent automatic focus zoom on mobile Safari. */
 html{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
-body,body *{ -webkit-user-select:none!important; user-select:none!important; -webkit-touch-callout:none!important }
-input,textarea,select{ -webkit-user-select:none!important; user-select:none!important; }
-.copy-button,.copy-button *{ -webkit-user-select:none!important;user-select:none!important }
-button,a,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{ -webkit-user-select:text; user-select:text }
+input,textarea,select{ -webkit-user-select:text; user-select:text }
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 .copy-button{display:inline-block;background:#e8f2fc;color:#174a83;border:1px solid #c9d8e9;border-radius:7px;padding:5px 9px;font-size:12px;margin-left:6px}
 
 .admin-hold-button{background:#f2c94c;color:#2b260d;border:1px solid #d4a900;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:900;box-shadow:0 5px 16px #102b5526;touch-action:none}
