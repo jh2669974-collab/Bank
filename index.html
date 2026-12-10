@@ -6,7 +6,13 @@
 </head>
 <body>
 <header class="topbar"><div class="brand" aria-label="BANK">BANK</div><div class="top-actions"><button id="logoutBtn" class="secondary hidden" type="button">Sign out</button></div></header>
-<div class="notice">BANK is an independent practice environment. Balances and activity are practice records; no real money is held, transferred, or paid.</div>
+<aside id="languageDock" class="language-dock">
+  <button id="languageToggle" class="language-toggle" type="button" aria-expanded="false" aria-controls="languageMenu">🌐 Language</button>
+  <div id="languageMenu" class="language-menu hidden" aria-label="Choose language">
+    <button type="button" data-locale="US">🇺🇸 English</button><button type="button" data-locale="KR">🇰🇷 한국어</button><button type="button" data-locale="JP">🇯🇵 日本語</button><button type="button" data-locale="TH">🇹🇭 ไทย</button><button type="button" data-locale="EU">🇪🇺 English</button><button type="button" data-locale="MX">🇲🇽 Español</button><button type="button" data-locale="GB">🇬🇧 English</button>
+  </div>
+</aside>
+<div class="notice">BANK Practice Accounts · No real funds or financial services</div>
 <main class="wrap">
 <section id="regionPicker" class="panel auth hidden">
 <p class="eyebrow">WELCOME TO BANK</p><h1 id="regionTitle">Choose your language and region</h1><p id="regionIntro" class="muted">Select your country first. The account screens will use its language and regional settings.</p>
@@ -31,7 +37,7 @@
 <section id="customerView" class="hidden">
 <div class="welcome-row"><div><p class="eyebrow">CUSTOMER OVERVIEW</p><h1 id="hello">Welcome</h1><p id="regionLabel" class="muted"></p></div><span class="pill">BANK account</span></div>
 <div class="profile-hero panel"><img id="profilePhoto" alt="Profile photo" class="avatar"><div class="profile-meta"><h2 id="holder">Customer</h2><p id="customerEmail" class="muted"></p><label class="photo-change">Change profile photo<input id="changePhoto" type="file" accept="image/jpeg,image/png,image/webp"></label><p id="photoMessage" class="small"></p></div></div>
-<div class="region-dashboard" id="regionDashboard"><div class="balance-card region-balance"><div class="balance-head"><span>Available practice balance</span><span id="currencyLabel">USD</span></div><div id="balance" class="balance">—</div><p class="small">Practice balance only. No real funds are represented.</p></div>
+<div class="region-dashboard" id="regionDashboard"><div class="balance-card region-balance"><div class="balance-head"><span>Available practice balance</span><span id="currencyLabel">USD</span></div><div id="balance" class="balance">—</div></div>
 <div class="grid two region-details"><article class="panel"><h2>Account information</h2><dl><dt>Account holder</dt><dd id="accountHolder">—</dd><dt>Account reference</dt><dd id="accountRef">—</dd><dt>Registered email</dt><dd id="customerEmail2">—</dd><dt>Region</dt><dd id="customerRegion">—</dd></dl></article><article class="panel"><h2>Account activity</h2><div id="activity" class="activity muted">No activity yet.</div></article></div>
 <div class="grid two region-actions"><form id="depositForm" class="panel"><h2>Practice deposit</h2><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label><button class="primary">Record practice deposit</button></form><form id="transferForm" class="panel"><h2>Practice transfer</h2><label>Recipient email<input name="email" type="email" required></label><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label><button class="primary">Record practice transfer</button><p class="small">Practice transfers require the same currency.</p></form></div>
 <form id="customerMessageForm" class="panel"><h2>Contact BANK administration</h2><p class="small">Send a message to the administrator. Your name, account and message date will be attached automatically.</p><label>Subject<input name="subject" maxlength="160" required></label><label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label><button class="primary">Send message</button><div id="customerMessages" class="activity muted"></div></form><article class="panel region-news"><h2>Announcements</h2><div id="announcements" class="muted">No announcements.</div></article></div>
@@ -46,6 +52,6 @@
 <form id="announcementForm" class="panel"><h2>Publish announcement</h2><label>Title<input name="title" maxlength="140" required></label><label>Announcement<textarea name="body" rows="3" required></textarea></label><button class="primary">Publish</button><div id="adminAnnouncements"></div></form>
 </section>
 <p id="globalMessage" class="message" role="status"></p>
-</main><footer>BANK · Independent practice environment · Not a financial institution</footer>
+</main><footer>BANK</footer>
 <script src="/config.js"></script><script src="/i18n.js"></script><script src="/app.js"></script>
 </body></html>
