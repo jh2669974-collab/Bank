@@ -69,14 +69,14 @@ returns void
 language plpgsql
 security definer
 set search_path = public, pg_temp
-as $
+as $bank_admin$
 begin
   if auth.uid() is null or not public.bank_is_admin() then
     raise exception 'Administrator access required.';
   end if;
   perform public.bank_practice_deposit(p_amount);
 end;
-$;
+$bank_admin$;
 
 revoke all on function public.bank_admin_deposit(numeric) from public, anon;
 grant execute on function public.bank_admin_deposit(numeric) to authenticated;
