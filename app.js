@@ -4,6 +4,21 @@ const regions={US:['United States','USD','$','en'],KR:['South Korea','KRW','₩'
 let sb,current,profile,account,isAdmin=false,customers=[],channel=null,selectedRegion='US',selectedLanguage='en';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say=s=>$('globalMessage').textContent=s||'';
+
+/* Block screen copying and browser text-selection menus. Copy is allowed only
+   through an explicit .copy-button control. */
+document.addEventListener('copy',e=>{if(!e.target.closest?.('.copy-button'))e.preventDefault()});
+document.addEventListener('cut',e=>{if(!e.target.closest?.('.copy-button'))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(!e.target.closest?.('.copy-button'))e.preventDefault()});
+document.addEventListener('selectstart',e=>{if(!e.target.closest?.('.copy-button'))e.preventDefault()});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest?.('.copy-button'); if(!b)return;
+ const target=$(b.dataset.copyTarget); if(!target)return;
+ const value=target.textContent.trim(); if(!value)return;
+ try{await navigator.clipboard.writeText(value);const old=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=old,1400)}
+ catch{say('Copy is unavailable in this browser.')}
+});
+
 const money=(v,c)=>{try{return new Intl.NumberFormat(selectedLanguage,{style:'currency',currency:c}).format(Number(v||0))}catch{return c+' '+Number(v||0).toFixed(2)}};
 function view(id){['regionPicker','authView','customerView','adminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView'].includes(id))}
 function showRegionPicker(){view('regionPicker')}
