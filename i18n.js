@@ -33,7 +33,7 @@
       "Profile photo (JPG, PNG or WebP; up to 5 MB)":"프로필 사진(JPG, PNG 또는 WebP, 최대 5MB)","Create your BANK password":"BANK 비밀번호 만들기","Confirm your BANK password":"BANK 비밀번호 확인","This is your personal BANK sign-in password. It is not your email or Gmail password. Use at least 8 characters and keep it private.":"이 비밀번호는 BANK 로그인 전용입니다. 이메일 또는 Gmail 비밀번호가 아닙니다. 8자 이상으로 설정하고 안전하게 보관하세요.",
       "Set your BANK password":"BANK 비밀번호 설정","Choose the password you will use every time you sign in.":"로그인할 때마다 사용할 비밀번호를 설정하세요.","New BANK password":"새 BANK 비밀번호","Confirm BANK password":"BANK 비밀번호 확인","Save BANK password":"BANK 비밀번호 저장",
       "CUSTOMER OVERVIEW":"고객 개요","Welcome":"환영합니다","BANK account":"BANK 계정","Customer":"고객","Change profile photo":"프로필 사진 변경","Available balance":"사용 가능 잔액","FAST":"FAST",
-      "Account information":"계정 정보","Account holder":"계정 소유자","Account reference":"계정 참조 번호","Registered email":"등록된 이메일","Region":"지역","Account activity":"계정 활동","No activity yet.":"아직 활동 내역이 없습니다.",
+      "Account information":"계정 정보","Account holder":"계정 소유자","Account reference":"계정 참조 번호","Registered email":"등록된 이메일","Region":"지역","Account activity":"계정 활동","No activity yet.":"아직 활동 내역이 없습니다.","transfer request":"이체 요청","admin credit":"계정 크레딧","Pending international transfer request to":"대기 중인 해외 송금 요청:","recipient currency":"받는 통화",
       "Deposit":"입금","Amount":"금액","Deposit":"입금","Transfer":"이체","Recipient email":"받는 사람 이메일","Transfer":"이체","Transfers require the same currency. These are internal account records; no real funds move.":"이체는 동일한 통화로만 가능합니다. 이는 내부 계정 기록이며 실제 자금은 이동하지 않습니다.",
       "Contact BANK administration":"BANK 관리자에게 문의","Send a message to the administrator. Your name, account and message date will be attached automatically.":"관리자에게 메시지를 보냅니다. 이름, 계정 및 날짜가 자동으로 첨부됩니다.",
       "Subject":"제목","Message":"메시지","Send message":"메시지 보내기","Announcements":"공지사항",
@@ -124,19 +124,19 @@
       "TRANSFER REQUEST":"振込依頼","International transfer request":"海外送金依頼","International transfer":"海外送金","Submit a transfer request with the recipient's bank details.":"受取人の銀行情報を入力して送金を依頼してください。",
       "Recipient bank name":"受取銀行名","Recipient account name":"受取口座名義","Recipient account number":"受取口座番号","Recipient email":"受取人のメールアドレス","Recipient currency":"受取通貨","Amount":"金額","Submit transfer request":"送金を依頼",
       "Your transfer notice is loading.":"送金のお知らせを読み込んでいます。","seconds remaining…":"秒残っています…","ACCOUNT NOTICE":"アカウントのお知らせ","Account notice":"アカウントのお知らせ","Network error":"ネットワークエラー","Please try again. Tap OK to return to your dashboard.":"もう一度お試しください。OKを押すとダッシュボードに戻ります。","OK":"OK",
-      "RECENT ACTIVITY":"最近のアクティビティ","Account history":"口座履歴","PENDING":"保留中","No activity yet.":"まだ履歴はありません。"
+      "RECENT ACTIVITY":"最近のアクティビティ","Account history":"口座履歴","PENDING":"保留中","No activity yet.":"まだ履歴はありません。","transfer request":"振込依頼","admin credit":"口座へのクレジット","Pending international transfer request to":"保留中の海外送金依頼：","recipient currency":"受取通貨"
     },
     th: {
       "TRANSFER REQUEST":"คำขอโอน","International transfer request":"คำขอโอนเงินระหว่างประเทศ","International transfer":"โอนเงินระหว่างประเทศ","Submit a transfer request with the recipient's bank details.":"กรอกรายละเอียดธนาคารของผู้รับเพื่อส่งคำขอโอน",
       "Recipient bank name":"ชื่อธนาคารผู้รับ","Recipient account name":"ชื่อบัญชีผู้รับ","Recipient account number":"เลขที่บัญชีผู้รับ","Recipient email":"อีเมลผู้รับ","Recipient currency":"สกุลเงินปลายทาง","Amount":"จำนวนเงิน","Submit transfer request":"ส่งคำขอโอน",
       "Your transfer notice is loading.":"กำลังโหลดประกาศการโอน","seconds remaining…":"วินาทีที่เหลือ…","ACCOUNT NOTICE":"ประกาศบัญชี","Account notice":"ประกาศบัญชี","Network error":"เครือข่ายขัดข้อง","Please try again. Tap OK to return to your dashboard.":"โปรดลองอีกครั้ง กดตกลงเพื่อกลับไปยังแดชบอร์ด","OK":"ตกลง",
-      "RECENT ACTIVITY":"กิจกรรมล่าสุด","Account history":"ประวัติบัญชี","PENDING":"รอดำเนินการ","No activity yet.":"ยังไม่มีกิจกรรม"
+      "RECENT ACTIVITY":"กิจกรรมล่าสุด","Account history":"ประวัติบัญชี","PENDING":"รอดำเนินการ","No activity yet.":"ยังไม่มีกิจกรรม","transfer request":"คำขอโอน","admin credit":"เครดิตบัญชี","Pending international transfer request to":"คำขอโอนระหว่างประเทศที่รอดำเนินการไปยัง","recipient currency":"สกุลเงินปลายทาง"
     },
     es: {
       "TRANSFER REQUEST":"SOLICITUD DE TRANSFERENCIA","International transfer request":"Solicitud de transferencia internacional","International transfer":"Transferencia internacional","Submit a transfer request with the recipient's bank details.":"Introduce los datos bancarios del destinatario para enviar una solicitud de transferencia.",
       "Recipient bank name":"Nombre del banco destinatario","Recipient account name":"Titular de la cuenta destinataria","Recipient account number":"Número de cuenta destinataria","Recipient email":"Correo del destinatario","Recipient currency":"Moneda del destinatario","Amount":"Importe","Submit transfer request":"Enviar solicitud de transferencia",
       "Your transfer notice is loading.":"Cargando el aviso de transferencia.","seconds remaining…":"segundos restantes…","ACCOUNT NOTICE":"AVISO DE CUENTA","Account notice":"Aviso de cuenta","Network error":"Error de red","Please try again. Tap OK to return to your dashboard.":"Inténtalo de nuevo. Pulsa Aceptar para volver al panel.","OK":"Aceptar",
-      "RECENT ACTIVITY":"ACTIVIDAD RECIENTE","Account history":"Historial de cuenta","PENDING":"PENDIENTE","No activity yet.":"Todavía no hay actividad."
+      "RECENT ACTIVITY":"ACTIVIDAD RECIENTE","Account history":"Historial de cuenta","PENDING":"PENDIENTE","No activity yet.":"Todavía no hay actividad.","transfer request":"solicitud de transferencia","admin credit":"abono de cuenta","Pending international transfer request to":"Solicitud de transferencia internacional pendiente a","recipient currency":"moneda del destinatario"
     }
   };
   Object.entries(transferLabels).forEach(([language, labels]) => Object.assign(dictionaries[language], labels));
