@@ -44,9 +44,9 @@ async function callBankFunction(name,payload){
 
 function view(id){['regionPicker','authView','customerView','adminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView'].includes(id))}
 function showRegionPicker(){view('regionPicker')}
-const regionBrandNames={US:'BANK · UNITED STATES',KR:'BANK · SOUTH KOREA',JP:'BANK · JAPAN',TH:'BANK · THAILAND',EU:'BANK · EUROPE',MX:'BANK · MEXICO',GB:'BANK · UNITED KINGDOM'};
+const regionBrandNames={US:'BANK · UNITED STATES',KR:'BANK · SOUTH KOREA',JP:'BANK · JAPAN',TH:'BANK · THAILAND',EU:'BANK · EUROPEAN UNION',MX:'BANK · MEXICO',GB:'BANK · UNITED KINGDOM'};
 function showBrandSplash(code){const splash=$('brandSplash');if(!splash)return Promise.resolve();const name=regionBrandNames[code]||'BANK';$('splashBrandName').textContent=name;$('splashBrandMark').textContent='BANK';$('splashBrandRegion').textContent=regions[code]?.[0]||'';document.body.dataset.region=code;splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');return new Promise(resolve=>setTimeout(()=>{splash.classList.add('hidden');splash.setAttribute('aria-hidden','true');resolve()},5000))}
-async function chooseRegion(code){selectedRegion=code;selectedLanguage=regions[code][3];document.body.dataset.region=code;document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('signupCountry').value=code;$('signupRegionLabel').textContent='Selected region: '+regions[code][0]+' · '+regions[code][1];$('regionPicker').classList.add('hidden');await showBrandSplash(code);view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',i===0));$('authMessage').textContent='';setTimeout(()=>window.BANK_I18N?.apply(selectedLanguage),0)}
+async function chooseRegion(code){selectedRegion=code;selectedLanguage=regions[code][3];document.body.dataset.region=code;document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('signupCountry').value=code;$('signupRegionLabel').textContent='Selected region: '+regions[code][0]+' · '+regions[code][1];$('authRegionLabel').textContent='Selected region: '+regions[code][0]+' · '+regions[code][1];$('regionPicker').classList.add('hidden');await showBrandSplash(code);view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',i===0));$('authMessage').textContent='';setTimeout(()=>window.BANK_I18N?.apply(selectedLanguage),0)}
 
 document.querySelectorAll('.region-choice').forEach(b=>b.addEventListener('click',()=>chooseRegion(b.dataset.region)));
 const languageToggle=$('languageToggle'),languageMenu=$('languageMenu');
@@ -58,7 +58,7 @@ languageToggle?.addEventListener('click',()=>{
 document.querySelectorAll('[data-locale]').forEach(button=>button.addEventListener('click',()=>{
   const code=button.dataset.locale,region=regions[code]; if(!region)return;
   selectedLanguage=region[3];
-  if(!current){selectedRegion=code;$('signupCountry').value=code;$('signupRegionLabel').textContent='Selected region: '+region[0]+' · '+region[1];}
+  if(!current){selectedRegion=code;$('signupCountry').value=code;$('signupRegionLabel').textContent='Selected region: '+region[0]+' · '+region[1];$('authRegionLabel').textContent='Selected region: '+region[0]+' · '+region[1];}
   document.documentElement.lang=selectedLanguage;
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   languageMenu.classList.add('hidden');languageToggle.setAttribute('aria-expanded','false');
