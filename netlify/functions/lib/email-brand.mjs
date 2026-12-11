@@ -1,36 +1,28 @@
-export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
+import {escapeHtml} from './email-brand.mjs';
 
 const palettes = {
-  KR:{accent:'#E5AD18',deep:'#252B36',soft:'#FFF8E5',mark:'K',radius:'50%'},
-  JP:{accent:'#C6283D',deep:'#33343A',soft:'#FFF4F5',mark:'M',radius:'7px'},
-  TH:{accent:'#139B75',deep:'#075B49',soft:'#EFFAF6',mark:'+',radius:'50%'},
-  US:{accent:'#1769AA',deep:'#0B2D54',soft:'#F2F7FC',mark:'B',radius:'10px'},
-  EU:{accent:'#2637C9',deep:'#161B2A',soft:'#F1F3FF',mark:'E',radius:'50%'},
-  MX:{accent:'#0879C9',deep:'#0754A1',soft:'#EFF8FF',mark:'B',radius:'6px 16px 6px 16px'},
-  GB:{accent:'#D51F35',deep:'#4A1820',soft:'#FFF5F6',mark:'H',radius:'6px'}
+  KR:{accent:'#E5AD18',deep:'#252B36',soft:'#FFF8E5',glow:'#FFF0C2'},
+  JP:{accent:'#C6283D',deep:'#33343A',soft:'#FFF4F5',glow:'#FCE1E5'},
+  TH:{accent:'#139B75',deep:'#075B49',soft:'#EFFAF6',glow:'#D7F4E9'},
+  US:{accent:'#1769AA',deep:'#0B2D54',soft:'#F2F7FC',glow:'#DCEBFA'},
+  EU:{accent:'#2637C9',deep:'#161B2A',soft:'#F1F3FF',glow:'#E1E5FF'},
+  MX:{accent:'#0879C9',deep:'#0754A1',soft:'#EFF8FF',glow:'#D9EEFF'},
+  GB:{accent:'#D51F35',deep:'#4A1820',soft:'#FFF5F6',glow:'#FADDE1'}
 };
+const dashboard='https://bank-95d5.netlify.app/';
+const logo='<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#ffffff" fill-opacity=".14"/><path d="M8 10h12v28H8zM20 10h20v10H20zM20 28h20v10H20z" fill="#fff"/><path d="M14 16h20M14 32h20" stroke="#17365f" stroke-width="3" stroke-linecap="round"/></svg>';
 
-const dashboard = 'https://bank-95d5.netlify.app/';
-function regionalMark(theme) {
-  return '<span style="display:inline-block;width:42px;height:42px;line-height:42px;text-align:center;border-radius:'+theme.radius+';background:'+theme.accent+';color:#fff;font-size:18px;font-weight:800;letter-spacing:0">'+escapeHtml(theme.mark)+'</span>';
-}
-
-export async function sendBankEmail(env, {to, subject, heading, paragraphs = [], actionUrl, actionLabel, region = 'US'}) {
-  if (!env.EMAIL_USERNAME || !env.EMAIL_PASSWORD) throw new Error('BANK email delivery is not configured: EMAIL_USERNAME or EMAIL_PASSWORD is missing in Netlify environment variables.');
-  const imported = await import('nodemailer');
-  const nodemailer = imported.default || imported;
-  const transport = nodemailer.createTransport({
-    service: 'gmail',
-    auth: { user: env.EMAIL_USERNAME, pass: env.EMAIL_PASSWORD }
-  });
-  const theme = palettes[String(region).toUpperCase()] || palettes.US;
-  const body = paragraphs.map(p => '<p style="font-size:15px;line-height:1.7;margin:14px 0;color:#344256">' + escapeHtml(p) + '</p>').join('');
-  const destination = actionUrl || dashboard;
-  const buttonText = actionLabel || 'Go back to BANK dashboard';
-  const action = '<p style="margin:28px 0 18px"><a href="' + escapeHtml(destination) + '" style="display:inline-block;background:' + theme.accent + ';color:#fff;padding:14px 22px;border-radius:9px;text-decoration:none;font-weight:700;font-size:14px">' + escapeHtml(buttonText) + '</a></p>';
-  const html = '<!doctype html><html><body style="margin:0;padding:0;background:'+theme.soft+';font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:'+theme.soft+';padding:28px 12px"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#fff;border:1px solid #e4e9f0;border-radius:16px;overflow:hidden"><tr><td style="background:'+theme.deep+';padding:22px 26px"><table role="presentation" cellspacing="0" cellpadding="0"><tr><td style="vertical-align:middle;padding-right:12px">'+regionalMark(theme)+'</td><td style="vertical-align:middle"><div style="font-size:24px;font-weight:800;letter-spacing:2px;color:#fff">BANK</div><div style="font-size:11px;letter-spacing:1.4px;color:#d8e1ee;margin-top:4px">ACCOUNT SERVICES</div></td><td style="vertical-align:top;padding-left:12px"><span style="font-size:9px;letter-spacing:.8px;color:#fff;opacity:.8">FAST</span></td></tr></table></td></tr><tr><td style="height:5px;background:'+theme.accent+';font-size:0;line-height:0">&nbsp;</td></tr><tr><td style="padding:32px 30px 26px"><h1 style="font-size:23px;line-height:1.3;color:'+theme.deep+';margin:0 0 20px">'+escapeHtml(heading)+'</h1>'+body+action+'<div style="border-top:1px solid #e8edf3;margin-top:28px;padding-top:18px;color:#718096;font-size:12px;line-height:1.6">BANK is an independent account-record practice service. Account credits update the displayed account record; no real funds are held or transferred.</div></td></tr><tr><td style="background:#f7f9fc;padding:16px 26px;color:#7a8798;font-size:11px;line-height:1.5">This is an automated BANK account message. Please do not reply directly to this email.</td></tr></table></td></tr></table></body></html>';
+export async function sendBankEmail(env,{to,subject,heading,paragraphs=[],actionUrl,actionLabel,region='US'}){
+  if(!env.EMAIL_USERNAME||!env.EMAIL_PASSWORD)throw new Error('Email is not configured. Add EMAIL_USERNAME and EMAIL_PASSWORD to the Netlify environment settings.');
+  const imported=await import('nodemailer');
+  const nodemailer=imported.default||imported;
+  const transport=nodemailer.createTransport({service:'gmail',auth:{user:env.EMAIL_USERNAME,pass:env.EMAIL_PASSWORD}});
+  const theme=palettes[String(region).toUpperCase()]||palettes.US;
+  const safeParagraphs=paragraphs.map(p=>'<p style="font-size:15px;line-height:1.75;margin:0 0 14px;color:#344256">'+escapeHtml(p)+'</p>').join('');
+  const destination=actionUrl||dashboard;
+  const button=actionLabel||'Open my BANK dashboard';
+  const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;padding:0;background:'+theme.soft+';font-family:Arial,Helvetica,sans-serif;color:#26364a"><div style="display:none;max-height:0;overflow:hidden;opacity:0">A personal BANK account message is ready for you.</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:'+theme.soft+';padding:34px 12px"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#fff;border:1px solid #e4e9f0;border-radius:18px;overflow:hidden"><tr><td style="background:'+theme.deep+';padding:24px 28px"><table role="presentation" cellspacing="0" cellpadding="0"><tr><td style="vertical-align:middle;padding-right:14px">'+logo+'</td><td style="vertical-align:middle"><div style="font-size:25px;font-weight:800;letter-spacing:2px;color:#fff">BANK</div><div style="font-size:10px;letter-spacing:1.8px;color:#d8e1ee;margin-top:5px">PERSONAL ACCOUNT SERVICES</div></td><td style="vertical-align:top;padding-left:22px"><span style="font-size:9px;letter-spacing:1px;color:#fff;opacity:.8">FAST</span></td></tr></table></td></tr><tr><td style="height:5px;background:'+theme.accent+';font-size:0;line-height:0">&nbsp;</td></tr><tr><td style="padding:34px 32px 30px"><div style="display:inline-block;padding:7px 11px;border-radius:30px;background:'+theme.glow+';color:'+theme.deep+';font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:18px">ACCOUNT NOTIFICATION</div><h1 style="font-size:24px;line-height:1.3;color:'+theme.deep+';margin:0 0 22px">'+escapeHtml(heading)+'</h1>'+safeParagraphs+'<p style="margin:28px 0 20px"><a href="'+escapeHtml(destination)+'" style="display:inline-block;background:'+theme.accent+';color:#fff;padding:14px 23px;border-radius:9px;text-decoration:none;font-weight:700;font-size:14px">'+escapeHtml(button)+'</a></p><div style="border-top:1px solid #e8edf3;margin-top:28px;padding-top:18px;color:#718096;font-size:12px;line-height:1.65">BANK is an independent account-record service. Account credits update the displayed account record; no real funds are held or transferred.</div></td></tr><tr><td style="background:#f7f9fc;padding:17px 28px;color:#7a8798;font-size:11px;line-height:1.6">You received this message because an account event or customer-service message was generated for your BANK account. This mailbox is not monitored for replies.</td></tr></table><div style="max-width:620px;padding:14px 10px;color:#8995a5;font-size:10px;text-align:center">© BANK · Account record notifications</div></td></tr></table></body></html>';
+  const textBody=[heading,...paragraphs,'Open your BANK dashboard: '+destination,'BANK is an independent account-record service. Account credits update the displayed account record; no real funds are held or transferred.'].join('\n\n');
   await transport.verify();
-  return transport.sendMail({from:'BANK <' + env.EMAIL_USERNAME + '>',to,subject,html});
+  return transport.sendMail({from:'BANK Account Services <'+env.EMAIL_USERNAME+'>',to,subject,html,text:textBody});
 }
