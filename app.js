@@ -98,6 +98,8 @@ async function loadCustomer(){
  $('activity').innerHTML=activityHtml+requestHtml||'No activity yet.';
 }
 function selectAdminCustomer(c){
+ const customerChanged=selectedAdminCustomer?.account_id!==c.account_id;
+ if(customerChanged){$('creditForm').reset();$('emailForm').reset();$('customerNoteForm').reset()}
  selectedAdminCustomer=c;$('customerAdminPanel').classList.remove('hidden');$('adminCustomerName').textContent=c.full_name||'Customer';
  $('adminCustomerMeta').textContent=(c.email||'')+' · '+(regions[c.country]?.[0]||c.country||'')+' · '+(c.account_number||'');
  $('adminCustomerBalance').textContent=money(c.balance,c.currency);$('adminCustomerCurrency').textContent=c.currency||'—';$('creditCurrencyLabel').textContent=c.currency||'customer currency';
