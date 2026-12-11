@@ -1,4 +1,4 @@
-import {requireAdmin} from './lib/auth.mjs';
+import {requireAdminCustomer} from './lib/auth.mjs';
 import {sendBankEmail} from './lib/email-brand.mjs';
 
 const locales = {US:'en-US',EU:'en-IE',GB:'en-GB',KR:'ko-KR',JP:'ja-JP',TH:'th-TH',MX:'es-MX'};
@@ -16,9 +16,9 @@ export default async request => {
   if(request.method!=='POST') return Response.json({error:'Method not allowed.'},{status:405});
   try {
     const env=process.env;
-    const {client}=await requireAdmin(request,env);
     const body=await request.json();
     const profileId=String(body.profile_id||'');
+    const {client}=await requireAdminCustomer(request,env,profileId);
     const amount=Number(body.amount),balance=Number(body.balance);
     const currency=String(body.currency||'');
     if(!profileId||!Number.isFinite(amount)||amount<=0||!Number.isFinite(balance)||!currency) throw new Error('Credit alert details are invalid.');
