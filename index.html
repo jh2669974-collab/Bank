@@ -28,7 +28,7 @@
 <button type="button" class="region-choice" data-region="GB"><span class="region-mark mark-gb" aria-hidden="true"><svg class="bank-symbol" viewBox="0 0 48 48" role="img" aria-label="BANK logo"><path d="M8 10h12v28H8zM20 10h20v10H20zM20 28h20v10H20z" fill="currentColor"/><path d="M14 16h20M14 32h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><b>United Kingdom</b><small>English · GBP</small><em>Global account</em></button>
 </div></section>
 <section id="authView" class="panel auth hidden">
-<p class="eyebrow">WELCOME</p><h1>Your BANK account portal</h1><p class="muted">Choose your region, create an account, or sign in.</p><p id="authRegionLabel" class="small auth-region-label">Selected language and region: United States · USD</p>
+<p class="eyebrow">WELCOME</p><h1>Your BANK account portal</h1><p class="muted">Welcome back. Enter your password to log in, or create a new account.</p><p id="authRegionLabel" class="small auth-region-label">Selected language and region: United States · USD</p>
 <form id="loginForm"><label id="loginEmailLabel">Email<input name="email" type="email" placeholder="Email (needed once on this device)" autocomplete="email"></label><label>Password<input name="password" type="password" placeholder="BANK password" required autocomplete="current-password"></label><button class="primary">Log in</button><button id="forgotPasswordBtn" class="text-button" type="button">Forgot password?</button></form><button id="createAccountBtn" class="text-button" type="button">Create new account</button>
 <form id="signupForm" class="hidden"><input type="hidden" name="country" id="signupCountry" value="US">
 <label>Full name<input name="full_name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" autocomplete="tel" required></label><label>Date of birth<input name="dob" type="date" required></label><label>Home address<input name="address" autocomplete="street-address" required></label>
@@ -76,6 +76,7 @@
     <div id="activity" class="activity muted">No activity yet.</div>
   </section>
   <section id="customerNotesPanel" class="panel activity-panel hidden"><div class="section-heading"><div><p class="eyebrow">ACCOUNT MESSAGES</p><h2>Messages for you</h2></div></div><div id="customerNotes" class="activity"></div></section>
+  <div id="transferLoading" class="transfer-loading-backdrop hidden" role="status" aria-live="polite"><div class="transfer-loading-card"><span class="transfer-spinner" aria-hidden="true"></span><strong>Your transfer notice is loading.</strong><p>Please wait 15 seconds…</p></div></div>
   <div id="transferNoticeModal" class="transfer-notice-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferNoticeTitle"><div class="transfer-notice-card"><p class="eyebrow">BANK ACCOUNT NOTICE</p><h2 id="transferNoticeTitle">Account notice</h2><p id="transferNoticeMessage"></p><button id="transferNoticeOk" class="primary" type="button">OK</button></div></div>
 </div>
 </section>
