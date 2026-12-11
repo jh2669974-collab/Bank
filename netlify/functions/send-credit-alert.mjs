@@ -36,7 +36,7 @@ export default async request => {
       language.balance(format(balance),currency),
       body.reference?'Reference: '+String(body.reference).slice(0,160):''
     ].filter(Boolean);
-    await sendBankEmail(env,{to:data.user.email,subject:language.subject,heading:language.heading,paragraphs});
+    await sendBankEmail(env,{to:data.user.email,subject:language.subject,heading:language.heading,paragraphs,region:country});
     return Response.json({message:'Customer credit alert sent.'});
   } catch(error) {
     return Response.json({error:error.message||'Credit alert could not be sent.'},{status:400});
