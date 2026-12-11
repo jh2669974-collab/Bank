@@ -19,7 +19,7 @@ export default async request => {
     const {data:profile,error}=await client.from('bank_profiles').select('country,full_name').eq('id',user.id).maybeSingle();
     if(error) throw error;
     const msg=messages[profile?.country]||messages.US;
-    await sendBankEmail(env,{to:user.email,subject:msg.subject,heading:msg.heading,paragraphs:[(profile?.full_name?profile.full_name+', ':'')+msg.body]});
+    await sendBankEmail(env,{to:user.email,subject:msg.subject,heading:msg.heading,paragraphs:[(profile?.full_name?profile.full_name+', ':'')+msg.body],region:profile?.country||'US'});
     return Response.json({message:'Welcome email sent.'});
   } catch(error) {
     return Response.json({error:error.message||'Welcome email could not be sent.'},{status:400});
