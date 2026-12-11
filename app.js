@@ -87,7 +87,7 @@ async function loadCustomer(){
  $('customerRegion').textContent=r[0];
  $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
- $('recipientCurrency').value=a.currency;
+ $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
  if(te)throw te;
  const {data:requests,error:requestError}=await sb.from('bank_transfer_requests').select('recipient_bank_name,recipient_account_name,recipient_account_number,amount,currency,recipient_currency,status,created_at').eq('sender_user_id',current.id).order('created_at',{ascending:false}).limit(30);
@@ -101,7 +101,6 @@ async function loadAdminTransfers(){
  $('adminTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card '+(t.status==='pending'?'new':'')+'"><b>'+esc(t.sender_name||'Customer')+'</b><div class="message-meta">'+esc(t.sender_email||'')+' · '+esc(t.sender_country||'')+' · '+new Date(t.created_at).toLocaleString()+'</div><p><b>Recipient bank:</b> '+esc(t.recipient_bank_name)+'<br><b>Account name:</b> '+esc(t.recipient_account_name)+'<br><b>Account number:</b> '+esc(t.recipient_account_number)+'<br><b>Recipient email:</b> '+esc(t.recipient_email)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' → '+esc(t.recipient_currency||t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div></article>').join('')||'<p>No transfer requests.</p>';
 }
 async function loadAdmin(){
- await loadAccount();$('adminCurrency').textContent=account.currency;$('adminBalance').textContent=money(account.balance,account.currency);
  const {data,error}=await sb.rpc('bank_admin_customer_list');if(error)throw error;customers=data||[];
  $('customers').innerHTML=customers.map(c=>'<div class="activity-item"><b>'+esc(c.full_name)+'</b> · '+esc(c.email)+' · '+esc(c.country)+' · '+esc(c.currency)+' · '+money(c.balance,c.currency)+'</div>').join('')||'<p>No customers yet.</p>';
  $('creditCustomer').innerHTML=customers.map(c=>'<option value="'+c.account_id+'">'+esc(c.full_name)+' · '+esc(c.country)+' · '+esc(c.currency)+'</option>').join('');
