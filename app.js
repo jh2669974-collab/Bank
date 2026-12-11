@@ -97,7 +97,7 @@ async function loadCustomer(){
  if(te)throw te;
  const {data:requests,error:requestError}=await sb.from('bank_transfer_requests').select('recipient_bank_name,recipient_account_name,recipient_account_number,amount,currency,recipient_currency,status,created_at').eq('sender_user_id',current.id).order('created_at',{ascending:false}).limit(30);
  if(requestError)throw requestError;
- const activityHtml=(t||[]).map(x=>'<div class="activity-item"><div class="activity-line"><span class="activity-symbol">'+(String(x.activity_type||'').includes('transfer')?'↗':String(x.activity_type||'').includes('deposit')?'＋':'•')+'</span><div class="activity-copy"><b>'+esc(String(x.activity_type||'Activity').replaceAll('_',' '))+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong>'+money(x.amount,a.currency)+'</strong></div><p>'+esc(x.description||'BANK activity')+'</p></div>').join('');
+ const activityHtml=(t||[]).filter(x=>!String(x.activity_type||'').toLowerCase().includes('transfer')).map(x=>{const kind=String(x.activity_type||'Activity').replaceAll('_',' ');const description=/credit/i.test(kind)?'Account credit recorded':(x.description||'');return '<div class="activity-item"><div class="activity-line"><span class="activity-symbol">'+(String(kind).includes('deposit')?'＋':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong>'+money(x.amount,a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>'}).join('');
  const requestHtml=(requests||[]).map(q=>'<div class="activity-item"><div class="activity-line"><span class="activity-symbol">↗</span><div class="activity-copy"><b>International transfer request</b><small>'+new Date(q.created_at).toLocaleString(selectedLanguage)+'</small></div><strong>'+money(q.amount,q.currency)+'</strong></div><p>'+esc(q.recipient_bank_name)+' · '+esc(q.recipient_account_name)+' · '+esc(q.recipient_account_number)+' · <span>recipient currency</span> '+esc(q.recipient_currency||q.currency)+'</p><small class="status-text">'+esc(String(q.status||'').toUpperCase())+'</small></div>').join('');
  $('activity').innerHTML=activityHtml+requestHtml||'No activity yet.';
 }
@@ -135,8 +135,15 @@ async function loadCustomerNotes(){
 $('customerNoteForm').onsubmit=async e=>{e.preventDefault();if(!selectedAdminCustomer){say('Select an account first.');return}const f=new FormData(e.target);try{const result=await callBankFunction('publish-customer-note',{customer_id:selectedAdminCustomer.profile_id,subject:f.get('subject'),message:f.get('message')});say(result.message||'Private account note published.');e.target.reset();await loadSelectedCustomerNotes(selectedAdminCustomer.profile_id)}catch(err){say(err.message)}};
 async function loadAdminTransfers(){
  const {data,error}=await sb.rpc('bank_admin_transfer_list');if(error)throw error;
- $('adminTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card '+(t.status==='pending'?'new':'')+'"><b>'+esc(t.sender_name||'Account holder')+'</b><div class="message-meta">'+esc(t.sender_email||'')+' · '+esc(t.sender_country||'')+' · '+new Date(t.created_at).toLocaleString()+'</div><p><b>Recipient bank:</b> '+esc(t.recipient_bank_name)+'<br><b>Account name:</b> '+esc(t.recipient_account_name)+'<br><b>Account number:</b> '+esc(t.recipient_account_number)+'<br><b>Recipient email:</b> '+esc(t.recipient_email)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' → '+esc(t.recipient_currency||t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div></article>').join('')||'<p>No transfer requests.</p>';
+ $('adminTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card admin-history-card '+(t.status==='pending'?'new':'')+'"><div class="admin-history-head"><b>'+esc(t.sender_name||'Account holder')+'</b><button type="button" class="history-delete" data-delete-transfer="'+esc(t.request_id)+'" aria-label="Delete history item" title="Delete">×</button></div><div class="message-meta">'+esc(t.sender_email||'')+' · '+esc(t.sender_country||'')+' · '+new Date(t.created_at).toLocaleString(selectedLanguage)+'</div><p><b>Recipient bank:</b> '+esc(t.recipient_bank_name)+'<br><b>Account name:</b> '+esc(t.recipient_account_name)+'<br><b>Account number:</b> '+esc(t.recipient_account_number)+'<br><b>Recipient email:</b> '+esc(t.recipient_email)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' → '+esc(t.recipient_currency||t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div></article>').join('')||'<p>No transfer requests.</p>';
 }
+$('adminTransfers').addEventListener('click',async e=>{
+ const button=e.target.closest('[data-delete-transfer]');if(!button)return;
+ if(!window.confirm('Delete this history item?'))return;
+ button.disabled=true;
+ try{await callBankFunction('delete-transfer-request',{request_id:button.dataset.deleteTransfer});await loadAdminTransfers();say('History item deleted.')}
+ catch(err){say(err.message||'History item could not be deleted.');button.disabled=false}
+});
 async function loadAdmin(){
  const accountRepair=await callBankFunction('ensure-customer-accounts',{});if(accountRepair.created_count)say('Initialized '+accountRepair.created_count+' missing account record(s).');
  const {data,error}=await sb.rpc('bank_admin_customer_list');if(error)throw error;customers=data||[];
@@ -172,7 +179,7 @@ $('transferForm').onsubmit=async e=>{
   let emailStatus='';
   try{await callBankFunction('send-transfer-request-alert',{request_id:requestId});emailStatus=' A confirmation email was sent.'}
   catch(mailError){emailStatus=' The request was saved, but the confirmation email could not be sent.'}
-  say('Transfer request submitted successfully. Reference: '+reference+'. This records a request only; no payment has been sent.'+emailStatus);
+  say('Request saved. Reference: '+reference+'.'+emailStatus);
   e.target.reset();await loadCustomer();
  }catch(err){await showTransferNetworkError()}
 };
