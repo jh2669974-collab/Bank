@@ -195,3 +195,8 @@ body[data-region="GB"] .quick-action{border-radius:6px}
 .region-choice[data-region] b{color:#26364b}
 .region-choice[data-region] small{color:#687b91}
 @media(max-width:520px){.region-choices{grid-template-columns:1fr}.region-choice{min-height:92px}}
+
+/* Region cards carry their own soft regional surface, not only a colored monogram. */
+.region-choice[data-region]{background:var(--choice-soft);border-color:color-mix(in srgb,var(--choice-accent) 25%,#d8e4f1)}
+.region-choice[data-region]:hover,.region-choice[data-region]:focus{background:color-mix(in srgb,var(--choice-soft) 78%,white);border-color:var(--choice-accent)}
+.region-choice[data-region] .region-mark{background:var(--choice-accent)}
