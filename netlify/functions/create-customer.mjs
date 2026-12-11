@@ -14,10 +14,10 @@ const regions = {
 export default async request => {
   if(request.method!=='POST') return Response.json({error:'Method not allowed.'},{status:405});
   const env=process.env;
-  const {SUPABASE_URL,FAST_SUPABASE_SERVICE_ROLE_KEY}=env;
-  if(!SUPABASE_URL||!FAST_SUPABASE_SERVICE_ROLE_KEY) return Response.json({error:'Server Supabase settings are incomplete.'},{status:500});
+  const {SUPABASE_URL,BANK_SUPABASE_SERVICE_ROLE_KEY}=env;
+  if(!SUPABASE_URL||!BANK_SUPABASE_SERVICE_ROLE_KEY) return Response.json({error:'Server Supabase settings are incomplete.'},{status:500});
   let createdUserId=null;
-  const admin=createClient(SUPABASE_URL,FAST_SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  const admin=createClient(SUPABASE_URL,BANK_SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
   try {
     const token=(request.headers.get('authorization')||'').replace(/^Bearer\s+/i,'').trim();
     if(!token) throw new Error('Sign-in required.');
