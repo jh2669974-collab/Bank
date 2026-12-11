@@ -165,3 +165,9 @@ body[data-region="GB"] .region-balance{border-radius:14px;border-top:4px solid #
 body[data-region="GB"] .quick-action{border-radius:6px}
 @media(max-width:760px){.transaction-columns{grid-template-columns:1fr}body[data-region] .region-dashboard{display:grid;grid-template-columns:1fr;grid-template-areas:"balance" "actions" "history"}}
 @media(max-width:520px){.customer-quick-actions{gap:9px}.quick-action{font-size:13px;padding:12px 8px;min-height:60px}.region-balance .balance{font-size:29px}.banner-avatar{width:34px;height:34px;right:14px;bottom:12px}.transaction-panel,.settings-panel{padding:16px}}
+
+/* Three compact customer actions; deposits are intentionally unavailable to customers. */
+.customer-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.quick-action:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.45);box-shadow:none}
+.admin-hold-button{background:#f2c94c;border:0;border-radius:8px;width:34px;height:34px;padding:0;box-shadow:none}
+@media(max-width:420px){.customer-quick-actions{gap:7px}.quick-action{font-size:12px;padding:10px 5px;gap:6px}}
