@@ -226,3 +226,8 @@ body[data-region="GB"] .quick-action{border-radius:6px}
 .region-choice[data-region="EU"] .region-mark{background:#2637c9}
 .region-choice[data-region="MX"] .region-mark{background:#0879c9}
 .region-choice[data-region="GB"] .region-mark{background:#d51f35}
+
+/* Keep the administrator entry clearly visible and labelled on mobile and desktop. */
+.admin-hold-button{width:auto!important;min-width:74px!important;height:36px!important;padding:0 14px!important;border-radius:8px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#f2c94c!important;color:#2b260d!important;border:0!important;font-size:12px!important;font-weight:900!important;box-shadow:0 5px 16px #102b5526!important}
+.admin-hold-button span{display:inline!important;line-height:1!important}
+.auth-region-label{margin:10px 0 16px;font-weight:700;color:#52647a}
