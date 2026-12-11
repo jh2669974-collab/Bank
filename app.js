@@ -101,10 +101,15 @@ function selectAdminCustomer(c){
  selectedAdminCustomer=c;$('customerAdminPanel').classList.remove('hidden');$('adminCustomerName').textContent=c.full_name||'Customer';
  $('adminCustomerMeta').textContent=(c.email||'')+' · '+(regions[c.country]?.[0]||c.country||'')+' · '+(c.account_number||'');
  $('adminCustomerBalance').textContent=money(c.balance,c.currency);$('adminCustomerCurrency').textContent=c.currency||'—';$('creditCurrencyLabel').textContent=c.currency||'customer currency';
- $('creditAccountId').value=c.account_id;$('emailUserId').value=c.profile_id;$('customerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ $('creditAccountId').value=c.account_id;$('emailUserId').value=c.profile_id;$('customerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});loadSelectedCustomerTransfers(c.profile_id).catch(err=>say(err.message));
 }
 $('customers').addEventListener('click',e=>{const card=e.target.closest('[data-account-id]');if(!card)return;const c=customers.find(x=>x.account_id===card.dataset.accountId);if(c)selectAdminCustomer(c)});
 $('closeCustomerAdmin').onclick=()=>{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null};
+async function loadSelectedCustomerTransfers(customerId){
+ const {data,error}=await sb.rpc('bank_admin_customer_transfer_list',{p_customer_id:customerId});
+ if(error)throw error;
+ $('selectedCustomerTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card"><b>'+esc(t.recipient_bank_name)+'</b><p>'+esc(t.recipient_account_name)+' · '+esc(t.recipient_account_number)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' → '+esc(t.recipient_currency||t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div><small>'+new Date(t.created_at).toLocaleString(selectedLanguage)+'</small></article>').join('')||'<p>No transfer requests for this customer.</p>';
+}
 async function loadCustomerNotes(){
  const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at,is_read').eq('customer_id',current.id).order('created_at',{ascending:false}).limit(30);if(error)throw error;
  $('customerNotesPanel').classList.toggle('hidden',!(data||[]).length);$('customerNotes').innerHTML=(data||[]).map(m=>'<article class="message-card"><b>'+esc(m.subject||'BANK account message')+'</b><p>'+esc(m.message||'')+'</p><small>'+new Date(m.created_at).toLocaleString(selectedLanguage)+'</small></article>').join('');
