@@ -55,7 +55,7 @@ begin
   if length(trim(coalesce(p_recipient_bank_name,''))) < 2
      or length(trim(coalesce(p_recipient_account_name,''))) < 2
      or length(trim(coalesce(p_recipient_account_number,''))) < 4
-     or v_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' then
+     or v_email !~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$' then
     raise exception 'Enter the recipient bank, account name, account number and a valid email.';
   end if;
 
