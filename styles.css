@@ -93,3 +93,75 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
   .region-choice{min-width:0}
   #nl-badge-frame{display:none!important}
 }
+
+/* BANK dashboard refinement: compact, account-first, and region-distinct. */
+body[data-region] .topbar{background:var(--region-navy)}
+body[data-region] .balance-card{background:var(--balance-gradient);position:relative;min-height:148px;padding:22px 22px 24px}
+body[data-region] .primary{background:var(--region-accent)}
+body[data-region] .tab.active{color:var(--region-accent);border-color:var(--region-accent)}
+body[data-region] .region-balance{grid-area:balance}
+body[data-region] .region-details{grid-area:history}
+.region-dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.customer-quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick-action{display:flex;align-items:center;justify-content:center;gap:11px;min-height:64px;padding:14px 16px;background:var(--region-accent);color:#fff;border-radius:14px;font-size:14px;box-shadow:0 7px 18px rgba(20,40,70,.10)}
+.quick-action:active{transform:translateY(1px)}
+.quick-action.secondary-action{background:#fff;color:var(--region-navy);border:1px solid var(--region-border);box-shadow:none}
+.quick-action-icon{font-size:22px;line-height:1}
+.banner-avatar{position:absolute;right:18px;bottom:14px;width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.region-balance .balance{padding-right:48px;font-size:34px;letter-spacing:-.6px}
+.activity-panel{grid-area:history}
+.activity-item{padding:14px 0}
+.activity-line{display:flex;align-items:center;gap:10px}
+.activity-symbol{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--region-soft);color:var(--region-accent);font-size:18px;font-weight:800;flex:0 0 auto}
+.activity-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.activity-copy b{font-size:13px;text-transform:capitalize}
+.activity-copy small,.status-text{font-size:11px;color:#8290a3}
+.activity-line strong{font-size:13px;white-space:nowrap}
+.activity-item>p{margin:6px 0 0 42px;color:#718096;font-size:12px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-heading h2{margin:0}
+.icon-close{background:#f0f3f8;color:#42536b;border-radius:50%;width:34px;height:34px;padding:0;font-size:22px}
+.transaction-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.transaction-form{border:1px solid var(--region-border);background:var(--region-soft);border-radius:14px;padding:16px;min-width:0}
+.transaction-form h3,.settings-panel h3{margin:0 0 8px;font-size:16px}
+.transaction-form label{font-size:12px}
+.settings-panel dl{max-width:640px}
+.text-button{display:block;background:transparent;color:var(--region-accent);padding:10px 0 0;font-size:13px;text-decoration:underline}
+.photo-picker{display:inline-flex!important;align-items:center;gap:9px;width:auto;background:#f4f7fb;border:1px solid #d9e3ef;border-radius:11px;padding:11px 15px;color:#234363!important;cursor:pointer}
+.camera-icon{font-size:19px}
+#signupPhotoName{margin-top:6px}
+.admin-hold-button{width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 8px #102b5526}
+.admin-hold-button span{line-height:1}
+.profile-hero,.photo-change,#changePhoto,#customerEmail{display:none!important}
+
+/* Seven distinct BANK regional design systems, inspired by each selected bank's published app structure. */
+body[data-region="KR"]{--region-accent:#d9a900;--region-navy:#252b36;--region-border:#eee1b6;--region-soft:#fff9e8;--balance-gradient:linear-gradient(125deg,#292f3a,#4a4e54)}
+body[data-region="KR"] .region-dashboard{grid-template-columns:minmax(0,1fr) 1fr;grid-template-areas:"balance balance" "actions actions" "history history"}
+body[data-region="KR"] .region-balance{border-radius:22px 8px 22px 8px;color:#fff}
+body[data-region="KR"] .quick-action{border-radius:12px}
+body[data-region="JP"]{--region-accent:#bd2436;--region-navy:#252b36;--region-border:#ead6d9;--region-soft:#fff7f7;--balance-gradient:linear-gradient(120deg,#9f1f31,#d34a55)}
+body[data-region="JP"] .region-dashboard{grid-template-columns:1fr;grid-template-areas:"balance" "actions" "history"}
+body[data-region="JP"] .region-balance{border-radius:4px;border-left:7px solid #f3c7ca}
+body[data-region="JP"] .quick-action{border-radius:5px;justify-content:flex-start}
+body[data-region="TH"]{--region-accent:#139b75;--region-navy:#075b49;--region-border:#ccebe1;--region-soft:#effaf6;--balance-gradient:linear-gradient(130deg,#075b49,#19a77d)}
+body[data-region="TH"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "actions actions" "history history"}
+body[data-region="TH"] .region-balance{border-radius:28px}
+body[data-region="TH"] .quick-action{border-radius:999px;min-height:72px}
+body[data-region="US"]{--region-accent:#1769aa;--region-navy:#0b2d54;--region-border:#d6e4f2;--region-soft:#f2f7fc;--balance-gradient:linear-gradient(120deg,#092b52,#176db2)}
+body[data-region="US"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "actions actions" "history history"}
+body[data-region="US"] .region-balance{border-radius:18px}
+body[data-region="US"] .quick-action{border-radius:12px}
+body[data-region="EU"]{--region-accent:#222a36;--region-navy:#111820;--region-border:#d9dfe7;--region-soft:#f4f6f8;--balance-gradient:linear-gradient(125deg,#111820,#303a48)}
+body[data-region="EU"] .region-dashboard{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-areas:"balance balance" "actions actions" "history history"}
+body[data-region="EU"] .region-balance{border-radius:26px;background:linear-gradient(125deg,#111820,#303a48)}
+body[data-region="EU"] .quick-action{border-radius:10px}
+body[data-region="MX"]{--region-accent:#0879c9;--region-navy:#0754a1;--region-border:#cce3f6;--region-soft:#eff8ff;--balance-gradient:linear-gradient(125deg,#064b92,#0797cf)}
+body[data-region="MX"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "actions actions" "history history"}
+body[data-region="MX"] .region-balance{border-radius:12px 28px 12px 28px}
+body[data-region="MX"] .quick-action{border-radius:8px;background:#0879c9}
+body[data-region="GB"]{--region-accent:#d51f35;--region-navy:#7b1423;--region-border:#efd5da;--region-soft:#fff6f7;--balance-gradient:linear-gradient(125deg,#741321,#bd1e32)}
+body[data-region="GB"] .region-dashboard{grid-template-columns:1fr;grid-template-areas:"balance" "actions" "history"}
+body[data-region="GB"] .region-balance{border-radius:14px;border-top:4px solid #efb5bd}
+body[data-region="GB"] .quick-action{border-radius:6px}
+@media(max-width:760px){.transaction-columns{grid-template-columns:1fr}body[data-region] .region-dashboard{display:grid;grid-template-columns:1fr;grid-template-areas:"balance" "actions" "history"}}
+@media(max-width:520px){.customer-quick-actions{gap:9px}.quick-action{font-size:13px;padding:12px 8px;min-height:60px}.region-balance .balance{font-size:29px}.banner-avatar{width:34px;height:34px;right:14px;bottom:12px}.transaction-panel,.settings-panel{padding:16px}}
