@@ -98,7 +98,7 @@ async function loadCustomer(){
 }
 async function loadAdminTransfers(){
  const {data,error}=await sb.rpc('bank_admin_transfer_list');if(error)throw error;
- $('adminTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card '+(t.status==='pending'?'new':'')+'"><b>'+esc(t.sender_name||'Customer')+'</b><div class="message-meta">'+esc(t.sender_email||'')+' · '+esc(t.sender_country||'')+' · '+new Date(t.created_at).toLocaleString()+'</div><p><b>Recipient bank:</b> '+esc(t.recipient_bank_name)+'<br><b>Account name:</b> '+esc(t.recipient_account_name)+'<br><b>Account number:</b> '+esc(t.recipient_account_number)+'<br><b>Recipient email:</b> '+esc(t.recipient_email)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div></article>').join('')||'<p>No transfer requests.</p>';
+ $('adminTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card '+(t.status==='pending'?'new':'')+'"><b>'+esc(t.sender_name||'Customer')+'</b><div class="message-meta">'+esc(t.sender_email||'')+' · '+esc(t.sender_country||'')+' · '+new Date(t.created_at).toLocaleString()+'</div><p><b>Recipient bank:</b> '+esc(t.recipient_bank_name)+'<br><b>Account name:</b> '+esc(t.recipient_account_name)+'<br><b>Account number:</b> '+esc(t.recipient_account_number)+'<br><b>Recipient email:</b> '+esc(t.recipient_email)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' → '+esc(t.recipient_currency||t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div></article>').join('')||'<p>No transfer requests.</p>';
 }
 async function loadAdmin(){
  await loadAccount();$('adminCurrency').textContent=account.currency;$('adminBalance').textContent=money(account.balance,account.currency);
