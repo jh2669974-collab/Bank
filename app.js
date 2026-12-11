@@ -93,13 +93,12 @@ async function loadCustomer(){
  $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;
- await loadCustomerNotes();
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
  if(te)throw te;
  const {data:requests,error:requestError}=await sb.from('bank_transfer_requests').select('recipient_bank_name,recipient_account_name,recipient_account_number,amount,currency,recipient_currency,status,created_at').eq('sender_user_id',current.id).order('created_at',{ascending:false}).limit(30);
  if(requestError)throw requestError;
  const activityHtml=(t||[]).map(x=>'<div class="activity-item"><div class="activity-line"><span class="activity-symbol">'+(String(x.activity_type||'').includes('transfer')?'↗':String(x.activity_type||'').includes('deposit')?'＋':'•')+'</span><div class="activity-copy"><b>'+esc(String(x.activity_type||'Activity').replaceAll('_',' '))+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong>'+money(x.amount,a.currency)+'</strong></div><p>'+esc(x.description||'BANK activity')+'</p></div>').join('');
- const requestHtml=(requests||[]).map(q=>'<div class="activity-item"><div class="activity-line"><span class="activity-symbol">↗</span><div class="activity-copy"><b>International transfer request</b><small>'+new Date(q.created_at).toLocaleString(selectedLanguage)+'</small></div><strong>'+money(q.amount,q.currency)+'</strong></div><p>'+esc(q.recipient_bank_name)+' · '+esc(q.recipient_account_name)+' · '+esc(q.recipient_account_number)+'</p><small class="status-text">'+esc(String(q.status||'').toUpperCase())+'</small></div>').join('');
+ const requestHtml=(requests||[]).map(q=>'<div class="activity-item"><div class="activity-line"><span class="activity-symbol">↗</span><div class="activity-copy"><b>International transfer request</b><small>'+new Date(q.created_at).toLocaleString(selectedLanguage)+'</small></div><strong>'+money(q.amount,q.currency)+'</strong></div><p>'+esc(q.recipient_bank_name)+' · '+esc(q.recipient_account_name)+' · '+esc(q.recipient_account_number)+' · <span>recipient currency</span> '+esc(q.recipient_currency||q.currency)+'</p><small class="status-text">'+esc(String(q.status||'').toUpperCase())+'</small></div>').join('');
  $('activity').innerHTML=activityHtml+requestHtml||'No activity yet.';
 }
 function selectAdminCustomer(c){
@@ -145,7 +144,7 @@ async function loadAdmin(){
  if(selectedAdminCustomer){const fresh=customers.find(c=>c.account_id===selectedAdminCustomer.account_id);if(fresh)selectAdminCustomer(fresh);else{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null}}
  await loadAdminTransfers();
 }
-function setupRealtime(){if(channel)sb.removeChannel(channel);channel=sb.channel('bank-live-'+current.id).on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts'},()=>current&&load().catch(e=>say(e.message))).on('postgres_changes',{event:'*',schema:'public',table:'bank_activity'},()=>current&&load().catch(e=>say(e.message))).on('postgres_changes',{event:'*',schema:'public',table:'bank_announcements'},()=>current&&load().catch(e=>say(e.message))).on('postgres_changes',{event:'INSERT',schema:'public',table:'bank_messages',filter:'customer_id=eq.'+current.id},()=>current&&!isAdmin&&loadCustomerNotes().catch(e=>say(e.message))).subscribe()}
+function setupRealtime(){if(channel)sb.removeChannel(channel);channel=sb.channel('bank-live-'+current.id).on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts'},()=>current&&load().catch(e=>say(e.message))).on('postgres_changes',{event:'*',schema:'public',table:'bank_activity'},()=>current&&load().catch(e=>say(e.message))).on('postgres_changes',{event:'*',schema:'public',table:'bank_announcements'},()=>current&&load().catch(e=>say(e.message))).subscribe()}
 $('transferButton').onclick=()=>{$('transactionPanel').classList.remove('hidden');$('settingsPanel').classList.add('hidden');$('transactionPanel').scrollIntoView({behavior:'smooth',block:'start'})};
 $('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hidden');
 $('settingsButton').onclick=()=>{$('settingsPanel').classList.remove('hidden');$('transactionPanel').classList.add('hidden');$('settingsPanel').scrollIntoView({behavior:'smooth',block:'start'})};
