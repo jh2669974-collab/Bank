@@ -60,7 +60,7 @@ export default async request => {
       if(!actionLink) throw new Error('Account created, but Supabase did not return a password setup link.');
       await sendBankEmail(env,{
         to:email,subject:region.subject,heading:region.heading,
-        paragraphs:[full_name+',',region.body],
+        paragraphs:[full_name+',',region.body],region:country,
         actionUrl:actionLink,actionLabel:country==='MX'?'Configurar contraseña':country==='KR'?'비밀번호 설정':country==='JP'?'パスワードを設定':country==='TH'?'ตั้งรหัสผ่าน':'Set BANK password'
       });
       emailSent=true;emailNote='';
