@@ -300,3 +300,8 @@ body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-bo
  .region-choice small{font-size:9px}
  .region-choice em{font-size:9px;margin-top:1px}
 }
+
+.admin-invite-panel{margin:16px 0;border:1px solid var(--region-accent,#d7e1ee);border-left:4px solid var(--region-accent,#1769aa)}
+.admin-code-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-code-row strong{font-size:28px;letter-spacing:5px;font-variant-numeric:tabular-nums;color:#172b45;background:#f2f6fb;padding:10px 14px;border-radius:9px}
+.admin-code-row button{font-size:12px}
