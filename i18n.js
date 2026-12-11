@@ -93,6 +93,19 @@
       "Practice deposit recorded. No real funds were added.":"FAST","Practice transfer recorded. No real funds were moved.":"FAST","Practice credit recorded. No real funds moved.":"FAST","Message sent to BANK administration.":"Mensaje enviado a la administración de BANK.","Message marked as read.":"Mensaje marcado como leído.","Seen by administration":"Visto por administración","Sent":"Enviado","Mark as read":"Marcar como leído","No customer messages.":"No hay mensajes de clientes.","No customers yet.":"Todavía no hay clientes.","No announcements.":"No hay avisos.","Transfer request ·":"Solicitud de transferencia ·","Recipient bank:":"Banco destinatario:","Account name:":"Nombre de la cuenta:","Account number:":"Número de cuenta:","PENDING":"Pendiente","No transfer requests.":"No hay solicitudes de transferencia.","Welcome,":"Bienvenido,"
     }
   };
+
+  Object.assign(dictionaries.ko, {
+    "Welcome back":"다시 오신 것을 환영합니다","Enter your password to log in.":"로그인하려면 비밀번호를 입력하세요.","Log in":"로그인","Create new account":"새 계정 만들기","Password":"비밀번호","Email (needed once on this device)":"이 기기에서 처음 한 번 필요한 이메일","Back to login":"로그인으로 돌아가기","Your transfer notice is loading. Please wait 15 seconds…":"이체 안내를 불러오는 중입니다. 15초 동안 기다려 주세요…","Network or internet issue":"네트워크 또는 인터넷 문제","No administrator note is available yet. Please try again later.":"아직 관리자 안내가 없습니다. 나중에 다시 시도해 주세요.","Transfer request submitted successfully.":"이체 요청이 성공적으로 제출되었습니다."
+  });
+  Object.assign(dictionaries.ja, {
+    "Welcome back":"おかえりなさい","Enter your password to log in.":"ログインするにはパスワードを入力してください。","Log in":"ログイン","Create new account":"新しいアカウントを作成","Password":"パスワード","Email (needed once on this device)":"この端末で最初に一度だけ必要なメールアドレス","Back to login":"ログインに戻る","Your transfer notice is loading. Please wait 15 seconds…":"振込のお知らせを読み込んでいます。15秒お待ちください…","Network or internet issue":"ネットワークまたはインターネットの問題","No administrator note is available yet. Please try again later.":"管理者からのお知らせはまだありません。後でもう一度お試しください。","Transfer request submitted successfully.":"振込依頼が正常に送信されました。"
+  });
+  Object.assign(dictionaries.th, {
+    "Welcome back":"ยินดีต้อนรับกลับ","Enter your password to log in.":"ป้อนรหัสผ่านเพื่อเข้าสู่ระบบ","Log in":"เข้าสู่ระบบ","Create new account":"สร้างบัญชีใหม่","Password":"รหัสผ่าน","Email (needed once on this device)":"อีเมลที่ต้องใช้ครั้งแรกบนอุปกรณ์นี้","Back to login":"กลับไปเข้าสู่ระบบ","Your transfer notice is loading. Please wait 15 seconds…":"กำลังโหลดประกาศการโอน โปรดรอ 15 วินาที…","Network or internet issue":"ปัญหาเครือข่ายหรืออินเทอร์เน็ต","No administrator note is available yet. Please try again later.":"ยังไม่มีประกาศจากผู้ดูแล โปรดลองอีกครั้งภายหลัง","Transfer request submitted successfully.":"ส่งคำขอโอนเรียบร้อยแล้ว"
+  });
+  Object.assign(dictionaries.es, {
+    "Welcome back":"Te damos la bienvenida","Enter your password to log in.":"Introduce tu contraseña para iniciar sesión.","Log in":"Iniciar sesión","Create new account":"Crear una cuenta nueva","Password":"Contraseña","Email (needed once on this device)":"Correo necesario una vez en este dispositivo","Back to login":"Volver al inicio de sesión","Your transfer notice is loading. Please wait 15 seconds…":"Se está cargando el aviso de transferencia. Espera 15 segundos…","Network or internet issue":"Problema de red o de Internet","No administrator note is available yet. Please try again later.":"Aún no hay ninguna nota del administrador. Inténtalo de nuevo más tarde.","Transfer request submitted successfully.":"La solicitud de transferencia se envió correctamente."
+  });
   let active = "en";
   const originalText = new WeakMap(), renderedText = new WeakMap();
   const originalAttrs = new WeakMap(), renderedAttrs = new WeakMap();
