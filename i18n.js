@@ -112,6 +112,35 @@
   Object.assign(dictionaries.th, {"ACCOUNT SERVICES":"บริการบัญชี","BANK account services":"บริการบัญชี BANK","Manage account records and account operations.":"จัดการบันทึกบัญชีและการดำเนินการต่าง ๆ","Private access":"การเข้าถึงส่วนตัว","Accounts":"บัญชี","Select an account to view its details, currency, balance, credits, email and private notes.":"เลือกบัญชีเพื่อดูรายละเอียด สกุลเงิน ยอดคงเหลือ รายการเครดิต อีเมล และบันทึกส่วนตัว","SELECTED ACCOUNT":"บัญชีที่เลือก","Account details":"รายละเอียดบัญชี","Adjust account record":"ปรับปรุงบันทึกบัญชี","account currency":"สกุลเงินของบัญชี","Updates the displayed account record in its registered currency. This does not send a payment.":"อัปเดตบันทึกบัญชีตามสกุลเงินที่ลงทะเบียนไว้ โดยไม่มีการส่งการชำระเงิน","Send account email":"ส่งอีเมลเกี่ยวกับบัญชี","Send email":"ส่งอีเมล","Publish a private account note":"เผยแพร่บันทึกส่วนตัวของบัญชี","Only the selected account holder can see this note.":"เฉพาะเจ้าของบัญชีที่เลือกเท่านั้นที่เห็นบันทึกนี้ได้","Transfer requests":"คำขอโอน","Select an account to view its transfer requests.":"เลือกบัญชีเพื่อดูคำขอโอน","This portal records requests only; it does not send payments.":"พอร์ทัลนี้บันทึกเฉพาะคำขอและไม่ได้ส่งการชำระเงิน","Publish note":"เผยแพร่บันทึก","Loading accounts…":"กำลังโหลดบัญชี…","No account notice is available yet":"ยังไม่มีประกาศเกี่ยวกับบัญชี"});
   Object.assign(dictionaries.es, {"ACCOUNT SERVICES":"SERVICIOS DE CUENTA","BANK account services":"Servicios de cuenta BANK","Manage account records and account operations.":"Gestiona los registros de cuenta y sus operaciones.","Private access":"Acceso privado","Accounts":"Cuentas","Select an account to view its details, currency, balance, credits, email and private notes.":"Selecciona una cuenta para ver sus datos, moneda, saldo, abonos, correo y notas privadas.","SELECTED ACCOUNT":"CUENTA SELECCIONADA","Account details":"Detalles de la cuenta","Adjust account record":"Ajustar registro de cuenta","account currency":"moneda de la cuenta","Updates the displayed account record in its registered currency. This does not send a payment.":"Actualiza el registro de cuenta en la moneda registrada. No se envía ningún pago.","Send account email":"Enviar correo de la cuenta","Send email":"Enviar correo","Publish a private account note":"Publicar una nota privada de la cuenta","Only the selected account holder can see this note.":"Solo el titular de la cuenta seleccionada puede ver esta nota.","Transfer requests":"Solicitudes de transferencia","Select an account to view its transfer requests.":"Selecciona una cuenta para ver sus solicitudes de transferencia.","This portal records requests only; it does not send payments.":"Este portal solo registra solicitudes; no envía pagos.","Publish note":"Publicar nota","Loading accounts…":"Cargando cuentas…","No account notice is available yet":"Aún no hay ningún aviso de cuenta"});
 
+
+  const transferLabels = {
+    ko: {
+      "TRANSFER REQUEST":"이체 요청","International transfer request":"해외 송금 요청","International transfer":"해외 송금","Submit a transfer request with the recipient's bank details.":"받는 사람의 은행 정보를 입력하여 송금 요청을 제출하세요.",
+      "Recipient bank name":"받는 은행 이름","Recipient account name":"받는 사람 계좌 이름","Recipient account number":"받는 사람 계좌 번호","Recipient email":"받는 사람 이메일","Recipient currency":"받는 통화","Amount":"금액","Submit transfer request":"송금 요청 제출",
+      "Your transfer notice is loading.":"이체 안내를 불러오는 중입니다.","seconds remaining…":"초 남았습니다…","ACCOUNT NOTICE":"계정 안내","Account notice":"계정 안내","Network error":"네트워크 오류","Please try again. Tap OK to return to your dashboard.":"다시 시도해 주세요. 확인을 누르면 대시보드로 돌아갑니다.","OK":"확인",
+      "RECENT ACTIVITY":"최근 활동","Account history":"계정 내역","International transfer request":"해외 송금 요청","PENDING":"대기 중","No activity yet.":"아직 활동 내역이 없습니다."
+    },
+    ja: {
+      "TRANSFER REQUEST":"振込依頼","International transfer request":"海外送金依頼","International transfer":"海外送金","Submit a transfer request with the recipient's bank details.":"受取人の銀行情報を入力して送金を依頼してください。",
+      "Recipient bank name":"受取銀行名","Recipient account name":"受取口座名義","Recipient account number":"受取口座番号","Recipient email":"受取人のメールアドレス","Recipient currency":"受取通貨","Amount":"金額","Submit transfer request":"送金を依頼",
+      "Your transfer notice is loading.":"送金のお知らせを読み込んでいます。","seconds remaining…":"秒残っています…","ACCOUNT NOTICE":"アカウントのお知らせ","Account notice":"アカウントのお知らせ","Network error":"ネットワークエラー","Please try again. Tap OK to return to your dashboard.":"もう一度お試しください。OKを押すとダッシュボードに戻ります。","OK":"OK",
+      "RECENT ACTIVITY":"最近のアクティビティ","Account history":"口座履歴","PENDING":"保留中","No activity yet.":"まだ履歴はありません。"
+    },
+    th: {
+      "TRANSFER REQUEST":"คำขอโอน","International transfer request":"คำขอโอนเงินระหว่างประเทศ","International transfer":"โอนเงินระหว่างประเทศ","Submit a transfer request with the recipient's bank details.":"กรอกรายละเอียดธนาคารของผู้รับเพื่อส่งคำขอโอน",
+      "Recipient bank name":"ชื่อธนาคารผู้รับ","Recipient account name":"ชื่อบัญชีผู้รับ","Recipient account number":"เลขที่บัญชีผู้รับ","Recipient email":"อีเมลผู้รับ","Recipient currency":"สกุลเงินปลายทาง","Amount":"จำนวนเงิน","Submit transfer request":"ส่งคำขอโอน",
+      "Your transfer notice is loading.":"กำลังโหลดประกาศการโอน","seconds remaining…":"วินาทีที่เหลือ…","ACCOUNT NOTICE":"ประกาศบัญชี","Account notice":"ประกาศบัญชี","Network error":"เครือข่ายขัดข้อง","Please try again. Tap OK to return to your dashboard.":"โปรดลองอีกครั้ง กดตกลงเพื่อกลับไปยังแดชบอร์ด","OK":"ตกลง",
+      "RECENT ACTIVITY":"กิจกรรมล่าสุด","Account history":"ประวัติบัญชี","PENDING":"รอดำเนินการ","No activity yet.":"ยังไม่มีกิจกรรม"
+    },
+    es: {
+      "TRANSFER REQUEST":"SOLICITUD DE TRANSFERENCIA","International transfer request":"Solicitud de transferencia internacional","International transfer":"Transferencia internacional","Submit a transfer request with the recipient's bank details.":"Introduce los datos bancarios del destinatario para enviar una solicitud de transferencia.",
+      "Recipient bank name":"Nombre del banco destinatario","Recipient account name":"Titular de la cuenta destinataria","Recipient account number":"Número de cuenta destinataria","Recipient email":"Correo del destinatario","Recipient currency":"Moneda del destinatario","Amount":"Importe","Submit transfer request":"Enviar solicitud de transferencia",
+      "Your transfer notice is loading.":"Cargando el aviso de transferencia.","seconds remaining…":"segundos restantes…","ACCOUNT NOTICE":"AVISO DE CUENTA","Account notice":"Aviso de cuenta","Network error":"Error de red","Please try again. Tap OK to return to your dashboard.":"Inténtalo de nuevo. Pulsa Aceptar para volver al panel.","OK":"Aceptar",
+      "RECENT ACTIVITY":"ACTIVIDAD RECIENTE","Account history":"Historial de cuenta","PENDING":"PENDIENTE","No activity yet.":"Todavía no hay actividad."
+    }
+  };
+  Object.entries(transferLabels).forEach(([language, labels]) => Object.assign(dictionaries[language], labels));
+
   let active = "en";
   const originalText = new WeakMap(), renderedText = new WeakMap();
   const originalAttrs = new WeakMap(), renderedAttrs = new WeakMap();
