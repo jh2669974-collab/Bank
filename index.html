@@ -62,7 +62,7 @@
         <label>Recipient currency<select name="recipient_currency" id="recipientCurrency"><option value="USD">USD</option><option value="KRW">KRW</option><option value="JPY">JPY</option><option value="THB">THB</option><option value="EUR">EUR</option><option value="MXN">MXN</option><option value="GBP">GBP</option></select></label>
         <label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label>
         <button class="primary">Submit transfer request</button>
-        <p class="small">This portal records requests only; it does not send payments.</p>
+        
       </form>
     </div>
   </section>
@@ -75,9 +75,8 @@
     <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Account history</h2></div></div>
     <div id="activity" class="activity muted">No activity yet.</div>
   </section>
-  <section id="customerNotesPanel" class="panel activity-panel hidden"><div class="section-heading"><div><p class="eyebrow">ACCOUNT MESSAGES</p><h2>Messages for you</h2></div></div><div id="customerNotes" class="activity"></div></section>
-  <div id="transferLoading" class="transfer-loading-backdrop hidden" role="status" aria-live="polite"><div class="transfer-loading-card"><span class="transfer-spinner" aria-hidden="true"></span><strong>Your transfer notice is loading.</strong><p>Please wait 15 seconds…</p></div></div>
-  <div id="transferNoticeModal" class="transfer-notice-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferNoticeTitle"><div class="transfer-notice-card"><p class="eyebrow">BANK ACCOUNT NOTICE</p><h2 id="transferNoticeTitle">Account notice</h2><p id="transferNoticeMessage"></p><button id="transferNoticeOk" class="primary" type="button">OK</button></div></div>
+  <div id="transferLoading" class="transfer-loading-backdrop hidden" role="status" aria-live="polite"><div class="transfer-loading-card"><span class="transfer-spinner" aria-hidden="true"></span><strong id="transferLoadingTitle">Your transfer notice is loading.</strong><p><span id="transferCountdown">15</span> <span id="transferCountdownLabel">seconds remaining…</span></p></div></div>
+  <div id="transferNoticeModal" class="transfer-notice-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferNoticeTitle"><div class="transfer-notice-card"><p class="eyebrow" id="transferNoticeEyebrow">ACCOUNT NOTICE</p><h2 id="transferNoticeTitle">Account notice</h2><p id="transferNoticeMessage"></p><button id="transferNoticeOk" class="primary" type="button">OK</button></div></div>
 </div>
 </section>
 <section id="adminView" class="hidden">
@@ -88,7 +87,7 @@
 <div class="admin-customer-balance"><span>Available account-record balance</span><strong id="adminCustomerBalance">—</strong><b id="adminCustomerCurrency">—</b></div>
 <div class="grid two"><form id="creditForm" class="panel"><h3>Adjust account record</h3><input type="hidden" name="account_id" id="creditAccountId"><label>Amount (<span id="creditCurrencyLabel">account currency</span>)<input name="amount" id="creditAmount" type="number" min="0.01" step="0.01" required></label><label>Reference (optional)<input name="reference"></label><button class="primary" type="submit">Record account credit</button><p class="small">Updates the displayed account record in its registered currency. This does not send a payment.</p></form>
 <form id="emailForm" class="panel"><h3>Send account email</h3><input type="hidden" name="user_id" id="emailUserId"><label>Email subject<input name="subject" required maxlength="160" value="Your BANK account update"></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="primary" type="submit">Send email</button></form></div>
-<form id="customerNoteForm" class="panel"><h3>Publish a private account note</h3><label>Note title<input name="subject" maxlength="140" required></label><label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label><button class="primary" type="submit">Publish note</button><p class="small">Only the selected account holder can see this note.</p></form><div class="panel"><h3>Transfer requests</h3><div id="selectedCustomerTransfers" class="activity">Select an account to view its transfer requests.</div></div></section>
+<form id="customerNoteForm" class="panel"><h3>Publish a private account note</h3><label>Note title<input name="subject" maxlength="140" required></label><label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label><button class="primary" type="submit">Publish note</button><p class="small">Only the selected account holder can see this note.</p></form><div class="panel"><h3>Published notes</h3><div id="selectedCustomerNotes" class="activity">No published notes.</div></div><div class="panel"><h3>Transfer requests</h3><div id="selectedCustomerTransfers" class="activity">Select an account to view its transfer requests.</div></div></section>
 <div class="panel"><h2>Transfer requests</h2><div id="adminTransfers" class="activity">Loading transfer requests…</div></div></section>
 <p id="globalMessage" class="message" role="status"></p>
 </main><footer>BANK</footer>
