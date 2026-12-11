@@ -10,8 +10,10 @@ export default async request => {
     if(accountError) throw accountError;
     const accountIds=(accounts||[]).map(row=>row.id);
     if(accountIds.length){
-      const {error:txError}=await client.from('bank_transactions').delete().eq('customer_id',customerId);
-      if(txError) throw txError;
+      const {error:txCustomerError}=await client.from('bank_transactions').delete().eq('customer_id',customerId);
+      if(txCustomerError) throw txCustomerError;
+      const {error:txAccountError}=await client.from('bank_transactions').delete().in('account_id',accountIds);
+      if(txAccountError) throw txAccountError;
       const {error:activityError}=await client.from('bank_activity').delete().in('account_id',accountIds);
       if(activityError) throw activityError;
     }
