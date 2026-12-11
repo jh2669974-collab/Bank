@@ -17,7 +17,9 @@ if(adminHoldButton){
   $('loginEmailLabel').classList.remove('hidden');
   $('loginForm').elements.email.value='';
   $('createAccountBtn').classList.add('hidden');
+  $('createAdminAccountBtn').classList.remove('hidden');
   $('signupForm').classList.add('hidden');
+  $('adminSignupForm').classList.add('hidden');
   $('setPasswordForm').classList.add('hidden');
   document.querySelector('.tabs')?.classList.add('hidden');
   $('authMessage').textContent='Private sign-in. Use your authorized email and BANK password.';
