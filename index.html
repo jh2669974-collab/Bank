@@ -19,13 +19,13 @@
 <section id="regionPicker" class="panel auth hidden">
 <p class="eyebrow">WELCOME TO BANK</p><h1 id="regionTitle">Choose your language and region</h1><p id="regionIntro" class="muted">Select your country first. The account screens will use its language and regional settings.</p>
 <div class="region-choices">
-<button type="button" class="region-choice" data-region="US"><span class="region-mark mark-us" aria-hidden="true">B</span><b>United States</b><small>English · USD</small><em>Digital account</em></button>
-<button type="button" class="region-choice" data-region="KR"><span class="region-mark mark-kr" aria-hidden="true">K</span><b>South Korea</b><small>한국어 · KRW</small><em>Smart banking</em></button>
-<button type="button" class="region-choice" data-region="JP"><span class="region-mark mark-jp" aria-hidden="true">M</span><b>Japan</b><small>日本語 · JPY</small><em>Personal finance</em></button>
-<button type="button" class="region-choice" data-region="TH"><span class="region-mark mark-th" aria-hidden="true">+</span><b>Thailand</b><small>ไทย · THB</small><em>Mobile account</em></button>
-<button type="button" class="region-choice" data-region="EU"><span class="region-mark mark-eu" aria-hidden="true">R</span><b>European Union</b><small>English · EUR</small><em>Digital finance</em></button>
-<button type="button" class="region-choice" data-region="MX"><span class="region-mark mark-mx" aria-hidden="true">B</span><b>Mexico</b><small>Español · MXN</small><em>Everyday account</em></button>
-<button type="button" class="region-choice" data-region="GB"><span class="region-mark mark-gb" aria-hidden="true">H</span><b>United Kingdom</b><small>English · GBP</small><em>Global account</em></button>
+<button type="button" class="region-choice" data-region="US"><span class="region-mark mark-us" aria-hidden="true">🇺🇸</span><b>United States</b><small>English · USD</small><em>Digital account</em></button>
+<button type="button" class="region-choice" data-region="KR"><span class="region-mark mark-kr" aria-hidden="true">🇰🇷</span><b>South Korea</b><small>한국어 · KRW</small><em>Smart banking</em></button>
+<button type="button" class="region-choice" data-region="JP"><span class="region-mark mark-jp" aria-hidden="true">🇯🇵</span><b>Japan</b><small>日本語 · JPY</small><em>Personal finance</em></button>
+<button type="button" class="region-choice" data-region="TH"><span class="region-mark mark-th" aria-hidden="true">🇹🇭</span><b>Thailand</b><small>ไทย · THB</small><em>Mobile account</em></button>
+<button type="button" class="region-choice" data-region="EU"><span class="region-mark mark-eu" aria-hidden="true">🇪🇺</span><b>European Union</b><small>English · EUR</small><em>Digital finance</em></button>
+<button type="button" class="region-choice" data-region="MX"><span class="region-mark mark-mx" aria-hidden="true">🇲🇽</span><b>Mexico</b><small>Español · MXN</small><em>Everyday account</em></button>
+<button type="button" class="region-choice" data-region="GB"><span class="region-mark mark-gb" aria-hidden="true">🇬🇧</span><b>United Kingdom</b><small>English · GBP</small><em>Global account</em></button>
 </div></section>
 <section id="authView" class="panel auth hidden">
 <p class="eyebrow">WELCOME</p><h1>Your BANK account portal</h1><p class="muted">Choose your region, create an account, or sign in.</p><div class="tabs"><button class="tab active" data-tab="login" type="button">Sign in</button><button class="tab" data-tab="signup" type="button">Create account</button></div>
@@ -75,15 +75,19 @@
     <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Account history</h2></div></div>
     <div id="activity" class="activity muted">No activity yet.</div>
   </section>
+  <section id="customerNotesPanel" class="panel activity-panel hidden"><div class="section-heading"><div><p class="eyebrow">ACCOUNT MESSAGES</p><h2>Messages for you</h2></div></div><div id="customerNotes" class="activity"></div></section>
 </div>
 </section>
 <section id="adminView" class="hidden">
 <div class="welcome-row"><div><p class="eyebrow">ADMINISTRATION</p><h1>BANK administration</h1><p class="muted">Manage customer accounts and account operations.</p></div><span class="pill">Admin access</span></div>
-<div class="panel"><h2>Customers</h2><div id="customers" class="table-wrap">Loading customers…</div></div><div class="panel"><h2>Transfer requests</h2><div id="adminTransfers" class="activity">Loading transfer requests…</div></div>
-<div class="grid two"><form id="creditForm" class="panel"><h2>Credit customer balance</h2><label>Customer<select name="account_id" id="creditCustomer" required></select></label><label>Amount in customer's currency<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Reference (optional)<input name="reference"></label><button class="primary">Record credit</button><p class="small">This records an account adjustment; it does not move money.</p></form>
-<form id="emailForm" class="panel"><h2>Send customer email</h2><label>Customer<select name="user_id" id="emailCustomer" required></select></label><label>Subject<input name="subject" required maxlength="160"></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="primary">Send BANK email</button></form></div>
-<form id="announcementForm" class="panel"><h2>Publish announcement</h2><label>Title<input name="title" maxlength="140" required></label><label>Announcement<textarea name="body" rows="3" required></textarea></label><button class="primary">Publish</button><div id="adminAnnouncements"></div></form>
-</section>
+<div class="panel"><h2>Customers</h2><p class="muted small">Select a customer to open their account, currency, balance, credit, email and private note controls.</p><div id="customers" class="customer-admin-list">Loading customers…</div></div>
+<section id="customerAdminPanel" class="panel customer-admin-detail hidden">
+<div class="section-heading"><div><p class="eyebrow">SELECTED CUSTOMER</p><h2 id="adminCustomerName">Customer account</h2><p id="adminCustomerMeta" class="muted"></p></div><button id="closeCustomerAdmin" class="icon-close" type="button" aria-label="Close customer">×</button></div>
+<div class="admin-customer-balance"><span>Available account-record balance</span><strong id="adminCustomerBalance">—</strong><b id="adminCustomerCurrency">—</b></div>
+<div class="grid two"><form id="creditForm" class="panel"><h3>Credit this customer balance</h3><input type="hidden" name="account_id" id="creditAccountId"><label>Amount (<span id="creditCurrencyLabel">customer currency</span>)<input name="amount" id="creditAmount" type="number" min="0.01" step="0.01" required></label><label>Reference (optional)<input name="reference"></label><button class="primary" type="submit">Credit customer</button><p class="small">Updates this customer account record in their registered currency.</p></form>
+<form id="emailForm" class="panel"><h3>Send email to this customer</h3><input type="hidden" name="user_id" id="emailUserId"><label>Email subject<input name="subject" required maxlength="160" value="Your BANK account update"></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="primary" type="submit">Send customer email</button></form></div>
+<form id="customerNoteForm" class="panel"><h3>Publish a private note to this customer</h3><label>Note title<input name="subject" maxlength="140" required></label><label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label><button class="primary" type="submit">Publish to this customer</button><p class="small">Only the selected customer can see this note in their account.</p></form></section>
+<div class="panel"><h2>Transfer requests</h2><div id="adminTransfers" class="activity">Loading transfer requests…</div></div></section>
 <p id="globalMessage" class="message" role="status"></p>
 </main><footer>BANK</footer>
 <script src="/config.js"></script><script src="/i18n.js"></script><script src="/app.js"></script>
