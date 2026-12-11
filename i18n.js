@@ -47,7 +47,7 @@
       "Practice deposit recorded. No real funds were added.":"FAST","Practice transfer recorded. No real funds were moved.":"FAST","Practice credit recorded. No real funds moved.":"FAST","Message sent to BANK administration.":"BANK 관리자에게 메시지를 보냈습니다.","Message marked as read.":"메시지를 읽음으로 표시했습니다.","Seen by administration":"관리자가 확인함","Sent":"전송됨","Mark as read":"읽음으로 표시","No customer messages.":"고객 메시지가 없습니다.","No customers yet.":"아직 고객이 없습니다.","No announcements.":"공지사항이 없습니다.","Transfer request ·":"이체 요청 ·","Recipient bank:":"받는 은행:","Account name:":"계좌 이름:","Account number:":"계좌 번호:","PENDING":"대기 중","No transfer requests.":"이체 요청이 없습니다.","Welcome,":"환영합니다,"
     },
     th: {
-      "Forgot password?":"ลืมรหัสผ่าน?",
+      "Forgot password?":"ลืมรหัสผ่านของคุณหรือไม่?",
       "Sign out":"ออกจากระบบ","Copy":"คัดลอก","Copied":"คัดลอกแล้ว","Admin":"ผู้ดูแล","Hold for administrator access":"กดค้างเพื่อเข้าสู่ระบบผู้ดูแล","Administrator sign-in":"เข้าสู่ระบบผู้ดูแล","Language":"ภาษา","🌐 Language":"🌐 ภาษา","Choose language":"เลือกภาษา","BANK · FAST":"BANK · FAST","BANK · FAST":"BANK · FAST",
       "WELCOME TO BANK":"ยินดีต้อนรับสู่ BANK","Choose your language and region":"เลือกภาษาและภูมิภาค","Select your country first. The account screens will use its language and regional settings.":"โปรดเลือกประเทศก่อน หน้าบัญชีจะแสดงตามภาษาและการตั้งค่าของภูมิภาคที่เลือก",
       "United States":"สหรัฐอเมริกา","South Korea":"เกาหลีใต้","Japan":"ญี่ปุ่น","Thailand":"ประเทศไทย","European Union":"สหภาพยุโรป","Mexico":"เม็กซิโก","United Kingdom":"สหราชอาณาจักร",
