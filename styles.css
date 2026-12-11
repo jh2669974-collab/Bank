@@ -305,3 +305,6 @@ body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-bo
 .admin-code-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .admin-code-row strong{font-size:28px;letter-spacing:5px;font-variant-numeric:tabular-nums;color:#172b45;background:#f2f6fb;padding:10px 14px;border-radius:9px}
 .admin-code-row button{font-size:12px}
+
+.danger-button{border:1px solid #c83d4d;background:#fff5f5;color:#a51f31;border-radius:9px;padding:9px 12px;font-weight:700;font-size:12px}
+.danger-button:disabled{opacity:.55;cursor:wait}
