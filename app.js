@@ -119,6 +119,20 @@ $('creditForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.tar
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 $('announcementForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),body=String(f.get('body')),{error}=await sb.from('bank_announcements').insert({title:f.get('title'),body,message:body,country_code:'ALL',language:selectedLanguage,language_code:selectedLanguage,is_published:true,created_by:current.id});say(error?.message||'Announcement published.');if(!error){e.target.reset();await loadAdmin()}};
 $('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='BANK password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+/* Give every asynchronous form action immediate, consistent feedback. */
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',setPasswordForm:'Saving password…',transferForm:'Submitting request…',creditForm:'Recording credit…',emailForm:'Sending email…',announcementForm:'Publishing…'};
+Object.entries(submitLabels).forEach(([id,label])=>{
+ const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
+ if(!form||typeof handler!=='function'||!button)return;
+ form.onsubmit=async event=>{
+  if(button.disabled)return;
+  const previous=button.textContent;
+  button.disabled=true;button.textContent=label;form.setAttribute('aria-busy','true');
+  try{return await handler.call(form,event)}
+  finally{button.disabled=false;button.textContent=previous;form.removeAttribute('aria-busy')}
+ };
+});
+
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT')showRegionPicker();else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event))setTimeout(load,0)});
 const passwordRecoveryLink=/type=recovery/i.test(location.hash)||new URLSearchParams(location.search).has('code');
 if(!passwordRecoveryLink)sb.auth.signOut({scope:'local'}).finally(showRegionPicker);
