@@ -244,3 +244,4 @@ body[data-region="GB"] .quick-action{border-radius:6px}
 .transfer-loading-card p{margin:0;color:#718096;font-size:13px}
 .transfer-spinner{width:42px;height:42px;border:4px solid #dce6f1;border-top-color:#1769aa;border-radius:50%;animation:bank-spin .8s linear infinite}
 @keyframes bank-spin{to{transform:rotate(360deg)}}
+\n.admin-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.history-delete{width:25px;height:25px;min-width:25px;padding:0;border-radius:50%;background:#b42332;color:#fff;font-size:17px;line-height:1;display:grid;place-items:center}.history-delete:disabled{opacity:.5}.admin-history-card{border-radius:14px;box-shadow:0 4px 16px rgba(20,40,70,.05)}\n
