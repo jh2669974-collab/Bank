@@ -9,7 +9,7 @@
 <header class="topbar"><div class="brand" aria-label="BANK">BANK</div><div class="top-actions"><button id="logoutBtn" class="secondary hidden" type="button">Sign out</button></div></header>
 <aside id="languageDock" class="language-dock">
   <button id="languageToggle" class="language-toggle" type="button" aria-expanded="false" aria-controls="languageMenu">🌐 Language</button>
-  <button id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Hold for administrator access">Admin</button>
+  <button id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Sign in" title="Sign in"><span aria-hidden="true">🔒</span></button>
   <div id="languageMenu" class="language-menu hidden" aria-label="Choose language">
     <button type="button" data-locale="US">🇺🇸 English</button><button type="button" data-locale="KR">🇰🇷 한국어</button><button type="button" data-locale="JP">🇯🇵 日本語</button><button type="button" data-locale="TH">🇹🇭 ไทย</button><button type="button" data-locale="EU">🇪🇺 English</button><button type="button" data-locale="MX">🇲🇽 Español</button><button type="button" data-locale="GB">🇬🇧 English</button>
   </div>
@@ -29,20 +29,58 @@
 </div></section>
 <section id="authView" class="panel auth hidden">
 <p class="eyebrow">WELCOME</p><h1>Your BANK account portal</h1><p class="muted">Choose your region, create an account, or sign in.</p><div class="tabs"><button class="tab active" data-tab="login" type="button">Sign in</button><button class="tab" data-tab="signup" type="button">Create account</button></div>
-<form id="loginForm"><label>Email<input name="email" type="email" placeholder="Email" required autocomplete="email"></label><label>BANK password<input name="password" type="password" placeholder="BANK password" required autocomplete="current-password"></label><button class="primary">Sign in</button></form>
+<form id="loginForm"><label>Email<input name="email" type="email" placeholder="Email" required autocomplete="email"></label><label>BANK password<input name="password" type="password" placeholder="BANK password" required autocomplete="current-password"></label><button class="primary">Sign in</button><button id="forgotPasswordBtn" class="text-button" type="button">Forgot password?</button></form>
 <form id="signupForm" class="hidden"><input type="hidden" name="country" id="signupCountry" value="US">
 <label>Full name<input name="full_name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" autocomplete="tel" required></label><label>Date of birth<input name="dob" type="date" required></label><label>Home address<input name="address" autocomplete="street-address" required></label>
 <p id="signupRegionLabel" class="small">Selected region: United States</p>
-<label>Profile photo (JPG, PNG or WebP; up to 5 MB)<input name="avatar" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label class="photo-picker"><span class="camera-icon" aria-hidden="true">📷</span><span>Choose photo</span><input name="avatar" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><p id="signupPhotoName" class="small"></p>
 <label>Create your BANK password<input name="password" type="password" placeholder="New BANK password" minlength="8" required autocomplete="new-password"></label><label>Confirm your BANK password<input name="confirm_password" type="password" placeholder="Confirm BANK password" minlength="8" required autocomplete="new-password"></label><p class="small">This is your personal BANK sign-in password. It is not your email or Gmail password. Use at least 8 characters and keep it private.</p><button class="primary">Create account</button></form><form id="setPasswordForm" class="hidden"><h2>Set your BANK password</h2><p class="muted">Choose the password you will use every time you sign in.</p><label>New BANK password<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><label>Confirm BANK password<input name="confirm_password" type="password" minlength="8" required autocomplete="new-password"></label><button class="primary">Save BANK password</button></form><p id="authMessage" class="message" role="status"></p>
 </section>
 <section id="customerView" class="hidden">
-<div class="welcome-row"><div><p class="eyebrow">CUSTOMER OVERVIEW</p><h1 id="hello">Welcome</h1><p id="regionLabel" class="muted"></p></div><span class="pill">BANK account</span></div>
-<div class="profile-hero panel"><img id="profilePhoto" alt="Profile photo" class="avatar"><div class="profile-meta"><h2 id="holder">Customer</h2><p id="customerEmail" class="muted"></p><label class="photo-change">Change profile photo<input id="changePhoto" type="file" accept="image/jpeg,image/png,image/webp"></label><p id="photoMessage" class="small"></p></div></div>
-<div class="region-dashboard" id="regionDashboard"><div class="balance-card region-balance"><div class="balance-head"><span>Available balance</span><span id="currencyLabel">USD</span></div><div id="balance" class="balance">—</div></div>
-<div class="grid two region-details"><article class="panel"><h2>Account information</h2><dl><dt>Account holder</dt><dd id="accountHolder">—</dd><dt>Account reference</dt><dd><span id="accountRef">—</span> <button class="copy-button" type="button" data-copy-target="accountRef">Copy</button></dd><dt>Registered email</dt><dd id="customerEmail2">—</dd><dt>Region</dt><dd id="customerRegion">—</dd></dl></article><article class="panel"><h2>Account activity</h2><div id="activity" class="activity muted">No activity yet.</div></article></div>
-<div class="grid two region-actions"><form id="transferForm" class="panel"><h2>Transfer</h2><label>Recipient bank name<input name="recipient_bank_name" maxlength="120" required></label><label>Recipient account name<input name="recipient_account_name" maxlength="160" required></label><label>Recipient account number<input name="recipient_account_number" maxlength="40" required></label><label>Recipient email<input name="recipient_email" type="email" required></label><label>Recipient currency<select name="recipient_currency" id="recipientCurrency"><option value="USD">USD</option><option value="KRW">KRW</option><option value="JPY">JPY</option><option value="THB">THB</option><option value="EUR">EUR</option><option value="MXN">MXN</option><option value="GBP">GBP</option></select></label><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label><button class="primary">Transfer</button><p class="small">Transfers require the same currency. These are internal account records; no real funds move.</p></form></div>
-<form id="customerMessageForm" class="panel"><h2>Contact BANK administration</h2><p class="small">Send a message to the administrator. Your name, account and message date will be attached automatically.</p><label>Subject<input name="subject" maxlength="160" required></label><label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label><button class="primary">Send message</button><div id="customerMessages" class="activity muted"></div></form><article class="panel region-news"><h2>Announcements</h2><div id="announcements" class="muted">No announcements.</div></article></div>
+<div class="welcome-row customer-welcome"><div><p class="eyebrow">ACCOUNT OVERVIEW</p><h1 id="hello">Welcome</h1><p id="regionLabel" class="muted"></p></div></div>
+<div class="region-dashboard" id="regionDashboard">
+  <div class="balance-card region-balance">
+    <div class="balance-head"><span>Available balance</span><span id="currencyLabel">USD</span></div>
+    <div id="balance" class="balance">—</div>
+    <img id="profilePhoto" alt="Profile photo" class="banner-avatar">
+  </div>
+  <div class="customer-quick-actions">
+    <button id="depositTransferButton" class="quick-action" type="button"><span class="quick-action-icon" aria-hidden="true">↕</span><span>Deposit &amp; Transfer</span></button>
+    <button id="settingsButton" class="quick-action secondary-action" type="button"><span class="quick-action-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
+  </div>
+  <section id="transactionPanel" class="panel transaction-panel hidden">
+    <div class="section-heading"><div><p class="eyebrow">MOVE MONEY</p><h2>Deposit &amp; Transfer</h2></div><button id="closeTransactionPanel" class="icon-close" type="button" aria-label="Close">×</button></div>
+    <div class="transaction-columns">
+      <form id="depositForm" class="transaction-form">
+        <h3>Deposit</h3>
+        <p class="small">Practice deposit to your BANK demo balance.</p>
+        <label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label>
+        <button class="primary">Deposit</button>
+      </form>
+      <form id="transferForm" class="transaction-form">
+        <h3>International transfer</h3>
+        <p class="small">Submit a transfer request with the recipient's bank details.</p>
+        <label>Recipient bank name<input name="recipient_bank_name" maxlength="120" required></label>
+        <label>Recipient account name<input name="recipient_account_name" maxlength="160" required></label>
+        <label>Recipient account number<input name="recipient_account_number" maxlength="40" required></label>
+        <label>Recipient email<input name="recipient_email" type="email" required></label>
+        <label>Recipient currency<select name="recipient_currency" id="recipientCurrency"><option value="USD">USD</option><option value="KRW">KRW</option><option value="JPY">JPY</option><option value="THB">THB</option><option value="EUR">EUR</option><option value="MXN">MXN</option><option value="GBP">GBP</option></select></label>
+        <label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label>
+        <button class="primary">Submit transfer request</button>
+        <p class="small">This demo records a request only; it does not send real money.</p>
+      </form>
+    </div>
+  </section>
+  <section id="settingsPanel" class="panel settings-panel hidden">
+    <div class="section-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2></div><button id="closeSettingsPanel" class="icon-close" type="button" aria-label="Close">×</button></div>
+    <h3>Account information</h3>
+    <dl><dt>Account holder</dt><dd id="accountHolder">—</dd><dt>Account number</dt><dd><span id="accountRef">—</span> <button class="copy-button" type="button" data-copy-target="accountRef">Copy</button></dd><dt>Registered email</dt><dd id="customerEmail2">—</dd><dt>Region</dt><dd id="customerRegion">—</dd></dl>
+  </section>
+  <section class="panel activity-panel region-details">
+    <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Account history</h2></div></div>
+    <div id="activity" class="activity muted">No activity yet.</div>
+  </section>
+</div>
 </section>
 <section id="adminView" class="hidden">
 <div class="welcome-row"><div><p class="eyebrow">ADMINISTRATION</p><h1>BANK administration</h1><p class="muted">Manage BANK accounts and customer communications.</p></div><span class="pill">Admin access</span></div>
