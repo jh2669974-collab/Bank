@@ -43,7 +43,7 @@ body[data-region="GB"] .region-dashboard{grid-template-columns:1fr 1fr;grid-temp
  body[data-region="MX"] .region-balance{order:1} body[data-region="MX"] .region-actions{order:2} body[data-region="MX"] .region-details{order:3} body[data-region="MX"] .region-news{order:4}
  body[data-region="GB"] .region-balance{order:1} body[data-region="GB"] .region-details{order:2} body[data-region="GB"] .region-actions{order:3} body[data-region="GB"] .region-news{order:4}
 }
-/* First-screen country/language selector and customer-to-admin inbox */
+/* First-screen country and language selector */
 .region-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .region-choice{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;gap:2px 10px;background:#f7faff;border:1px solid #d8e4f1;border-radius:12px;padding:14px;color:#17365f}
 .region-choice:hover,.region-choice:focus{border-color:#2875c7;background:#eef6ff;outline:2px solid #b7d8fa}
