@@ -1,24 +1,24 @@
 (() => {
 const $=id=>document.getElementById(id),cfg=window.BANK_CONFIG||{};
 const regions={US:['United States','USD','$','en'],KR:['South Korea','KRW','₩','ko'],JP:['Japan','JPY','¥','ja'],TH:['Thailand','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['Mexico','MXN','$','es'],GB:['United Kingdom','GBP','£','en']};
-let sb,current,profile,account,isAdmin=false,customers=[],channel=null,selectedRegion='US',selectedLanguage='en';
+let sb,current,profile,account,isAdmin=false,adminLoginRequested=false,customers=[],channel=null,selectedRegion='US',selectedLanguage='en';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say=s=>$('globalMessage').textContent=s||'';
 
-let adminHoldTimer=null,adminHoldTriggered=false;
 const adminHoldButton=$('adminHoldButton');
 if(adminHoldButton){
- const startAdminHold=e=>{e.preventDefault();adminHoldTriggered=false;clearTimeout(adminHoldTimer);adminHoldTimer=setTimeout(async()=>{
-   adminHoldTriggered=true;
-   if(current){current=null;await sb?.auth?.signOut({scope:'local'});}
-   view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');
-   document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',i===0));
-   $('authMessage').textContent='Administrator sign-in';
- },3000)};
- const stopAdminHold=()=>{clearTimeout(adminHoldTimer);adminHoldTimer=null};
- adminHoldButton.addEventListener('pointerdown',startAdminHold);
- ['pointerup','pointerleave','pointercancel'].forEach(ev=>adminHoldButton.addEventListener(ev,stopAdminHold));
- adminHoldButton.addEventListener('click',e=>{if(!adminHoldTriggered)e.preventDefault();adminHoldTriggered=false});
+ adminHoldButton.setAttribute('aria-label','Administrator sign-in');
+ adminHoldButton.title='Administrator sign-in';
+ adminHoldButton.addEventListener('click',async()=>{
+  if(current){current=null;await sb?.auth?.signOut({scope:'local'});}
+  adminLoginRequested=true;
+  view('authView');
+  $('loginForm').classList.remove('hidden');
+  $('signupForm').classList.add('hidden');
+  $('setPasswordForm').classList.add('hidden');
+  document.querySelector('.tabs')?.classList.add('hidden');
+  $('authMessage').textContent='Administrator sign-in. Use your administrator email and BANK password.';
+ });
 }
 
 
@@ -72,7 +72,7 @@ async function photoUrl(path){if(!path)return '';const {data,error}=await sb.sto
 async function ensureAccount(){const {data:{user}}=await sb.auth.getUser();if(!user)throw Error('Please sign in again.');const {data:p,error}=await sb.from('bank_profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;if(!p)throw Error('Your profile is not ready. Please contact the administrator.');const {error:ae}=await sb.rpc('bank_create_account');if(ae)throw ae;return {user,p}}
 $('signupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Your BANK passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating your BANK account…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob'),address:f.get('address'),country:selectedRegion}}});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');let avatar=null;if(f.get('avatar')?.size)avatar=await uploadAvatar(data.user.id,f.get('avatar'));const {error:pe}=await sb.from('bank_profiles').upsert({id:data.user.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;let welcomeEmailNotice='';const {data:{session}}=await sb.auth.getSession();if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:data.user.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}await showBrandSplash(selectedRegion);await load();if(welcomeEmailNotice)say(welcomeEmailNotice)}catch(err){$('authMessage').textContent=err.message||'Account setup failed.'}};
 $('loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('authMessage').textContent='Signing in…';const {error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error)$('authMessage').textContent=error.message};
-async function load(){const {data:{user}}=await sb.auth.getUser();if(!user){current=null;showRegionPicker();return}try{const x=await ensureAccount();current=x.user;profile=x.p;selectedRegion=profile.country||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);const {data:admin,error}=await sb.rpc('bank_is_admin');if(error)throw error;isAdmin=!!admin;if(isAdmin){view('adminView');await loadAdmin()}else{view('customerView');await loadCustomer()}setupRealtime()}catch(err){$('authMessage').textContent=err.message;view('authView')}}
+async function load(){const {data:{user}}=await sb.auth.getUser();if(!user){current=null;showRegionPicker();return}try{const x=await ensureAccount();current=x.user;profile=x.p;selectedRegion=profile.country||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);const {data:admin,error}=await sb.rpc('bank_is_admin');if(error)throw error;isAdmin=!!admin;if(adminLoginRequested&&!isAdmin){adminLoginRequested=false;current=null;await sb.auth.signOut({scope:'local'});view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');document.querySelector('.tabs')?.classList.add('hidden');$('authMessage').textContent='This account does not have administrator access.';return}if(isAdmin)adminLoginRequested=false;if(isAdmin){view('adminView');await loadAdmin()}else{view('customerView');await loadCustomer()}setupRealtime()}catch(err){$('authMessage').textContent=err.message;view('authView')}}
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').eq('user_id',current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){const a=await loadAccount(),r=regions[profile.country]||regions.US;$('hello').textContent='Welcome, '+(profile.full_name||'Customer');$('regionLabel').textContent=r[0];$('currencyLabel').textContent=a.currency;$('balance').textContent=money(a.balance,a.currency);$('holder').textContent=profile.full_name||'Customer';$('accountHolder').textContent=profile.full_name||'—';$('customerEmail').textContent=current.email||'';$('customerEmail2').textContent=current.email||'';$('customerRegion').textContent=r[0];$('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());$('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="160" height="160"%3E%3Ccircle cx="80" cy="80" r="80" fill="%23e7eef7"/%3E%3C/svg%3E';const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(20);if(te)throw te;$('recipientCurrency').value=a.currency;
 let activityHtml=(t||[]).map(x=>'<div class="activity-item"><b>'+esc(String(x.activity_type||'Activity').replaceAll('_',' '))+' · '+money(x.amount,a.currency)+'</b><div>'+esc(x.description||'BANK activity')+'</div><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div>').join('');
