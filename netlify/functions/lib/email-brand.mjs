@@ -3,31 +3,18 @@ export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => 
 }[c]));
 
 const palettes = {
-  KR:{accent:'#E5AD18',deep:'#252B36',soft:'#FFF8E5',mark:'circle'},
-  JP:{accent:'#C6283D',deep:'#33343A',soft:'#FFF4F5',mark:'square'},
-  TH:{accent:'#139B75',deep:'#075B49',soft:'#EFFAF6',mark:'round'},
-  US:{accent:'#1769AA',deep:'#0B2D54',soft:'#F2F7FC',mark:'shield'},
-  EU:{accent:'#2637C9',deep:'#161B2A',soft:'#F1F3FF',mark:'orbit'},
-  MX:{accent:'#0879C9',deep:'#0754A1',soft:'#EFF8FF',mark:'diamond'},
-  GB:{accent:'#D51F35',deep:'#4A1820',soft:'#FFF5F6',mark:'crest'}
+  KR:{accent:'#E5AD18',deep:'#252B36',soft:'#FFF8E5',mark:'K',radius:'50%'},
+  JP:{accent:'#C6283D',deep:'#33343A',soft:'#FFF4F5',mark:'M',radius:'7px'},
+  TH:{accent:'#139B75',deep:'#075B49',soft:'#EFFAF6',mark:'+',radius:'50%'},
+  US:{accent:'#1769AA',deep:'#0B2D54',soft:'#F2F7FC',mark:'B',radius:'10px'},
+  EU:{accent:'#2637C9',deep:'#161B2A',soft:'#F1F3FF',mark:'E',radius:'50%'},
+  MX:{accent:'#0879C9',deep:'#0754A1',soft:'#EFF8FF',mark:'B',radius:'6px 16px 6px 16px'},
+  GB:{accent:'#D51F35',deep:'#4A1820',soft:'#FFF5F6',mark:'H',radius:'6px'}
 };
 
 const dashboard = 'https://bank-95d5.netlify.app/';
 function regionalMark(theme) {
-  const shape = theme.mark === 'circle'
-    ? '<circle cx="24" cy="24" r="20" fill="'+theme.accent+'"/><path d="M14 25h20M24 14v20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
-    : theme.mark === 'square'
-    ? '<rect x="5" y="5" width="38" height="38" rx="7" fill="'+theme.accent+'"/><path d="M14 14l20 20m0-20L14 34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
-    : theme.mark === 'round'
-    ? '<circle cx="24" cy="24" r="20" fill="'+theme.accent+'"/><path d="M13 25h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="6" fill="#fff"/>'
-    : theme.mark === 'orbit'
-    ? '<circle cx="24" cy="24" r="7" fill="'+theme.accent+'"/><ellipse cx="24" cy="24" rx="21" ry="10" fill="none" stroke="'+theme.accent+'" stroke-width="4" transform="rotate(-35 24 24)"/>'
-    : theme.mark === 'diamond'
-    ? '<path d="M24 3L45 24 24 45 3 24Z" fill="'+theme.accent+'"/><path d="M15 24h18M24 15v18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
-    : theme.mark === 'crest'
-    ? '<path d="M24 3L43 10v14c0 11-8 17-19 21C13 41 5 35 5 24V10Z" fill="'+theme.accent+'"/><path d="M14 24h20M24 14v20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
-    : '<path d="M24 3L45 24 24 45 3 24Z" fill="'+theme.accent+'"/>';
-  return '<svg width="42" height="42" viewBox="0 0 48 48" role="img" aria-label="BANK regional mark">'+shape+'</svg>';
+  return '<span style="display:inline-block;width:42px;height:42px;line-height:42px;text-align:center;border-radius:'+theme.radius+';background:'+theme.accent+';color:#fff;font-size:18px;font-weight:800;letter-spacing:0">'+escapeHtml(theme.mark)+'</span>';
 }
 
 export async function sendBankEmail(env, {to, subject, heading, paragraphs = [], actionUrl, actionLabel, region = 'US'}) {
