@@ -171,3 +171,27 @@ body[data-region="GB"] .quick-action{border-radius:6px}
 .quick-action:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.45);box-shadow:none}
 .admin-hold-button{background:#f2c94c;border:0;border-radius:8px;width:34px;height:34px;padding:0;box-shadow:none}
 @media(max-width:420px){.customer-quick-actions{gap:7px}.quick-action{font-size:12px;padding:10px 5px;gap:6px}}
+
+/* Region selection: seven original BANK identity marks and palettes. */
+.region-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.region-choice{position:relative;min-height:104px;padding:15px 14px 13px 72px;grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:3px;border-radius:14px;overflow:hidden;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.region-choice:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(24,48,78,.09)}
+.region-choice .region-mark{position:absolute;left:15px;top:18px;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:#fff;font-style:normal;font-size:21px;font-weight:900;letter-spacing:-1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.region-choice em{font-style:normal;font-size:10px;letter-spacing:.15px;color:#8290a3;margin-top:4px}
+.region-choice[data-region="US"]{--choice-accent:#1769aa;--choice-soft:#eff6fc}
+.region-choice[data-region="KR"]{--choice-accent:#c39a16;--choice-soft:#fff9e7}
+.region-choice[data-region="JP"]{--choice-accent:#bd2436;--choice-soft:#fff4f5}
+.region-choice[data-region="TH"]{--choice-accent:#139b75;--choice-soft:#effaf6}
+.region-choice[data-region="EU"]{--choice-accent:#222a36;--choice-soft:#f2f4f7}
+.region-choice[data-region="MX"]{--choice-accent:#0879c9;--choice-soft:#eff8ff}
+.region-choice[data-region="GB"]{--choice-accent:#bd263a;--choice-soft:#fff5f6}
+.region-choice .region-mark{background:var(--choice-accent)}
+.region-choice[data-region="KR"] .region-mark{border-radius:50%;background:linear-gradient(145deg,#e0b521,#a47b00)}
+.region-choice[data-region="JP"] .region-mark{border-radius:5px;background:var(--choice-accent)}
+.region-choice[data-region="TH"] .region-mark{border-radius:50%;background:var(--choice-accent);font-size:28px}
+.region-choice[data-region="EU"] .region-mark{border-radius:50% 50% 50% 10%;background:var(--choice-accent)}
+.region-choice[data-region="MX"] .region-mark{border-radius:8px 18px 8px 18px;background:var(--choice-accent)}
+.region-choice[data-region="GB"] .region-mark{border-radius:7px;background:var(--choice-accent)}
+.region-choice[data-region] b{color:#26364b}
+.region-choice[data-region] small{color:#687b91}
+@media(max-width:520px){.region-choices{grid-template-columns:1fr}.region-choice{min-height:92px}}
