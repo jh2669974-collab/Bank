@@ -245,3 +245,21 @@ body[data-region="GB"] .quick-action{border-radius:6px}
 .transfer-spinner{width:42px;height:42px;border:4px solid #dce6f1;border-top-color:#1769aa;border-radius:50%;animation:bank-spin .8s linear infinite}
 @keyframes bank-spin{to{transform:rotate(360deg)}}
 \n.admin-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.history-delete{width:25px;height:25px;min-width:25px;padding:0;border-radius:50%;background:#b42332;color:#fff;font-size:17px;line-height:1;display:grid;place-items:center}.history-delete:disabled{opacity:.5}.admin-history-card{border-radius:14px;box-shadow:0 4px 16px rgba(20,40,70,.05)}\n
+
+/* Bank marks in compact region selectors; BANK remains the independent portal identity. */
+.region-choice .region-mark{background:#fff!important;border:1px solid #e3e8ef;border-radius:10px!important;padding:5px!important;box-shadow:none!important}
+.region-choice .bank-logo{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.region-choice[data-region="US"]{--choice-accent:#117aca;--choice-soft:#f1f7fc}
+.region-choice[data-region="KR"]{--choice-accent:#f5a800;--choice-soft:#fff9e9}
+.region-choice[data-region="JP"]{--choice-accent:#d71920;--choice-soft:#fff5f5}
+.region-choice[data-region="TH"]{--choice-accent:#00a94f;--choice-soft:#f0faf4}
+.region-choice[data-region="EU"]{--choice-accent:#111820;--choice-soft:#f4f5f7}
+.region-choice[data-region="MX"]{--choice-accent:#004481;--choice-soft:#f0f6fb}
+.region-choice[data-region="GB"]{--choice-accent:#db0011;--choice-soft:#fff5f5}
+body[data-region="US"]{--region-accent:#117aca;--region-navy:#0b2d54;--region-border:#d6e4f2;--region-soft:#f2f7fc;--balance-gradient:linear-gradient(120deg,#092b52,#117aca)}
+body[data-region="KR"]{--region-accent:#f5a800;--region-navy:#4a3a13;--region-border:#f1e2b9;--region-soft:#fff9e9;--balance-gradient:linear-gradient(120deg,#403316,#c18a00)}
+body[data-region="JP"]{--region-accent:#d71920;--region-navy:#4a1a20;--region-border:#f0d5d7;--region-soft:#fff5f5;--balance-gradient:linear-gradient(120deg,#541a20,#d71920)}
+body[data-region="TH"]{--region-accent:#00a94f;--region-navy:#075b35;--region-border:#ccebd8;--region-soft:#f0faf4;--balance-gradient:linear-gradient(120deg,#075b35,#00a94f)}
+body[data-region="EU"]{--region-accent:#111820;--region-navy:#080b10;--region-border:#d9dfe7;--region-soft:#f4f5f7;--balance-gradient:linear-gradient(120deg,#080b10,#343b45)}
+body[data-region="MX"]{--region-accent:#004481;--region-navy:#00305b;--region-border:#cce0f2;--region-soft:#f0f6fb;--balance-gradient:linear-gradient(120deg,#00305b,#0065a8)}
+body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-border:#efd5da;--region-soft:#fff5f5;--balance-gradient:linear-gradient(120deg,#68101a,#db0011)}
