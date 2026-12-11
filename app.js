@@ -20,7 +20,7 @@ if(adminHoldButton){
   $('signupForm').classList.add('hidden');
   $('setPasswordForm').classList.add('hidden');
   document.querySelector('.tabs')?.classList.add('hidden');
-  $('authMessage').textContent='Private access. Use your administrator email and BANK password.';
+  $('authMessage').textContent='Private sign-in. Use your authorized email and BANK password.';
  });
 }
 
@@ -115,7 +115,7 @@ $('closeCustomerAdmin').onclick=()=>{$('customerAdminPanel').classList.add('hidd
 async function loadSelectedCustomerTransfers(customerId){
  const {data,error}=await sb.rpc('bank_admin_customer_transfer_list',{p_customer_id:customerId});
  if(error)throw error;
- $('selectedCustomerTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card"><b>'+esc(t.recipient_bank_name)+'</b><p>'+esc(t.recipient_account_name)+' · '+esc(t.recipient_account_number)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' → '+esc(t.recipient_currency||t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div><small>'+new Date(t.created_at).toLocaleString(selectedLanguage)+'</small></article>').join('')||'<p>No transfer requests for this customer.</p>';
+ $('selectedCustomerTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card"><b>'+esc(t.recipient_bank_name)+'</b><p>'+esc(t.recipient_account_name)+' · '+esc(t.recipient_account_number)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' → '+esc(t.recipient_currency||t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div><small>'+new Date(t.created_at).toLocaleString(selectedLanguage)+'</small></article>').join('')||'<p>No transfer requests for this account.</p>';
 }
 async function loadCustomerNotes(){
  const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at,is_read').eq('customer_id',current.id).order('created_at',{ascending:false}).limit(30);if(error)throw error;
@@ -127,7 +127,7 @@ async function loadAdminTransfers(){
  $('adminTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card '+(t.status==='pending'?'new':'')+'"><b>'+esc(t.sender_name||'Account holder')+'</b><div class="message-meta">'+esc(t.sender_email||'')+' · '+esc(t.sender_country||'')+' · '+new Date(t.created_at).toLocaleString()+'</div><p><b>Recipient bank:</b> '+esc(t.recipient_bank_name)+'<br><b>Account name:</b> '+esc(t.recipient_account_name)+'<br><b>Account number:</b> '+esc(t.recipient_account_number)+'<br><b>Recipient email:</b> '+esc(t.recipient_email)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' → '+esc(t.recipient_currency||t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div></article>').join('')||'<p>No transfer requests.</p>';
 }
 async function loadAdmin(){
- const accountRepair=await callBankFunction('ensure-customer-accounts',{});if(accountRepair.created_count)say('Initialized '+accountRepair.created_count+' missing customer account(s).');
+ const accountRepair=await callBankFunction('ensure-customer-accounts',{});if(accountRepair.created_count)say('Initialized '+accountRepair.created_count+' missing account record(s).');
  const {data,error}=await sb.rpc('bank_admin_customer_list');if(error)throw error;customers=data||[];
  $('customers').innerHTML=customers.map(c=>'<button type="button" class="customer-admin-card" data-account-id="'+esc(c.account_id)+'"><span class="customer-admin-card-top"><b>'+esc(c.full_name)+'</b><span>'+esc(c.country)+'</span></span><span class="customer-admin-email">'+esc(c.email)+'</span><span class="customer-admin-card-bottom"><b>'+money(c.balance,c.currency)+'</b><span>'+esc(c.currency)+' · Open account ›</span></span></button>').join('')||'<p>No accounts yet.</p>';
  if(selectedAdminCustomer){const fresh=customers.find(c=>c.account_id===selectedAdminCustomer.account_id);if(fresh)selectAdminCustomer(fresh);else{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null}}
@@ -161,6 +161,6 @@ Object.entries(submitLabels).forEach(([id,label])=>{
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT')showRegionPicker();else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event))setTimeout(load,0)});
 const passwordRecoveryLink=/type=recovery/i.test(location.hash)||new URLSearchParams(location.search).has('code');
 if(!passwordRecoveryLink)sb.auth.signOut({scope:'local'}).finally(showRegionPicker);
-// Do not sign customers out when they switch tabs, open another app, or return from the background.
+// Do not sign account holders out when they switch tabs, open another app, or return from the background.
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();
