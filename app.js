@@ -99,7 +99,7 @@ $('signupForm').onsubmit=async e=>{
   const {data:{user:existingUser}}=await sb.auth.getUser();let signupUser=existingUser;
   if(!signupUser){const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob'),address:f.get('address'),country:selectedRegion}}});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');signupUser=data.user;}
   if(String(signupUser.email||'').toLowerCase()!==String(f.get('email')||'').trim().toLowerCase())throw Error('Sign out before creating a different customer account.');
-  const {error:joinError}=await sb.rpc('bank_join_with_code',{p_code:String(f.get('admin_code')||'').trim()});if(joinError)throw joinError;
+  const {data:joinedAdmin,error:joinError}=await sb.rpc('bank_join_with_code',{p_code:String(f.get('admin_code')||'').trim()});if(joinError)throw joinError;if(!joinedAdmin)throw Error('The administrator code is invalid or has reached its attempt limit. Check the code and try again later.');
   localStorage.setItem('bankLoginEmail',String(f.get('email')).trim().toLowerCase());localStorage.setItem('bankSelectedRegion',selectedRegion);
   let avatar=null;if(f.get('avatar')?.size)avatar=await uploadAvatar(signupUser.id,f.get('avatar'));
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
