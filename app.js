@@ -302,7 +302,24 @@ async function loadAdmin(){
 
 }
 let realtimeRefreshBound=false,refreshTimer=null;
-function refreshCurrentView(){if(!current||document.visibilityState!=='visible')return;(isAdmin?loadAdmin():loadCustomer()).catch(e=>say(e.message))}
+async function refreshCurrentView(){
+ if(!current||document.visibilityState!=='visible')return;
+ try{
+  if(isAdmin){
+   const {data,error}=await sb.rpc('bank_admin_access_status');if(error)throw error;
+   const status=Array.isArray(data)?data[0]:data;
+   if(!status?.is_active){
+    view('adminBillingView');
+    const expiry=status?.expires_at?new Date(status.expires_at):null;
+    $('adminBillingExpiry').textContent=expiry&&expiry.getTime()>Date.now()
+      ?'Your access expires '+expiry.toLocaleString(selectedLanguage)+'.'
+      :'Your administrator access has expired. Renew to reopen your workspace.';
+    return;
+   }
+   view('adminView');await loadAdmin();
+  }else await loadCustomer();
+ }catch(error){say(error.message||'Could not refresh account information.')}
+}
 function handleCustomerNoteInsert(payload){
  if(!isAdmin&&payload?.new?.admin_published){
   say('New account update: '+String(payload.new.subject||'A new note has arrived'));
