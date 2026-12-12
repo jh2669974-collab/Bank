@@ -111,7 +111,7 @@ test('customer and administrator entry points are separated', () => {
 test('customer registration starts with readable language and bank selection, then collects required details in order', () => {
   assert.match(html, /id="regionPicker"/);
   assert.match(html, /class="region-choice" data-region="KR"/);
-  assert.match(html, /class="region-mark"[^>]*><img class="bank-logo"/);
+  assert.match(html, /class="region-mark country-flag"[^>]*>🇰🇷</);
   const form = html.slice(html.indexOf('id="signupForm"'), html.indexOf('</form>', html.indexOf('id="signupForm"')));
   const fields = ['name="full_name"', 'name="email"', 'name="phone"', 'name="dob"', 'name="address"', 'name="admin_code"', 'name="avatar"', 'name="password"'];
   const positions = fields.map(field => form.indexOf(field));
@@ -123,7 +123,7 @@ test('saved customer email enables password-only return login and opening logo s
   assert.match(app, /localStorage\.getItem\('bankLoginEmail'\)/);
   assert.match(app, /email\.type='hidden';email\.value=saved;\$\('loginEmailLabel'\)\.classList\.add\('hidden'\)/);
   assert.match(app, /7000-\(Date\.now\(\)-started\)/);
-  assert.doesNotMatch(app.slice(app.indexOf('async function chooseRegion'), app.indexOf("document.querySelectorAll('.region-choice'")), /showBrandSplash/);
+  assert.match(app.slice(app.indexOf('async function chooseRegion'), app.indexOf("document.querySelectorAll('.region-choice'")), /await showBrandSplash\\(code\\)/);
   assert.match(app, /if\(data\?\.session\)await sb\.auth\.signOut\(\{scope:'local'\}\);localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\)/);
   assert.match(app, /function showRegionPicker\(purpose='login'\)/ );
   assert.match(app, /if\(!user\)\{current=null;localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\);return\}/);
@@ -181,8 +181,11 @@ test('email header uses each selected bank original logo without a conversion se
 });
 
 
-test('first seven-second bank-logo splash appears before the language picker, with a second splash after customer login', () => {
-  assert.match(app, /const browserLanguage=\(navigator\.language\|\|'en'\)\.slice\(0,2\)\.toLowerCase\(\);[\s\S]*?await showBrandSplash\(initialRegion\);\s*if\(!cfg\.SUPABASE_URL/);
+test('language and country picker appears first; selected bank splash runs seven seconds before login and again after customer ID confirmation', () => {
+  assert.match(app, /const browserLanguage=\(navigator.language\|\|'en'\)\.slice\(0,2\)\.toLowerCase\(\);[\s\S]*?showRegionPicker\('login'\);\s*if\(!cfg\.SUPABASE_URL/);
+  assert.match(app, /await showBrandSplash\(code\);[\s\S]*?showLoginScreen\(\)/);
+  assert.match(html, /<section id="regionPicker" class="panel auth">/);
+  assert.match(html, /<header class="topbar hidden">/);
   assert.match(app, /const remaining=Math\.max\(0,7000-\(Date\.now\(\)-started\)\)/);
   assert.match(app, /\$\('continueCustomerId'\)\.onclick=async\(\)=>\{[\s\S]*?await showBrandSplash\(selectedRegion\);[\s\S]*?document\.documentElement\.lang=selectedLanguage/);
   assert.match(html, /id="regionTitle">Choose your language</);
