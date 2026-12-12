@@ -15,7 +15,7 @@ export default async request => {
       admin_id:user.id,reference,amount_kobo:750000,currency:'NGN',status:'pending'
     });
     if(insertError) throw insertError;
-    const base=(env.URL||'https://bank-95d5.netlify.app').replace(/\/$/,'');
+    const base=(env.URL||'https://bank-m261.netlify.app').replace(/\/$/,'');
     const response=await fetch('https://api.paystack.co/transaction/initialize',{
       method:'POST',
       headers:{Authorization:'Bearer '+env.PAYSTACK_SECRET_KEY,'Content-Type':'application/json',Accept:'application/json'},

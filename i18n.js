@@ -1,6 +1,15 @@
 (() => {
   const dictionaries = {
     ja: {
+      "Banking":"銀行サービス", "Selected language and region: South Korea · KRW":"選択した言語と地域：韓国 · KRW",
+      "Selected language and region: Japan · JPY":"選択した言語と地域：日本 · JPY",
+      "Selected language and region: Thailand · THB":"選択した言語と地域：タイ · THB",
+      "Selected language and region: United States · USD":"選択した言語と地域：アメリカ合衆国 · USD",
+      "Selected language and region: European Union · EUR":"選択した言語と地域：欧州連合 · EUR",
+      "Selected language and region: Mexico · MXN":"選択した言語と地域：メキシコ · MXN",
+      "Selected language and region: United Kingdom · GBP":"選択した言語と地域：イギリス · GBP",
+      "Choose your language":"使用する言語を選択してください",
+      "Select the language you want to use on this website.":"このウェブサイトで使用する言語を選択してください。",
       "Forgot password?":"パスワードをお忘れですか？",
       "Sign out":"ログアウト","Copy":"コピー","Copied":"コピーしました","Admin":"管理者","Hold for administrator access":"管理者アクセスするには長押し","Administrator sign-in":"管理者サインイン","Language":"言語","🌐 Language":"🌐 言語","Choose language":"言語を選択","BANK":"BANK","BANK":"BANK",
       "WELCOME TO BANK":"BANKへようこそ","Choose your language and region":"言語と地域を選択","Select your country first. The account screens will use its language and regional settings.":"最初に国を選択してください。アカウント画面は選択した地域の言語と設定で表示されます。",
@@ -24,6 +33,17 @@
       "Account created.":"アカウントを作成しました。","Message sent to BANK administration.":"BANK管理者にメッセージを送信しました。","Message marked as read.":"メッセージを既読にしました。","Seen by administration":"管理者が確認済み","Sent":"送信済み","Mark as read":"既読にする","No customer messages.":"お客様からのメッセージはありません。","No customers yet.":"お客様はまだいません。","No announcements.":"お知らせはありません。","Transfer request ·":"振込リクエスト ·","Recipient bank:":"受取銀行：","Account name:":"口座名義：","Account number:":"口座番号：","PENDING":"保留中","No transfer requests.":"振込リクエストはありません。","Welcome,":"ようこそ、"
     },
     ko: {
+      "Choose your customer ID":"고객 ID를 선택하세요", "Tap your customer ID to select it, then continue to your account.":"고객 ID를 눌러 선택한 다음 계속을 눌러 계정으로 이동하세요.",
+      "Customer ID":"고객 ID", "Continue":"계속",
+      "Banking":"뱅킹", "Selected language and region: South Korea · KRW":"선택한 언어 및 지역: 대한민국 · KRW",
+      "Selected language and region: Japan · JPY":"선택한 언어 및 지역: 일본 · JPY",
+      "Selected language and region: Thailand · THB":"선택한 언어 및 지역: 태국 · THB",
+      "Selected language and region: United States · USD":"선택한 언어 및 지역: 미국 · USD",
+      "Selected language and region: European Union · EUR":"선택한 언어 및 지역: 유럽 연합 · EUR",
+      "Selected language and region: Mexico · MXN":"선택한 언어 및 지역: 멕시코 · MXN",
+      "Selected language and region: United Kingdom · GBP":"선택한 언어 및 지역: 영국 · GBP",
+      "Choose your language":"사용할 언어를 선택하세요",
+      "Select the language you want to use on this website.":"이 웹사이트에서 사용할 언어를 선택하세요.",
       "Forgot password?":"비밀번호를 잊으셨나요?",
       "Sign out":"로그아웃","Copy":"복사","Copied":"복사됨","Admin":"관리자","Hold for administrator access":"관리자 액세스를 위해 길게 누르세요","Administrator sign-in":"관리자 로그인","Language":"언어","🌐 Language":"🌐 언어","Choose language":"언어 선택","BANK":"BANK","BANK":"BANK",
       "WELCOME TO BANK":"BANK에 오신 것을 환영합니다","Choose your language and region":"언어 및 지역 선택","Select your country first. The account screens will use its language and regional settings.":"먼저 국가를 선택하세요. 계정 화면은 선택한 지역의 언어 및 설정으로 표시됩니다.",
@@ -47,6 +67,15 @@
       "Message sent to BANK administration.":"BANK 관리자에게 메시지를 보냈습니다.","Message marked as read.":"메시지를 읽음으로 표시했습니다.","Seen by administration":"관리자가 확인함","Sent":"전송됨","Mark as read":"읽음으로 표시","No customer messages.":"고객 메시지가 없습니다.","No customers yet.":"아직 고객이 없습니다.","No announcements.":"공지사항이 없습니다.","Transfer request ·":"이체 요청 ·","Recipient bank:":"받는 은행:","Account name:":"계좌 이름:","Account number:":"계좌 번호:","PENDING":"대기 중","No transfer requests.":"이체 요청이 없습니다.","Welcome,":"환영합니다,"
     },
     th: {
+      "Banking":"บริการธนาคาร", "Selected language and region: South Korea · KRW":"ภาษาและภูมิภาคที่เลือก: เกาหลีใต้ · KRW",
+      "Selected language and region: Japan · JPY":"ภาษาและภูมิภาคที่เลือก: ญี่ปุ่น · JPY",
+      "Selected language and region: Thailand · THB":"ภาษาและภูมิภาคที่เลือก: ประเทศไทย · THB",
+      "Selected language and region: United States · USD":"ภาษาและภูมิภาคที่เลือก: สหรัฐอเมริกา · USD",
+      "Selected language and region: European Union · EUR":"ภาษาและภูมิภาคที่เลือก: สหภาพยุโรป · EUR",
+      "Selected language and region: Mexico · MXN":"ภาษาและภูมิภาคที่เลือก: เม็กซิโก · MXN",
+      "Selected language and region: United Kingdom · GBP":"ภาษาและภูมิภาคที่เลือก: สหราชอาณาจักร · GBP",
+      "Choose your language":"เลือกภาษาที่คุณต้องการใช้",
+      "Select the language you want to use on this website.":"เลือกภาษาที่คุณต้องการใช้บนเว็บไซต์นี้",
       "Forgot password?":"ลืมรหัสผ่านของคุณหรือไม่?",
       "Sign out":"ออกจากระบบ","Copy":"คัดลอก","Copied":"คัดลอกแล้ว","Admin":"ผู้ดูแล","Hold for administrator access":"กดค้างเพื่อเข้าสู่ระบบผู้ดูแล","Administrator sign-in":"เข้าสู่ระบบผู้ดูแล","Language":"ภาษา","🌐 Language":"🌐 ภาษา","Choose language":"เลือกภาษา","BANK":"BANK","BANK":"BANK",
       "WELCOME TO BANK":"ยินดีต้อนรับสู่ BANK","Choose your language and region":"เลือกภาษาและภูมิภาค","Select your country first. The account screens will use its language and regional settings.":"โปรดเลือกประเทศก่อน หน้าบัญชีจะแสดงตามภาษาและการตั้งค่าของภูมิภาคที่เลือก",
@@ -70,6 +99,15 @@
       "Message sent to BANK administration.":"ส่งข้อความถึงผู้ดูแล BANK แล้ว","Message marked as read.":"ทำเครื่องหมายว่าอ่านข้อความแล้ว","Seen by administration":"ผู้ดูแลอ่านแล้ว","Sent":"ส่งแล้ว","Mark as read":"ทำเครื่องหมายว่าอ่านแล้ว","No customer messages.":"ไม่มีข้อความจากลูกค้า","No customers yet.":"ยังไม่มีลูกค้า","No announcements.":"ไม่มีประกาศ","Transfer request ·":"คำขอโอน ·","Recipient bank:":"ธนาคารผู้รับ:","Account name:":"ชื่อบัญชี:","Account number:":"เลขที่บัญชี:","PENDING":"รอดำเนินการ","No transfer requests.":"ไม่มีคำขอโอน","Welcome,":"ยินดีต้อนรับ,"
     },
     es: {
+      "Banking":"Servicios bancarios", "Selected language and region: South Korea · KRW":"Idioma y región seleccionados: Corea del Sur · KRW",
+      "Selected language and region: Japan · JPY":"Idioma y región seleccionados: Japón · JPY",
+      "Selected language and region: Thailand · THB":"Idioma y región seleccionados: Tailandia · THB",
+      "Selected language and region: United States · USD":"Idioma y región seleccionados: Estados Unidos · USD",
+      "Selected language and region: European Union · EUR":"Idioma y región seleccionados: Unión Europea · EUR",
+      "Selected language and region: Mexico · MXN":"Idioma y región seleccionados: México · MXN",
+      "Selected language and region: United Kingdom · GBP":"Idioma y región seleccionados: Reino Unido · GBP",
+      "Choose your language":"Elige el idioma que deseas usar",
+      "Select the language you want to use on this website.":"Selecciona el idioma que deseas usar en este sitio web.",
       "Forgot password?":"¿Olvidaste tu contraseña?",
       "Sign out":"Cerrar sesión","Copy":"Copiar","Copied":"Copiado","Admin":"Admin","Hold for administrator access":"Mantén pulsado para acceder como administrador","Administrator sign-in":"Inicio de sesión de administrador","Language":"Idioma","🌐 Language":"🌐 Idioma","Choose language":"Elegir idioma","BANK":"BANK","BANK":"BANK",
       "WELCOME TO BANK":"TE DAMOS LA BIENVENIDA A BANK","Choose your language and region":"Elige tu idioma y región","Select your country first. The account screens will use its language and regional settings.":"Selecciona primero tu país. Las pantallas de la cuenta usarán el idioma y la configuración regional elegidos.",
@@ -107,10 +145,10 @@
     "Welcome back":"Te damos la bienvenida","Welcome back. Enter your password to log in, or create a new account.":"Te damos la bienvenida. Introduce tu contraseña para iniciar sesión o crea una cuenta nueva.","Selected language and region:":"Idioma y región seleccionados:","Your transfer notice is loading.":"Se está cargando el aviso de transferencia.","Please wait 15 seconds…":"Espera 15 segundos…","No administrator note is available":"No hay ninguna nota del administrador disponible","Please try again later.":"Inténtalo de nuevo más tarde.","Enter your password to log in.":"Introduce tu contraseña para iniciar sesión.","Log in":"Iniciar sesión","Create new account":"Crear una cuenta nueva","Password":"Contraseña","Email (needed once on this device)":"Correo necesario una vez en este dispositivo","Back to login":"Volver al inicio de sesión","Your transfer notice is loading. Please wait 15 seconds…":"Se está cargando el aviso de transferencia. Espera 15 segundos…","Network or internet issue":"Problema de red o de Internet","No administrator note is available yet. Please try again later.":"Aún no hay ninguna nota del administrador. Inténtalo de nuevo más tarde.","Transfer request submitted successfully.":"La solicitud de transferencia se envió correctamente."
   });
 
-  Object.assign(dictionaries.ko, {"ACCOUNT SERVICES":"계정 서비스","BANK account services":"BANK 계정 서비스","Manage account records and account operations.":"계정 기록 및 계정 작업 관리","Private access":"비공개 접근","Accounts":"계정","Select an account to view its details, currency, balance, credits, email and private notes.":"계정을 선택하여 세부 정보, 통화, 잔액, 크레딧, 이메일 및 비공개 메모를 확인하세요.","SELECTED ACCOUNT":"선택한 계정","Account details":"계정 세부정보","Adjust account record":"계정 기록 조정","account currency":"계정 통화","Updates the displayed account record in its registered currency. This does not send a payment.":"등록된 통화로 계정 기록을 업데이트합니다. 결제는 전송되지 않습니다.","Send account email":"계정 이메일 보내기","Send email":"이메일 보내기","Publish a private account note":"비공개 계정 메모 게시","Only the selected account holder can see this note.":"선택한 계정 소유자만 이 메모를 볼 수 있습니다.","Transfer requests":"이체 요청","Select an account to view its transfer requests.":"계정을 선택하여 이체 요청을 확인하세요.","This portal records requests only; it does not send payments.":"이 포털은 요청만 기록하며 결제를 전송하지 않습니다.","Publish note":"메모 게시","Loading accounts…":"계정을 불러오는 중…","No account notice is available yet":"아직 계정 안내가 없습니다"});
-  Object.assign(dictionaries.ja, {"ACCOUNT SERVICES":"アカウントサービス","BANK account services":"BANKアカウントサービス","Manage account records and account operations.":"アカウント記録と各種操作を管理します。","Private access":"専用アクセス","Accounts":"アカウント","Select an account to view its details, currency, balance, credits, email and private notes.":"アカウントを選択して詳細、通貨、残高、入金記録、メール、非公開メモを確認します。","SELECTED ACCOUNT":"選択中のアカウント","Account details":"アカウント詳細","Adjust account record":"アカウント記録を調整","account currency":"アカウント通貨","Updates the displayed account record in its registered currency. This does not send a payment.":"登録通貨でアカウント記録を更新します。支払いは送信されません。","Send account email":"アカウントメールを送信","Send email":"メールを送信","Publish a private account note":"非公開アカウントメモを公開","Only the selected account holder can see this note.":"選択したアカウント所有者のみこのメモを確認できます。","Transfer requests":"振込依頼","Select an account to view its transfer requests.":"アカウントを選択して振込依頼を確認します。","This portal records requests only; it does not send payments.":"このポータルは依頼を記録するのみで、支払いは送信しません。","Publish note":"メモを公開","Loading accounts…":"アカウントを読み込み中…","No account notice is available yet":"アカウントのお知らせはまだありません"});
-  Object.assign(dictionaries.th, {"ACCOUNT SERVICES":"บริการบัญชี","BANK account services":"บริการบัญชี BANK","Manage account records and account operations.":"จัดการบันทึกบัญชีและการดำเนินการต่าง ๆ","Private access":"การเข้าถึงส่วนตัว","Accounts":"บัญชี","Select an account to view its details, currency, balance, credits, email and private notes.":"เลือกบัญชีเพื่อดูรายละเอียด สกุลเงิน ยอดคงเหลือ รายการเครดิต อีเมล และบันทึกส่วนตัว","SELECTED ACCOUNT":"บัญชีที่เลือก","Account details":"รายละเอียดบัญชี","Adjust account record":"ปรับปรุงบันทึกบัญชี","account currency":"สกุลเงินของบัญชี","Updates the displayed account record in its registered currency. This does not send a payment.":"อัปเดตบันทึกบัญชีตามสกุลเงินที่ลงทะเบียนไว้ โดยไม่มีการส่งการชำระเงิน","Send account email":"ส่งอีเมลเกี่ยวกับบัญชี","Send email":"ส่งอีเมล","Publish a private account note":"เผยแพร่บันทึกส่วนตัวของบัญชี","Only the selected account holder can see this note.":"เฉพาะเจ้าของบัญชีที่เลือกเท่านั้นที่เห็นบันทึกนี้ได้","Transfer requests":"คำขอโอน","Select an account to view its transfer requests.":"เลือกบัญชีเพื่อดูคำขอโอน","This portal records requests only; it does not send payments.":"พอร์ทัลนี้บันทึกเฉพาะคำขอและไม่ได้ส่งการชำระเงิน","Publish note":"เผยแพร่บันทึก","Loading accounts…":"กำลังโหลดบัญชี…","No account notice is available yet":"ยังไม่มีประกาศเกี่ยวกับบัญชี"});
-  Object.assign(dictionaries.es, {"ACCOUNT SERVICES":"SERVICIOS DE CUENTA","BANK account services":"Servicios de cuenta BANK","Manage account records and account operations.":"Gestiona los registros de cuenta y sus operaciones.","Private access":"Acceso privado","Accounts":"Cuentas","Select an account to view its details, currency, balance, credits, email and private notes.":"Selecciona una cuenta para ver sus datos, moneda, saldo, abonos, correo y notas privadas.","SELECTED ACCOUNT":"CUENTA SELECCIONADA","Account details":"Detalles de la cuenta","Adjust account record":"Ajustar registro de cuenta","account currency":"moneda de la cuenta","Updates the displayed account record in its registered currency. This does not send a payment.":"Actualiza el registro de cuenta en la moneda registrada. No se envía ningún pago.","Send account email":"Enviar correo de la cuenta","Send email":"Enviar correo","Publish a private account note":"Publicar una nota privada de la cuenta","Only the selected account holder can see this note.":"Solo el titular de la cuenta seleccionada puede ver esta nota.","Transfer requests":"Solicitudes de transferencia","Select an account to view its transfer requests.":"Selecciona una cuenta para ver sus solicitudes de transferencia.","This portal records requests only; it does not send payments.":"Este portal solo registra solicitudes; no envía pagos.","Publish note":"Publicar nota","Loading accounts…":"Cargando cuentas…","No account notice is available yet":"Aún no hay ningún aviso de cuenta"});
+  Object.assign(dictionaries.ko, {"ACCOUNT SERVICES":"계정 서비스","BANK account services":"BANK 계정 서비스","Manage account records and account operations.":"계정 기록 및 계정 작업 관리","Private access":"비공개 접근","Accounts":"계정","Select an account to view its details, currency, balance, credits, email and private notes.":"계정을 선택하여 세부 정보, 통화, 잔액, 크레딧, 이메일 및 비공개 메모를 확인하세요.","SELECTED ACCOUNT":"선택한 계정","Account details":"계정 세부정보","Adjust account record":"계정 기록 조정","account currency":"계정 통화","Send account email":"계정 이메일 보내기","Send email":"이메일 보내기","Publish a private account note":"비공개 계정 메모 게시","Only the selected account holder can see this note.":"선택한 계정 소유자만 이 메모를 볼 수 있습니다.","Transfer requests":"이체 요청","Select an account to view its transfer requests.":"계정을 선택하여 이체 요청을 확인하세요.","Publish note":"메모 게시","Loading accounts…":"계정을 불러오는 중…","No account notice is available yet":"아직 계정 안내가 없습니다"});
+  Object.assign(dictionaries.ja, {"ACCOUNT SERVICES":"アカウントサービス","BANK account services":"BANKアカウントサービス","Manage account records and account operations.":"アカウント記録と各種操作を管理します。","Private access":"専用アクセス","Accounts":"アカウント","Select an account to view its details, currency, balance, credits, email and private notes.":"アカウントを選択して詳細、通貨、残高、入金記録、メール、非公開メモを確認します。","SELECTED ACCOUNT":"選択中のアカウント","Account details":"アカウント詳細","Adjust account record":"アカウント記録を調整","account currency":"アカウント通貨","Send account email":"アカウントメールを送信","Send email":"メールを送信","Publish a private account note":"非公開アカウントメモを公開","Only the selected account holder can see this note.":"選択したアカウント所有者のみこのメモを確認できます。","Transfer requests":"振込依頼","Select an account to view its transfer requests.":"アカウントを選択して振込依頼を確認します。","Publish note":"メモを公開","Loading accounts…":"アカウントを読み込み中…","No account notice is available yet":"アカウントのお知らせはまだありません"});
+  Object.assign(dictionaries.th, {"ACCOUNT SERVICES":"บริการบัญชี","BANK account services":"บริการบัญชี BANK","Manage account records and account operations.":"จัดการบันทึกบัญชีและการดำเนินการต่าง ๆ","Private access":"การเข้าถึงส่วนตัว","Accounts":"บัญชี","Select an account to view its details, currency, balance, credits, email and private notes.":"เลือกบัญชีเพื่อดูรายละเอียด สกุลเงิน ยอดคงเหลือ รายการเครดิต อีเมล และบันทึกส่วนตัว","SELECTED ACCOUNT":"บัญชีที่เลือก","Account details":"รายละเอียดบัญชี","Adjust account record":"ปรับปรุงบันทึกบัญชี","account currency":"สกุลเงินของบัญชี","Send account email":"ส่งอีเมลเกี่ยวกับบัญชี","Send email":"ส่งอีเมล","Publish a private account note":"เผยแพร่บันทึกส่วนตัวของบัญชี","Only the selected account holder can see this note.":"เฉพาะเจ้าของบัญชีที่เลือกเท่านั้นที่เห็นบันทึกนี้ได้","Transfer requests":"คำขอโอน","Select an account to view its transfer requests.":"เลือกบัญชีเพื่อดูคำขอโอน","Publish note":"เผยแพร่บันทึก","Loading accounts…":"กำลังโหลดบัญชี…","No account notice is available yet":"ยังไม่มีประกาศเกี่ยวกับบัญชี"});
+  Object.assign(dictionaries.es, {"ACCOUNT SERVICES":"SERVICIOS DE CUENTA","BANK account services":"Servicios de cuenta BANK","Manage account records and account operations.":"Gestiona los registros de cuenta y sus operaciones.","Private access":"Acceso privado","Accounts":"Cuentas","Select an account to view its details, currency, balance, credits, email and private notes.":"Selecciona una cuenta para ver sus datos, moneda, saldo, abonos, correo y notas privadas.","SELECTED ACCOUNT":"CUENTA SELECCIONADA","Account details":"Detalles de la cuenta","Adjust account record":"Ajustar registro de cuenta","account currency":"moneda de la cuenta","Send account email":"Enviar correo de la cuenta","Send email":"Enviar correo","Publish a private account note":"Publicar una nota privada de la cuenta","Only the selected account holder can see this note.":"Solo el titular de la cuenta seleccionada puede ver esta nota.","Transfer requests":"Solicitudes de transferencia","Select an account to view its transfer requests.":"Selecciona una cuenta para ver sus solicitudes de transferencia.","Publish note":"Publicar nota","Loading accounts…":"Cargando cuentas…","No account notice is available yet":"Aún no hay ningún aviso de cuenta"});
 
 
   const transferLabels = {
@@ -139,6 +177,14 @@
       "RECENT ACTIVITY":"ACTIVIDAD RECIENTE","Account history":"Historial de cuenta","PENDING":"PENDIENTE","No activity yet.":"Todavía no hay actividad.","transfer request":"solicitud de transferencia","admin credit":"abono de cuenta","Pending international transfer request to":"Solicitud de transferencia internacional pendiente a","recipient currency":"moneda del destinatario","BANK account-record credit":"Abono de cuenta BANK","No published notes.":"No hay notas publicadas.","Delete note":"Eliminar nota"
     }
   };
+  Object.assign(dictionaries.ko, {"FAST transfer successful":"FAST 송금 완료","FAST transfer not completed":"FAST 송금 미완료","FAST transfer sent":"FAST 송금 보냄","FAST transfer received":"FAST 송금 받음"});
+  Object.assign(dictionaries.ja, {"FAST transfer successful":"FAST振込完了","FAST transfer not completed":"FAST振込未完了","FAST transfer sent":"FAST振込送信","FAST transfer received":"FAST振込受取"});
+  Object.assign(dictionaries.th, {"FAST transfer successful":"โอน FAST สำเร็จ","FAST transfer not completed":"โอน FAST ไม่สำเร็จ","FAST transfer sent":"ส่ง FAST แล้ว","FAST transfer received":"ได้รับ FAST แล้ว"});
+  Object.assign(dictionaries.es, {"FAST transfer successful":"Transferencia FAST completada","FAST transfer not completed":"Transferencia FAST no completada","FAST transfer sent":"Transferencia FAST enviada","FAST transfer received":"Transferencia FAST recibida"});
+  Object.assign(dictionaries.ko, {"Processing FAST transfer…":"FAST 송금 처리 중…"});
+  Object.assign(dictionaries.ja, {"Processing FAST transfer…":"FAST振込を処理中…"});
+  Object.assign(dictionaries.th, {"Processing FAST transfer…":"กำลังดำเนินการโอน FAST…"});
+  Object.assign(dictionaries.es, {"Processing FAST transfer…":"Procesando transferencia FAST…"});
   Object.entries(transferLabels).forEach(([language, labels]) => Object.assign(dictionaries[language], labels));
 
   Object.assign(dictionaries.ko, {
@@ -172,6 +218,90 @@
     "Enter the recipient’s account number, registered name and email.":"Introduce el número de cuenta, el nombre registrado y el correo del destinatario.","Recipient account name":"Titular de la cuenta destinataria","Recipient account number":"Número de cuenta destinataria","Recipient email":"Correo del destinatario","Recipient currency":"Moneda del destinatario","Amount":"Importe",
     "HEAD ADMINISTRATOR":"ADMINISTRADOR PRINCIPAL","Administrator access control":"Control de acceso de administradores","View administrator accounts and control their access.":"Consulta las cuentas de administrador y gestiona sus accesos.","ADMINISTRATION CENTER":"CENTRO DE ADMINISTRACIÓN","Administrator workspace":"Espacio de administración","Your customer security code":"Código de seguridad de clientes","Create new code":"Crear código nuevo","Delete customer":"Eliminar cliente","Adjust balance":"Ajustar saldo","Post credit":"Registrar abono","Send account email":"Enviar correo de cuenta"
   });
+
+  const authTranslations = {
+    ko: {
+      "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"이 이메일이 BANK 고객 계정에 등록되어 있다면 일회용 로그인 링크가 전송됩니다. 이 기기에서 링크를 여세요.",
+      "The secure link could not be sent. Check the registered email and try again later.":"보안 링크를 보낼 수 없습니다. 등록된 이메일을 확인하고 나중에 다시 시도하세요.",
+      "Enter your registered email first.":"먼저 등록된 이메일을 입력하세요.", "Sending a secure sign-in link…":"보안 로그인 링크를 보내는 중…",
+      "Sending a password reset link…":"비밀번호 재설정 링크를 보내는 중…",
+      "If this email belongs to a BANK account, a password reset link has been sent.":"이 이메일이 BANK 계정에 등록되어 있다면 비밀번호 재설정 링크가 전송됩니다.",
+      "Link this device securely":"이 기기를 안전하게 연결", "Secure account access":"안전한 계정 액세스",
+      "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"새 기기에서는 등록된 이메일을 한 번 입력해 안전한 로그인 링크를 받으세요. 기기를 연결한 후에는 BANK 비밀번호만으로 로그인할 수 있습니다.",
+      "Registered email":"등록된 이메일", "Send secure sign-in link":"안전한 로그인 링크 보내기", "I forgot my BANK password":"BANK 비밀번호를 잊었습니다", "Back to login":"로그인으로 돌아가기",
+      "CUSTOMER ACCESS":"고객 로그인", "Customer sign in":"고객 로그인",
+      "Sign in to your customer account, or create a new customer account here.":"고객 계정에 로그인하거나 여기에서 새 고객 계정을 만드세요.",
+      "Create New Account":"새 고객 계정 만들기", "Customer login":"고객 로그인",
+      "Administrator sign in":"관리자 로그인", "ADMINISTRATOR ACCESS":"관리자 액세스",
+      "This is the separate administrator area. Customers should use the customer login screen.":"이곳은 별도의 관리자 영역입니다. 고객은 고객 로그인 화면을 이용하세요.",
+      "Create administrator account":"관리자 계정 만들기", "Back to sign in":"로그인으로 돌아가기",
+      "Your customers and invitation code will be private to your workspace.":"고객과 초대 코드는 작업 공간에서 비공개로 유지됩니다.",
+      "Six-digit invitation code":"6자리 초대 코드", "Enter the code supplied by your administrator.":"관리자가 제공한 코드를 입력하세요.",
+      "Choose photo":"사진 선택", "Use at least 8 characters.":"8자 이상 입력하세요.",
+      "Your BANK password":"BANK 비밀번호", "Confirm your BANK password":"BANK 비밀번호 확인", "Create administrator workspace":"관리자 작업 공간 만들기", "Create password":"비밀번호 만들기", "Confirm password":"비밀번호 확인", "Administrator sign-in. Use your administrator email and password.":"관리자 로그인입니다. 관리자 이메일과 비밀번호를 사용하세요.", "Administrator passwords do not match.":"관리자 비밀번호가 일치하지 않습니다.", "Creating administrator workspace…":"관리자 작업 공간을 만드는 중…"
+    },
+    ja: {
+      "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"このメールアドレスがBANKのお客様アカウントに登録されている場合、ワンタイムサインインリンクが送信されます。この端末でリンクを開いてください。",
+      "The secure link could not be sent. Check the registered email and try again later.":"安全なリンクを送信できませんでした。登録済みメールアドレスを確認して、後でもう一度お試しください。",
+      "Enter your registered email first.":"先に登録済みメールアドレスを入力してください。", "Sending a secure sign-in link…":"安全なサインインリンクを送信中…",
+      "Sending a password reset link…":"パスワードリセットリンクを送信中…",
+      "If this email belongs to a BANK account, a password reset link has been sent.":"このメールアドレスがBANKアカウントに登録されている場合、パスワードリセットリンクが送信されます。",
+      "Link this device securely":"この端末を安全に連携", "Secure account access":"安全なアカウントアクセス",
+      "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"新しい端末では、登録済みメールアドレスを一度入力して安全なサインインリンクを受け取ってください。連携後、この端末ではBANKパスワードだけでサインインできます。",
+      "Registered email":"登録済みメールアドレス", "Send secure sign-in link":"安全なサインインリンクを送信", "I forgot my BANK password":"BANKパスワードを忘れた場合", "Back to login":"ログインに戻る",
+      "Choose your customer ID":"お客様IDを選択", "Tap your customer ID to select it, then continue to your account.":"お客様IDをタップして選択し、「続行」を押してアカウントに進んでください。", "Customer ID":"お客様ID", "Continue":"続行",
+      "CUSTOMER ACCESS":"お客様ログイン", "Customer sign in":"お客様ログイン",
+      "Sign in to your customer account, or create a new customer account here.":"お客様アカウントにサインインするか、ここで新しいお客様アカウントを作成してください。",
+      "Create New Account":"新しいお客様アカウントを作成", "Customer login":"お客様ログイン",
+      "Administrator sign in":"管理者サインイン", "ADMINISTRATOR ACCESS":"管理者アクセス",
+      "This is the separate administrator area. Customers should use the customer login screen.":"ここは管理者専用エリアです。お客様はお客様ログイン画面をご利用ください。",
+      "Create administrator account":"管理者アカウントを作成", "Back to sign in":"サインインに戻る",
+      "Your customers and invitation code will be private to your workspace.":"お客様と招待コードはこのワークスペース内で非公開になります。",
+      "Six-digit invitation code":"6桁の招待コード", "Enter the code supplied by your administrator.":"管理者から受け取ったコードを入力してください。",
+      "Choose photo":"写真を選択", "Use at least 8 characters.":"8文字以上で入力してください。", "Create administrator workspace":"管理者ワークスペースを作成", "Create password":"パスワードを作成", "Confirm password":"パスワードを確認", "Administrator sign-in. Use your administrator email and password.":"管理者サインインです。管理者用メールアドレスとパスワードを使用してください。", "Administrator passwords do not match.":"管理者パスワードが一致しません。", "Creating administrator workspace…":"管理者ワークスペースを作成しています…"
+    },
+    th: {
+      "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"หากอีเมลนี้ลงทะเบียนกับบัญชีลูกค้า BANK ระบบจะส่งลิงก์เข้าสู่ระบบแบบใช้ครั้งเดียว โปรดเปิดลิงก์บนอุปกรณ์นี้",
+      "The secure link could not be sent. Check the registered email and try again later.":"ไม่สามารถส่งลิงก์ที่ปลอดภัยได้ โปรดตรวจสอบอีเมลที่ลงทะเบียนแล้วลองอีกครั้งภายหลัง",
+      "Enter your registered email first.":"กรอกอีเมลที่ลงทะเบียนก่อน", "Sending a secure sign-in link…":"กำลังส่งลิงก์เข้าสู่ระบบที่ปลอดภัย…",
+      "Sending a password reset link…":"กำลังส่งลิงก์รีเซ็ตรหัสผ่าน…",
+      "If this email belongs to a BANK account, a password reset link has been sent.":"หากอีเมลนี้ลงทะเบียนกับบัญชี BANK ระบบจะส่งลิงก์รีเซ็ตรหัสผ่าน",
+      "Link this device securely":"เชื่อมโยงอุปกรณ์นี้อย่างปลอดภัย", "Secure account access":"การเข้าถึงบัญชีอย่างปลอดภัย",
+      "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"บนอุปกรณ์ใหม่ ให้กรอกอีเมลที่ลงทะเบียนไว้หนึ่งครั้งเพื่อรับลิงก์เข้าสู่ระบบที่ปลอดภัย หลังจากเชื่อมโยงแล้ว คุณจะเข้าสู่ระบบบนอุปกรณ์นี้ด้วยรหัสผ่าน BANK เท่านั้น",
+      "Registered email":"อีเมลที่ลงทะเบียน", "Send secure sign-in link":"ส่งลิงก์เข้าสู่ระบบที่ปลอดภัย", "I forgot my BANK password":"ฉันลืมรหัสผ่าน BANK", "Back to login":"กลับไปเข้าสู่ระบบ",
+      "Choose your customer ID":"เลือก ID ลูกค้าของคุณ", "Tap your customer ID to select it, then continue to your account.":"แตะ ID ลูกค้าของคุณเพื่อเลือก จากนั้นกดดำเนินการต่อเพื่อเข้าสู่บัญชี", "Customer ID":"ID ลูกค้า", "Continue":"ดำเนินการต่อ",
+      "CUSTOMER ACCESS":"เข้าสู่ระบบลูกค้า", "Customer sign in":"เข้าสู่ระบบลูกค้า",
+      "Sign in to your customer account, or create a new customer account here.":"เข้าสู่ระบบบัญชีลูกค้าของคุณ หรือสร้างบัญชีลูกค้าใหม่ที่นี่",
+      "Create New Account":"สร้างบัญชีลูกค้าใหม่", "Customer login":"เข้าสู่ระบบลูกค้า",
+      "Administrator sign in":"เข้าสู่ระบบผู้ดูแล", "ADMINISTRATOR ACCESS":"สิทธิ์ผู้ดูแล",
+      "This is the separate administrator area. Customers should use the customer login screen.":"นี่คือพื้นที่สำหรับผู้ดูแลโดยเฉพาะ ลูกค้าควรใช้หน้าล็อกอินลูกค้า",
+      "Create administrator account":"สร้างบัญชีผู้ดูแล", "Back to sign in":"กลับไปเข้าสู่ระบบ",
+      "Your customers and invitation code will be private to your workspace.":"ลูกค้าและรหัสเชิญของคุณจะเป็นข้อมูลส่วนตัวในพื้นที่ทำงานนี้",
+      "Six-digit invitation code":"รหัสเชิญ 6 หลัก", "Enter the code supplied by your administrator.":"กรอกรหัสที่ได้รับจากผู้ดูแล",
+      "Choose photo":"เลือกรูปภาพ", "Use at least 8 characters.":"กรุณาใช้รหัสผ่านอย่างน้อย 8 ตัวอักษร", "Create administrator workspace":"สร้างพื้นที่ทำงานผู้ดูแล", "Create password":"สร้างรหัสผ่าน", "Confirm password":"ยืนยันรหัสผ่าน", "Administrator sign-in. Use your administrator email and password.":"เข้าสู่ระบบผู้ดูแล โปรดใช้อีเมลและรหัสผ่านผู้ดูแล", "Administrator passwords do not match.":"รหัสผ่านผู้ดูแลไม่ตรงกัน", "Creating administrator workspace…":"กำลังสร้างพื้นที่ทำงานผู้ดูแล…"
+    },
+    es: {
+      "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"Si este correo pertenece a una cuenta de cliente BANK, se enviará un enlace de acceso de un solo uso. Ábrelo en este dispositivo.",
+      "The secure link could not be sent. Check the registered email and try again later.":"No se pudo enviar el enlace seguro. Comprueba el correo registrado e inténtalo más tarde.",
+      "Enter your registered email first.":"Primero introduce tu correo registrado.", "Sending a secure sign-in link…":"Enviando un enlace seguro de acceso…",
+      "Sending a password reset link…":"Enviando un enlace para restablecer la contraseña…",
+      "If this email belongs to a BANK account, a password reset link has been sent.":"Si este correo pertenece a una cuenta BANK, se ha enviado un enlace para restablecer la contraseña.",
+      "Link this device securely":"Vincular este dispositivo de forma segura", "Secure account access":"Acceso seguro a la cuenta",
+      "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"En un dispositivo nuevo, introduce una vez tu correo registrado para recibir un enlace seguro. Después de vincularlo, iniciarás sesión en este dispositivo solo con tu contraseña BANK.",
+      "Registered email":"Correo registrado", "Send secure sign-in link":"Enviar enlace seguro de acceso", "I forgot my BANK password":"Olvidé mi contraseña BANK", "Back to login":"Volver al inicio de sesión",
+      "Choose your customer ID":"Elige tu ID de cliente", "Tap your customer ID to select it, then continue to your account.":"Toca tu ID de cliente para seleccionarlo y luego continúa a tu cuenta.", "Customer ID":"ID de cliente", "Continue":"Continuar",
+      "CUSTOMER ACCESS":"ACCESO DE CLIENTES", "Customer sign in":"Inicio de sesión de clientes",
+      "Sign in to your customer account, or create a new customer account here.":"Inicia sesión en tu cuenta de cliente o crea aquí una nueva cuenta de cliente.",
+      "Create New Account":"Crear nueva cuenta de cliente", "Customer login":"Acceso de clientes",
+      "Administrator sign in":"Inicio de sesión del administrador", "ADMINISTRATOR ACCESS":"ACCESO DE ADMINISTRADOR",
+      "This is the separate administrator area. Customers should use the customer login screen.":"Esta es el área exclusiva para administradores. Los clientes deben usar la pantalla de acceso de clientes.",
+      "Create administrator account":"Crear cuenta de administrador", "Back to sign in":"Volver al inicio de sesión",
+      "Your customers and invitation code will be private to your workspace.":"Tus clientes y tu código de invitación serán privados en tu espacio de trabajo.",
+      "Six-digit invitation code":"Código de invitación de seis dígitos", "Enter the code supplied by your administrator.":"Introduce el código proporcionado por tu administrador.",
+      "Choose photo":"Elegir foto", "Use at least 8 characters.":"Usa al menos 8 caracteres.", "Create administrator workspace":"Crear espacio de administración", "Create password":"Crear contraseña", "Confirm password":"Confirmar contraseña", "Administrator sign-in. Use your administrator email and password.":"Inicio de sesión de administrador. Usa tu correo y contraseña de administrador.", "Administrator passwords do not match.":"Las contraseñas de administrador no coinciden.", "Creating administrator workspace…":"Creando el espacio de administración…"
+    }
+  };
+  Object.entries(authTranslations).forEach(([language, entries]) => Object.assign(dictionaries[language], entries));
 
   let active = "en";
   const originalText = new WeakMap(), renderedText = new WeakMap();

@@ -1,28 +1,19 @@
 :root{font-family:Inter,system-ui,Arial,sans-serif;color:#17243a;background:#f3f6fb;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.topbar{height:68px;background:#102b55;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1100px)/2))}.brand{font-weight:900;letter-spacing:3px;font-size:25px;color:#fff;text-decoration:none}.brand span{color:#77c5ff}.top-actions{display:flex;align-items:center;gap:12px}.notice{background:#fff4d8;color:#684d11;text-align:center;padding:9px 14px;font-size:12px}.wrap{max-width:1100px;margin:34px auto;padding:0 18px;min-height:70vh}.panel{background:#fff;border:1px solid #e3e9f2;border-radius:16px;padding:24px;box-shadow:0 8px 30px #14294b0a;margin-bottom:20px}.auth{max-width:560px;margin:40px auto}.eyebrow{font-size:11px;letter-spacing:2px;color:#4675a9;font-weight:800;margin:0 0 8px}h1{font-size:30px;margin:0 0 8px}h2{font-size:18px;margin:0 0 18px}.muted,.small{color:#718096}.small{font-size:12px}.tabs{display:flex;gap:8px;border-bottom:1px solid #e7edf5;margin:22px 0}.tab{background:none;border:0;padding:12px 16px;color:#65758b}.tab.active{color:#174a83;border-bottom:3px solid #2686d8;font-weight:700}label{display:block;font-size:13px;font-weight:650;margin:13px 0;color:#34445b}input,select,textarea{display:block;width:100%;margin-top:7px;border:1px solid #d6deea;border-radius:9px;padding:12px;font:inherit;background:#fff;color:#17243a}button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;font-weight:700}.primary{background:#145da0;color:white;width:100%;margin-top:12px}.secondary{background:#ffffff20;color:white;border:1px solid #ffffff55}.translate{background:#fff;color:#174a83;border:1px solid #c9d8e9;padding:9px 12px;font-size:12px;white-space:nowrap}.hidden{display:none!important}.message{min-height:20px;color:#a33;font-size:13px}.welcome-row{display:flex;justify-content:space-between;align-items:center;margin:0 0 20px}.pill{border-radius:99px;background:#e8f2fc;color:#205b91;padding:8px 12px;font-size:12px;font-weight:700}.balance-card{background:linear-gradient(120deg,#102b55,#1766a6);border-radius:18px;color:white;padding:26px;margin-bottom:20px}.balance-head{display:flex;justify-content:space-between;color:#d9eaff;font-size:13px}.balance{font-size:38px;font-weight:800;margin:12px 0}.balance-card .small{color:#d9eaff}.grid{display:grid;gap:20px}.two{grid-template-columns:1fr 1fr}dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}dt{color:#718096}dd{margin:0;font-weight:650;overflow-wrap:anywhere}.activity-item{padding:12px 0;border-bottom:1px solid #edf1f6}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid #e9eef5;white-space:nowrap}footer{text-align:center;color:#8492a6;font-size:12px;padding:24px}@media(max-width:700px){.two{grid-template-columns:1fr}.wrap{margin:20px auto}.panel{padding:18px}.welcome-row{align-items:flex-start;gap:10px}h1{font-size:24px}.balance{font-size:32px}.topbar{padding:0 14px}.translate{font-size:11px;padding:8px}.notice{font-size:11px}}
-/* Regional BANK identity palettes. Original design language, not copied bank trademarks. */
-body[data-region="KR"]{--region-accent:#F5A800;--region-navy:#252B36}
-body[data-region="JP"]{--region-accent:#D71920;--region-navy:#33343A}
-body[data-region="TH"]{--region-accent:#00A94F;--region-navy:#075B49}
-body[data-region="US"]{--region-accent:#117ACA;--region-navy:#0B2D54}
-body[data-region="EU"]{--region-accent:#111820;--region-navy:#161B2A}
-body[data-region="MX"]{--region-accent:#001391;--region-navy:#07105C}
-body[data-region="GB"]{--region-accent:#DB0011;--region-navy:#4A1820}
-body[data-region] .balance-card{background:linear-gradient(120deg,var(--region-navy),var(--region-accent))}
-body[data-region] .primary{background:var(--region-accent)}
+/* BANK keeps one dashboard layout; only the approved logo and primary bank color change. */
+body[data-region="KR"]{--region-accent:#FFBC00;--region-action-text:#17243a;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
+body[data-region="JP"]{--region-accent:#E60000;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
+body[data-region="TH"]{--region-accent:#00A950;--region-action-text:#17243a;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
+body[data-region="US"]{--region-accent:#005EB8;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
+body[data-region="EU"]{--region-accent:#161618;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
+body[data-region="MX"]{--region-accent:#001391;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
+body[data-region="GB"]{--region-accent:#DB0011;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
+body[data-region] .balance-card{background:#102b55}
+body[data-region] .primary{background:var(--region-accent);color:var(--region-action-text,#fff)}
 body[data-region] .eyebrow{color:var(--region-accent)}
 .profile-hero{display:flex;align-items:center;gap:22px}.avatar{width:clamp(104px,16vw,168px);height:clamp(104px,16vw,168px);border-radius:50%;object-fit:cover;background:#e7eef7;border:4px solid #fff;box-shadow:0 3px 18px #13294b20;flex:0 0 auto}.profile-meta h2{margin-bottom:6px}.photo-change{display:inline-block;color:#145da0;font-size:13px;cursor:pointer}.photo-change input{max-width:260px;border:0;padding:8px 0}.inline-form{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.inline-form label{flex:1;min-width:180px}.inline-form .primary{width:auto;min-width:210px;margin:0 0 13px}.balance-card .inline-form label{color:#eaf4ff}.balance-card .inline-form input{color:#17243a}.activity-item p{margin:8px 0}.table-wrap table{min-width:620px}@media(max-width:520px){.profile-hero{align-items:flex-start;gap:14px}.avatar{width:92px;height:92px}.photo-change input{max-width:190px}.inline-form{display:block}.inline-form .primary{width:100%;margin-top:8px}.balance{font-size:30px}}
 .member-cell{display:flex;align-items:center;gap:10px;min-width:150px}.member-avatar{width:42px;height:42px;object-fit:cover;border-radius:50%;background:#e8eef6;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#526783}.member-avatar.placeholder{padding:12px}
 
-/* Region-specific original dashboard compositions. These are distinct BANK layouts, not replicas. */
-.language-control{max-width:230px;margin:12px 0 18px}.danger-button{background:#b42332;color:#fff;border:1px solid #8e1825;padding:9px 13px;margin:8px 0;font-weight:800}.danger-button:hover{background:#8e1825}.country-group{border:1px solid #dce5ef;border-radius:12px;margin:12px 0;padding:12px;background:#fbfdff}.country-group summary{cursor:pointer;font-weight:800;color:#1c385b;padding:5px}.region-dashboard{display:grid;gap:18px}.region-balance{grid-area:balance}.region-details{grid-area:details}.region-actions{grid-area:actions}.region-news{grid-area:news}
-body[data-region="KR"] .region-dashboard{grid-template-columns:1.15fr .85fr;grid-template-areas:"balance details" "actions actions" "news news"}body[data-region="KR"] .region-balance{border-radius:26px 8px 26px 8px}
-body[data-region="JP"] .region-dashboard{grid-template-columns:1fr;grid-template-areas:"balance" "details" "actions" "news"}body[data-region="JP"] .region-balance{border-radius:4px;border-left:8px solid var(--region-accent)}body[data-region="JP"] .region-details{grid-template-columns:1fr 1fr}
-body[data-region="TH"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "actions actions" "details news"}body[data-region="TH"] .region-actions .panel{border-radius:24px;background:#f1fbf8}
-body[data-region="US"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "details details" "actions actions" "news news"}body[data-region="US"] .region-balance{border-radius:20px}
-body[data-region="EU"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance details" "news news" "actions actions"}body[data-region="EU"] .region-balance{background:linear-gradient(135deg,#26376f,#5269c8);border-radius:28px}
-body[data-region="MX"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "actions details" "news news"}body[data-region="MX"] .region-actions .panel{border-top:5px solid var(--region-accent)}
-body[data-region="GB"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "details actions" "news news"}body[data-region="GB"] .region-details{grid-template-columns:1fr 1fr}
-@media(max-width:760px){body[data-region] .region-dashboard{display:flex;flex-direction:column}body[data-region] .region-dashboard>*{width:100%}}
+/* All regions use the same BANK dashboard structure. */
 /* Persistent language control stays available after sign-in. */
 .header-language{display:flex;align-items:center;gap:7px;color:#e8f2ff;font-size:12px;margin:0;white-space:nowrap}
 .header-language select{width:auto;min-width:105px;margin:0;padding:7px 9px;border-radius:8px;font-size:12px}
@@ -33,19 +24,9 @@ body[data-region="GB"] .region-dashboard{grid-template-columns:1fr 1fr;grid-temp
 .member-detail[open] summary:after{content:'Hide details −'}
 .member-extra{white-space:normal;min-width:190px;padding:10px;margin:8px 0 4px;background:#f3f7fc;border-radius:9px;line-height:1.7;font-size:12px;color:#43536a}
 @media(max-width:520px){.topbar{height:auto;min-height:68px;gap:8px;flex-wrap:wrap;padding:10px 14px}.top-actions{gap:7px}.header-language{font-size:11px}.header-language select{min-width:90px;padding:7px 5px}}
-/* Preserve region-specific content order on phones as well as desktop. */
-@media(max-width:760px){
- body[data-region="KR"] .region-balance{order:1} body[data-region="KR"] .region-details{order:2} body[data-region="KR"] .region-actions{order:3} body[data-region="KR"] .region-news{order:4}
- body[data-region="JP"] .region-details{order:1} body[data-region="JP"] .region-balance{order:2} body[data-region="JP"] .region-news{order:3} body[data-region="JP"] .region-actions{order:4}
- body[data-region="TH"] .region-balance{order:1} body[data-region="TH"] .region-actions{order:2} body[data-region="TH"] .region-news{order:3} body[data-region="TH"] .region-details{order:4}
- body[data-region="US"] .region-balance{order:1} body[data-region="US"] .region-actions{order:2} body[data-region="US"] .region-details{order:3} body[data-region="US"] .region-news{order:4}
- body[data-region="EU"] .region-balance{order:1} body[data-region="EU"] .region-details{order:2} body[data-region="EU"] .region-news{order:3} body[data-region="EU"] .region-actions{order:4}
- body[data-region="MX"] .region-balance{order:1} body[data-region="MX"] .region-actions{order:2} body[data-region="MX"] .region-details{order:3} body[data-region="MX"] .region-news{order:4}
- body[data-region="GB"] .region-balance{order:1} body[data-region="GB"] .region-details{order:2} body[data-region="GB"] .region-actions{order:3} body[data-region="GB"] .region-news{order:4}
-}
 /* First-screen country and language selector */
 .region-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
-.region-choice{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;gap:2px 10px;background:#f7faff;border:1px solid #d8e4f1;border-radius:12px;padding:14px;color:#17365f}
+.country-flag{font-size:32px;display:grid;place-items:center;line-height:1}.region-choice{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;gap:2px 10px;background:#f7faff;border:1px solid #d8e4f1;border-radius:12px;padding:14px;color:#17365f}
 .region-choice:hover,.region-choice:focus{border-color:#2875c7;background:#eef6ff;outline:2px solid #b7d8fa}
 .region-choice span{grid-row:1/3;font-size:28px}.region-choice b{font-size:14px}.region-choice small{font-size:11px;color:#6b7b91}
 #customerMessages .activity-item{background:#f7faff;padding:10px;border-radius:9px;margin-top:8px}
@@ -75,7 +56,7 @@ input,textarea,select{ -webkit-user-select:text; user-select:text }
 button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 .copy-button{display:inline-block;background:#e8f2fc;color:#174a83;border:1px solid #c9d8e9;border-radius:7px;padding:5px 9px;font-size:12px;margin-left:6px}
 
-.admin-hold-button{background:#f2c94c;color:#2b260d;border:1px solid #d4a900;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:900;box-shadow:0 5px 16px #102b5526;touch-action:none}
+.admin-hold-button{width:42px;height:25px;padding:0;background:#f2c94c;color:#2b260d;border:1px solid #d4a900;border-radius:8px;font-size:0;box-shadow:0 5px 16px #102b5526;touch-action:none}
 .admin-hold-button:active{background:#e6b900}
 
 .brand-splash{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:linear-gradient(145deg,var(--region-navy,#102b55),var(--region-accent,#2875c7));color:#fff;padding:24px}.brand-splash.hidden{display:none!important}.splash-brand-card{text-align:center;animation:brandReveal .55s ease-out both}.splash-brand-mark{width:112px;height:112px;margin:0 auto 22px;border:3px solid rgba(255,255,255,.88);border-radius:28px;display:grid;place-items:center;font-size:27px;font-weight:950;letter-spacing:2px;box-shadow:0 16px 45px rgba(0,0,0,.2)}.splash-brand-name{font-size:clamp(22px,5vw,34px);font-weight:900;letter-spacing:2px}.splash-brand-region{margin-top:10px;font-size:14px;letter-spacing:1px;color:rgba(255,255,255,.84)}@keyframes brandReveal{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -95,14 +76,10 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 
 /* BANK dashboard refinement: compact, account-first, and region-distinct. */
 body[data-region] .topbar{background:var(--region-navy)}
-body[data-region] .balance-card{background:var(--balance-gradient);position:relative;min-height:148px;padding:22px 22px 24px}
 body[data-region] .primary{background:var(--region-accent)}
 body[data-region] .tab.active{color:var(--region-accent);border-color:var(--region-accent)}
-body[data-region] .region-balance{grid-area:balance}
-body[data-region] .region-details{grid-area:history}
-.region-dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .customer-quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.quick-action{display:flex;align-items:center;justify-content:center;gap:11px;min-height:64px;padding:14px 16px;background:var(--region-accent);color:#fff;border-radius:14px;font-size:14px;box-shadow:0 7px 18px rgba(20,40,70,.10)}
+.quick-action{display:flex;align-items:center;justify-content:center;gap:11px;min-height:64px;padding:14px 16px;background:var(--region-accent);color:var(--region-action-text,#fff);border-radius:14px;font-size:14px;box-shadow:0 7px 18px rgba(20,40,70,.10)}
 .quick-action:active{transform:translateY(1px)}
 .quick-action.secondary-action{background:#fff;color:var(--region-navy);border:1px solid var(--region-border);box-shadow:none}
 .quick-action-icon{font-size:22px;line-height:1}
@@ -133,36 +110,10 @@ body[data-region] .region-details{grid-area:history}
 .admin-hold-button span{line-height:1}
 .profile-hero,.photo-change,#changePhoto,#customerEmail{display:none!important}
 
-/* Seven distinct BANK regional design systems, inspired by each selected bank's published app structure. */
-body[data-region="KR"]{--region-accent:#d9a900;--region-navy:#252b36;--region-border:#eee1b6;--region-soft:#fff9e8;--balance-gradient:linear-gradient(125deg,#292f3a,#4a4e54)}
-body[data-region="KR"] .region-dashboard{grid-template-columns:minmax(0,1fr) 1fr;grid-template-areas:"balance balance" "actions actions" "history history"}
-body[data-region="KR"] .region-balance{border-radius:22px 8px 22px 8px;color:#fff}
-body[data-region="KR"] .quick-action{border-radius:12px}
-body[data-region="JP"]{--region-accent:#bd2436;--region-navy:#252b36;--region-border:#ead6d9;--region-soft:#fff7f7;--balance-gradient:linear-gradient(120deg,#9f1f31,#d34a55)}
-body[data-region="JP"] .region-dashboard{grid-template-columns:1fr;grid-template-areas:"balance" "actions" "history"}
-body[data-region="JP"] .region-balance{border-radius:4px;border-left:7px solid #f3c7ca}
-body[data-region="JP"] .quick-action{border-radius:5px;justify-content:flex-start}
-body[data-region="TH"]{--region-accent:#139b75;--region-navy:#075b49;--region-border:#ccebe1;--region-soft:#effaf6;--balance-gradient:linear-gradient(130deg,#075b49,#19a77d)}
-body[data-region="TH"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "actions actions" "history history"}
-body[data-region="TH"] .region-balance{border-radius:28px}
-body[data-region="TH"] .quick-action{border-radius:999px;min-height:72px}
-body[data-region="US"]{--region-accent:#1769aa;--region-navy:#0b2d54;--region-border:#d6e4f2;--region-soft:#f2f7fc;--balance-gradient:linear-gradient(120deg,#092b52,#176db2)}
-body[data-region="US"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "actions actions" "history history"}
-body[data-region="US"] .region-balance{border-radius:18px}
-body[data-region="US"] .quick-action{border-radius:12px}
-body[data-region="EU"]{--region-accent:#222a36;--region-navy:#111820;--region-border:#d9dfe7;--region-soft:#f4f6f8;--balance-gradient:linear-gradient(125deg,#111820,#303a48)}
-body[data-region="EU"] .region-dashboard{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-areas:"balance balance" "actions actions" "history history"}
-body[data-region="EU"] .region-balance{border-radius:26px;background:linear-gradient(125deg,#111820,#303a48)}
-body[data-region="EU"] .quick-action{border-radius:10px}
-body[data-region="MX"]{--region-accent:#0879c9;--region-navy:#0754a1;--region-border:#cce3f6;--region-soft:#eff8ff;--balance-gradient:linear-gradient(125deg,#064b92,#0797cf)}
-body[data-region="MX"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "actions actions" "history history"}
-body[data-region="MX"] .region-balance{border-radius:12px 28px 12px 28px}
-body[data-region="MX"] .quick-action{border-radius:8px;background:#0879c9}
-body[data-region="GB"]{--region-accent:#d51f35;--region-navy:#7b1423;--region-border:#efd5da;--region-soft:#fff6f7;--balance-gradient:linear-gradient(125deg,#741321,#bd1e32)}
-body[data-region="GB"] .region-dashboard{grid-template-columns:1fr;grid-template-areas:"balance" "actions" "history"}
-body[data-region="GB"] .region-balance{border-radius:14px;border-top:4px solid #efb5bd}
-body[data-region="GB"] .quick-action{border-radius:6px}
-@media(max-width:760px){.transaction-columns{grid-template-columns:1fr}body[data-region] .region-dashboard{display:grid;grid-template-columns:1fr;grid-template-areas:"balance" "actions" "history"}}
+.region-dashboard{display:flex;flex-direction:column;gap:18px}
+.region-balance,.region-details{width:100%}
+@media(max-width:760px){.transaction-columns{grid-template-columns:1fr}}
+
 @media(max-width:520px){.customer-quick-actions{gap:9px}.quick-action{font-size:13px;padding:12px 8px;min-height:60px}.region-balance .balance{font-size:29px}.banner-avatar{width:34px;height:34px;right:14px;bottom:12px}.transaction-panel,.settings-panel{padding:16px}}
 
 /* Three compact customer actions; deposits are intentionally unavailable to customers. */
@@ -177,20 +128,7 @@ body[data-region="GB"] .quick-action{border-radius:6px}
 .region-choice:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(24,48,78,.09)}
 .region-choice .region-mark{position:absolute;left:15px;top:18px;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:#fff;font-style:normal;font-size:21px;font-weight:900;letter-spacing:-1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .region-choice em{font-style:normal;font-size:10px;letter-spacing:.15px;color:#8290a3;margin-top:4px}
-.region-choice[data-region="US"]{--choice-accent:#1769aa;--choice-soft:#eff6fc}
-.region-choice[data-region="KR"]{--choice-accent:#c39a16;--choice-soft:#fff9e7}
-.region-choice[data-region="JP"]{--choice-accent:#bd2436;--choice-soft:#fff4f5}
-.region-choice[data-region="TH"]{--choice-accent:#139b75;--choice-soft:#effaf6}
-.region-choice[data-region="EU"]{--choice-accent:#222a36;--choice-soft:#f2f4f7}
-.region-choice[data-region="MX"]{--choice-accent:#0879c9;--choice-soft:#eff8ff}
-.region-choice[data-region="GB"]{--choice-accent:#bd263a;--choice-soft:#fff5f6}
 .region-choice .region-mark{background:var(--choice-accent)}
-.region-choice[data-region="KR"] .region-mark{border-radius:50%;background:linear-gradient(145deg,#e0b521,#a47b00)}
-.region-choice[data-region="JP"] .region-mark{border-radius:5px;background:var(--choice-accent)}
-.region-choice[data-region="TH"] .region-mark{border-radius:50%;background:var(--choice-accent);font-size:28px}
-.region-choice[data-region="EU"] .region-mark{border-radius:50% 50% 50% 10%;background:var(--choice-accent)}
-.region-choice[data-region="MX"] .region-mark{border-radius:8px 18px 8px 18px;background:var(--choice-accent)}
-.region-choice[data-region="GB"] .region-mark{border-radius:7px;background:var(--choice-accent)}
 .region-choice[data-region] b{color:#26364b}
 .region-choice[data-region] small{color:#687b91}
 @media(max-width:520px){.region-choices{grid-template-columns:1fr}.region-choice{min-height:92px}}
@@ -198,7 +136,6 @@ body[data-region="GB"] .quick-action{border-radius:6px}
 /* Region cards carry their own soft regional surface, not only a colored monogram. */
 .region-choice[data-region]{background:var(--choice-soft);border-color:color-mix(in srgb,var(--choice-accent) 25%,#d8e4f1)}
 .region-choice[data-region]:hover,.region-choice[data-region]:focus{background:color-mix(in srgb,var(--choice-soft) 78%,white);border-color:var(--choice-accent)}
-.region-choice[data-region] .region-mark{background:var(--choice-accent)}
 
 
 /* Customer-by-customer administration */
@@ -218,13 +155,6 @@ body[data-region="GB"] .quick-action{border-radius:6px}
 .brand{display:flex;align-items:center;gap:10px}.brand-symbol-wrap{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:#fff;color:#1769aa;padding:4px}
 .bank-symbol{width:100%;height:100%;display:block;color:currentColor}
 .region-choice .region-mark{grid-row:1/3;display:flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:12px;background:var(--region-accent,#1769aa);color:#fff;padding:7px}
-.region-choice[data-region="KR"] .region-mark{background:#d8a91e}
-.region-choice[data-region="JP"] .region-mark{background:#bd263a}
-.region-choice[data-region="TH"] .region-mark{background:#139b75}
-.region-choice[data-region="US"] .region-mark{background:#1769aa}
-.region-choice[data-region="EU"] .region-mark{background:#2637c9}
-.region-choice[data-region="MX"] .region-mark{background:#0879c9}
-.region-choice[data-region="GB"] .region-mark{background:#d51f35}
 
 /* Compact, discreet private-access control. */
 .admin-hold-button{width:27px!important;min-width:27px!important;height:27px!important;padding:0!important;border-radius:50%!important;display:inline-grid!important;place-items:center!important;background:#f2c94c!important;color:#2b260d!important;border:0!important;font-size:14px!important;font-weight:900!important;line-height:1!important;box-shadow:0 2px 7px #102b5526!important}
@@ -248,20 +178,7 @@ body[data-region="GB"] .quick-action{border-radius:6px}
 /* Bank marks in compact region selectors; BANK remains the independent portal identity. */
 .region-choice .region-mark{background:#fff!important;border:1px solid #e3e8ef;border-radius:10px!important;padding:5px!important;box-shadow:none!important}
 .region-choice .bank-logo{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
-.region-choice[data-region="US"]{--choice-accent:#117aca;--choice-soft:#f1f7fc}
-.region-choice[data-region="KR"]{--choice-accent:#f5a800;--choice-soft:#fff9e9}
-.region-choice[data-region="JP"]{--choice-accent:#d71920;--choice-soft:#fff5f5}
-.region-choice[data-region="TH"]{--choice-accent:#00a94f;--choice-soft:#f0faf4}
-.region-choice[data-region="EU"]{--choice-accent:#111820;--choice-soft:#f4f5f7}
-.region-choice[data-region="MX"]{--choice-accent:#004481;--choice-soft:#f0f6fb}
-.region-choice[data-region="GB"]{--choice-accent:#db0011;--choice-soft:#fff5f5}
-body[data-region="US"]{--region-accent:#117aca;--region-navy:#0b2d54;--region-border:#d6e4f2;--region-soft:#f2f7fc;--balance-gradient:linear-gradient(120deg,#092b52,#117aca)}
-body[data-region="KR"]{--region-accent:#f5a800;--region-navy:#4a3a13;--region-border:#f1e2b9;--region-soft:#fff9e9;--balance-gradient:linear-gradient(120deg,#403316,#c18a00)}
-body[data-region="JP"]{--region-accent:#d71920;--region-navy:#4a1a20;--region-border:#f0d5d7;--region-soft:#fff5f5;--balance-gradient:linear-gradient(120deg,#541a20,#d71920)}
-body[data-region="TH"]{--region-accent:#00a94f;--region-navy:#075b35;--region-border:#ccebd8;--region-soft:#f0faf4;--balance-gradient:linear-gradient(120deg,#075b35,#00a94f)}
-body[data-region="EU"]{--region-accent:#111820;--region-navy:#080b10;--region-border:#d9dfe7;--region-soft:#f4f5f7;--balance-gradient:linear-gradient(120deg,#080b10,#343b45)}
-body[data-region="MX"]{--region-accent:#004481;--region-navy:#00305b;--region-border:#cce0f2;--region-soft:#f0f6fb;--balance-gradient:linear-gradient(120deg,#00305b,#0065a8)}
-body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-border:#efd5da;--region-soft:#fff5f5;--balance-gradient:linear-gradient(120deg,#68101a,#db0011)}
+
 
 
 /* Selected-bank identity on loading and dashboard. */
@@ -325,3 +242,110 @@ body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-bo
 .admin-history-head{display:flex;justify-content:space-between;gap:10px}
 
 .customer-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+
+/* Release correction: readable region/language choices and the yellow Admin entry. */
+.top-actions{display:flex;align-items:center;gap:10px}
+.admin-hold-button{background:#f2c94c;color:#2b260d;border:1px solid #d4a900;border-radius:9px;padding:10px 18px;font-size:14px;font-weight:850;box-shadow:0 5px 16px #102b5526;touch-action:manipulation;min-height:42px}
+.admin-hold-button:active{background:#e6b900}
+.region-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.region-choice{position:relative;min-height:100px;padding:12px 10px 12px 58px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:4px}
+.region-choice .region-mark{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:4px}
+.region-choice .bank-logo{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.region-choice b{font-size:13px;line-height:1.25}
+.region-choice small{font-size:11px;line-height:1.3}
+.region-choice em{font-size:11px;line-height:1.25;font-style:normal;font-weight:700;color:#385574}
+#backRegionToLogin{display:inline-block;margin-top:14px}
+.splash-brand-mark{width:148px;height:112px;padding:12px;background:#fff;border:2px solid rgba(255,255,255,.9);border-radius:18px;display:grid;place-items:center}
+.splash-brand-mark .identity-bank-logo{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:520px){
+ .region-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .region-choice{min-height:104px;padding:10px 7px 10px 50px;border-radius:10px}
+ .region-choice .region-mark{left:6px;width:38px;height:38px}
+ .region-choice b{font-size:12px}
+ .region-choice small,.region-choice em{font-size:10px}
+ .admin-hold-button{padding:9px 14px;font-size:13px}
+}
+
+/* Distinct administrator entry screen and balanced brand marks. */
+#adminAuthView{max-width:520px;margin:28px auto;padding:24px}
+#adminAuthView h1{margin-top:8px}
+#adminAuthMount{display:grid;gap:12px}
+#adminAuthMount #loginForm,#adminAuthMount #adminSignupForm{display:grid;gap:14px}
+#adminAuthMount #createAdminAccountBtn,#adminAuthMount #backToCustomerLogin{justify-self:start}
+#adminAuthView .auth-bank-logo{width:46px;height:38px}
+#authView .auth-bank-logo{width:46px;height:38px}
+.brand-splash .splash-brand-mark{width:220px;height:164px;padding:14px}.brand-splash .splash-brand-mark .identity-bank-logo{width:100%;height:100%;object-fit:contain}@media(max-width:520px){.brand-splash .splash-brand-mark{width:190px;height:142px;padding:12px}}
+.dashboard-bank-logo{width:48px;height:40px}
+.topbar-bank-logo{width:34px;height:28px}
+.region-choice .region-mark{width:38px;height:38px}
+.admin-hold-button{width:auto!important;min-width:0!important;height:27px!important;min-height:27px!important;padding:4px 8px!important;border-radius:7px!important;font-size:10px!important;font-weight:800!important;line-height:1!important}
+@media(max-width:520px){#adminAuthView{margin:14px auto;padding:18px}.dashboard-bank-logo{width:44px;height:36px}}
+
+/* Compact administrator shortcut; administrator workspace stays separate. */
+.admin-hold-button{font-size:9px!important;text-transform:lowercase;letter-spacing:.2px;width:42px!important;height:25px!important;min-height:25px!important;padding:3px 5px!important}
+
+/* Distinct visual treatment for the administrator-only entry screen. */
+#adminAuthView{background:#fffdf5;border:1px solid #e8d28a;box-shadow:0 12px 34px rgba(65,48,8,.10)}
+#adminAuthView .eyebrow{color:#8a6500}
+#adminAuthView .auth-bank-identity{border-color:#e8d28a;border-left-color:#d5a900;background:#fff}
+
+
+/* Clearer language selection: larger tap targets and readable native-language labels. */
+#regionPicker{max-width:760px}
+#regionPicker h1{font-size:clamp(23px,3.5vw,30px);line-height:1.2;margin-bottom:10px}
+#regionPicker .muted{font-size:15px;line-height:1.55;max-width:100%}
+.region-choices{gap:13px}
+.region-choice{min-height:116px;padding:14px 12px 14px 66px;border-radius:12px}
+.region-choice .region-mark{width:46px;height:46px;left:11px}
+.region-choice b{font-size:14px;line-height:1.3}
+.region-choice small{font-size:12px;line-height:1.4}
+.region-choice em{font-size:12px;line-height:1.35}
+@media(max-width:520px){
+ #regionPicker{padding:17px}
+ #regionPicker h1{font-size:22px;max-width:100%}
+ #regionPicker .muted{font-size:13px;max-width:100%;line-height:1.45}
+ .region-choices{gap:10px}
+ .region-choice{min-height:112px;padding:12px 7px 12px 52px}
+ .region-choice .region-mark{left:6px;width:40px;height:40px}
+ .region-choice b{font-size:13px}
+ .region-choice small,.region-choice em{font-size:11px}
+}
+
+.customer-id-option{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:18px 0 8px;padding:18px 20px;border:2px solid #d6deea;border-radius:14px;background:#fff;color:#17243a;text-align:left;min-height:68px}
+.customer-id-option strong{font-size:18px;letter-spacing:.04em;overflow-wrap:anywhere}
+.customer-id-option.selected{border-color:#145da0;background:#eef6ff;box-shadow:0 0 0 3px #145da01a}
+.customer-id-option:focus-visible{outline:3px solid #6aa9e8;outline-offset:3px}
+
+/* One shared BANK layout; selected region changes only the approved brand accent. */
+.region-dashboard{display:flex;flex-direction:column;gap:18px}
+.region-choice[data-region="US"]{--choice-accent:#005EB8;--choice-soft:#f7faff}
+.region-choice[data-region="KR"]{--choice-accent:#FFBC00;--choice-soft:#f7faff}
+.region-choice[data-region="JP"]{--choice-accent:#E60000;--choice-soft:#f7faff}
+.region-choice[data-region="TH"]{--choice-accent:#00A950;--choice-soft:#f7faff}
+.region-choice[data-region="EU"]{--choice-accent:#161618;--choice-soft:#f7faff}
+.region-choice[data-region="MX"]{--choice-accent:#001391;--choice-soft:#f7faff}
+.region-choice[data-region="GB"]{--choice-accent:#DB0011;--choice-soft:#f7faff}
+
+
+/* Published bank identity colors. Use each institution's primary brand color
+   for the regional accent; keep contrast-safe dark text on light/yellow fills. */
+body[data-region="US"]{--region-accent:#117ACA;--region-action-text:#fff;--region-navy:#102B55;--region-soft:#EFF7FC}
+body[data-region="KR"]{--region-accent:#FFBC00;--region-action-text:#17243A;--region-navy:#60584C;--region-soft:#FFF9E8}
+body[data-region="JP"]{--region-accent:#E60000;--region-action-text:#fff;--region-navy:#5A5A5A;--region-soft:#FFF1F1}
+body[data-region="TH"]{--region-accent:#00A950;--region-action-text:#fff;--region-navy:#176B43;--region-soft:#EFF9F2}
+body[data-region="EU"]{--region-accent:#000000;--region-action-text:#fff;--region-navy:#000000;--region-soft:#F3F5F8}
+body[data-region="MX"]{--region-accent:#072146;--region-action-text:#fff;--region-navy:#072146;--region-soft:#EFF4FA}
+body[data-region="GB"]{--region-accent:#DB0011;--region-action-text:#fff;--region-navy:#DB0011;--region-soft:#FFF1F1}
+.region-choice[data-region="US"]{--choice-accent:#117ACA;--choice-soft:#EFF7FC}
+.region-choice[data-region="KR"]{--choice-accent:#FFBC00;--choice-soft:#FFF9E8}
+.region-choice[data-region="JP"]{--choice-accent:#E60000;--choice-soft:#FFF1F1}
+.region-choice[data-region="TH"]{--choice-accent:#00A950;--choice-soft:#EFF9F2}
+.region-choice[data-region="EU"]{--choice-accent:#000000;--choice-soft:#F3F5F8}
+.region-choice[data-region="MX"]{--choice-accent:#072146;--choice-soft:#EFF4FA}
+.region-choice[data-region="GB"]{--choice-accent:#DB0011;--choice-soft:#FFF1F1}
+.region-choice .region-mark{background:transparent;box-shadow:none;padding:2px}
+.region-choice .region-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.region-choice[data-region="KR"] .region-mark img,
+.region-choice[data-region="JP"] .region-mark img,
+.region-choice[data-region="TH"] .region-mark img{width:100%;height:100%}

@@ -7,6 +7,7 @@ const html = read('index.html');
 const app = read('app.js');
 const styles = read('styles.css');
 const translations = read('i18n.js');
+const emailBrand = read('netlify/functions/lib/email-brand.mjs');
 const auth = read('netlify/functions/lib/auth.mjs');
 const paystackCreate = read('netlify/functions/create-admin-payment.mjs');
 const paystackVerify = read('netlify/functions/verify-admin-payment.mjs');
@@ -14,6 +15,7 @@ const headList = read('netlify/functions/head-admin-list.mjs');
 const headAccess = read('netlify/functions/head-admin-set-access.mjs');
 const deletion = read('netlify/functions/delete-customer.mjs');
 const transferSql = read('supabase/migrations/20261212190000_transfer_ledger_and_access_hardening.sql');
+const fastTransferSql = read('supabase/migrations/20261213020000_restore_internal_fast_transfers.sql');
 const subscriptionSql = read('supabase/migrations/20261212210000_admin_weekly_subscription_paystack.sql');
 const headSql = read('supabase/migrations/20261212223000_head_admin_controls.sql');
 const accountSql = read('supabase/migrations/20261212235000_clean_customer_account_creation.sql');
@@ -26,18 +28,39 @@ test('customer home exposes only the disabled deposit and transfer actions', () 
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer creates a request only, waits fifteen seconds, and checks the admin note', () => {
+test('customer transfer posts one idempotent FAST ledger transfer and refreshes the account', () => {
   assert.match(html, /name="recipient_bank_name"/);
-  assert.match(app, /bank_create_transfer_request/);
-  assert.match(app, /setTimeout\(resolve,15000\)/);
-  assert.match(app, /bank_messages/);
-  assert.match(app, /Network error/);
-  assert.doesNotMatch(app, /bank_internal_transfer/);
+  const handler = app.slice(app.indexOf("let transferBusy=false"), app.indexOf("$('creditForm').onsubmit"));
+  assert.match(handler, /bank_internal_transfer/);
+  assert.match(handler, /p_request_id:transferRequestId/);
+  assert.match(handler, /newTransferRequestId/);
+  assert.match(handler, /FAST transfer successful/);
+  assert.match(handler, /await loadCustomer\(\)/);
+  assert.doesNotMatch(handler, /bank_create_transfer_request|setTimeout|bank_messages/);
+  assert.match(fastTransferSql, /create or replace function public\.bank_internal_transfer/);
+  assert.match(fastTransferSql, /bank_transfer_idempotency/);
+  assert.match(fastTransferSql, /v_expected_bank := case v_recipient_country/);
+  assert.match(fastTransferSql, /recipient bank name does not match the selected account/);
+  assert.match(fastTransferSql, /transfer_sent/);
+  assert.match(fastTransferSql, /transfer_received/);
+  assert.match(fastTransferSql, /grant execute on function public\.bank_internal_transfer/);
+  assert.match(fastTransferSql, /drop function if exists public\.bank_create_transfer_request/);
 });
 
 test('Live Sales waits fifteen seconds before fetching the latest note', () => {
   assert.match(app, /setTimeout\(resolve,15000\)/);
 });
+
+test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
+  assert.match(app, /table:'bank_accounts',filter:'id=eq.'\+account\.id/);
+  assert.match(app, /user_id\.eq\.'\+current\.id\+',customer_id\.eq\.'/);
+  assert.match(app, /table:'bank_activity',filter:'account_id=eq.'\+account\.id/);
+  assert.match(app, /setInterval\(refreshCurrentView,10000\)/);
+  assert.match(app, /Processing FAST transfer/);
+  assert.match(translations, /Processing FAST transfer…/);
+  assert.match(app, /window\.addEventListener\('focus',refreshCurrentView\)/);
+});
+
 
 test('Paystack checkout is restricted to administrator subscriptions at the required amount', () => {
   assert.match(paystackCreate, /requireAdminMembership/);
@@ -81,12 +104,29 @@ test('retired customer money RPCs are removed by the cleanup migration', () => {
 });
 
 
-test('retired label is absent from customer-facing assets', () => {
-  const retiredLabel = String.fromCharCode(70, 65, 83, 84).toLowerCase();
+test('KBank and Revolut use official brand-hosted logo assets and Revolut black', () => {
+  assert.match(app, /kasikornbank\.com\/SiteCollectionDocuments\/about\/img\/logo\/master-brand\.png/);
+  assert.ok(app.includes('https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif'));
+  assert.ok(app.includes('https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif'));
+  assert.match(app, /storage\.googleapis\.com\/revolut-prod-apps_cdn\/Brand\/Retail\/Logos\/Wordmark\/Revolut_Black\.svg/);
+  assert.match(styles, /body\[data-region="EU"\]\{--region-accent:#161618/);
+});
+
+test('every region keeps the same BANK dashboard and varies only the approved identity colors', () => {
+  assert.match(styles, /All regions use the same BANK dashboard structure/);
+  assert.match(styles, /\.region-dashboard\{display:flex;flex-direction:column;gap:18px\}/);
+  assert.doesNotMatch(styles, /body\[data-region="(?:KR|JP|TH|US|EU|MX|GB)"\] \.region-dashboard/);
+  assert.doesNotMatch(app, /regionServiceMenus|previewServiceGrid/);
+  for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(styles.includes(color), color);
+});
+
+test('FAST is the customer-facing transfer label and obsolete explanatory notes are absent', () => {
+  assert.match(app, /FAST transfer successful/);
+  assert.match(app, /FAST transfer sent/);
+  assert.match(translations, /FAST transfer successful/);
   for (const [name, source] of [['index.html', html], ['app.js', app], ['styles.css', styles], ['i18n.js', translations]]) {
-    assert.equal(source.toLowerCase().includes(retiredLabel), false, name + ' still contains the retired label');
+    assert.doesNotMatch(source, /\b(?:practice|demonstration|demo|simulated|simulation)\b|not real|does not send payments|does not send a payment|records requests only/i, name);
   }
-  assert.doesNotMatch(html, /\b(?:practice|demo|simulated)\b/i);
 });
 
 
@@ -94,4 +134,160 @@ test('API roles cannot truncate exposed public tables', () => {
   assert.match(truncateSql, /revoke truncate on all tables in schema public from public, anon, authenticated/i);
   assert.match(truncateSql, /alter default privileges for role postgres in schema public/i);
   assert.match(truncateSql, /revoke truncate on tables from public, anon, authenticated/i);
+});
+
+
+test('customer and administrator entry points are separated', () => {
+  assert.ok(html.includes('id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Admin" title="Administrator access"></button>'));
+  assert.ok(html.includes('id="createAccountBtn" class="text-button" type="button">Create New Account</button>'));
+  assert.match(html, /id="createAdminAccountBtn" class="text-button hidden"/);
+  assert.match(html, /id="adminSignupForm" class="hidden"/);
+  assert.match(app, /if\(isAdmin&&!adminLoginRequested\)/);
+  assert.match(app, /if\(!adminLoginRequested\)return/);
+  assert.match(app, /Return to login/);
+});
+
+test('customer registration starts with readable language and bank selection, then collects required details in order', () => {
+  assert.match(html, /id="regionPicker"/);
+  assert.match(html, /class="region-choice" data-region="KR"/);
+  assert.match(html, /class="region-mark"[^>]*><img src="https:\/\/oimg1\.kbstar\.com\/img\/about\/2020\/img_ci_about_02\.gif"/);
+  for (const logo of [
+    'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',
+    'https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif',
+    'https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif',
+    'https://www.kasikornbank.com/SiteCollectionDocuments/about/img/logo/master-brand.png',
+    'https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg',
+    'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',
+    'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'
+  ]) assert.ok(html.includes(logo), 'missing bank logo: ' + logo);
+  const form = html.slice(html.indexOf('id="signupForm"'), html.indexOf('</form>', html.indexOf('id="signupForm"')));
+  const fields = ['name="full_name"', 'name="email"', 'name="phone"', 'name="dob"', 'name="address"', 'name="admin_code"', 'name="avatar"', 'name="password"'];
+  const positions = fields.map(field => form.indexOf(field));
+  assert.ok(positions.every(position => position >= 0));
+  assert.deepEqual(positions, [...positions].sort((a,b) => a-b));
+});
+
+test('saved customer email enables password-only return login and opening logo stays visible seven seconds', () => {
+  assert.match(app, /localStorage\.getItem\('bankLoginEmail'\)/);
+  assert.match(app, /email\.type='hidden';email\.value=saved;\$\('loginEmailLabel'\)\.classList\.add\('hidden'\)/);
+  assert.match(app, /7000-\(Date\.now\(\)-started\)/);
+  assert.match(app.slice(app.indexOf('async function chooseRegion'), app.indexOf("document.querySelectorAll('.region-choice'")), /await showBrandSplash\(code\)/);
+  assert.match(app, /if\(data\?\.session\)await sb\.auth\.signOut\(\{scope:'local'\}\);localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\)/);
+  assert.match(app, /function showRegionPicker\(purpose='login'\)/ );
+  assert.match(app, /if\(!user\)\{current=null;localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\);return\}/);
+  assert.match(html, /<input name="email" type="hidden" autocomplete="username">/);
+  assert.match(app, /\$\('createAccountBtn'\)\.onclick=\(\)=>\{accountCreationRequested=true;showCustomerSignup\(\)\}/);
+  assert.match(app, /function showCustomerSignup\(\)/);
+});
+
+test('regional account emails use matching bank logos and the correct production website', () => {
+  assert.match(emailBrand, /const regionLogos=\{US:/);
+  assert.match(emailBrand, /KR:'https:\/\/upload\.wikimedia\.org/);
+  assert.match(emailBrand, /const dashboard='https:\/\/bank-m261\.netlify\.app\/'/);
+  assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
+  assert.doesNotMatch(emailBrand, /\b(?:demo|demonstration|trial|practice)\b/i);
+});
+
+
+test('administrator and customer remembered logins remain separate on the same device', () => {
+  assert.match(html, /id="backToCustomerLogin" class="text-button hidden"/);
+  assert.match(app, /localStorage\.setItem\('bankAdminLoginEmail'/);
+  assert.match(app, /localStorage\.setItem\('bankLoginEmail'/);
+  assert.match(app, /localStorage\.getItem\('bankAdminMode'\)==='true'/);
+  assert.match(app, /localStorage\.removeItem\('bankAdminMode'\)/);
+  assert.match(app, /resetPasswordForEmail\(email,\{redirectTo:'https:\/\/bank-m261\.netlify\.app\/'\}\)/);
+});
+
+
+test('administrator sign-in opens a distinct administrator screen and email header uses the original bank logo', () => {
+  assert.match(html, /id="adminAuthView"/);
+  assert.match(html, /CUSTOMER ACCESS/);
+  assert.match(html, /Customer sign in/);
+  assert.match(html, /Create New Account/);
+  assert.match(html, /id="adminAuthMount"/);
+  assert.match(app, /function showAdminAuthScreen\(\)/);
+  assert.match(app, /moveAdminControls\('adminAuthMount'\)/);
+  assert.match(app, /showAdminAuthScreen\(\)/);
+  assert.ok(emailBrand.includes("src=\"'+regionalLogo+'\""));
+  assert.doesNotMatch(emailBrand, /regionalLogoPng|images\.weserv\.nl|output=png/);
+});
+
+ 
+test('administrator authentication and registration follow the selected language', () => {
+  const adminScreen = app.slice(app.indexOf('function showAdminAuthScreen'), app.indexOf('function showLoginScreen'));
+  assert.match(adminScreen, /BANK_I18N\.apply\(selectedLanguage\)/);
+  for (const phrase of ['Create administrator workspace','Create password','Confirm password','Administrator passwords do not match.','Creating administrator workspace…']) {
+    assert.ok(translations.includes('"'+phrase+'"'), phrase);
+  }
+  for (const translation of ['관리자 작업 공간 만들기','管理者ワークスペースを作成','สร้างพื้นที่ทำงานผู้ดูแล','Crear espacio de administración']) {
+    assert.ok(translations.includes(translation), translation);
+  }
+});
+
+test('administrator shortcut routes to its separate screen after sign-out and survives refresh', () => {
+  assert.match(app, /adminHoldButton\.textContent=''/);
+  assert.match(html, /id="adminHoldButton"[^>]*><\/button>/);
+  assert.doesNotMatch(app, /if\(!adminLoginRequested\)adminLoginRequested=localStorage\.getItem\('bankAdminMode'\)==='true'/);
+  assert.match(app, /adminAuthMount/);
+  assert.match(html, /id="adminAuthView" class="panel auth hidden"/);
+  assert.match(html, /id="adminAuthMount"/);
+});
+
+test('email header uses each selected bank original logo without a conversion service', () => {
+  assert.ok(emailBrand.includes("src=\"'+regionalLogo+'\""));
+  assert.match(emailBrand, /regionalName/);
+  assert.doesNotMatch(emailBrand, /regionalLogoPng|images\\.weserv\\.nl|output=png/);
+});
+
+
+test('language and country picker appears first; selected bank splash runs seven seconds before login and again after customer ID confirmation', () => {
+  assert.match(app, /const browserLanguage=\(navigator.language\|\|'en'\)\.slice\(0,2\)\.toLowerCase\(\);[\s\S]*?showRegionPicker\('login'\);\s*if\(!cfg\.SUPABASE_URL/);
+  assert.match(app, /await showBrandSplash\(code\);[\s\S]*?showLoginScreen\(\)/);
+  assert.match(html, /<section id="regionPicker" class="panel auth">/);
+  assert.match(html, /<header class="topbar hidden">/);
+  assert.match(app, /const remaining=Math\.max\(0,7000-\(Date\.now\(\)-started\)\)/);
+  assert.match(app, /\$\('continueCustomerId'\)\.onclick=async\(\)=>\{[\s\S]*?await showBrandSplash\(selectedRegion\);[\s\S]*?document\.documentElement\.lang=selectedLanguage/);
+  assert.match(html, /id="regionTitle">Choose your language</);
+  assert.ok(translations.includes('사용할 언어를 선택하세요'));
+  assert.match(html, /id="regionIntro" class="muted">Select the language you want to use on this website\./);
+  assert.match(styles, /\.region-choice\{min-height:116px/);
+  for (const phrase of ['이 웹사이트에서 사용할 언어를 선택하세요.','このウェブサイトで使用する言語を選択してください。','เลือกภาษาที่คุณต้องการใช้บนเว็บไซต์นี้','Selecciona el idioma que deseas usar en este sitio web.']) assert.ok(translations.includes(phrase));
+});
+
+test('customer selects the resolved ID after password authentication and continues through the second splash', () => {
+  assert.match(html, /id="customerIdConfirmView"/);
+  assert.match(html, /id="customerIdOption"/);
+  assert.match(html, /id="continueCustomerId"/);
+  assert.match(app, /await loadAccount\(\);[\s\S]*customerId=account\.account_number/);
+  assert.match(app, /view\('customerIdConfirmView'\)/);
+  assert.match(app, /\$\('continueCustomerId'\)\.onclick=async\(\)=>\{[\s\S]*?await showBrandSplash\(selectedRegion\);[\s\S]*?view\('customerView'\)/);
+  assert.match(app, /sessionStorage\.setItem\('bankCustomerIdConfirmed',current\.id\)/);
+});
+
+test('new devices can be securely linked by one-time email magic link without exposing email on normal login', () => {
+  assert.match(html, /id="linkThisDeviceBtn"/);
+  assert.match(html, /id="deviceLinkPanel"/);
+  assert.match(html, /id="deviceLinkForm"/);
+  assert.match(app, /signInWithOtp\(\{email,options:\{shouldCreateUser:false,emailRedirectTo:/);
+  assert.match(app, /if\(!email\)\{\$\('linkThisDeviceBtn'\)\.click\(\)/);
+  assert.match(app, /localStorage\.setItem\('bankLoginEmail',String\(user\.email\|\|''\)\)/);
+});
+
+test('magic-link device linking preserves the verified session and only links existing customer accounts', () => {
+  assert.match(app, /signInWithOtp\(\{email,options:\{shouldCreateUser:false,emailRedirectTo:/);
+  assert.match(app, /const magicLinkReturn=\/type=magiclink\/i\.test\(location\.hash\)/);
+  assert.match(app, /else if\(magicLinkReturn\)\{sb\.auth\.getSession\(\)/);
+  assert.match(app, /history\.replaceState\(null,'',location\.pathname\+location\.search\)/);
+});
+
+test('returning from customer registration restores password-only login and device-link recovery', () => {
+  assert.match(app, /\$\('backToLoginBtn'\)\.onclick=\(\)=>\{[\s\S]*?\$\('linkThisDeviceBtn'\)\.classList\.remove\('hidden'\)/);
+});
+
+
+test('each bank splash remains visible for a full seven seconds after it appears', () => {
+  const splash = app.slice(app.indexOf('async function showBrandSplash'), app.indexOf('function syncLoginIdentity'));
+  assert.ok(splash.indexOf("splash.classList.remove('hidden')") < splash.indexOf('const started=Date.now()'));
+  assert.match(splash, /7000-\(Date\.now\(\)-started\)/);
+  assert.match(splash, /setTimeout\(resolve,remaining\)/);
 });
