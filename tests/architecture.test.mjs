@@ -84,5 +84,5 @@ test('retired label is absent from customer-facing assets', () => {
   for (const [name, source] of [['index.html', html], ['app.js', app], ['styles.css', styles], ['i18n.js', translations]]) {
     assert.equal(source.toLowerCase().includes(retiredLabel), false, name + ' still contains the retired label');
   }
-  assert.doesNotMatch(html, /\\b(?:practice|demo|simulated)\\b/i);
+  assert.doesNotMatch(html, /\b(?:practice|demo|simulated)\b/i);
 });
