@@ -150,7 +150,16 @@ test('customer and administrator entry points are separated', () => {
 test('customer registration starts with readable language and bank selection, then collects required details in order', () => {
   assert.match(html, /id="regionPicker"/);
   assert.match(html, /class="region-choice" data-region="KR"/);
-  assert.match(html, /class="region-mark country-flag"[^>]*>🇰🇷</);
+  assert.match(html, /class="region-mark"[^>]*><img src="https:\/\/oimg1\.kbstar\.com\/img\/about\/2020\/img_ci_about_02\.gif"/);
+  for (const logo of [
+    'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',
+    'https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif',
+    'https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif',
+    'https://www.kasikornbank.com/SiteCollectionDocuments/about/img/logo/master-brand.png',
+    'https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg',
+    'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',
+    'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'
+  ]) assert.ok(html.includes(logo), 'missing bank logo: ' + logo);
   const form = html.slice(html.indexOf('id="signupForm"'), html.indexOf('</form>', html.indexOf('id="signupForm"')));
   const fields = ['name="full_name"', 'name="email"', 'name="phone"', 'name="dob"', 'name="address"', 'name="admin_code"', 'name="avatar"', 'name="password"'];
   const positions = fields.map(field => form.indexOf(field));
