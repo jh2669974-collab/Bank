@@ -10,7 +10,7 @@ const adminHoldButton=$('adminHoldButton');
 if(adminHoldButton){
  adminHoldButton.setAttribute('aria-label','Admin');
  adminHoldButton.title='Administrator access';
- adminHoldButton.textContent='Admin';
+ adminHoldButton.textContent='admin';
  adminHoldButton.addEventListener('click',async()=>{
   if(current){current=null;await sb?.auth?.signOut({scope:'local'});}
   adminLoginRequested=true;localStorage.setItem('bankAdminMode','true');
@@ -460,9 +460,9 @@ Object.entries(submitLabels).forEach(([id,label])=>{
  };
 });
 
-sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT')showLoginScreen();else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event))setTimeout(load,0)});
+sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT'){if(localStorage.getItem('bankAdminMode')==='true')showAdminAuthScreen();else showLoginScreen()}else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event))setTimeout(load,0)});
 const passwordRecoveryLink=/type=recovery/i.test(location.hash)||new URLSearchParams(location.search).has('code');
-if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{if(error){$('authMessage').textContent=error.message;showLoginScreen();return}if(data?.session)load().catch(err=>{$('authMessage').textContent=err.message;showLoginScreen()});else{selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';await showBrandSplash(selectedRegion);showLoginScreen()}})}
+if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{if(error){$('authMessage').textContent=error.message;showLoginScreen();return}if(data?.session)load().catch(err=>{$('authMessage').textContent=err.message;showLoginScreen()});else{selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';await showBrandSplash(selectedRegion);if(localStorage.getItem('bankAdminMode')==='true')showAdminAuthScreen();else showLoginScreen()}})}
 // Do not sign account holders out when they switch tabs, open another app, or return from the background.
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();
