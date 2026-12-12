@@ -201,3 +201,12 @@ test('customer selects the resolved ID after password authentication and continu
   assert.match(app, /\$\('continueCustomerId'\)\.onclick=async\(\)=>\{[\s\S]*?await showBrandSplash\(selectedRegion\);[\s\S]*?view\('customerView'\)/);
   assert.match(app, /sessionStorage\.setItem\('bankCustomerIdConfirmed',current\.id\)/);
 });
+
+test('new devices can be securely linked by one-time email magic link without exposing email on normal login', () => {
+  assert.match(html, /id="linkThisDeviceBtn"/);
+  assert.match(html, /id="deviceLinkPanel"/);
+  assert.match(html, /id="deviceLinkForm"/);
+  assert.match(app, /signInWithOtp\(\{email,options:\{shouldCreateUser:false,emailRedirectTo:/);
+  assert.match(app, /if\(!email\)\{\$\('linkThisDeviceBtn'\)\.click\(\)/);
+  assert.match(app, /localStorage\.setItem\('bankLoginEmail',String\(user\.email\|\|''\)\)/);
+});
