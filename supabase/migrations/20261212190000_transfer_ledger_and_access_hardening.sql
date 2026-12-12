@@ -114,9 +114,13 @@ begin
   v_sender_reference := v_reference || '-S';
   v_recipient_reference := v_reference || '-R';
 
-  update public.bank_accounts set balance = balance - p_amount where id = v_sender_account
-   returning public.bank_accounts.balance into v_sender_balance;
-  update public.bank_accounts set balance = balance + p_amount where id = v_recipient_id;
+  update public.bank_accounts as sender_account
+  set balance = sender_account.balance - p_amount
+  where sender_account.id = v_sender_account
+  returning sender_account.balance into v_sender_balance;
+  update public.bank_accounts as recipient_account
+  set balance = recipient_account.balance + p_amount
+  where recipient_account.id = v_recipient_id;
 
   insert into public.bank_activity(account_id, activity_type, amount, description, reference)
   values
@@ -192,11 +196,11 @@ begin
     nullif(trim(p_reference),''),
     'CR-' || upper(substr(encode(extensions.gen_random_bytes(8),'hex'),1,12))
   );
-  update public.bank_accounts
+  update public.bank_accounts as target_account
   set country_code = v_country, currency = v_currency,
-      currency_code = v_currency, balance = balance + p_amount
-  where id = p_account_id
-  returning public.bank_accounts.balance into v_balance;
+      currency_code = v_currency, balance = target_account.balance + p_amount
+  where target_account.id = p_account_id
+  returning target_account.balance into v_balance;
   insert into public.bank_activity(account_id,activity_type,amount,description,reference)
   values(p_account_id,'admin_credit',p_amount,'Administrator account credit',v_reference);
   return query select v_currency,v_balance,v_reference;
