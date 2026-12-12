@@ -326,3 +326,26 @@ body[data-region] .tab.active{color:var(--region-accent);border-color:var(--regi
 .region-choice[data-region="EU"]{--choice-accent:#161618;--choice-soft:#f7faff}
 .region-choice[data-region="MX"]{--choice-accent:#001391;--choice-soft:#f7faff}
 .region-choice[data-region="GB"]{--choice-accent:#DB0011;--choice-soft:#f7faff}
+
+
+/* Published bank identity colors. Use each institution's primary brand color
+   for the regional accent; keep contrast-safe dark text on light/yellow fills. */
+body[data-region="US"]{--region-accent:#117ACA;--region-action-text:#fff;--region-navy:#102B55;--region-soft:#EFF7FC}
+body[data-region="KR"]{--region-accent:#FFBC00;--region-action-text:#17243A;--region-navy:#60584C;--region-soft:#FFF9E8}
+body[data-region="JP"]{--region-accent:#E60000;--region-action-text:#fff;--region-navy:#5A5A5A;--region-soft:#FFF1F1}
+body[data-region="TH"]{--region-accent:#00A950;--region-action-text:#fff;--region-navy:#176B43;--region-soft:#EFF9F2}
+body[data-region="EU"]{--region-accent:#000000;--region-action-text:#fff;--region-navy:#000000;--region-soft:#F3F5F8}
+body[data-region="MX"]{--region-accent:#072146;--region-action-text:#fff;--region-navy:#072146;--region-soft:#EFF4FA}
+body[data-region="GB"]{--region-accent:#DB0011;--region-action-text:#fff;--region-navy:#DB0011;--region-soft:#FFF1F1}
+.region-choice[data-region="US"]{--choice-accent:#117ACA;--choice-soft:#EFF7FC}
+.region-choice[data-region="KR"]{--choice-accent:#FFBC00;--choice-soft:#FFF9E8}
+.region-choice[data-region="JP"]{--choice-accent:#E60000;--choice-soft:#FFF1F1}
+.region-choice[data-region="TH"]{--choice-accent:#00A950;--choice-soft:#EFF9F2}
+.region-choice[data-region="EU"]{--choice-accent:#000000;--choice-soft:#F3F5F8}
+.region-choice[data-region="MX"]{--choice-accent:#072146;--choice-soft:#EFF4FA}
+.region-choice[data-region="GB"]{--choice-accent:#DB0011;--choice-soft:#FFF1F1}
+.region-choice .region-mark{background:transparent;box-shadow:none;padding:2px}
+.region-choice .region-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.region-choice[data-region="KR"] .region-mark img,
+.region-choice[data-region="JP"] .region-mark img,
+.region-choice[data-region="TH"] .region-mark img{width:100%;height:100%}
