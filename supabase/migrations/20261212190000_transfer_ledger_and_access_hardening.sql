@@ -161,6 +161,7 @@ alter table public.bank_activity
     'admin_credit'::text,
     'transfer_request'::text,
     'refund'::text,
+    'deposit'::text,
     'fun_deposit'::text,
     'fun_transfer_sent'::text,
     'fun_transfer_received'::text,
