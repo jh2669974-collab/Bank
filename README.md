@@ -1,42 +1,38 @@
-# BANK practice portal
+# Banking Portal
 
-BANK is an independent practice environment, not a financial institution. Balances, deposits, transfers and credits are practice records. No real funds are held or moved.
+A multi-region banking portal with customer and administrator workspaces. It supports regional language and currency settings for the United States, South Korea, Japan, Thailand, the European Union, Mexico and the United Kingdom.
 
-## Customer experience
-- Registration and sign-in for seven regions: US, South Korea, Japan, Thailand, EU, Mexico and UK.
-- Regional language and currency selection.
-- Customer name and available practice balance, with a small profile photo in the balance banner.
-- One Deposit & Transfer action for practice deposits and international transfer requests.
-- Settings for account information.
-- Account activity and transfer-request history.
-- Private profile-photo storage and Supabase Realtime refresh.
+## Customer workspace
+- Account registration, sign-in, password recovery and profile photo.
+- Account overview, balance and activity history.
+- Submit a transfer request with recipient bank name, account name, account number, email, currency and amount. The request does not move money between customer accounts. After 15 seconds, the customer sees the latest administrator-published account note, or a Network error if no note is available.
+- Account notes and email notifications.
 
-## Administrator experience
-- Administrator sign-in and password change using the current password.
-- Customer directory, practice balance credits, announcements and email tools.
-- Secure Netlify Functions for customer creation, welcome emails, customer emails and credit alerts.
-- Transfer-request review.
+The Deposit control is currently disabled. Customer-to-customer money transfers are not enabled. Administrator credits are the only balance-increasing action and remain restricted to customers in that administrator's workspace.
 
-The customer dashboard does not include a customer-to-administration messaging inbox.
+## Administrator workspace
+- Private administrator workspaces and customer access codes.
+- Customer directory scoped to the administrator's workspace.
+- Balance adjustments, customer emails and private account notes.
+- Transfer history and customer account management.
 
-## Supabase
-The existing Supabase schema and migrations are managed in the connected project. Do not rerun old migrations blindly.
+## Infrastructure
+The website uses Supabase Auth, Postgres and Realtime, with Netlify hosting and serverless functions. Payment-provider processing must be verified against the provider's actual integration and credentials before describing deposits or transfers as externally settled.
 
-## Netlify environment variables
-Set these in Netlify Site configuration > Environment variables:
-- `SUPABASE_URL`
-- `SUPABASE_PUBLISHABLE_KEY`
-- `BANK_SUPABASE_SERVICE_ROLE_KEY` (private server-side key)
-- `EMAIL_USERNAME` (Gmail address)
-- `EMAIL_PASSWORD` (Google App Password)
+Keep all private credentials in server-side environment variables. Never place service-role keys or provider secrets in browser code or Git.
 
-Never place the service-role key, Gmail password or administrator password in public website files or GitHub. Configure the deployed Netlify URL in Supabase Authentication URL Configuration.
+## Weekly administrator access and Paystack
 
-## Secret-scanning exception
-The public browser configuration in `config.js` includes the Supabase project URL. Netlify secret scanning omits only the `SUPABASE_URL` variable name because the project URL is public by design and is not an authentication secret. Do not add `BANK_SUPABASE_SERVICE_ROLE_KEY`, `EMAIL_PASSWORD`, or any other private credential to `SECRETS_SCAN_OMIT_KEYS`.
+- Administrator registration remains open to multiple independent administrators.
+- Administrator access is activated for seven days after Paystack confirms a payment of NGN 7,500.
+- Expired administrators are sent to the renewal screen. Their customer workspaces and records are retained while access is suspended.
+- Each successful payment grants exactly seven days from Paystack's verified `paid_at` timestamp; renewals do not stack from an older expiry.
+- The server initializes Paystack Redirect Checkout and verifies the transaction reference, successful status, exact amount (750,000 kobo), and NGN currency before activating access.
+- Paystack webhook endpoint after deployment: `/.netlify/functions/paystack-webhook`.
 
-## Build and deploy
-Netlify publishes the project root and uses `netlify/functions` for serverless functions. The configured build command runs `npm run build`, which syntax-checks the browser JavaScript and all serverless function modules before deployment.
+Required Netlify environment variables:
+- `PAYSTACK_SECRET_KEY` — the live secret key; server-side only.
+- `PAYSTACK_WEBHOOK_SECRET` — optional; only add this if using the separate timestamped webhook-signature mode. Standard Paystack `x-paystack-signature` verification uses `PAYSTACK_SECRET_KEY`.
+- Existing `SUPABASE_URL` and `BANK_SUPABASE_SERVICE_ROLE_KEY` server settings.
 
-## Verification limits
-A successful build and deployment do not prove that every authenticated customer flow or email provider works. Registration, login, password recovery, photo upload, practice transactions, administrator actions, email delivery and cross-device synchronization require safe end-to-end tests with test accounts. BANK is a practice environment; it does not hold or move real money.
+The current hosted-redirect checkout does not require the Paystack public key. Never commit provider keys to Git or place the secret key in browser code.

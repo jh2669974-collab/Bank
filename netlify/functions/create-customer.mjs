@@ -1,31 +1,25 @@
-import {createClient} from '@supabase/supabase-js';
+import {requireAdmin} from './lib/auth.mjs';
 import {sendBankEmail} from './lib/email-brand.mjs';
 
 const regions = {
-  US:{currency:'USD',subject:'Welcome to BANK',heading:'Welcome to BANK',body:'Your BANK account has been created. Use the secure button below to choose your BANK password.'},
-  KR:{currency:'KRW',subject:'BANK에 오신 것을 환영합니다',heading:'BANK에 오신 것을 환영합니다',body:'BANK 계정이 생성되었습니다. 아래의 안전한 버튼을 눌러 BANK 비밀번호를 설정하세요.'},
-  JP:{currency:'JPY',subject:'BANKへようこそ',heading:'BANKへようこそ',body:'BANKアカウントが作成されました。下の安全なボタンからBANKパスワードを設定してください。'},
-  TH:{currency:'THB',subject:'ยินดีต้อนรับสู่ BANK',heading:'ยินดีต้อนรับสู่ BANK',body:'สร้างบัญชี BANK แล้ว โปรดใช้ปุ่มที่ปลอดภัยด้านล่างเพื่อตั้งรหัสผ่าน BANK'},
-  EU:{currency:'EUR',subject:'Welcome to BANK',heading:'Welcome to BANK',body:'Your BANK account has been created. Use the secure button below to choose your BANK password.'},
-  MX:{currency:'MXN',subject:'Te damos la bienvenida a BANK',heading:'Te damos la bienvenida a BANK',body:'Tu cuenta BANK ha sido creada. Usa el botón seguro para elegir tu contraseña BANK.'},
-  GB:{currency:'GBP',subject:'Welcome to BANK',heading:'Welcome to BANK',body:'Your BANK account has been created. Use the secure button below to choose your BANK password.'}
+  US:{currency:'USD',subject:'Welcome',heading:'Welcome',body:'Your account has been created. Use the secure button below to choose your password.'},
+  KR:{currency:'KRW',subject:'계정 생성 안내',heading:'계정이 생성되었습니다',body:'아래의 안전한 버튼을 눌러 비밀번호를 설정하세요.'},
+  JP:{currency:'JPY',subject:'アカウント作成のお知らせ',heading:'アカウントが作成されました',body:'下の安全なボタンからパスワードを設定してください。'},
+  TH:{currency:'THB',subject:'สร้างบัญชีเรียบร้อยแล้ว',heading:'สร้างบัญชีเรียบร้อยแล้ว',body:'โปรดใช้ปุ่มด้านล่างเพื่อตั้งรหัสผ่าน'},
+  EU:{currency:'EUR',subject:'Welcome',heading:'Welcome',body:'Your account has been created. Use the secure button below to choose your password.'},
+  MX:{currency:'MXN',subject:'Tu cuenta ha sido creada',heading:'Tu cuenta ha sido creada',body:'Usa el botón seguro para elegir tu contraseña.'},
+  GB:{currency:'GBP',subject:'Welcome',heading:'Welcome',body:'Your account has been created. Use the secure button below to choose your password.'}
 };
 
 export default async request => {
   if(request.method!=='POST') return Response.json({error:'Method not allowed.'},{status:405});
   const env=process.env;
-  const {SUPABASE_URL,BANK_SUPABASE_SERVICE_ROLE_KEY}=env;
-  if(!SUPABASE_URL||!BANK_SUPABASE_SERVICE_ROLE_KEY) return Response.json({error:'Server Supabase settings are incomplete.'},{status:500});
   let createdUserId=null;
-  const admin=createClient(SUPABASE_URL,BANK_SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  let admin=null;
   try {
-    const token=(request.headers.get('authorization')||'').replace(/^Bearer\s+/i,'').trim();
-    if(!token) throw new Error('Sign-in required.');
-    const {data:{user:adminUser},error:authError}=await admin.auth.getUser(token);
-    if(authError||!adminUser) throw new Error('Your administrator session is invalid.');
-    const {data:membership,error:memberError}=await admin.from('bank_admins').select('user_id').eq('user_id',adminUser.id).maybeSingle();
-    if(memberError||!membership) throw new Error('Administrator access required.');
-
+    const authorized=await requireAdmin(request,env);
+    admin=authorized.client;
+    const adminUser=authorized.user;
     const body=await request.json();
     const full_name=String(body.full_name||'').trim().slice(0,160);
     const email=String(body.email||'').trim().toLowerCase();
@@ -45,6 +39,11 @@ export default async request => {
     });
     if(profileError) throw profileError;
 
+    const {error:tenantError}=await admin.from('bank_customer_tenants').insert({
+      customer_id:createdUserId,admin_id:adminUser.id
+    });
+    if(tenantError) throw tenantError;
+
     const {error:accountError}=await admin.rpc('bank_admin_create_account',{p_user_id:createdUserId});
     if(accountError) throw new Error('Account setup failed. Apply migration 003_bank_admin_create_account.sql in Supabase first. '+accountError.message);
 
@@ -60,12 +59,12 @@ export default async request => {
       if(!actionLink) throw new Error('Account created, but Supabase did not return a password setup link.');
       await sendBankEmail(env,{
         to:email,subject:region.subject,heading:region.heading,
-        paragraphs:[full_name+',',region.body],
-        actionUrl:actionLink,actionLabel:country==='MX'?'Configurar contraseña':country==='KR'?'비밀번호 설정':country==='JP'?'パスワードを設定':country==='TH'?'ตั้งรหัสผ่าน':'Set BANK password'
+        paragraphs:[full_name+',',region.body],region:country,
+        actionUrl:actionLink,actionLabel:country==='MX'?'Configurar contraseña':country==='KR'?'비밀번호 설정':country==='JP'?'パスワードを設定':country==='TH'?'ตั้งรหัสผ่าน':'Set password'
       });
       emailSent=true;emailNote='';
     }
-    return Response.json({message:'Customer BANK account created.'+(emailSent?' Welcome email sent.':emailNote),emailSent});
+    return Response.json({message:'Customer account created.'+(emailSent?' Welcome email sent.':emailNote),emailSent});
   } catch(error) {
     if(createdUserId) {
       await admin.from('bank_profiles').delete().eq('id',createdUserId);
