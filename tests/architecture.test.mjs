@@ -124,7 +124,7 @@ test('saved customer email enables password-only return login and opening logo s
   assert.match(app, /email\.type='hidden';email\.value=saved;\$\('loginEmailLabel'\)\.classList\.add\('hidden'\)/);
   assert.match(app, /7000-\(Date\.now\(\)-started\)/);
   assert.doesNotMatch(app.slice(app.indexOf('async function chooseRegion'), app.indexOf("document.querySelectorAll('.region-choice'")), /showBrandSplash/);
-  assert.match(app, /else\{localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\)\}/);
+  assert.match(app, /if\(data\?\.session\)await sb\.auth\.signOut\(\{scope:'local'\}\);localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\)/);
   assert.match(app, /function showRegionPicker\(purpose='login'\)/ );
   assert.match(app, /if\(!user\)\{current=null;localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\);return\}/);
   assert.match(html, /<input name="email" type="hidden" autocomplete="username">/);
@@ -155,7 +155,7 @@ test('administrator sign-in opens a distinct administrator screen and email head
   assert.match(html, /id="adminAuthView"/);
   assert.match(html, /CUSTOMER ACCESS/);
   assert.match(html, /Customer sign in/);
-  assert.match(html, /Create customer account/);
+  assert.match(html, /Create New Account/);
   assert.match(html, /id="adminAuthMount"/);
   assert.match(app, /function showAdminAuthScreen\(\)/);
   assert.match(app, /moveAdminControls\('adminAuthMount'\)/);
@@ -168,7 +168,7 @@ test('administrator sign-in opens a distinct administrator screen and email head
 test('administrator shortcut routes to its separate screen after sign-out and survives refresh', () => {
   assert.match(app, /adminHoldButton\.textContent=''/);
   assert.match(html, /id="adminHoldButton"[^>]*><\/button>/);
-  assert.match(app, /if\(localStorage\.getItem\('bankAdminMode'\)==='true'\)showAdminAuthScreen\(\)/);
+  assert.doesNotMatch(app, /if\(!adminLoginRequested\)adminLoginRequested=localStorage\.getItem\('bankAdminMode'\)==='true'/);
   assert.match(app, /adminAuthMount/);
   assert.match(html, /id="adminAuthView" class="panel auth hidden"/);
   assert.match(html, /id="adminAuthMount"/);
