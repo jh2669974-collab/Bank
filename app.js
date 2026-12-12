@@ -104,7 +104,7 @@ $('signupForm').onsubmit=async e=>{
   if(String(signupUser.email||'').toLowerCase()!==String(f.get('email')||'').trim().toLowerCase())throw Error('Sign out before creating a different customer account.');
   const {data:joinedAdmin,error:joinError}=await sb.rpc('bank_join_with_code',{p_code:String(f.get('admin_code')||'').trim()});
   if(joinError||!joinedAdmin){
-    if(createdNewUser){const {data:{session}}=await sb.auth.getSession();if(session)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token}}).catch(()=>{});}
+    if(createdNewUser){const {data:{session}}=await sb.auth.getSession();if(session){await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});}}
     if(joinError)throw joinError;
     throw Error('The administrator code is invalid or has reached its attempt limit. Check the code and try again later.');
   }
