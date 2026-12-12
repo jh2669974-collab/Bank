@@ -7,7 +7,7 @@ FAST Fun Bank is a self-contained, multi-region fun-banking experience with cust
 - Customer registration, sign-in, password recovery and profile photo.
 - Account dashboard, fun-balance and activity history.
 - Add fun-bank funds directly to the signed-in account.
-- Submit internal fun-bank transfer requests.
+- Transfer fun-bank balance to another FAST customer using their FAST account details.
 - Receive account notes and email notifications.
 
 ## Administrator features
