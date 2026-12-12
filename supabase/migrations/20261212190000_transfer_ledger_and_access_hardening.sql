@@ -239,3 +239,119 @@ begin
   execute 'drop function if exists public.bank_' || chr(102)||chr(97)||chr(115)||chr(116) || '_transfer(text,text,text,text,text,numeric)';
 end
 $drop_legacy$;
+
+
+-- Ensure every customer account is created only after joining an administrator,
+-- and never reintroduce the removed legacy brand text in account identifiers.
+create or replace function public.bank_create_account()
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_uid uuid := auth.uid();
+  v_country text;
+  v_currency text;
+  v_account_id uuid;
+  v_account_number text;
+begin
+  if v_uid is null then raise exception 'Sign in required'; end if;
+
+  select p.country into v_country
+  from public.bank_profiles p
+  where p.id = v_uid;
+  if not found then raise exception 'Complete your account profile first'; end if;
+
+  if not exists (
+    select 1 from public.bank_customer_tenants ct
+    where ct.customer_id = v_uid
+  ) then
+    raise exception 'A valid administrator security code is required';
+  end if;
+
+  v_currency := public.bank_currency_for_country(v_country);
+  select a.id into v_account_id
+  from public.bank_accounts a
+  where a.user_id = v_uid
+  limit 1;
+  if v_account_id is not null then return v_account_id; end if;
+
+  loop
+    v_account_number := upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 12));
+    exit when not exists (
+      select 1 from public.bank_accounts a
+      where upper(a.account_number) = v_account_number
+    );
+  end loop;
+
+  insert into public.bank_accounts
+    (id, customer_id, country_code, currency_code, balance, account_status,
+     created_at, user_id, currency, account_number)
+  values
+    (gen_random_uuid(), v_uid, v_country, v_currency, 0, 'active',
+     now(), v_uid, v_currency, v_account_number)
+  returning id into v_account_id;
+
+  return v_account_id;
+end;
+$function$;
+
+-- Authenticated administrators may initialize accounts only for customers
+-- assigned to their own workspace. Trusted service-role workflows are checked
+-- at their calling endpoint before using this function.
+create or replace function public.bank_admin_create_account(p_user_id uuid)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_country text;
+  v_currency text;
+  v_account_id uuid;
+  v_account_number text;
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then
+    if auth.uid() is null or not public.bank_is_admin() then
+      raise exception 'Administrator access required.';
+    end if;
+    if not exists (
+      select 1 from public.bank_customer_tenants ct
+      where ct.customer_id = p_user_id and ct.admin_id = auth.uid()
+    ) then
+      raise exception 'Customer is not assigned to your administrator workspace.';
+    end if;
+  end if;
+
+  select p.country into v_country
+  from public.bank_profiles p
+  where p.id = p_user_id;
+  if not found then raise exception 'Customer profile not found.'; end if;
+
+  v_country := coalesce(v_country, 'US');
+  v_currency := public.bank_currency_for_country(v_country);
+
+  select a.id into v_account_id
+  from public.bank_accounts a
+  where a.user_id = p_user_id
+  limit 1;
+  if v_account_id is not null then return v_account_id; end if;
+
+  loop
+    v_account_number := 'BANK-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 12));
+    exit when not exists (
+      select 1 from public.bank_accounts a
+      where upper(a.account_number) = upper(v_account_number)
+    );
+  end loop;
+
+  insert into public.bank_accounts
+    (user_id, customer_id, country_code, currency_code, currency, balance, account_status, account_number)
+  values
+    (p_user_id, p_user_id, v_country, v_currency, v_currency, 0, 'active', v_account_number)
+  returning id into v_account_id;
+
+  return v_account_id;
+end;
+$function$;
