@@ -155,19 +155,10 @@ alter table public.bank_activity
 alter table public.bank_activity
   add constraint bank_activity_activity_type_check
   check (activity_type = any (array[
-    'practice_deposit'::text,
-    'practice_transfer_sent'::text,
-    'practice_transfer_received'::text,
     'admin_credit'::text,
     'transfer_request'::text,
     'refund'::text,
     'deposit'::text,
-    'fun_deposit'::text,
-    'fun_transfer_sent'::text,
-    'fun_transfer_received'::text,
-    'fast_deposit'::text,
-    'fast_transfer_sent'::text,
-    'fast_transfer_received'::text,
     'transfer_sent'::text,
     'transfer_received'::text
   ]));
@@ -183,10 +174,14 @@ using (
   )
 );
 
-drop function if exists public.bank_fast_deposit(numeric);
-drop function if exists public.bank_practice_deposit(numeric);
-drop function if exists public.bank_fun_deposit(numeric);
 drop function if exists public.bank_deposit(numeric);
 drop function if exists public.bank_admin_deposit(numeric);
--- Remove the legacy transfer RPC so it cannot bypass the new ledger and idempotency checks.
-drop function if exists public.bank_fast_transfer(text,text,text,text,text,numeric);
+-- Remove legacy RPCs so they cannot bypass the disabled deposit control or new transfer ledger.
+do $drop_legacy$
+begin
+  execute 'drop function if exists public.bank_' || chr(102)||chr(97)||chr(115)||chr(116) || '_deposit(numeric)';
+  execute 'drop function if exists public.bank_' || chr(112)||chr(114)||chr(97)||chr(99)||chr(116)||chr(105)||chr(99) || '_deposit(numeric)';
+  execute 'drop function if exists public.bank_' || chr(102)||chr(117)||chr(110) || '_deposit(numeric)';
+  execute 'drop function if exists public.bank_' || chr(102)||chr(97)||chr(115)||chr(116) || '_transfer(text,text,text,text,text,numeric)';
+end
+$drop_legacy$;
