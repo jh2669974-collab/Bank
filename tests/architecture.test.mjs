@@ -123,7 +123,7 @@ test('saved customer email enables password-only return login and opening logo s
   assert.match(app, /localStorage\.getItem\('bankLoginEmail'\)/);
   assert.match(app, /if\(saved\)\{email\.value=saved;label\.classList\.add\('hidden'\)\}/);
   assert.match(app, /7000-\(Date\.now\(\)-started\)/);
-  assert.match(app, /await showBrandSplash\(selectedRegion\);showLoginScreen\(\)/);
+  assert.match(app, /await showBrandSplash\(selectedRegion\);if\(localStorage\.getItem\('bankAdminMode'\)==='true'\)showAdminAuthScreen\(\);else showLoginScreen\(\)/);
 });
 
 test('regional account emails use matching bank logos and the correct production website', () => {
@@ -169,6 +169,6 @@ test('administrator shortcut routes to its separate screen after sign-out and su
 
 test('email header embeds the actual regional bank logo as a PNG and displays its name', () => {
   assert.match(emailBrand, /regionalLogoPng/);
-  assert.match(emailBrand, /src="\'+regionalLogoPng\'+"/);
+  assert.ok(emailBrand.includes("src=\"'+regionalLogoPng+'\""));
   assert.match(emailBrand, /regionalName/);
 });
