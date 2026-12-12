@@ -9,7 +9,8 @@ export default async request => {
     const action=String(body.action||'');
     if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(adminId)) throw new Error('Invalid administrator account.');
     if(!['lock','unlock'].includes(action)) throw new Error('Choose lock or unlock.');
-    const {data:head}=await client.from('bank_head_admins').select('user_id').eq('user_id',adminId).maybeSingle();
+    const {data:head,error:headError}=await client.from('bank_head_admins').select('user_id').eq('user_id',adminId).maybeSingle();
+    if(headError) throw headError;
     if(head) throw new Error('The Head Administrator account cannot be locked.');
     const {data:member,error:memberError}=await client.from('bank_admins').select('user_id').eq('user_id',adminId).maybeSingle();
     if(memberError||!member) throw new Error('Administrator account not found.');
