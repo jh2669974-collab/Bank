@@ -537,9 +537,13 @@ Object.entries(submitLabels).forEach(([id,label])=>{
  };
 });
 
-sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT'){if(localStorage.getItem('bankAdminMode')==='true')showAdminAuthScreen();else showLoginScreen()}else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event))setTimeout(load,0)});
+sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT'){if(localStorage.getItem('bankAdminMode')==='true')showAdminAuthScreen();else showLoginScreen()}else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event))setTimeout(load,0)});
 const passwordRecoveryLink=/type=recovery/i.test(location.hash)||new URLSearchParams(location.search).has('code');
-const isAdminPaymentReturn=new URLSearchParams(location.search).get('admin_payment')==='return';if(isAdminPaymentReturn){sb.auth.getSession().then(({data})=>{if(data?.session)load().catch(()=>showRegionPicker('login'));else showRegionPicker('login')})}else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{if(error){localStorage.removeItem('bankAdminMode');$('authMessage').textContent=error.message;showRegionPicker('login');return}if(data?.session)await sb.auth.signOut({scope:'local'});localStorage.removeItem('bankAdminMode');adminLoginRequested=false;showRegionPicker('login')})}
+const magicLinkReturn=/type=magiclink/i.test(location.hash)||(/access_token=/i.test(location.hash)&&!passwordRecoveryLink);
+const isAdminPaymentReturn=new URLSearchParams(location.search).get('admin_payment')==='return';
+if(isAdminPaymentReturn){sb.auth.getSession().then(({data})=>{if(data?.session)load().catch(()=>showRegionPicker('login'));else showRegionPicker('login')})}
+else if(magicLinkReturn){sb.auth.getSession().then(({data,error})=>{if(error||!data?.session){showRegionPicker('login');return}history.replaceState(null,'',location.pathname+location.search);load().catch(err=>{ $('authMessage').textContent=err.message||'Secure sign-in could not be completed.';showRegionPicker('login')})})}
+else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{if(error){localStorage.removeItem('bankAdminMode');$('authMessage').textContent=error.message;showRegionPicker('login');return}if(data?.session)await sb.auth.signOut({scope:'local'});localStorage.removeItem('bankAdminMode');adminLoginRequested=false;showRegionPicker('login')})}
 // Do not sign account holders out when they switch tabs, open another app, or return from the background.
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();
