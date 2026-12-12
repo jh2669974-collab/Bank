@@ -133,3 +133,13 @@ test('regional account emails use matching bank logos and the correct production
   assert.doesNotMatch(emailBrand, /bank-95d5\.netlify\.app/i);
   assert.doesNotMatch(emailBrand, /\b(?:demo|demonstration|trial|practice)\b/i);
 });
+
+
+test('administrator and customer remembered logins remain separate on the same device', () => {
+  assert.match(html, /id="backToCustomerLogin" class="text-button hidden"/);
+  assert.match(app, /localStorage\.setItem\('bankAdminLoginEmail'/);
+  assert.match(app, /localStorage\.setItem\('bankLoginEmail'/);
+  assert.match(app, /localStorage\.getItem\('bankAdminMode'\)==='true'/);
+  assert.match(app, /localStorage\.removeItem\('bankAdminMode'\)/);
+  assert.match(app, /resetPasswordForEmail\(email,\{redirectTo:'https:\/\/bank-god9\.netlify\.app\/'\}\)/);
+});
