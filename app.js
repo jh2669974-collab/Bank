@@ -71,19 +71,22 @@ async function showBrandSplash(code){
  // Wait for the selected bank logo to load before showing the opening screen.
  // This prevents the FAST splash from appearing with an empty/broken logo slot.
  const preload=new Image();preload.decoding='sync';
+ let timedOut=false;
  const logoReady=new Promise(resolve=>{
   let settled=false;const finish=()=>{if(settled)return;settled=true;resolve()};
-  preload.onload=finish;preload.onerror=finish;setTimeout(finish,3500);
+  preload.onload=finish;preload.onerror=finish;setTimeout(()=>{timedOut=true;finish()},3500);
  });
  preload.src=brand.logo;
  if(preload.complete)await Promise.resolve();
  else await logoReady;
- const logoLoaded=preload.naturalWidth>0;
+ const logoFailed=!timedOut&&preload.naturalWidth===0;
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(!img)return;
   img.alt=brand.bankName+' logo';
-  img.dataset.logoFailed=logoLoaded?'false':'true';
-  img.style.visibility=logoLoaded?'visible':'hidden';
+  img.dataset.logoFailed=logoFailed?'true':'false';
+  img.style.visibility=logoFailed?'hidden':'visible';
+  img.onload=()=>{img.style.visibility='visible';img.dataset.logoFailed='false'};
+  img.onerror=()=>{img.style.visibility='hidden';img.dataset.logoFailed='true'};
  });
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
  await new Promise(resolve=>setTimeout(resolve,1800));
