@@ -6,7 +6,7 @@
 </head>
 <body>
 <div id="brandSplash" class="brand-splash hidden" aria-hidden="true" role="status" aria-live="polite"><div class="splash-brand-card"><div class="splash-brand-mark"><img id="splashBankLogo" class="identity-bank-logo" alt="Selected bank logo"></div><div id="splashBrandName" class="splash-brand-name">BANK</div><div id="splashBrandRegion" class="splash-brand-region"></div></div></div>
-<header class="topbar"><div class="brand" aria-label="FAST banking"><img id="topbarBankLogo" class="topbar-bank-logo" alt="Selected bank logo"><div class="brand-copy"><span id="topbarBankName">FAST</span><small class="brand-service-label">Fun banking</small></div></div><div class="top-actions"><button id="logoutBtn" class="secondary hidden" type="button">Sign out</button></div></header>
+<header class="topbar"><div class="brand" aria-label="FAST banking"><img id="topbarBankLogo" class="topbar-bank-logo" alt="Selected bank logo"><div class="brand-copy"><span id="topbarBankName">FAST</span><small class="brand-service-label">Banking</small></div></div><div class="top-actions"><button id="logoutBtn" class="secondary hidden" type="button">Sign out</button></div></header>
 <aside id="languageDock" class="language-dock">
   <button id="languageToggle" class="language-toggle" type="button" aria-expanded="false" aria-controls="languageMenu">🌐 Language</button>
   <button id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Private access" title="Private access"><span aria-hidden="true">🔑</span></button>
@@ -49,23 +49,23 @@
   <div class="customer-quick-actions">
     <button id="depositButton" class="quick-action secondary-action" type="button"><span class="quick-action-icon" aria-hidden="true">＋</span><span>Deposit</span></button>
     <button id="transferButton" class="quick-action" type="button"><span class="quick-action-icon" aria-hidden="true">↗</span><span>Transfer</span></button>
-    <button id="settingsButton" class="quick-action secondary-action" type="button"><span class="quick-action-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
+    
   </div>
   <section class="panel preview-services" aria-label="More banking services"><div class="section-heading"><div><p class="eyebrow">BANKING SERVICES</p><h2>Explore services</h2><p class="small">These services become available here when their corresponding bank connections are configured.</p></div></div><div id="previewServiceGrid" class="preview-service-grid" aria-live="polite"></div></section>
-  <section id="depositPanel" class="panel settings-panel hidden"><div class="section-heading"><div><p class="eyebrow">FUN BANK DEPOSIT</p><h2>Add fun-bank funds</h2></div><button id="closeDepositPanel" class="icon-close" type="button" aria-label="Close">×</button></div><form id="depositForm"><label>Amount (<span id="depositCurrencyLabel">account currency</span>)<input name="amount" type="number" min="0.01" max="1000000" step="0.01" required></label><button class="primary" type="submit">Add funds</button><p class="small">This adds fun-bank balance to your FAST account and records the deposit in account history.</p></form></section>
+  <section id="depositPanel" class="panel settings-panel hidden"><div class="section-heading"><div><p class="eyebrow">DEPOSIT</p><h2>Deposit funds</h2></div><button id="closeDepositPanel" class="icon-close" type="button" aria-label="Close">×</button></div><form id="depositForm"><label>Amount (<span id="depositCurrencyLabel">account currency</span>)<input name="amount" type="number" min="0.01" max="1000000" step="0.01" required></label><button class="primary" type="submit">Add funds</button><p class="small">Your account activity is shown in account history.</p></form></section>
   <section id="transactionPanel" class="panel transaction-panel hidden">
-    <div class="section-heading"><div><p class="eyebrow">FUN BANK TRANSFER</p><h2>FAST Fun Bank transfer</h2></div><button id="closeTransactionPanel" class="icon-close" type="button" aria-label="Close">×</button></div>
+    <div class="section-heading"><div><p class="eyebrow">TRANSFER</p><h2>FAST transfer</h2></div><button id="closeTransactionPanel" class="icon-close" type="button" aria-label="Close">×</button></div>
     <div class="transaction-columns">
       <form id="transferForm" class="transaction-form">
-        <h3>FAST Fun Bank transfer</h3>
-        <p class="small">Send fun-bank funds to another FAST customer. Enter their FAST account number, registered name and email.</p>
+        <h3>FAST FAST transfer</h3>
+        <p class="small">Enter the recipient’s FAST account number, registered name and email.</p>
         <label>Recipient bank<input name="recipient_bank_name" value="FAST Fun Bank" readonly required></label>
         <label>Recipient account name<input name="recipient_account_name" maxlength="160" required></label>
         <label>Recipient account number<input name="recipient_account_number" maxlength="40" required></label>
         <label>Recipient email<input name="recipient_email" type="email" required></label>
         <label>Recipient currency<select name="recipient_currency" id="recipientCurrency"><option value="USD">USD</option><option value="KRW">KRW</option><option value="JPY">JPY</option><option value="THB">THB</option><option value="EUR">EUR</option><option value="MXN">MXN</option><option value="GBP">GBP</option></select></label>
         <label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label>
-        <button class="primary">Submit transfer request</button>
+        <button class="primary" type="submit">Transfer</button>
         
       </form>
     </div>
@@ -90,12 +90,12 @@
 <div class="section-heading"><div><p class="eyebrow">SELECTED ACCOUNT</p><h2 id="adminCustomerName">Account details</h2><p id="adminCustomerMeta" class="muted"></p></div><div><button id="deleteCustomerButton" class="danger-button" type="button">Delete customer</button><button id="closeCustomerAdmin" class="icon-close" type="button" aria-label="Close account">×</button></div></div>
 <div class="admin-customer-balance"><span>Available balance</span><strong id="adminCustomerBalance">—</strong><b id="adminCustomerCurrency">—</b></div>
 <div class="grid two"><form id="creditForm" class="panel"><h3>Adjust balance</h3><input type="hidden" name="account_id" id="creditAccountId"><label>Amount (<span id="creditCurrencyLabel">account currency</span>)<input name="amount" id="creditAmount" type="number" min="0.01" step="0.01" required></label><label>Reference (optional)<input name="reference"></label><button class="primary" type="submit">Post credit</button><p class="small">Posts the adjustment to the FAST balance. Use only after the corresponding payment has been verified.</p></form>
-<form id="refundForm" class="panel"><h3>Issue fun-bank refund</h3><label>Refund amount (<span id="refundCurrencyLabel">account currency</span>)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Refund reference (optional)<input name="reference" maxlength="120"></label><button class="primary" type="submit">Post refund</button><p class="small">Adds a refund credit to the selected customer’s FAST fun-bank balance and records it in account activity.</p></form>
+
 <form id="emailForm" class="panel"><h3>Send account email</h3><input type="hidden" name="user_id" id="emailUserId"><label>Email subject<input name="subject" required maxlength="160" value="Your BANK account update"></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="primary" type="submit">Send email</button></form></div>
 <form id="customerNoteForm" class="panel"><h3>Publish a private account note</h3><label>Note title<input name="subject" maxlength="140" required></label><label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label><button class="primary" type="submit">Publish note</button><p class="small">Only the selected account holder can see this note.</p></form><div class="panel"><h3>Published notes</h3><div id="selectedCustomerNotes" class="activity">No published notes.</div></div><div class="panel"><h3>Transfer requests</h3><div id="selectedCustomerTransfers" class="activity">Select an account to view its transfer requests.</div></div></section>
 <div class="panel"><h2>Transfer requests</h2><div id="adminTransfers" class="activity">Loading transfer requests…</div></div></section>
-<div id="serviceNoticeModal" class="transfer-notice-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="serviceNoticeTitle"><div class="transfer-notice-card"><p class="eyebrow">FAST FUN BANK</p><h2 id="serviceNoticeTitle">Service</h2><p id="serviceNoticeMessage"></p><button id="closeServiceNotice" class="primary" type="button">OK</button></div></div>
+<div id="serviceNoticeModal" class="transfer-notice-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="serviceNoticeTitle"><div class="transfer-notice-card"><p class="eyebrow">FAST</p><h2 id="serviceNoticeTitle">Service</h2><p id="serviceNoticeMessage"></p><button id="closeServiceNotice" class="primary" type="button">OK</button></div></div>
 <p id="globalMessage" class="message slide-down" role="status"></p>
-</main><footer>FAST FUN BANK</footer>
+</main><footer>FAST</footer>
 <script src="/config.js"></script><script src="/i18n.js"></script><script src="/app.js"></script>
 </body></html>
