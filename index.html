@@ -29,6 +29,11 @@
 <label class="photo-picker"><span class="camera-icon" aria-hidden="true">📷</span><span>Choose photo</span><input name="avatar" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><p id="signupPhotoName" class="small"></p>
 <label>Create your BANK password<input name="password" type="password" placeholder="New BANK password" minlength="8" required autocomplete="new-password"></label><label>Confirm your BANK password<input name="confirm_password" type="password" placeholder="Confirm BANK password" minlength="8" required autocomplete="new-password"></label><p class="small">This is your personal BANK sign-in password. It is not your email or Gmail password. Use at least 8 characters and keep it private.</p><button class="primary">Create account</button><button id="backToLoginBtn" class="text-button" type="button">Back to login</button></form><form id="setPasswordForm" class="hidden"><h2>Set your BANK password</h2><p class="muted">Choose the password you will use every time you sign in.</p><label>New BANK password<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><label>Confirm BANK password<input name="confirm_password" type="password" minlength="8" required autocomplete="new-password"></label><button class="primary">Save BANK password</button></form><p id="authMessage" class="message" role="status"></p>
 </section>
+<section id="adminAuthView" class="panel auth hidden">
+<div class="auth-bank-identity"><img id="adminAuthBankLogo" class="auth-bank-logo" alt="Selected bank logo"><div><strong id="adminAuthBankName"></strong><span id="adminAuthBankRegion"></span></div></div>
+<p class="eyebrow">ADMINISTRATOR ACCESS</p><h1>Administrator sign in</h1><p class="muted">This is the separate administrator area. Customers should use the customer login screen.</p>
+<div id="adminAuthMount"></div>
+</section>
 <section id="customerView" class="hidden">
 <div class="account-brand-strip"><img id="dashboardBankLogo" class="dashboard-bank-logo" alt="Selected bank logo"><div><strong id="dashboardBankName">BANK</strong><span id="dashboardBankRegion">ACCOUNT SERVICES</span></div></div>
 <div class="welcome-row customer-welcome"><div><p class="eyebrow">ACCOUNT OVERVIEW</p><h1 id="hello">Welcome</h1><p id="regionLabel" class="muted"></p></div></div>
