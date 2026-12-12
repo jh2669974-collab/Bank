@@ -107,13 +107,12 @@ async function chooseRegion(code){
  const purpose=regionPickerPurpose;regionPickerPurpose='login';
  if(languageToggle)languageToggle.hidden=true;
  if(purpose==='signup'){
-  await showBrandSplash(code);view('authView');$('loginForm').classList.add('hidden');
+  view('authView');$('loginForm').classList.add('hidden');
   $('signupForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');
   $('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');
   $('createAdminAccountBtn').classList.add('hidden');$('authMessage').textContent='';
   accountCreationRequested=false;
  }else{
-  await showBrandSplash(code);
   showLoginScreen();
  }
  setTimeout(()=>window.BANK_I18N?.apply(selectedLanguage),0)
