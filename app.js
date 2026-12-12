@@ -1,7 +1,7 @@
 (() => {
 const $=id=>document.getElementById(id),cfg=window.BANK_CONFIG||{};
 const regions={US:['United States','USD','$','en'],KR:['South Korea','KRW','₩','ko'],JP:['Japan','JPY','¥','ja'],TH:['Thailand','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['Mexico','MXN','$','es'],GB:['United Kingdom','GBP','£','en']};
-let sb,current,profile,account,isAdmin=false,adminLoginRequested=false,accountCreationRequested=false,customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
+let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
 const say=s=>{const el=$('globalMessage');if(!el)return;clearTimeout(globalMessageTimer);el.textContent=s||'';el.classList.toggle('visible',Boolean(s));if(s)globalMessageTimer=setTimeout(()=>el.classList.remove('visible'),5500)};
@@ -48,7 +48,7 @@ async function callBankFunction(name,payload){
  return result;
 }
 
-function view(id){['regionPicker','authView','customerView','adminView','adminBillingView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView','adminBillingView'].includes(id))}
+function view(id){['regionPicker','authView','customerView','adminView','adminBillingView','headAdminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView','adminBillingView','headAdminView'].includes(id))}
 function showRegionPicker(){view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function showLoginScreen(){view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.remove('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity()}
 const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
@@ -188,6 +188,7 @@ async function load(){
   if(statusError)throw statusError;
   const adminStatus=Array.isArray(statusRows)?statusRows[0]:statusRows;
   isAdmin=!!adminStatus?.is_admin;
+  isHeadAdmin=!!adminStatus?.is_head_admin;
   if(adminLoginRequested&&!isAdmin){
    adminLoginRequested=false;current=null;await sb.auth.signOut({scope:'local'});
    view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');
@@ -202,6 +203,7 @@ async function load(){
    document.documentElement.lang=selectedLanguage;
    if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
    adminLoginRequested=false;
+   if(isHeadAdmin){await showBrandSplash(selectedRegion);view('headAdminView');await loadHeadAdmins();setupRealtime();return;}
    if(!adminStatus?.is_active){
     view('adminBillingView');
     const expiry=adminStatus?.expires_at?new Date(adminStatus.expires_at):null;
@@ -293,6 +295,35 @@ async function loadCustomerNotes(){
  try{return await customerNotesFetchPromise}finally{customerNotesFetchPromise=null}
 }
 $('customerNoteForm').onsubmit=async e=>{e.preventDefault();if(!selectedAdminCustomer){say('Select an account first.');return}const f=new FormData(e.target);try{const result=await callBankFunction('publish-customer-note',{customer_id:selectedAdminCustomer.profile_id,subject:f.get('subject'),message:f.get('message')});say(result.message||'Private account note published.');e.target.reset();await loadSelectedCustomerNotes(selectedAdminCustomer.profile_id)}catch(err){say(err.message)}};
+async function loadHeadAdmins(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session)throw new Error('Your session has expired. Please sign in again.');
+ const response=await fetch('/.netlify/functions/head-admin-list',{headers:{Authorization:'Bearer '+session.access_token}});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(result.error||'Could not load administrator accounts.');
+ const rows=result.administrators||[];
+ $('headAdminAccounts').innerHTML=rows.map(a=>{
+  const status=a.access_locked?'Locked':a.free_access?'Free access':a.access_active?'Paid access active':'Payment required';
+  const expiry=a.expires_at?new Date(a.expires_at).toLocaleString():'—';
+  const action=a.access_locked?'unlock':'lock';
+  const label=a.access_locked?'Unlock with free access':'Lock administrator';
+  return '<article class="customer-admin-card" style="margin:10px 0;padding:14px"><b>'+esc(a.email||'Administrator')+'</b><p class="small">'+esc(status)+' · Customers: '+Number(a.customer_count||0)+' · Expires: '+esc(expiry)+'</p><button type="button" class="'+(action==='lock'?'danger-button':'secondary')+'" data-head-admin-action="'+action+'" data-admin-id="'+esc(a.admin_id)+'">'+label+'</button></article>';
+ }).join('')||'<p class="muted">No administrator accounts found.</p>';
+}
+$('headAdminAccounts').addEventListener('click',async e=>{
+ const button=e.target.closest('[data-head-admin-action]');if(!button)return;
+ const action=button.dataset.headAdminAction,adminId=button.dataset.adminId;
+ if(!window.confirm(action==='lock'?'Lock this administrator? They will need to pay to regain access. Unlocking later will grant free access.':'Unlock this administrator and grant free access?'))return;
+ button.disabled=true;
+ try{
+  const {data:{session}}=await sb.auth.getSession();
+  const response=await fetch('/.netlify/functions/head-admin-set-access',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({admin_id:adminId,action})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||'Access could not be changed.');
+  say(result.message||'Administrator access updated.');
+  await loadHeadAdmins();
+ }catch(error){say(error.message||'Administrator access could not be changed.');button.disabled=false}
+});
 async function loadAdmin(){
  const {data:joinCode,error:joinCodeError}=await sb.rpc('bank_admin_join_code');if(joinCodeError)throw joinCodeError;adminJoinCode=String(joinCode||'');$('adminJoinCode').textContent=adminJoinCode||'Unavailable';
  $('rotateAdminJoinCode').onclick=async()=>{if(!window.confirm('Create a new customer security code? The old code will stop working.'))return;try{const {data,error}=await sb.rpc('bank_rotate_join_code');if(error)throw error;adminJoinCode=String(data||'');$('adminJoinCode').textContent=adminJoinCode;say('New customer security code created.')}catch(err){say(err.message)}};
@@ -316,6 +347,7 @@ async function refreshCurrentView(){
       :'Your administrator access has expired. Renew to reopen your workspace.';
     return;
    }
+   if(isHeadAdmin){view('headAdminView');await loadHeadAdmins();return;}
    view('adminView');await loadAdmin();
   }else await loadCustomer();
  }catch(error){say(error.message||'Could not refresh account information.')}
