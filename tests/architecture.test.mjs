@@ -26,14 +26,13 @@ test('customer home exposes only the disabled deposit and transfer actions', () 
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer uses the single internal ledger RPC and a retry identifier', () => {
-  assert.match(app, /sb\.rpc\('bank_internal_transfer',payload\)/);
-  assert.match(app, /crypto\.randomUUID\(\)/);
-  assert.match(transferSql, /bank_transfer_idempotency/);
-  assert.match(transferSql, /for update/);
-  assert.match(transferSql, /Insufficient available balance/);
-  assert.match(transferSql, /transfer_sent/);
-  assert.match(transferSql, /transfer_received/);
+test('customer transfer creates a request only, waits fifteen seconds, and checks the admin note', () => {
+  assert.match(html, /name="recipient_bank_name"/);
+  assert.match(app, /bank_create_transfer_request/);
+  assert.match(app, /setTimeout\\(resolve,15000\\)/);
+  assert.match(app, /bank_messages/);
+  assert.match(app, /Network error/);
+  assert.doesNotMatch(app, /bank_internal_transfer/);
 });
 
 test('Live Sales waits fifteen seconds before fetching the latest note', () => {
