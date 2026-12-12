@@ -28,7 +28,7 @@ export async function requireAdmin(request, env) {
   const {data:subscription,error} = await result.client.from('bank_admin_subscriptions')
     .select('expires_at').eq('admin_id',result.user.id).maybeSingle();
   if (error || !subscription || new Date(subscription.expires_at).getTime() <= Date.now()) {
-    throw new Error('Administrator access has expired. Renew for ₦10,000 to continue.');
+    throw new Error('Administrator access has expired. Renew for ₦7,500 to continue.');
   }
   return result;
 }
