@@ -165,6 +165,17 @@ test('administrator sign-in opens a distinct administrator screen and email head
 });
 
  
+test('administrator authentication and registration follow the selected language', () => {
+  const adminScreen = app.slice(app.indexOf('function showAdminAuthScreen'), app.indexOf('function showLoginScreen'));
+  assert.match(adminScreen, /BANK_I18N\.apply\(selectedLanguage\)/);
+  for (const phrase of ['Create administrator workspace','Create password','Confirm password','Administrator passwords do not match.','Creating administrator workspace…']) {
+    assert.ok(translations.includes('"'+phrase+'"'), phrase);
+  }
+  for (const translation of ['관리자 작업 공간 만들기','管理者ワークスペースを作成','สร้างพื้นที่ทำงานผู้ดูแล','Crear espacio de administración']) {
+    assert.ok(translations.includes(translation), translation);
+  }
+});
+
 test('administrator shortcut routes to its separate screen after sign-out and survives refresh', () => {
   assert.match(app, /adminHoldButton\.textContent=''/);
   assert.match(html, /id="adminHoldButton"[^>]*><\/button>/);
