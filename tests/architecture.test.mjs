@@ -7,6 +7,7 @@ const html = read('index.html');
 const app = read('app.js');
 const styles = read('styles.css');
 const translations = read('i18n.js');
+const emailBrand = read('netlify/functions/lib/email-brand.mjs');
 const auth = read('netlify/functions/lib/auth.mjs');
 const paystackCreate = read('netlify/functions/create-admin-payment.mjs');
 const paystackVerify = read('netlify/functions/verify-admin-payment.mjs');
@@ -94,4 +95,41 @@ test('API roles cannot truncate exposed public tables', () => {
   assert.match(truncateSql, /revoke truncate on all tables in schema public from public, anon, authenticated/i);
   assert.match(truncateSql, /alter default privileges for role postgres in schema public/i);
   assert.match(truncateSql, /revoke truncate on tables from public, anon, authenticated/i);
+});
+
+
+test('customer and administrator entry points are separated', () => {
+  assert.match(html, /id="adminHoldButton"[^>]*>Admin<\/button>/);
+  assert.match(html, /id="createAccountBtn"[^>]*>Create new account<\/button>/);
+  assert.match(html, /id="createAdminAccountBtn" class="text-button hidden"/);
+  assert.match(html, /id="adminSignupForm" class="hidden"/);
+  assert.match(app, /if\(isAdmin&&!adminLoginRequested\)/);
+  assert.match(app, /if\(!adminLoginRequested\)return/);
+  assert.match(app, /Return to login/);
+});
+
+test('customer registration starts with readable language and bank selection, then collects required details in order', () => {
+  assert.match(html, /id="regionPicker"/);
+  assert.match(html, /class="region-choice" data-region="KR"/);
+  assert.match(html, /class="region-mark"[^>]*><img class="bank-logo"/);
+  const form = html.slice(html.indexOf('id="signupForm"'), html.indexOf('</form>', html.indexOf('id="signupForm"')));
+  const fields = ['name="full_name"', 'name="email"', 'name="phone"', 'name="dob"', 'name="address"', 'name="admin_code"', 'name="avatar"', 'name="password"'];
+  const positions = fields.map(field => form.indexOf(field));
+  assert.ok(positions.every(position => position >= 0));
+  assert.deepEqual(positions, [...positions].sort((a,b) => a-b));
+});
+
+test('saved customer email enables password-only return login and opening logo stays visible seven seconds', () => {
+  assert.match(app, /localStorage\.getItem\('bankLoginEmail'\)/);
+  assert.match(app, /if\(saved\)\{email\.value=saved;label\.classList\.add\('hidden'\)\}/);
+  assert.match(app, /setTimeout\(resolve,7000\)/);
+  assert.match(app, /await showBrandSplash\(selectedRegion\);showLoginScreen\(\)/);
+});
+
+test('regional account emails use matching bank logos and the correct production website', () => {
+  assert.match(emailBrand, /const regionLogos=\{US:/);
+  assert.match(emailBrand, /KR:'https:\/\/upload\.wikimedia\.org/);
+  assert.match(emailBrand, /const dashboard='https:\/\/bank-god9\.netlify\.app\/'/);
+  assert.doesNotMatch(emailBrand, /bank-95d5\.netlify\.app/i);
+  assert.doesNotMatch(emailBrand, /\b(?:demo|demonstration|trial|practice)\b/i);
 });
