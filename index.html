@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b55">
-<title>BANK | Account Portal</title><link rel="stylesheet" href="/styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>FAST | Account Portal</title><link rel="stylesheet" href="/styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div id="brandSplash" class="brand-splash hidden" aria-hidden="true" role="status" aria-live="polite"><div class="splash-brand-card"><div class="splash-brand-mark"><img id="splashBankLogo" class="identity-bank-logo" alt="Selected bank logo"></div><div id="splashBrandName" class="splash-brand-name">BANK</div><div id="splashBrandRegion" class="splash-brand-region"></div></div></div>
@@ -17,7 +17,7 @@
 
 <main class="wrap">
 <section id="regionPicker" class="panel auth hidden">
-<p class="eyebrow">WELCOME TO BANK</p><h1 id="regionTitle">Choose your language and region</h1><p id="regionIntro" class="muted">Select your country first. The account screens will use its language and regional settings.</p>
+<p class="eyebrow">WELCOME TO FAST</p><h1 id="regionTitle">Choose your language and region</h1><p id="regionIntro" class="muted">Select your country first. The account screens will use its language and regional settings.</p>
 <div class="region-choices">
 <button type="button" class="region-choice" data-region="US" aria-label="Select United States — Chase"><span class="region-mark" aria-hidden="true"><img class="bank-logo" src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg" alt="Chase logo" loading="lazy" referrerpolicy="no-referrer"></span><b>United States</b><small>English · USD</small><em>Chase</em></button>
 <button type="button" class="region-choice" data-region="KR" aria-label="Select South Korea — KB Kookmin Bank"><span class="region-mark" aria-hidden="true"><img class="bank-logo" src="https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg" alt="KB Kookmin Bank logo" loading="lazy" referrerpolicy="no-referrer"></span><b>South Korea</b><small>한국어 · KRW</small><em>KB Kookmin Bank</em></button>
@@ -29,7 +29,7 @@
 </div></section>
 <section id="authView" class="panel auth hidden">
 <div class="auth-bank-identity"><img id="authBankLogo" class="auth-bank-logo" alt="Selected bank logo"><div><strong id="authBankName">FAST</strong><span id="authBankRegion">FAST BANKING</span></div></div>
-<p class="eyebrow">WELCOME</p><h1>Your BANK account portal</h1><p class="muted">Welcome back. Enter your password to log in, or create a new account.</p><p id="authRegionLabel" class="small auth-region-label">Selected language and region: United States · USD</p>
+<p class="eyebrow">WELCOME</p><h1>Your FAST account portal</h1><p class="muted">Welcome back. Enter your password to log in, or create a new account.</p><p id="authRegionLabel" class="small auth-region-label">Selected language and region: United States · USD</p>
 <form id="loginForm"><label id="loginEmailLabel">Email<input name="email" type="email" placeholder="Email (needed once on this device)" autocomplete="email"></label><label>Password<input name="password" type="password" placeholder="BANK password" required autocomplete="current-password"></label><button class="primary">Log in</button><button id="forgotPasswordBtn" class="text-button" type="button">Forgot password?</button></form><button id="createAccountBtn" class="text-button" type="button">Create new account</button><button id="createAdminAccountBtn" class="text-button" type="button">Create administrator account</button>
 <form id="adminSignupForm" class="hidden"><h2>Create administrator workspace</h2><p class="small">Your customers and invitation code will be private to your workspace.</p><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Create password<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><label>Confirm password<input name="confirm_password" type="password" minlength="8" required autocomplete="new-password"></label><button class="primary" type="submit">Create administrator account</button><button id="backFromAdminSignup" class="text-button" type="button">Back to sign in</button></form><form id="signupForm" class="hidden"><input type="hidden" name="country" id="signupCountry" value="US">
 <label>Full name<input name="full_name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" autocomplete="tel" required></label><label>Date of birth<input name="dob" type="date" required></label><label>Home address<input name="address" autocomplete="street-address" required></label>
