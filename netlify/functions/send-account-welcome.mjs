@@ -2,13 +2,13 @@ import {getAuthenticatedUser} from './lib/auth.mjs';
 import {sendBankEmail} from './lib/email-brand.mjs';
 
 const messages = {
-  US:{subject:'Welcome to FAST',heading:'Welcome to FAST',body:'Your FAST account has been created. You can now sign in using the FAST password you chose.'},
-  KR:{subject:'FAST에 오신 것을 환영합니다',heading:'FAST에 오신 것을 환영합니다',body:'FAST 계정이 생성되었습니다. 설정한 FAST 비밀번호로 로그인할 수 있습니다.'},
-  JP:{subject:'FASTへようこそ',heading:'FASTへようこそ',body:'FASTアカウントが作成されました。設定したFASTパスワードでサインインできます。'},
-  TH:{subject:'ยินดีต้อนรับสู่ FAST',heading:'ยินดีต้อนรับสู่ FAST',body:'สร้างบัญชี FAST ของคุณแล้ว คุณสามารถเข้าสู่ระบบด้วยรหัสผ่าน FAST ที่ตั้งไว้'},
-  MX:{subject:'Te damos la bienvenida a FAST',heading:'Te damos la bienvenida a FAST',body:'Tu cuenta FAST ha sido creada. Ya puedes iniciar sesión con la contraseña FAST que elegiste.'},
-  EU:{subject:'Welcome to FAST',heading:'Welcome to FAST',body:'Your FAST account has been created. You can now sign in using the FAST password you chose.'},
-  GB:{subject:'Welcome to FAST',heading:'Welcome to FAST',body:'Your FAST account has been created. You can now sign in using the FAST password you chose.'}
+  US:{subject:'Welcome',heading:'Welcome',body:'Your account has been created. You can now sign in using the password you chose.'},
+  KR:{subject:'에 오신 것을 환영합니다',heading:'에 오신 것을 환영합니다',body:' 계정이 생성되었습니다. 설정한  비밀번호로 로그인할 수 있습니다.'},
+  JP:{subject:'へようこそ',heading:'へようこそ',body:'アカウントが作成されました。設定したパスワードでサインインできます。'},
+  TH:{subject:'ยินดีต้อนรับสู่ ',heading:'ยินดีต้อนรับสู่ ',body:'สร้างบัญชี  ของคุณแล้ว คุณสามารถเข้าสู่ระบบด้วยรหัสผ่าน  ที่ตั้งไว้'},
+  MX:{subject:'Te damos la bienvenida a ',heading:'Te damos la bienvenida a ',body:'Tu cuenta  ha sido creada. Ya puedes iniciar sesión con la contraseña  que elegiste.'},
+  EU:{subject:'Welcome',heading:'Welcome',body:'Your account has been created. You can now sign in using the password you chose.'},
+  GB:{subject:'Welcome',heading:'Welcome',body:'Your account has been created. You can now sign in using the password you chose.'}
 };
 
 export default async request => {
