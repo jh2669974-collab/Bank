@@ -45,6 +45,11 @@ export default async request => {
     });
     if(profileError) throw profileError;
 
+    const {error:tenantError}=await admin.from('bank_customer_tenants').insert({
+      customer_id:createdUserId,admin_id:adminUser.id
+    });
+    if(tenantError) throw tenantError;
+
     const {error:accountError}=await admin.rpc('bank_admin_create_account',{p_user_id:createdUserId});
     if(accountError) throw new Error('Account setup failed. Apply migration 003_bank_admin_create_account.sql in Supabase first. '+accountError.message);
 
