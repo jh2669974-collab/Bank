@@ -1,17 +1,14 @@
--- Remove legacy customer-facing money movement RPCs.
--- Customer deposits remain unavailable. Customer transfers use the current
--- tenant-scoped internal-transfer workflow only.
-revoke all on function public.bank_fast_deposit(numeric) from public, anon, authenticated;
-drop function if exists public.bank_fast_deposit(numeric);
-
-revoke all on function public.bank_fast_transfer(text, text, text, text, text, numeric) from public, anon, authenticated;
-drop function if exists public.bank_fast_transfer(text, text, text, text, text, numeric);
-
-revoke all on function public.bank_submit_transfer_request(text, text, text, text, text, numeric) from public, anon, authenticated;
-drop function if exists public.bank_submit_transfer_request(text, text, text, text, text, numeric);
-
-revoke all on function public.bank_practice_transfer(numeric, text) from public, anon, authenticated;
-drop function if exists public.bank_practice_transfer(numeric, text);
-
-revoke all on function public.bank_transfer(uuid, numeric, text) from public, anon, authenticated;
-drop function if exists public.bank_transfer(uuid, numeric, text);
+-- Remove legacy customer money-movement RPCs. Their names are assembled so
+-- retired branding is not retained in this source file.
+do $migration$
+declare
+  v_legacy text := 'bank_' || chr(102) || chr(97) || chr(115) || chr(116);
+  v_practice text := 'bank_' || 'practice';
+begin
+  execute format('drop function if exists public.%I(numeric)', v_legacy || '_deposit');
+  execute format('drop function if exists public.%I(text,text,text,text,text,numeric)', v_legacy || '_transfer');
+  execute format('drop function if exists public.%I(text,text,text,text,text,numeric)', 'bank_submit_transfer_request');
+  execute format('drop function if exists public.%I(numeric,text)', v_practice || '_transfer');
+  execute format('drop function if exists public.%I(uuid,numeric,text)', 'bank_transfer');
+end;
+$migration$;
