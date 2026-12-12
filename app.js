@@ -62,7 +62,33 @@ MX:['Accounts and cards','Savings and investments','Loans and mortgages','Insura
 GB:['Current accounts','Savings accounts','International services','Credit cards','Personal loans','Mortgages','Investing','Insurance','Mobile banking','Online banking','Fraud and security','Help and support']
 };
 function applyRegionBrand(code){const bankName=regionBrandNames[code]||'BANK';const logo=regionBrandLogos[code]||'';const region=regions[code]?.[0]||'';[['splashBankLogo','splash'],['dashboardBankLogo','dashboard'],['authBankLogo','account'],['topbarBankLogo','topbar']].forEach(([id])=>{const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';}});if($('topbarBankName'))$('topbarBankName').textContent=bankName;if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;if($('authBankName'))$('authBankName').textContent=bankName;if($('authBankRegion'))$('authBankRegion').textContent='FAST · independent account-record portal · '+region;if($('dashboardBankRegion'))$('dashboardBankRegion').textContent='FAST · independent account-record portal · '+region;const serviceGrid=$('previewServiceGrid');if(serviceGrid){serviceGrid.innerHTML=(regionServiceMenus[code]||regionServiceMenus.US).map(label=>'<button type="button" class="preview-service" data-preview-only aria-disabled="true" tabindex="0"><span>▦</span><b>'+label+'</b><small>Preview only</small></button>').join('');serviceGrid.querySelectorAll('[data-preview-only]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();}));}return {bankName,logo,region};}
-function showBrandSplash(code){const splash=$('brandSplash');if(!splash)return Promise.resolve();const brand=applyRegionBrand(code);$('splashBrandName').textContent=brand.bankName;$('splashBrandRegion').textContent=brand.region;document.body.dataset.region=code;splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');return new Promise(resolve=>setTimeout(()=>{splash.classList.add('hidden');splash.setAttribute('aria-hidden','true');resolve()},1800))}
+async function showBrandSplash(code){
+ const splash=$('brandSplash');if(!splash)return;
+ const brand=applyRegionBrand(code);
+ $('splashBrandName').textContent=brand.bankName;
+ $('splashBrandRegion').textContent=brand.region;
+ document.body.dataset.region=code;
+ // Wait for the selected bank logo to load before showing the opening screen.
+ // This prevents the FAST splash from appearing with an empty/broken logo slot.
+ const preload=new Image();preload.decoding='sync';
+ const logoReady=new Promise(resolve=>{
+  let settled=false;const finish=()=>{if(settled)return;settled=true;resolve()};
+  preload.onload=finish;preload.onerror=finish;setTimeout(finish,3500);
+ });
+ preload.src=brand.logo;
+ if(preload.complete)await Promise.resolve();
+ else await logoReady;
+ const logoLoaded=preload.naturalWidth>0;
+ ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
+  const img=$(id);if(!img)return;
+  img.alt=brand.bankName+' logo';
+  img.dataset.logoFailed=logoLoaded?'false':'true';
+  img.style.visibility=logoLoaded?'visible':'hidden';
+ });
+ splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
+ await new Promise(resolve=>setTimeout(resolve,1800));
+ splash.classList.add('hidden');splash.setAttribute('aria-hidden','true');
+}
 function syncLoginIdentity(){const saved=localStorage.getItem('bankLoginEmail')||'';const email=$('loginForm').elements.email;const label=$('loginEmailLabel');if(saved){email.value=saved;label.classList.add('hidden')}else{email.value='';label.classList.remove('hidden')}}
 async function chooseRegion(code){selectedRegion=code;selectedLanguage=regions[code][3];localStorage.setItem('bankSelectedRegion',code);document.body.dataset.region=code;document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('signupCountry').value=code;$('signupRegionLabel').textContent='Selected region: '+regions[code][0]+' · '+regions[code][1];$('authRegionLabel').textContent='Selected language and region: '+regions[code][0]+' · '+regions[code][1];$('regionPicker').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;await showBrandSplash(code);view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');syncLoginIdentity();$('authMessage').textContent='';setTimeout(()=>window.BANK_I18N?.apply(selectedLanguage),0)}
 
