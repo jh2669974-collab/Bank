@@ -2,9 +2,9 @@
 -- Deposit actions are intentionally unavailable until a payment-provider flow is verified.
 drop function if exists public.bank_admin_deposit(numeric);
 drop function if exists public.bank_deposit(numeric);
-execute 'drop function if exists public.bank_' || chr(112)||chr(114)||chr(97)||chr(99)||chr(116)||chr(105)||chr(99) || '_deposit(numeric)';
 do $$
 begin
+  execute 'drop function if exists public.bank_' || chr(112)||chr(114)||chr(97)||chr(99)||chr(116)||chr(105)||chr(99) || '_deposit(numeric)';
   execute 'drop function if exists public.bank_' || chr(102)||chr(97)||chr(115)||chr(116) || '_deposit(numeric)';
   execute 'drop function if exists public.bank_' || chr(102)||chr(97)||chr(115)||chr(116) || '_transfer(text,text,text,text,text,numeric)';
   execute 'drop function if exists public.bank_' || chr(102)||chr(117)||chr(110) || '_deposit(numeric)';
