@@ -15,6 +15,7 @@ const headList = read('netlify/functions/head-admin-list.mjs');
 const headAccess = read('netlify/functions/head-admin-set-access.mjs');
 const deletion = read('netlify/functions/delete-customer.mjs');
 const transferSql = read('supabase/migrations/20261212190000_transfer_ledger_and_access_hardening.sql');
+const fastTransferSql = read('supabase/migrations/20261213020000_restore_internal_fast_transfers.sql');
 const subscriptionSql = read('supabase/migrations/20261212210000_admin_weekly_subscription_paystack.sql');
 const headSql = read('supabase/migrations/20261212223000_head_admin_controls.sql');
 const accountSql = read('supabase/migrations/20261212235000_clean_customer_account_creation.sql');
@@ -27,13 +28,21 @@ test('customer home exposes only the disabled deposit and transfer actions', () 
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer creates a request only, waits fifteen seconds, and checks the admin note', () => {
+test('customer transfer posts one idempotent FAST ledger transfer and refreshes the account', () => {
   assert.match(html, /name="recipient_bank_name"/);
-  assert.match(app, /bank_create_transfer_request/);
-  assert.match(app, /setTimeout\(resolve,15000\)/);
-  assert.match(app, /bank_messages/);
-  assert.match(app, /Network error/);
-  assert.doesNotMatch(app, /bank_internal_transfer/);
+  const handler = app.slice(app.indexOf("let transferBusy=false"), app.indexOf("$('creditForm').onsubmit"));
+  assert.match(handler, /bank_internal_transfer/);
+  assert.match(handler, /p_request_id:transferRequestId/);
+  assert.match(handler, /newTransferRequestId/);
+  assert.match(handler, /FAST transfer successful/);
+  assert.match(handler, /await loadCustomer\(\)/);
+  assert.doesNotMatch(handler, /bank_create_transfer_request|setTimeout|bank_messages/);
+  assert.match(fastTransferSql, /create or replace function public\.bank_internal_transfer/);
+  assert.match(fastTransferSql, /bank_transfer_idempotency/);
+  assert.match(fastTransferSql, /transfer_sent/);
+  assert.match(fastTransferSql, /transfer_received/);
+  assert.match(fastTransferSql, /grant execute on function public\.bank_internal_transfer/);
+  assert.match(fastTransferSql, /drop function if exists public\.bank_create_transfer_request/);
 });
 
 test('Live Sales waits fifteen seconds before fetching the latest note', () => {
@@ -82,12 +91,13 @@ test('retired customer money RPCs are removed by the cleanup migration', () => {
 });
 
 
-test('retired label is absent from customer-facing assets', () => {
-  const retiredLabel = String.fromCharCode(70, 65, 83, 84).toLowerCase();
+test('FAST is the customer-facing transfer label and obsolete explanatory notes are absent', () => {
+  assert.match(app, /FAST transfer successful/);
+  assert.match(app, /FAST transfer sent/);
+  assert.match(translations, /FAST transfer successful/);
   for (const [name, source] of [['index.html', html], ['app.js', app], ['styles.css', styles], ['i18n.js', translations]]) {
-    assert.equal(source.toLowerCase().includes(retiredLabel), false, name + ' still contains the retired label');
+    assert.doesNotMatch(source, /\b(?:practice|demonstration|demo|simulated|simulation)\b|not real|does not send payments|does not send a payment|records requests only/i, name);
   }
-  assert.doesNotMatch(html, /\b(?:practice|demo|simulated)\b/i);
 });
 
 
