@@ -23,7 +23,7 @@ export async function verifyAndApplyPaystackPayment(client, env, reference, expe
   if(!response.ok || !result.status) throw new Error(result.message||'Paystack could not verify this payment.');
   const tx=result.data;
   if(tx?.status!=='success') return {paid:false,payment_status:tx?.status||'pending'};
-  if(Number(tx.amount)!==1000000 || String(tx.currency).toUpperCase()!=='NGN') throw new Error('The verified payment does not match ₦10,000 NGN.');
+  if(Number(tx.amount)!==750000 || String(tx.currency).toUpperCase()!=='NGN') throw new Error('The verified payment does not match ₦7,500 NGN.');
   if(String(tx.reference)!==reference) throw new Error('The verified payment reference does not match.');
   const {data:expiresAt,error:applyError}=await client.rpc('bank_apply_verified_admin_payment',{
     p_reference:reference,p_provider_transaction_id:String(tx.id)
