@@ -5,7 +5,7 @@ body[data-region="JP"]{--region-accent:#D71920;--region-navy:#33343A}
 body[data-region="TH"]{--region-accent:#00A94F;--region-navy:#075B49}
 body[data-region="US"]{--region-accent:#117ACA;--region-navy:#0B2D54}
 body[data-region="EU"]{--region-accent:#111820;--region-navy:#161B2A}
-body[data-region="MX"]{--region-accent:#004481;--region-navy:#07345F}
+body[data-region="MX"]{--region-accent:#001391;--region-navy:#07105C}
 body[data-region="GB"]{--region-accent:#DB0011;--region-navy:#4A1820}
 body[data-region] .balance-card{background:linear-gradient(120deg,var(--region-navy),var(--region-accent))}
 body[data-region] .primary{background:var(--region-accent)}
