@@ -149,6 +149,28 @@ grant select on public.profiles, public.bank_profiles, public.bank_accounts,
 grant insert, update on public.bank_profiles to authenticated;
 grant update on public.profiles to authenticated;
 
+-- Permit the ledger activity types written by the internal transfer function.
+alter table public.bank_activity
+  drop constraint if exists bank_activity_activity_type_check;
+alter table public.bank_activity
+  add constraint bank_activity_activity_type_check
+  check (activity_type = any (array[
+    'practice_deposit'::text,
+    'practice_transfer_sent'::text,
+    'practice_transfer_received'::text,
+    'admin_credit'::text,
+    'transfer_request'::text,
+    'refund'::text,
+    'fun_deposit'::text,
+    'fun_transfer_sent'::text,
+    'fun_transfer_received'::text,
+    'fast_deposit'::text,
+    'fast_transfer_sent'::text,
+    'fast_transfer_received'::text,
+    'transfer_sent'::text,
+    'transfer_received'::text
+  ]));
+
 drop policy if exists "BANK profiles read own or admin" on public.profiles;
 create policy "BANK profiles read own or assigned admin"
 on public.profiles for select to authenticated
