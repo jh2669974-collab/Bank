@@ -14,20 +14,12 @@ const regions = {
 export default async request => {
   if(request.method!=='POST') return Response.json({error:'Method not allowed.'},{status:405});
   const env=process.env;
-  const {SUPABASE_URL,BANK_SUPABASE_SERVICE_ROLE_KEY}=env;
-  if(!SUPABASE_URL||!BANK_SUPABASE_SERVICE_ROLE_KEY) return Response.json({error:'Server Supabase settings are incomplete.'},{status:500});
   let createdUserId=null;
-  const admin=createClient(SUPABASE_URL,BANK_SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  let admin=null;
   try {
-    const token=(request.headers.get('authorization')||'').replace(/^Bearer\s+/i,'').trim();
-    if(!token) throw new Error('Sign-in required.');
-    const {data:{user:adminUser},error:authError}=await admin.auth.getUser(token);
-    if(authError||!adminUser) throw new Error('Your administrator session is invalid.');
-    const {data:membership,error:memberError}=await admin.from('bank_admins').select('user_id').eq('user_id',adminUser.id).maybeSingle();
-    if(memberError||!membership) throw new Error('Administrator access required.');
-    const {data:subscription,error:subscriptionError}=await admin.from('bank_admin_subscriptions').select('expires_at').eq('admin_id',adminUser.id).maybeSingle();
-    if(subscriptionError||!subscription||new Date(subscription.expires_at).getTime()<=Date.now()) throw new Error('Administrator access has expired. Renew for ₦7,500 to continue.');
-
+    const authorized=await requireAdmin(request,env);
+    admin=authorized.client;
+    const adminUser=authorized.user;
     const body=await request.json();
     const full_name=String(body.full_name||'').trim().slice(0,160);
     const email=String(body.email||'').trim().toLowerCase();
