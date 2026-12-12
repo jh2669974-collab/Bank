@@ -30,12 +30,23 @@ export default async request => {
       throw cleanupError;
     }
 
+    // Avatar paths are deterministic: <customer UUID>/profile.<extension>.
+    // Remove through the Storage API, never by deleting storage.objects rows.
+    const {error:avatarError}=await client.storage.from('bank-avatars').remove([
+      customerId+'/profile.jpg',
+      customerId+'/profile.png',
+      customerId+'/profile.webp'
+    ]);
+    if(avatarError) {
+      throw new Error('Customer records were removed and sign-in remains blocked, but the profile photo could not be removed. '+avatarError.message);
+    }
+
     const {error:authDeleteError}=await client.auth.admin.deleteUser(customerId);
     if(authDeleteError) {
-      throw new Error('Customer records were removed and sign-in remains blocked, but the login identity could not be deleted. '+authDeleteError.message);
+      throw new Error('Customer records and profile photo were removed and sign-in remains blocked, but the login identity could not be deleted. '+authDeleteError.message);
     }
     wasBanned=false;
-    return Response.json({message:'Customer login and assigned customer records have been removed.'});
+    return Response.json({message:'Customer login, profile photo and assigned customer records have been removed.'});
   } catch(error) {
     return Response.json({error:error.message||'Customer account could not be deleted.',sign_in_blocked:wasBanned},{status:400});
   }
