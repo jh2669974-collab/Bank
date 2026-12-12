@@ -57,6 +57,7 @@ test('recipient accounts refresh from realtime updates with a ten-second fallbac
   assert.match(app, /table:'bank_activity',filter:'account_id=eq.'\+account\.id/);
   assert.match(app, /setInterval\(refreshCurrentView,10000\)/);
   assert.match(app, /Processing FAST transfer/);
+  assert.match(translations, /Processing FAST transfer…/);
   assert.match(app, /window\.addEventListener\('focus',refreshCurrentView\)/);
 });
 
