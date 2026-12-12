@@ -224,3 +224,11 @@ test('magic-link device linking preserves the verified session and only links ex
 test('returning from customer registration restores password-only login and device-link recovery', () => {
   assert.match(app, /\$\('backToLoginBtn'\)\.onclick=\(\)=>\{[\s\S]*?\$\('linkThisDeviceBtn'\)\.classList\.remove\('hidden'\)/);
 });
+
+
+test('each bank splash remains visible for a full seven seconds after it appears', () => {
+  const splash = app.slice(app.indexOf('async function showBrandSplash'), app.indexOf('function syncLoginIdentity'));
+  assert.ok(splash.indexOf("splash.classList.remove('hidden')") < splash.indexOf('const started=Date.now()'));
+  assert.match(splash, /7000-\(Date\.now\(\)-started\)/);
+  assert.match(splash, /setTimeout\(resolve,remaining\)/);
+});
