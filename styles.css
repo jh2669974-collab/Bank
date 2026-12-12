@@ -367,3 +367,8 @@ body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-bo
 
 /* Compact administrator shortcut; administrator workspace stays separate. */
 .admin-hold-button{font-size:9px!important;text-transform:lowercase;letter-spacing:.2px;width:42px!important;height:25px!important;min-height:25px!important;padding:3px 5px!important}
+
+/* Distinct visual treatment for the administrator-only entry screen. */
+#adminAuthView{background:#fffdf5;border:1px solid #e8d28a;box-shadow:0 12px 34px rgba(65,48,8,.10)}
+#adminAuthView .eyebrow{color:#8a6500}
+#adminAuthView .auth-bank-identity{border-color:#e8d28a;border-left-color:#d5a900;background:#fff}
