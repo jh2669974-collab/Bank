@@ -150,3 +150,41 @@ revoke all on function public.bank_join_with_code(text) from public, anon;
 grant execute on function public.bank_admin_join_code() to authenticated;
 grant execute on function public.bank_rotate_join_code() to authenticated;
 grant execute on function public.bank_join_with_code(text) to authenticated;
+
+-- Per-customer administrator transfer history from the completed transfer ledger.
+create or replace function public.bank_admin_customer_transfer_history(p_customer_id uuid)
+returns table(
+  transaction_id uuid,
+  transaction_type text,
+  amount numeric,
+  currency text,
+  description text,
+  recipient_name text,
+  recipient_account text,
+  status text,
+  reference text,
+  created_at timestamptz
+)
+language plpgsql stable security definer set search_path = ''
+as $function$
+begin
+  if auth.uid() is null or not public.bank_is_admin() then
+    raise exception 'Administrator access required. Renew your access to continue.';
+  end if;
+  if p_customer_id is null or not exists(
+    select 1 from public.bank_customer_tenants ct
+    where ct.customer_id = p_customer_id and ct.admin_id = auth.uid()
+  ) then raise exception 'Customer not found in your administrator workspace.'; end if;
+  return query
+  select t.id, t.transaction_type::text, t.amount::numeric, t.currency_code::text,
+         t.description::text, t.recipient_name::text, t.recipient_account::text,
+         t.status::text, t.reference::text, t.created_at
+  from public.bank_transactions t
+  where t.customer_id = p_customer_id
+    and t.transaction_type in ('transfer_sent','transfer_received')
+  order by t.created_at desc
+  limit 100;
+end;
+$function$;
+revoke all on function public.bank_admin_customer_transfer_history(uuid) from public, anon;
+grant execute on function public.bank_admin_customer_transfer_history(uuid) to authenticated;
