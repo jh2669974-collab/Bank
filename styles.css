@@ -14,15 +14,6 @@ body[data-region] .eyebrow{color:var(--region-accent)}
 .member-cell{display:flex;align-items:center;gap:10px;min-width:150px}.member-avatar{width:42px;height:42px;object-fit:cover;border-radius:50%;background:#e8eef6;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#526783}.member-avatar.placeholder{padding:12px}
 
 /* All regions use the same BANK dashboard structure. */
-.language-control{max-width:230px;margin:12px 0 18px}.danger-button{background:#b42332;color:#fff;border:1px solid #8e1825;padding:9px 13px;margin:8px 0;font-weight:800}.danger-button:hover{background:#8e1825}.country-group{border:1px solid #dce5ef;border-radius:12px;margin:12px 0;padding:12px;background:#fbfdff}.country-group summary{cursor:pointer;font-weight:800;color:#1c385b;padding:5px}.region-dashboard{display:grid;gap:18px}.region-balance{grid-area:balance}.region-details{grid-area:details}.region-actions{grid-area:actions}.region-news{grid-area:news}
-body[data-region="KR"] .region-dashboard{grid-template-columns:1.15fr .85fr;grid-template-areas:"balance details" "actions actions" "news news"}body[data-region="KR"] .region-balance{border-radius:26px 8px 26px 8px}
-body[data-region="JP"] .region-dashboard{grid-template-columns:1fr;grid-template-areas:"balance" "details" "actions" "news"}body[data-region="JP"] .region-balance{border-radius:4px;border-left:8px solid var(--region-accent)}body[data-region="JP"] .region-details{grid-template-columns:1fr 1fr}
-body[data-region="TH"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "actions actions" "details news"}body[data-region="TH"] .region-actions .panel{border-radius:24px;background:#f1fbf8}
-body[data-region="US"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "details details" "actions actions" "news news"}body[data-region="US"] .region-balance{border-radius:20px}
-body[data-region="EU"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance details" "news news" "actions actions"}body[data-region="EU"] .region-balance{background:linear-gradient(135deg,#26376f,#5269c8);border-radius:28px}
-body[data-region="MX"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "actions details" "news news"}body[data-region="MX"] .region-actions .panel{border-top:5px solid var(--region-accent)}
-body[data-region="GB"] .region-dashboard{grid-template-columns:1fr 1fr;grid-template-areas:"balance balance" "details actions" "news news"}body[data-region="GB"] .region-details{grid-template-columns:1fr 1fr}
-@media(max-width:760px){body[data-region] .region-dashboard{display:flex;flex-direction:column}body[data-region] .region-dashboard>*{width:100%}}
 /* Persistent language control stays available after sign-in. */
 .header-language{display:flex;align-items:center;gap:7px;color:#e8f2ff;font-size:12px;margin:0;white-space:nowrap}
 .header-language select{width:auto;min-width:105px;margin:0;padding:7px 9px;border-radius:8px;font-size:12px}
@@ -85,12 +76,8 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 
 /* BANK dashboard refinement: compact, account-first, and region-distinct. */
 body[data-region] .topbar{background:var(--region-navy)}
-body[data-region] .balance-card{background:var(--balance-gradient);position:relative;min-height:148px;padding:22px 22px 24px}
 body[data-region] .primary{background:var(--region-accent)}
 body[data-region] .tab.active{color:var(--region-accent);border-color:var(--region-accent)}
-body[data-region] .region-balance{grid-area:balance}
-body[data-region] .region-details{grid-area:history}
-.region-dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .customer-quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .quick-action{display:flex;align-items:center;justify-content:center;gap:11px;min-height:64px;padding:14px 16px;background:var(--region-accent);color:#fff;border-radius:14px;font-size:14px;box-shadow:0 7px 18px rgba(20,40,70,.10)}
 .quick-action:active{transform:translateY(1px)}
@@ -141,20 +128,7 @@ body[data-region] .region-details{grid-area:history}
 .region-choice:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(24,48,78,.09)}
 .region-choice .region-mark{position:absolute;left:15px;top:18px;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:#fff;font-style:normal;font-size:21px;font-weight:900;letter-spacing:-1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .region-choice em{font-style:normal;font-size:10px;letter-spacing:.15px;color:#8290a3;margin-top:4px}
-.region-choice[data-region="US"]{--choice-accent:#005EB8;--choice-soft:#f7faff}
-.region-choice[data-region="KR"]{--choice-accent:#FFBC00;--choice-soft:#f7faff}
-.region-choice[data-region="JP"]{--choice-accent:#E60000;--choice-soft:#f7faff}
-.region-choice[data-region="TH"]{--choice-accent:#00A950;--choice-soft:#f7faff}
-.region-choice[data-region="EU"]{--choice-accent:#1326FD;--choice-soft:#f7faff}
-.region-choice[data-region="MX"]{--choice-accent:#001391;--choice-soft:#f7faff}
-.region-choice[data-region="GB"]{--choice-accent:#DB0011;--choice-soft:#f7faff}
 .region-choice .region-mark{background:var(--choice-accent)}
-.region-choice[data-region="KR"] .region-mark{border-radius:50%;background:linear-gradient(145deg,#e0b521,#a47b00)}
-.region-choice[data-region="JP"] .region-mark{border-radius:5px;background:var(--choice-accent)}
-.region-choice[data-region="TH"] .region-mark{border-radius:50%;background:var(--choice-accent);font-size:28px}
-.region-choice[data-region="EU"] .region-mark{border-radius:50% 50% 50% 10%;background:var(--choice-accent)}
-.region-choice[data-region="MX"] .region-mark{border-radius:8px 18px 8px 18px;background:var(--choice-accent)}
-.region-choice[data-region="GB"] .region-mark{border-radius:7px;background:var(--choice-accent)}
 .region-choice[data-region] b{color:#26364b}
 .region-choice[data-region] small{color:#687b91}
 @media(max-width:520px){.region-choices{grid-template-columns:1fr}.region-choice{min-height:92px}}
@@ -162,7 +136,6 @@ body[data-region] .region-details{grid-area:history}
 /* Region cards carry their own soft regional surface, not only a colored monogram. */
 .region-choice[data-region]{background:var(--choice-soft);border-color:color-mix(in srgb,var(--choice-accent) 25%,#d8e4f1)}
 .region-choice[data-region]:hover,.region-choice[data-region]:focus{background:color-mix(in srgb,var(--choice-soft) 78%,white);border-color:var(--choice-accent)}
-.region-choice[data-region] .region-mark{background:var(--choice-accent)}
 
 
 /* Customer-by-customer administration */
@@ -182,13 +155,6 @@ body[data-region] .region-details{grid-area:history}
 .brand{display:flex;align-items:center;gap:10px}.brand-symbol-wrap{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:#fff;color:#1769aa;padding:4px}
 .bank-symbol{width:100%;height:100%;display:block;color:currentColor}
 .region-choice .region-mark{grid-row:1/3;display:flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:12px;background:var(--region-accent,#1769aa);color:#fff;padding:7px}
-.region-choice[data-region="KR"] .region-mark{background:#d8a91e}
-.region-choice[data-region="JP"] .region-mark{background:#bd263a}
-.region-choice[data-region="TH"] .region-mark{background:#139b75}
-.region-choice[data-region="US"] .region-mark{background:#1769aa}
-.region-choice[data-region="EU"] .region-mark{background:#2637c9}
-.region-choice[data-region="MX"] .region-mark{background:#0879c9}
-.region-choice[data-region="GB"] .region-mark{background:#d51f35}
 
 /* Compact, discreet private-access control. */
 .admin-hold-button{width:27px!important;min-width:27px!important;height:27px!important;padding:0!important;border-radius:50%!important;display:inline-grid!important;place-items:center!important;background:#f2c94c!important;color:#2b260d!important;border:0!important;font-size:14px!important;font-weight:900!important;line-height:1!important;box-shadow:0 2px 7px #102b5526!important}
@@ -212,13 +178,6 @@ body[data-region] .region-details{grid-area:history}
 /* Bank marks in compact region selectors; BANK remains the independent portal identity. */
 .region-choice .region-mark{background:#fff!important;border:1px solid #e3e8ef;border-radius:10px!important;padding:5px!important;box-shadow:none!important}
 .region-choice .bank-logo{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
-.region-choice[data-region="US"]{--choice-accent:#117aca;--choice-soft:#f1f7fc}
-.region-choice[data-region="KR"]{--choice-accent:#f5a800;--choice-soft:#fff9e9}
-.region-choice[data-region="JP"]{--choice-accent:#d71920;--choice-soft:#fff5f5}
-.region-choice[data-region="TH"]{--choice-accent:#00a94f;--choice-soft:#f0faf4}
-.region-choice[data-region="EU"]{--choice-accent:#111820;--choice-soft:#f4f5f7}
-.region-choice[data-region="MX"]{--choice-accent:#004481;--choice-soft:#f0f6fb}
-.region-choice[data-region="GB"]{--choice-accent:#db0011;--choice-soft:#fff5f5}
 
 
 
@@ -357,3 +316,13 @@ body[data-region] .region-details{grid-area:history}
 .customer-id-option strong{font-size:18px;letter-spacing:.04em;overflow-wrap:anywhere}
 .customer-id-option.selected{border-color:#145da0;background:#eef6ff;box-shadow:0 0 0 3px #145da01a}
 .customer-id-option:focus-visible{outline:3px solid #6aa9e8;outline-offset:3px}
+
+/* One shared BANK layout; selected region changes only the approved brand accent. */
+.region-dashboard{display:flex;flex-direction:column;gap:18px}
+.region-choice[data-region="US"]{--choice-accent:#005EB8;--choice-soft:#f7faff}
+.region-choice[data-region="KR"]{--choice-accent:#FFBC00;--choice-soft:#f7faff}
+.region-choice[data-region="JP"]{--choice-accent:#E60000;--choice-soft:#f7faff}
+.region-choice[data-region="TH"]{--choice-accent:#00A950;--choice-soft:#f7faff}
+.region-choice[data-region="EU"]{--choice-accent:#1326FD;--choice-soft:#f7faff}
+.region-choice[data-region="MX"]{--choice-accent:#001391;--choice-soft:#f7faff}
+.region-choice[data-region="GB"]{--choice-accent:#DB0011;--choice-soft:#f7faff}
