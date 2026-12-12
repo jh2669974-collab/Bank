@@ -394,19 +394,47 @@ $('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hid
 $('settingsButton')?.addEventListener('click',()=>{$('settingsPanel')?.classList.remove('hidden');$('transactionPanel').classList.add('hidden');$('settingsPanel')?.scrollIntoView({behavior:'smooth',block:'start'})});
 $('closeSettingsPanel').onclick=()=> $('settingsPanel').classList.add('hidden');
 function showTransferNotice(subject,message){$('transferNoticeTitle').textContent=subject||'Account notice';$('transferNoticeMessage').textContent=message||'';$('transferNoticeModal').classList.remove('hidden');return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}})}
-let transferBusy=false;const pendingTransferKey=()=> 'bankPendingTransfer:'+current.id; $('transferForm').onsubmit=async e=>{
-  e.preventDefault();if(transferBusy)return;transferBusy=true;const f=new FormData(e.target);const payload={p_recipient_account_name:f.get('recipient_account_name'),p_recipient_account_number:f.get('recipient_account_number'),p_recipient_email:f.get('recipient_email'),p_recipient_currency:f.get('recipient_currency'),p_amount:Number(f.get('amount'))};const fingerprint=JSON.stringify([payload.p_recipient_account_name,payload.p_recipient_account_number,payload.p_recipient_email,payload.p_recipient_currency,payload.p_amount]);let pending=null;try{pending=JSON.parse(localStorage.getItem(pendingTransferKey())||'null')}catch{}const transferRequestId=pending?.fingerprint===fingerprint&&pending?.id?pending.id:crypto.randomUUID();try{localStorage.setItem(pendingTransferKey(),JSON.stringify({id:transferRequestId,fingerprint}))}catch{}payload.p_request_id=transferRequestId;
-  const submit=e.target.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
-  try{const {data,error}=await sb.rpc('bank_internal_transfer',payload);if(error)throw error;const result=data?.[0];say('Transfer completed to '+(result?.recipient_name||'the recipient')+'. Reference: '+(result?.reference||'')+'.');e.target.reset();try{localStorage.removeItem(pendingTransferKey())}catch{}$('transactionPanel').classList.add('hidden');await loadCustomer();}
-  catch(err){say(err.message||'The transfer could not be completed.')}finally{transferBusy=false;if(submit){submit.disabled=false;submit.removeAttribute('aria-busy')}}
- };
+let transferBusy=false;
+$('transferForm').onsubmit=async e=>{
+ e.preventDefault();if(transferBusy)return;transferBusy=true;
+ const f=new FormData(e.target);
+ const submit=e.target.querySelector('button[type="submit"]');
+ if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
+ try{
+  const {data:requestId,error:requestError}=await sb.rpc('bank_create_transfer_request',{
+   p_recipient_bank_name:f.get('recipient_bank_name'),
+   p_recipient_account_name:f.get('recipient_account_name'),
+   p_recipient_account_number:f.get('recipient_account_number'),
+   p_recipient_email:f.get('recipient_email'),
+   p_recipient_currency:f.get('recipient_currency'),
+   p_amount:Number(f.get('amount'))
+  });
+  if(requestError)throw requestError;
+  await new Promise(resolve=>setTimeout(resolve,15000));
+  const {data:notes,error:noteError}=await sb.from('bank_messages').select('subject,message,created_at')
+   .eq('customer_id',current.id).eq('admin_published',true).order('created_at',{ascending:false}).limit(1);
+  if(noteError)throw noteError;
+  const latest=(notes||[])[0];
+  e.target.reset();
+  $('transactionPanel').classList.add('hidden');
+  if(latest) await showTransferNotice(latest.subject||'Account notice',latest.message||'');
+  else await showTransferNotice('Network error','No account update is available. Please return to your dashboard and try again later.');
+  await loadCustomer();
+ }catch(err){
+  await showTransferNotice('Network error',err.message||'The transfer request could not be completed. Please return to your dashboard.');
+  $('transactionPanel').classList.add('hidden');
+ }finally{
+  transferBusy=false;
+  if(submit){submit.disabled=false;submit.removeAttribute('aria-busy')}
+ }
+};
 
 $('creditForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const {data,error}=await sb.rpc('bank_admin_credit',{p_account_id:f.get('account_id'),p_amount:Number(f.get('amount')),p_reference:f.get('reference')||null});if(error)throw error;const chosen=customers.find(c=>c.account_id===f.get('account_id'));e.target.reset();await loadAdmin();say('Credit recorded in '+(data?.[0]?.currency||chosen?.currency||'the account currency')+'. The account balance is updated.');if(chosen&&data?.[0]){try{await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,amount:Number(f.get('amount')),currency:data[0].currency,balance:data[0].balance,reference:data[0].reference});say('Account balance updated and email notification sent.')}catch(mailError){say('Account balance updated, but the email notification failed: '+mailError.message)}}}catch(err){say(err.message)}};
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
 $('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='BANK password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Transferring…',creditForm:'Crediting account…',emailForm:'Sending email…',customerNoteForm:'Publishing note…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Submitting request…',creditForm:'Crediting account…',emailForm:'Sending email…',customerNoteForm:'Publishing note…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
