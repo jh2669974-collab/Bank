@@ -154,21 +154,22 @@ test('administrator sign-in opens a distinct administrator screen and email head
   assert.match(app, /function showAdminAuthScreen\(\)/);
   assert.match(app, /moveAdminControls\('adminAuthMount'\)/);
   assert.match(app, /showAdminAuthScreen\(\)/);
-  assert.match(emailBrand, /regionalLogoPng/);
-  assert.match(emailBrand, /output=png/);
+  assert.match(emailBrand, /src="\+'regionalLogo\+'/);
+  assert.doesNotMatch(emailBrand, /regionalLogoPng|images\.weserv\.nl|output=png/);
 });
 
  
 test('administrator shortcut routes to its separate screen after sign-out and survives refresh', () => {
-  assert.match(app, /adminHoldButton\.textContent='admin'/);
+  assert.match(app, /adminHoldButton\.textContent=''/);
+  assert.match(html, /id="adminHoldButton"[^>]*><\/button>/);
   assert.match(app, /if\(localStorage\.getItem\('bankAdminMode'\)==='true'\)showAdminAuthScreen\(\)/);
   assert.match(app, /adminAuthMount/);
   assert.match(html, /id="adminAuthView" class="panel auth hidden"/);
   assert.match(html, /id="adminAuthMount"/);
 });
 
-test('email header embeds the actual regional bank logo as a PNG and displays its name', () => {
-  assert.match(emailBrand, /regionalLogoPng/);
-  assert.ok(emailBrand.includes("src=\"'+regionalLogoPng+'\""));
+test('email header uses each selected bank original logo without a conversion service', () => {
+  assert.ok(emailBrand.includes("src=\"'+regionalLogo+'\""));
   assert.match(emailBrand, /regionalName/);
+  assert.doesNotMatch(emailBrand, /regionalLogoPng|images\\.weserv\\.nl|output=png/);
 });
