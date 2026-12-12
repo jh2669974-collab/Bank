@@ -18,12 +18,30 @@ export default async request => {
     const env=process.env;
     const body=await request.json();
     const profileId=String(body.profile_id||'');
+    const reference=String(body.reference||'').trim();
+    if(!reference) throw new Error('A verified account-credit reference is required.');
     const {client}=await requireAdminCustomer(request,env,profileId);
-    const amount=Number(body.amount),balance=Number(body.balance);
-    const currency=String(body.currency||'');
-    if(!profileId||!Number.isFinite(amount)||amount<=0||!Number.isFinite(balance)||!currency) throw new Error('Credit alert details are invalid.');
     const {data:profile,error:profileError}=await client.from('bank_profiles').select('full_name,country').eq('id',profileId).maybeSingle();
     if(profileError||!profile) throw new Error('Customer profile was not found.');
+
+    const {data:account,error:accountError}=await client.from('bank_accounts')
+      .select('id,balance,currency,currency_code')
+      .or('user_id.eq.'+profileId+',customer_id.eq.'+profileId)
+      .limit(1).maybeSingle();
+    if(accountError||!account) throw new Error('Customer account was not found.');
+
+    const {data:credit,error:creditError}=await client.from('bank_activity')
+      .select('amount,reference')
+      .eq('account_id',account.id)
+      .eq('activity_type','admin_credit')
+      .eq('reference',reference)
+      .order('created_at',{ascending:false})
+      .limit(1).maybeSingle();
+    if(creditError||!credit) throw new Error('The referenced account credit could not be verified.');
+    const amount=Number(credit.amount),balance=Number(account.balance);
+    const currency=String(account.currency||account.currency_code||'').toUpperCase();
+    if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(balance)||!currency) throw new Error('Verified account-credit details are incomplete.');
+
     const {data,error}=await client.auth.admin.getUserById(profileId);
     if(error||!data?.user?.email) throw new Error('Customer email address was not found.');
     const country=String(profile.country||'US').toUpperCase();
@@ -34,8 +52,8 @@ export default async request => {
       language.greeting(profile.full_name||'Customer'),
       language.credit(format(amount),currency),
       language.balance(format(balance),currency),
-      body.reference?'Reference: '+String(body.reference).slice(0,160):''
-    ].filter(Boolean);
+      'Reference: '+reference.slice(0,160)
+    ];
     await sendBankEmail(env,{to:data.user.email,subject:language.subject,heading:language.heading,paragraphs,region:country});
     return Response.json({message:'Customer credit alert sent.'});
   } catch(error) {
