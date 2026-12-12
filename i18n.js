@@ -225,6 +225,7 @@
       "Your BANK password":"BANK 비밀번호", "Confirm your BANK password":"BANK 비밀번호 확인"
     },
     ja: {
+      "Choose your customer ID":"お客様IDを選択", "Tap your customer ID to select it, then continue to your account.":"お客様IDをタップして選択し、「続行」を押してアカウントに進んでください。", "Customer ID":"お客様ID", "Continue":"続行",
       "CUSTOMER ACCESS":"お客様ログイン", "Customer sign in":"お客様ログイン",
       "Sign in to your customer account, or create a new customer account here.":"お客様アカウントにサインインするか、ここで新しいお客様アカウントを作成してください。",
       "Create New Account":"新しいお客様アカウントを作成", "Customer login":"お客様ログイン",
@@ -236,6 +237,7 @@
       "Choose photo":"写真を選択", "Use at least 8 characters.":"8文字以上で入力してください。"
     },
     th: {
+      "Choose your customer ID":"เลือก ID ลูกค้าของคุณ", "Tap your customer ID to select it, then continue to your account.":"แตะ ID ลูกค้าของคุณเพื่อเลือก จากนั้นกดดำเนินการต่อเพื่อเข้าสู่บัญชี", "Customer ID":"ID ลูกค้า", "Continue":"ดำเนินการต่อ",
       "CUSTOMER ACCESS":"เข้าสู่ระบบลูกค้า", "Customer sign in":"เข้าสู่ระบบลูกค้า",
       "Sign in to your customer account, or create a new customer account here.":"เข้าสู่ระบบบัญชีลูกค้าของคุณ หรือสร้างบัญชีลูกค้าใหม่ที่นี่",
       "Create New Account":"สร้างบัญชีลูกค้าใหม่", "Customer login":"เข้าสู่ระบบลูกค้า",
@@ -247,6 +249,7 @@
       "Choose photo":"เลือกรูปภาพ", "Use at least 8 characters.":"กรุณาใช้รหัสผ่านอย่างน้อย 8 ตัวอักษร"
     },
     es: {
+      "Choose your customer ID":"Elige tu ID de cliente", "Tap your customer ID to select it, then continue to your account.":"Toca tu ID de cliente para seleccionarlo y luego continúa a tu cuenta.", "Customer ID":"ID de cliente", "Continue":"Continuar",
       "CUSTOMER ACCESS":"ACCESO DE CLIENTES", "Customer sign in":"Inicio de sesión de clientes",
       "Sign in to your customer account, or create a new customer account here.":"Inicia sesión en tu cuenta de cliente o crea aquí una nueva cuenta de cliente.",
       "Create New Account":"Crear nueva cuenta de cliente", "Customer login":"Acceso de clientes",
