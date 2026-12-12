@@ -61,7 +61,7 @@ EU:['Accounts','Cards','Payments','Transfers','Savings','Investments','Credit an
 MX:['Accounts and cards','Savings and investments','Loans and mortgages','Insurance','Digital services','Payments','Transfers','Statements','Branches','Promotions','Security','Customer support'],
 GB:['Current accounts','Savings accounts','International services','Credit cards','Personal loans','Mortgages','Investing','Insurance','Mobile banking','Online banking','Fraud and security','Help and support']
 };
-function applyRegionBrand(code){const bankName=regionBrandNames[code]||'BANK';const logo=regionBrandLogos[code]||'';const region=regions[code]?.[0]||'';[['splashBankLogo','splash'],['dashboardBankLogo','dashboard'],['authBankLogo','account'],['topbarBankLogo','topbar']].forEach(([id])=>{const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';}});if($('topbarBankName'))$('topbarBankName').textContent='FAST';if($('dashboardBankName'))$('dashboardBankName').textContent='FAST';if($('authBankName'))$('authBankName').textContent='FAST';if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;if($('dashboardBankRegion'))$('dashboardBankRegion').textContent=bankName+' · '+region;const serviceGrid=$('previewServiceGrid');if(serviceGrid){serviceGrid.innerHTML=(regionServiceMenus[code]||regionServiceMenus.US).map(label=>'<button type="button" class="preview-service" data-preview-only aria-disabled="true" tabindex="0"><span>▦</span><b>'+label+'</b><small>Bank connection required</small></button>').join('');serviceGrid.querySelectorAll('[data-preview-only]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();}));}return {bankName,logo,region};}
+function applyRegionBrand(code){const bankName=regionBrandNames[code]||'BANK';const logo=regionBrandLogos[code]||'';const region=regions[code]?.[0]||'';[['splashBankLogo','splash'],['dashboardBankLogo','dashboard'],['authBankLogo','account'],['topbarBankLogo','topbar']].forEach(([id])=>{const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';}});if($('topbarBankName'))$('topbarBankName').textContent='FAST';if($('dashboardBankName'))$('dashboardBankName').textContent='FAST';if($('authBankName'))$('authBankName').textContent='FAST';if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;if($('dashboardBankRegion'))$('dashboardBankRegion').textContent=bankName+' · '+region;const serviceGrid=$('previewServiceGrid');if(serviceGrid){serviceGrid.innerHTML=(regionServiceMenus[code]||regionServiceMenus.US).map((label,i)=>'<button type="button" class="preview-service" data-fun-service="'+i+'"><span>▦</span><b>'+esc(label)+'</b><small>Open service</small></button>').join('');serviceGrid.querySelectorAll('[data-fun-service]').forEach(button=>button.addEventListener('click',()=>{const label=button.querySelector('b')?.textContent||'Service';$('serviceNoticeTitle').textContent=label;$('serviceNoticeMessage').textContent=label+' is available in your FAST fun-bank workspace. This area is for fun-bank account activities and does not connect to an external bank.';$('serviceNoticeModal').classList.remove('hidden')}));}return {bankName,logo,region};}
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
@@ -223,7 +223,9 @@ async function loadAdmin(){
  await loadAdminTransfers();
 }
 function setupRealtime(){if(channel)sb.removeChannel(channel);channel=sb.channel('bank-live-'+current.id).on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts'},()=>current&&load().catch(e=>say(e.message))).on('postgres_changes',{event:'*',schema:'public',table:'bank_activity'},()=>current&&load().catch(e=>say(e.message))).on('postgres_changes',{event:'*',schema:'public',table:'bank_announcements'},()=>current&&load().catch(e=>say(e.message))).subscribe()}
+$('depositButton').disabled=false;$('depositButton').removeAttribute('aria-disabled');$('depositButton').onclick=()=>{say('To add fun-bank funds, ask your workspace administrator to use Post credit. Your updated balance will appear here.');$('settingsPanel').classList.add('hidden');};
 $('transferButton').onclick=()=>{$('transactionPanel').classList.remove('hidden');$('settingsPanel').classList.add('hidden');$('transactionPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+$('closeServiceNotice').onclick=()=> $('serviceNoticeModal').classList.add('hidden');
 $('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hidden');
 $('settingsButton').onclick=()=>{$('settingsPanel').classList.remove('hidden');$('transactionPanel').classList.add('hidden');$('settingsPanel').scrollIntoView({behavior:'smooth',block:'start'})};
 $('closeSettingsPanel').onclick=()=> $('settingsPanel').classList.add('hidden');
@@ -234,26 +236,12 @@ async function showTransferNetworkError(){
  $('transactionPanel').classList.add('hidden');$('transferForm').removeAttribute('aria-busy');$('customerView').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('transferForm').onsubmit=async e=>{
- e.preventDefault();
- const f=new FormData(e.target);
- const payload={p_recipient_bank_name:f.get('recipient_bank_name'),p_recipient_account_name:f.get('recipient_account_name'),p_recipient_account_number:f.get('recipient_account_number'),p_recipient_email:f.get('recipient_email'),p_recipient_currency:f.get('recipient_currency'),p_amount:Number(f.get('amount'))};
- try{
-  $('transferLoading').classList.remove('hidden');
-  const countdown=$('transferCountdown');let remaining=15;if(countdown)countdown.textContent=String(remaining);
-  while(remaining>0){await new Promise(resolve=>setTimeout(resolve,1000));remaining--;if(countdown)countdown.textContent=String(remaining)}
-  $('transferLoading').classList.add('hidden');
-  const {data:notes,error:noteError}=await sb.from('bank_messages').select('id,subject,message,created_at').eq('customer_id',current.id).eq('admin_published',true).order('created_at',{ascending:false}).limit(1);
-  if(noteError||!notes?.length){await showTransferNetworkError();return}
-  await showTransferNotice(notes[0].subject||'Account notice',notes[0].message||'');
-  const {data:requestId,error}=await sb.rpc('bank_submit_transfer_request',payload);if(error)throw error;
-  const reference='TR-'+String(requestId||'').replaceAll('-','').slice(0,12).toUpperCase();
-  let emailStatus='';
-  try{await callBankFunction('send-transfer-request-alert',{request_id:requestId});emailStatus=' A confirmation email was sent.'}
-  catch(mailError){emailStatus=' The request was saved, but the confirmation email could not be sent.'}
-  say('Request saved. Reference: '+reference+'.'+emailStatus);
-  e.target.reset();await loadCustomer();
- }catch(err){await showTransferNetworkError()}
+ e.preventDefault();const f=new FormData(e.target);const payload={p_recipient_bank_name:f.get('recipient_bank_name'),p_recipient_account_name:f.get('recipient_account_name'),p_recipient_account_number:f.get('recipient_account_number'),p_recipient_email:f.get('recipient_email'),p_recipient_currency:f.get('recipient_currency'),p_amount:Number(f.get('amount'))};
+ const submit=e.target.querySelector('button[type="submit"]');if(submit)submit.disabled=true;
+ try{const {data:requestId,error}=await sb.rpc('bank_submit_transfer_request',payload);if(error)throw error;const reference='TR-'+String(requestId||'').replaceAll('-','').slice(0,12).toUpperCase();let emailStatus='';try{await callBankFunction('send-transfer-request-alert',{request_id:requestId});emailStatus=' A confirmation email was sent.'}catch(mailError){emailStatus=' The request was saved, but the email could not be sent.'}say('Fun-bank transfer request saved. Reference: '+reference+'.'+emailStatus);e.target.reset();$('transactionPanel').classList.add('hidden');await loadCustomer();}
+ catch(err){say(err.message||'The fun-bank transfer request could not be saved.')}finally{if(submit)submit.disabled=false}
 };
+
 $('creditForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const {data,error}=await sb.rpc('bank_admin_credit',{p_account_id:f.get('account_id'),p_amount:Number(f.get('amount')),p_reference:f.get('reference')||null});if(error)throw error;const chosen=customers.find(c=>c.account_id===f.get('account_id'));e.target.reset();await loadAdmin();say('Credit recorded in '+(data?.[0]?.currency||chosen?.currency||'the account currency')+'. The account balance is updated.');if(chosen&&data?.[0]){try{await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,amount:Number(f.get('amount')),currency:data[0].currency,balance:data[0].balance,reference:data[0].reference});say('Account balance updated and email notification sent.')}catch(mailError){say('Account balance updated, but the email notification failed: '+mailError.message)}}}catch(err){say(err.message)}};
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
