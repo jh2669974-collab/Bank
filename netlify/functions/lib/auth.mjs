@@ -1,7 +1,7 @@
 import {createClient} from '@supabase/supabase-js';
 
 export function bearerToken(request) {
-  return (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  return (request.headers.get('authorization') || '').replace(/^Bearer\\s+/i, '').trim();
 }
 
 export async function getAuthenticatedUser(request, env) {
@@ -23,8 +23,25 @@ export async function requireAdminMembership(request, env) {
   return result;
 }
 
+export async function requireHeadAdmin(request, env) {
+  const result = await requireAdminMembership(request, env);
+  const {data:head,error} = await result.client.from('bank_head_admins')
+    .select('user_id').eq('user_id',result.user.id).maybeSingle();
+  if (error || !head) throw new Error('Head Administrator access required.');
+  return result;
+}
+
 export async function requireAdmin(request, env) {
   const result = await requireAdminMembership(request, env);
+  const {data:head,error:headError} = await result.client.from('bank_head_admins')
+    .select('user_id').eq('user_id',result.user.id).maybeSingle();
+  if (headError) throw headError;
+  if (head) return result;
+  const {data:control,error:controlError} = await result.client.from('bank_admin_access_controls')
+    .select('access_locked,free_access').eq('admin_id',result.user.id).maybeSingle();
+  if (controlError) throw controlError;
+  if (control?.access_locked) throw new Error('Administrator access is locked. Pay ₦7,500 to regain access, or contact the Head Administrator.');
+  if (control?.free_access) return result;
   const {data:subscription,error} = await result.client.from('bank_admin_subscriptions')
     .select('expires_at').eq('admin_id',result.user.id).maybeSingle();
   if (error || !subscription || new Date(subscription.expires_at).getTime() <= Date.now()) {
