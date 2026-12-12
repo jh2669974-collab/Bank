@@ -241,6 +241,41 @@ end
 $drop_legacy$;
 
 
+-- Generate customer security codes with cryptographically secure random bytes.
+create or replace function public.bank_new_join_code()
+returns text
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $function$
+declare
+  v_bytes bytea;
+  v_number bigint;
+  v_code text;
+  v_try integer := 0;
+begin
+  loop
+    v_try := v_try + 1;
+    v_bytes := extensions.gen_random_bytes(4);
+    v_number :=
+      get_byte(v_bytes, 0)::bigint * 16777216 +
+      get_byte(v_bytes, 1)::bigint * 65536 +
+      get_byte(v_bytes, 2)::bigint * 256 +
+      get_byte(v_bytes, 3)::bigint;
+    v_code := lpad((v_number % 1000000)::text, 6, '0');
+    exit when not exists (
+      select 1 from public.bank_admin_tenants t
+      where t.join_code = v_code
+    );
+    if v_try > 100 then
+      raise exception 'Could not generate a unique customer security code';
+    end if;
+  end loop;
+  return v_code;
+end;
+$function$;
+
 -- Ensure every customer account is created only after joining an administrator,
 -- and never reintroduce the removed legacy brand text in account identifiers.
 create or replace function public.bank_create_account()
