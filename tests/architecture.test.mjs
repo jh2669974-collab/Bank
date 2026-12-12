@@ -210,3 +210,10 @@ test('new devices can be securely linked by one-time email magic link without ex
   assert.match(app, /if\(!email\)\{\$\('linkThisDeviceBtn'\)\.click\(\)/);
   assert.match(app, /localStorage\.setItem\('bankLoginEmail',String\(user\.email\|\|''\)\)/);
 });
+
+test('magic-link device linking preserves the verified session and only links existing customer accounts', () => {
+  assert.match(app, /signInWithOtp\(\{email,options:\{shouldCreateUser:false,emailRedirectTo:/);
+  assert.match(app, /const magicLinkReturn=\/type=magiclink\/i\.test\(location\.hash\)/);
+  assert.match(app, /else if\(magicLinkReturn\)\{sb\.auth\.getSession\(\)/);
+  assert.match(app, /history\.replaceState\(null,'',location\.pathname\+location\.search\)/);
+});
