@@ -23,7 +23,9 @@ export default async request => {
     const controlById=new Map((controls||[]).map(x=>[x.admin_id,x]));
     const counts=new Map();
     for(const row of tenants||[]) counts.set(row.admin_id,(counts.get(row.admin_id)||0)+1);
-    const headIds=new Set((await client.from('bank_head_admins').select('user_id')).data?.map(x=>x.user_id)||[]);
+    const {data:headAdmins,error:headError}=await client.from('bank_head_admins').select('user_id');
+    if(headError) throw headError;
+    const headIds=new Set((headAdmins||[]).map(x=>x.user_id));
     const rows=(admins||[]).filter(a=>!headIds.has(a.user_id)).map(a=>{
       const user=userById.get(a.user_id),sub=subById.get(a.user_id),control=controlById.get(a.user_id);
       const locked=!!control?.access_locked,free=!!control?.free_access;
