@@ -81,7 +81,7 @@ async function showBrandSplash(code){
  preload.src=brand.logo;
  if(preload.complete)await Promise.resolve();
  else await logoReady;
- const logoFailed=!timedOut&&preload.naturalWidth===0;
+ const logoFailed=preload.naturalWidth===0;
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(!img)return;
   img.alt=brand.bankName+' logo';
