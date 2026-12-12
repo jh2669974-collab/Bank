@@ -108,6 +108,9 @@ begin
   if v_sender_currency <> v_recipient_currency or upper(trim(coalesce(p_recipient_currency, ''))) <> v_sender_currency then
     raise exception 'Both accounts must use the same currency.';
   end if;
+  if v_sender_currency in ('KRW','JPY') and p_amount <> trunc(p_amount) then
+    raise exception 'Enter a whole-number amount for this currency.';
+  end if;
   if v_sender_balance < p_amount then raise exception 'Insufficient available balance.'; end if;
 
   v_reference := 'TR-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 12));
@@ -594,6 +597,9 @@ begin
   left join public.bank_profiles p on p.id=coalesce(a.user_id,a.customer_id)
   where a.id=p_account_id;
   v_currency:=public.bank_currency_for_country(v_country);
+  if v_currency in ('KRW','JPY') and p_amount <> trunc(p_amount) then
+    raise exception 'Enter a whole-number amount for this currency.';
+  end if;
   v_reference:=coalesce(nullif(trim(p_reference),''),upper(substr(encode(extensions.gen_random_bytes(8),'hex'),1,12)));
 
   update public.bank_accounts as target_account
