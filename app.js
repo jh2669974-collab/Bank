@@ -57,16 +57,20 @@ function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remo
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.remove('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankLogo').src=brand.logo;$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;const emailInput=$('loginForm').elements.email;emailInput.type='hidden';$('loginEmailLabel').classList.add('hidden');syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
 const regionBrandLogos={US:'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',KR:'https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg',JP:'https://upload.wikimedia.org/wikipedia/commons/b/b2/Mitsubishi_UFJ_Financial_Group.svg',TH:'https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg',EU:'https://upload.wikimedia.org/wikipedia/commons/7/73/Revolut_logo.svg',MX:'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',GB:'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'};
-const regionServiceMenus={
-US:['Business','Credit cards','Checking accounts','Travel','Savings','Home loans','Auto loans','Investing','Commercial banking','Schedule a meeting','Free credit score','Account support'],
-KR:['계좌 조회','계좌 이체','공과금 납부','금융상품','외환','뱅킹관리','카드','자산관리','부동산','퇴직연금','전체 서비스','고객센터'],
-JP:['口座一覧','振込・振替','税金・各種払込','普通預金','定期預金','外貨預金','クレジットカード','デビットカード','スマートフォンアプリ','ATMサービス','資産運用','各種お手続き'],
-TH:['Accounts','Debit cards','Credit cards','Personal loans','Home loans','Auto loans','Mutual funds','Insurance','International transfers','K PLUS','Foreign exchange','Promotions'],
-EU:['Accounts','Cards','Payments','Transfers','Savings','Investments','Credit and loans','Cash withdrawals','Travel','Insurance','Statements','Help and support'],
-MX:['Accounts and cards','Savings and investments','Loans and mortgages','Insurance','Digital services','Payments','Transfers','Statements','Branches','Promotions','Security','Customer support'],
-GB:['Current accounts','Savings accounts','International services','Credit cards','Personal loans','Mortgages','Investing','Insurance','Mobile banking','Online banking','Fraud and security','Help and support']
-};
-function applyRegionBrand(code){const bankName=regionBrandNames[code]||'BANK';const logo=regionBrandLogos[code]||'';const region=regions[code]?.[0]||'';[['splashBankLogo','splash'],['dashboardBankLogo','dashboard'],['authBankLogo','account'],['topbarBankLogo','topbar']].forEach(([id])=>{const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';}});if($('topbarBankName'))$('topbarBankName').textContent='';if($('dashboardBankName'))$('dashboardBankName').textContent='';if($('authBankName'))$('authBankName').textContent='';if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;if($('dashboardBankRegion'))$('dashboardBankRegion').textContent=bankName+' · '+region;const serviceGrid=$('previewServiceGrid');if(serviceGrid){serviceGrid.innerHTML=(regionServiceMenus[code]||regionServiceMenus.US).map((label,i)=>'<button type="button" class="preview-service" data-service="'+i+'"><span>▦</span><b>'+esc(label)+'</b><small>Open service</small></button>').join('');serviceGrid.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>{const label=button.querySelector('b')?.textContent||'Service';$('serviceNoticeTitle').textContent=label;$('serviceNoticeMessage').textContent=label+' is available in your  account workspace.';$('serviceNoticeModal').classList.remove('hidden')}));}return {bankName,logo,region};}
+function applyRegionBrand(code){
+ const bankName=regionBrandNames[code]||'BANK';
+ const logo=regionBrandLogos[code]||'';
+ const region=regions[code]?.[0]||'';
+ ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
+  const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';}
+ });
+ if($('topbarBankName'))$('topbarBankName').textContent='';
+ if($('dashboardBankName'))$('dashboardBankName').textContent='';
+ if($('authBankName'))$('authBankName').textContent='';
+ if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
+ if($('dashboardBankRegion'))$('dashboardBankRegion').textContent=bankName+' · '+region;
+ return {bankName,logo,region};
+}
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
