@@ -582,10 +582,11 @@ begin
   v_currency:=public.bank_currency_for_country(v_country);
   v_reference:=coalesce(nullif(trim(p_reference),''),upper(substr(encode(extensions.gen_random_bytes(8),'hex'),1,12)));
 
-  update public.bank_accounts
-    set country_code=v_country,currency=v_currency,currency_code=v_currency,balance=balance+p_amount
-    where id=p_account_id
-    returning public.bank_accounts.balance into v_balance;
+  update public.bank_accounts as target_account
+    set country_code=v_country,currency=v_currency,currency_code=v_currency,
+        balance=target_account.balance+p_amount
+    where target_account.id=p_account_id
+    returning target_account.balance into v_balance;
 
   insert into public.bank_activity(account_id,activity_type,amount,description,reference)
     values(p_account_id,'admin_credit',p_amount,'Administrator account credit',v_reference);
