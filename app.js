@@ -161,14 +161,11 @@ async function loadCustomer(){
  $('customerRegion').textContent=r[0];
  $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
- $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;$('depositCurrencyLabel').textContent=a.currency;
+ $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
  if(te)throw te;
- const {data:requests,error:requestError}=await sb.from('bank_transfer_requests').select('recipient_bank_name,recipient_account_name,recipient_account_number,amount,currency,recipient_currency,status,created_at').eq('sender_user_id',current.id).order('created_at',{ascending:false}).limit(30);
- if(requestError)throw requestError;
  const activityHtml=(t||[]).filter(x=>!String(x.activity_type||'').toLowerCase().includes('transfer')||String(x.activity_type||'').toLowerCase().endsWith('transfer_sent')||String(x.activity_type||'').toLowerCase().endsWith('transfer_received')).map(x=>{const type=String(x.activity_type||'').toLowerCase();const kind=/deposit/.test(type)?'Deposit':/transfer_sent/.test(type)?'Transfer sent':/transfer_received/.test(type)?'Transfer received':/credit|refund/.test(type)?'Account credit':'Account activity';const description=/deposit/.test(type)?'Deposit recorded':/transfer_sent/.test(type)?'Transfer sent':/transfer_received/.test(type)?'Transfer received':/credit|refund/.test(type)?'Account credit recorded':'';return '<div class="activity-item"><div class="activity-line"><span class="activity-symbol">'+(/deposit|refund|credit/.test(type)?'＋':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong>'+money(x.amount,a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>'}).join('');
- const requestHtml=(requests||[]).map(q=>'<div class="activity-item"><div class="activity-line"><span class="activity-symbol">↗</span><div class="activity-copy"><b>International transfer request</b><small>'+new Date(q.created_at).toLocaleString(selectedLanguage)+'</small></div><strong>'+money(q.amount,q.currency)+'</strong></div><p>'+esc(q.recipient_bank_name)+' · '+esc(q.recipient_account_name)+' · '+esc(q.recipient_account_number)+' · <span>recipient currency</span> '+esc(q.recipient_currency||q.currency)+'</p><small class="status-text">'+esc(String(q.status||'').toUpperCase())+'</small></div>').join('');
- $('activity').innerHTML=activityHtml+requestHtml||'No activity yet.';
+ $('activity').innerHTML=activityHtml||'No activity yet.';
 }
 function selectAdminCustomer(c){
  const customerChanged=selectedAdminCustomer?.account_id!==c.account_id;
@@ -176,7 +173,7 @@ function selectAdminCustomer(c){
  selectedAdminCustomer=c;$('customerAdminPanel').classList.remove('hidden');$('adminCustomerName').textContent=c.full_name||'Account holder';
  $('adminCustomerMeta').textContent=(c.email||'')+' · '+(regions[c.country]?.[0]||c.country||'')+' · '+(c.account_number||'');
  $('adminCustomerBalance').textContent=money(c.balance,c.currency);$('adminCustomerCurrency').textContent=c.currency||'—';$('creditCurrencyLabel').textContent=c.currency||'account currency';
- $('creditAccountId').value=c.account_id;$('emailUserId').value=c.profile_id;$('customerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});loadSelectedCustomerTransfers(c.profile_id).catch(err=>say(err.message));loadSelectedCustomerNotes(c.profile_id).catch(err=>say(err.message));
+ $('creditAccountId').value=c.account_id;$('emailUserId').value=c.profile_id;$('customerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});loadSelectedCustomerNotes(c.profile_id).catch(err=>say(err.message));
 }
 $('customers').addEventListener('click',e=>{const card=e.target.closest('[data-account-id]');if(!card)return;const c=customers.find(x=>x.account_id===card.dataset.accountId);if(c)selectAdminCustomer(c)});
 $('closeCustomerAdmin').onclick=()=>{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null};
@@ -193,34 +190,18 @@ $('selectedCustomerNotes').addEventListener('click',async e=>{
  try{await callBankFunction('delete-customer-note',{note_id:button.dataset.noteId,customer_id:button.dataset.customerId});await loadSelectedCustomerNotes(button.dataset.customerId);say('Note deleted.')}
  catch(err){say(err.message||'The note could not be deleted.');button.disabled=false}
 });
-async function loadSelectedCustomerTransfers(customerId){
- const {data,error}=await sb.rpc('bank_admin_customer_transfer_list',{p_customer_id:customerId});
- if(error)throw error;
- $('selectedCustomerTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card"><b>'+esc(t.recipient_bank_name)+'</b><p>'+esc(t.recipient_account_name)+' · '+esc(t.recipient_account_number)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' → '+esc(t.recipient_currency||t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div><small>'+new Date(t.created_at).toLocaleString(selectedLanguage)+'</small></article>').join('')||'<p>No transfer requests for this account.</p>';
-}
 async function loadCustomerNotes(){
  const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at,is_read').eq('customer_id',current.id).order('created_at',{ascending:false}).limit(30);if(error)throw error;
  $('customerNotesPanel').classList.toggle('hidden',!(data||[]).length);$('customerNotes').innerHTML=(data||[]).map(m=>'<article class="message-card"><b>'+esc(m.subject||'BANK account message')+'</b><p>'+esc(m.message||'')+'</p><small>'+new Date(m.created_at).toLocaleString(selectedLanguage)+'</small></article>').join('');
 }
 $('customerNoteForm').onsubmit=async e=>{e.preventDefault();if(!selectedAdminCustomer){say('Select an account first.');return}const f=new FormData(e.target);try{const result=await callBankFunction('publish-customer-note',{customer_id:selectedAdminCustomer.profile_id,subject:f.get('subject'),message:f.get('message')});say(result.message||'Private account note published.');e.target.reset();await loadSelectedCustomerNotes(selectedAdminCustomer.profile_id)}catch(err){say(err.message)}};
-async function loadAdminTransfers(){
- const {data,error}=await sb.rpc('bank_admin_transfer_list');if(error)throw error;
- $('adminTransfers').innerHTML=(data||[]).map(t=>'<article class="message-card admin-history-card '+(t.status==='pending'?'new':'')+'"><div class="admin-history-head"><b>'+esc(t.sender_name||'Account holder')+'</b><button type="button" class="history-delete" data-delete-transfer="'+esc(t.request_id)+'" aria-label="Delete history item" title="Delete">×</button></div><div class="message-meta">'+esc(t.sender_email||'')+' · '+esc(t.sender_country||'')+' · '+new Date(t.created_at).toLocaleString(selectedLanguage)+'</div><p><b>Recipient bank:</b> '+esc(t.recipient_bank_name)+'<br><b>Account name:</b> '+esc(t.recipient_account_name)+'<br><b>Account number:</b> '+esc(t.recipient_account_number)+'<br><b>Recipient email:</b> '+esc(t.recipient_email)+'</p><div class="message-meta">'+money(t.amount,t.currency)+' → '+esc(t.recipient_currency||t.currency)+' · '+esc(String(t.status||'').toUpperCase())+'</div></article>').join('')||'<p>No transfer requests.</p>';
-}
-$('adminTransfers').addEventListener('click',async e=>{
- const button=e.target.closest('[data-delete-transfer]');if(!button)return;
- if(!window.confirm('Delete this history item?'))return;
- button.disabled=true;
- try{await callBankFunction('delete-transfer-request',{request_id:button.dataset.deleteTransfer});await loadAdminTransfers();say('History item deleted.')}
- catch(err){say(err.message||'History item could not be deleted.');button.disabled=false}
-});
 async function loadAdmin(){
  const {data:joinCode,error:joinCodeError}=await sb.rpc('bank_admin_join_code');if(joinCodeError)throw joinCodeError;adminJoinCode=String(joinCode||'');$('adminJoinCode').textContent=adminJoinCode||'Unavailable';
  $('rotateAdminJoinCode').onclick=async()=>{if(!window.confirm('Create a new customer security code? The old code will stop working.'))return;try{const {data,error}=await sb.rpc('bank_rotate_join_code');if(error)throw error;adminJoinCode=String(data||'');$('adminJoinCode').textContent=adminJoinCode;say('New customer security code created.')}catch(err){say(err.message)}};
  const {data,error}=await sb.rpc('bank_admin_customer_list');if(error)throw error;customers=data||[];
  $('customers').innerHTML=customers.map(c=>'<button type="button" class="customer-admin-card" data-account-id="'+esc(c.account_id)+'"><span class="customer-admin-card-top"><b>'+esc(c.full_name)+'</b><span>'+esc(c.country)+'</span></span><span class="customer-admin-email">'+esc(c.email)+'</span><span class="customer-admin-card-bottom"><b>'+money(c.balance,c.currency)+'</b><span>'+esc(c.currency)+' · Open account ›</span></span></button>').join('')||'<p>No accounts yet.</p>';
  if(selectedAdminCustomer){const fresh=customers.find(c=>c.account_id===selectedAdminCustomer.account_id);if(fresh)selectAdminCustomer(fresh);else{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null}}
- await loadAdminTransfers();
+
 }
 let realtimeRefreshBound=false,refreshTimer=null;function refreshCurrentView(){if(!current||document.visibilityState!=='visible')return;(isAdmin?loadAdmin():loadCustomer()).catch(e=>say(e.message))}function setupRealtime(){if(channel)sb.removeChannel(channel);if(refreshTimer)clearInterval(refreshTimer);let live=sb.channel('account-live-'+current.id);if(isAdmin){live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts'},refreshCurrentView).on('postgres_changes',{event:'*',schema:'public',table:'bank_activity'},refreshCurrentView)}else if(account){live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts',filter:'user_id=eq.'+current.id},refreshCurrentView).on('postgres_changes',{event:'*',schema:'public',table:'bank_activity',filter:'account_id=eq.'+account.id},refreshCurrentView)}channel=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_announcements'},refreshCurrentView).subscribe();if(!realtimeRefreshBound){window.addEventListener('focus',refreshCurrentView);document.addEventListener('visibilitychange',refreshCurrentView);realtimeRefreshBound=true}refreshTimer=window.setInterval(refreshCurrentView,10000)}
 
