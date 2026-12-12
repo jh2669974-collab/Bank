@@ -99,10 +99,15 @@ $('signupForm').onsubmit=async e=>{
  if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';
  $('authMessage').textContent='Creating your FAST account…';
  try{
-  const {data:{user:existingUser}}=await sb.auth.getUser();let signupUser=existingUser;
-  if(!signupUser){const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob'),address:f.get('address'),country:selectedRegion}}});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');signupUser=data.user;}
+  const {data:{user:existingUser}}=await sb.auth.getUser();let signupUser=existingUser;let createdNewUser=false;
+  if(!signupUser){const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob'),address:f.get('address'),country:selectedRegion}}});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');signupUser=data.user;createdNewUser=true;}
   if(String(signupUser.email||'').toLowerCase()!==String(f.get('email')||'').trim().toLowerCase())throw Error('Sign out before creating a different customer account.');
-  const {data:joinedAdmin,error:joinError}=await sb.rpc('bank_join_with_code',{p_code:String(f.get('admin_code')||'').trim()});if(joinError)throw joinError;if(!joinedAdmin)throw Error('The administrator code is invalid or has reached its attempt limit. Check the code and try again later.');
+  const {data:joinedAdmin,error:joinError}=await sb.rpc('bank_join_with_code',{p_code:String(f.get('admin_code')||'').trim()});
+  if(joinError||!joinedAdmin){
+    if(createdNewUser){const {data:{session}}=await sb.auth.getSession();if(session)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token}}).catch(()=>{});}
+    if(joinError)throw joinError;
+    throw Error('The administrator code is invalid or has reached its attempt limit. Check the code and try again later.');
+  }
   localStorage.setItem('bankLoginEmail',String(f.get('email')).trim().toLowerCase());localStorage.setItem('bankSelectedRegion',selectedRegion);
   let avatar=null;if(f.get('avatar')?.size)avatar=await uploadAvatar(signupUser.id,f.get('avatar'));
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
