@@ -26,13 +26,13 @@ Keep all private credentials in server-side environment variables. Never place s
 - Administrator registration remains open to multiple independent administrators.
 - Administrator access is activated for seven days after Paystack confirms a payment of NGN 7,500.
 - Expired administrators are sent to the renewal screen. Their customer workspaces and records are retained while access is suspended.
-- Renewal payments extend from the later of the current expiry or the confirmed payment time, preventing overlapping renewals from shortening access.
+- Each successful payment grants exactly seven days from Paystack's verified `paid_at` timestamp; renewals do not stack from an older expiry.
 - The server initializes Paystack Redirect Checkout and verifies the transaction reference, successful status, exact amount (750,000 kobo), and NGN currency before activating access.
 - Paystack webhook endpoint after deployment: `/.netlify/functions/paystack-webhook`.
 
 Required Netlify environment variables:
 - `PAYSTACK_SECRET_KEY` — the live secret key; server-side only.
-- `PAYSTACK_WEBHOOK_SECRET` — the webhook signing secret from Paystack Developers settings. The webhook also supports Paystack's legacy `x-paystack-signature` while that header is available.
+- `PAYSTACK_WEBHOOK_SECRET` — optional; only add this if using the separate timestamped webhook-signature mode. Standard Paystack `x-paystack-signature` verification uses `PAYSTACK_SECRET_KEY`.
 - Existing `SUPABASE_URL` and `BANK_SUPABASE_SERVICE_ROLE_KEY` server settings.
 
 The current hosted-redirect checkout does not require the Paystack public key. Never commit provider keys to Git or place the secret key in browser code.
