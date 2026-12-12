@@ -117,7 +117,7 @@ test('every region keeps the same BANK dashboard and varies only the approved id
   assert.match(styles, /\.region-dashboard\{display:flex;flex-direction:column;gap:18px\}/);
   assert.doesNotMatch(styles, /body\[data-region="(?:KR|JP|TH|US|EU|MX|GB)"\] \.region-dashboard/);
   assert.doesNotMatch(app, /regionServiceMenus|previewServiceGrid/);
-  for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#1326FD','#001391','#DB0011']) assert.ok(styles.includes(color), color);
+  for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(styles.includes(color), color);
 });
 
 test('FAST is the customer-facing transfer label and obsolete explanatory notes are absent', () => {
