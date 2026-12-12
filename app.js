@@ -8,8 +8,9 @@ const say=s=>{const el=$('globalMessage');if(!el)return;clearTimeout(globalMessa
 
 const adminHoldButton=$('adminHoldButton');
 if(adminHoldButton){
- adminHoldButton.setAttribute('aria-label','Private access');
- adminHoldButton.title='Private access';
+ adminHoldButton.setAttribute('aria-label','Admin');
+ adminHoldButton.title='Administrator access';
+ adminHoldButton.textContent='Admin';
  adminHoldButton.addEventListener('click',async()=>{
   if(current){current=null;await sb?.auth?.signOut({scope:'local'});}
   adminLoginRequested=true;
@@ -22,8 +23,8 @@ if(adminHoldButton){
   $('signupForm').classList.add('hidden');
   $('adminSignupForm').classList.add('hidden');
   $('setPasswordForm').classList.add('hidden');
-  document.querySelector('.tabs')?.classList.add('hidden');
-  $('authMessage').textContent='Private sign-in. Use your authorized email and BANK password.';
+  if(languageToggle)languageToggle.hidden=true;
+  $('authMessage').textContent='Administrator sign-in. Use your administrator email and password.';
  });
 }
 
@@ -50,7 +51,7 @@ async function callBankFunction(name,payload){
 
 function view(id){['regionPicker','authView','customerView','adminView','adminBillingView','headAdminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView','adminBillingView','headAdminView'].includes(id))}
 function showRegionPicker(){view('regionPicker');if(languageToggle)languageToggle.hidden=false}
-function showLoginScreen(){view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.remove('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity()}
+function showLoginScreen(){adminLoginRequested=false;view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out'}
 const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
 const regionBrandLogos={US:'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',KR:'https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg',JP:'https://upload.wikimedia.org/wikipedia/commons/b/b2/Mitsubishi_UFJ_Financial_Group.svg',TH:'https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg',EU:'https://upload.wikimedia.org/wikipedia/commons/7/73/Revolut_logo.svg',MX:'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',GB:'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'};
 const regionServiceMenus={
@@ -90,7 +91,7 @@ async function showBrandSplash(code){
   img.onerror=()=>{img.style.visibility='hidden';img.dataset.logoFailed='true'};
  });
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
- await new Promise(resolve=>setTimeout(resolve,1800));
+ await new Promise(resolve=>setTimeout(resolve,7000));
  splash.classList.add('hidden');splash.setAttribute('aria-hidden','true');
 }
 function syncLoginIdentity(){const saved=localStorage.getItem('bankLoginEmail')||'';const email=$('loginForm').elements.email;const label=$('loginEmailLabel');if(saved){email.value=saved;label.classList.add('hidden')}else{email.value='';label.classList.remove('hidden')}}
@@ -125,10 +126,11 @@ document.querySelectorAll('[data-locale]').forEach(button=>button.addEventListen
 }));
 if(!cfg.SUPABASE_URL||!cfg.SUPABASE_PUBLISHABLE_KEY||!window.supabase){$('regionIntro').textContent='BANK setup is incomplete. Supabase settings could not be loaded.';showLoginScreen();return}
 sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY);
-$('createAccountBtn').onclick=()=>{accountCreationRequested=true;showRegionPicker();$('authMessage').textContent=''};
-$('createAdminAccountBtn').onclick=()=>{$('loginForm').classList.add('hidden');$('adminSignupForm').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('authMessage').textContent=''};
-$('backFromAdminSignup').onclick=()=>{$('adminSignupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('authMessage').textContent=''};
-$('backToLoginBtn').onclick=()=>{$('signupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAccountBtn').classList.remove('hidden');syncLoginIdentity();$('authMessage').textContent=''};
+$('createAccountBtn').onclick=()=>{adminLoginRequested=false;accountCreationRequested=true;showRegionPicker();$('authMessage').textContent=''};
+$('createAdminAccountBtn').onclick=()=>{if(!adminLoginRequested)return;$('loginForm').classList.add('hidden');$('adminSignupForm').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('authMessage').textContent=''};
+$('backFromAdminSignup').onclick=()=>{$('adminSignupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('loginEmailLabel').classList.remove('hidden');$('authMessage').textContent=''};
+$('backToLoginBtn').onclick=()=>{$('signupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAccountBtn').classList.remove('hidden');syncLoginIdentity();$('authMessage').textContent=''}; 
+$('backRegionToLogin')?.addEventListener('click',()=>showLoginScreen());
 $('signupForm').elements.avatar.addEventListener('change',e=>{$('signupPhotoName').textContent=e.target.files[0]?'Photo selected: '+e.target.files[0].name:''});
 $('logoutBtn').onclick=async()=>{current=null;await sb.auth.signOut({scope:'local'});showLoginScreen()};
 async function uploadAvatar(id,file){if(!file)return null;if(file.size>5*1024*1024)throw Error('Photo must be 5 MB or smaller.');if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Use a JPG, PNG or WebP photo.');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=id+'/profile.'+ext;const {error}=await sb.storage.from('bank-avatars').upload(path,file,{upsert:true,contentType:file.type});if(error)throw error;return path}
@@ -193,7 +195,12 @@ async function load(){
    adminLoginRequested=false;current=null;await sb.auth.signOut({scope:'local'});
    view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');
    $('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');
-   $('createAdminAccountBtn').classList.remove('hidden');$('authMessage').textContent='This account is not an administrator.';return;
+   $('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.remove('hidden');
+   $('loginEmailLabel').classList.remove('hidden');$('authMessage').textContent='This account does not have administrator access.';return;
+  }
+  if(isAdmin&&!adminLoginRequested){
+   current=null;await sb.auth.signOut({scope:'local'});isAdmin=false;isHeadAdmin=false;
+   showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
@@ -203,6 +210,7 @@ async function load(){
    document.documentElement.lang=selectedLanguage;
    if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
    adminLoginRequested=false;
+   $('logoutBtn').textContent='Return to login';
    if(isHeadAdmin){await showBrandSplash(selectedRegion);view('headAdminView');await loadHeadAdmins();setupRealtime();return;}
    if(!adminStatus?.is_active){
     view('adminBillingView');
@@ -226,6 +234,7 @@ async function load(){
   await showBrandSplash(selectedRegion);
   document.documentElement.lang=selectedLanguage;
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
+  $('logoutBtn').textContent='Sign out';
   view('customerView');await loadCustomer();setupRealtime();
  }catch(err){$('authMessage').textContent=err.message;view('authView')}
 }
