@@ -9,7 +9,7 @@ export default async request => {
     if(!env.PAYSTACK_SECRET_KEY) throw new Error('PAYSTACK_SECRET_KEY has not been added to Netlify yet.');
     const reference='ADM-'+randomUUID().replaceAll('-','').toUpperCase();
     const {error:insertError}=await client.from('bank_admin_subscription_payments').insert({
-      admin_id:user.id,reference,amount_kobo:1000000,currency:'NGN',status:'pending'
+      admin_id:user.id,reference,amount_kobo:750000,currency:'NGN',status:'pending'
     });
     if(insertError) throw insertError;
     const base=(env.URL||'https://bank-95d5.netlify.app').replace(/\/$/,'');
@@ -17,9 +17,9 @@ export default async request => {
       method:'POST',
       headers:{Authorization:'Bearer '+env.PAYSTACK_SECRET_KEY,'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({
-        email:user.email,amount:1000000,currency:'NGN',reference,
+        email:user.email,amount:750000,currency:'NGN',reference,
         callback_url:base+'/?admin_payment=return',
-        metadata:{admin_id:user.id,plan:'7_day_administrator_access',amount_naira:10000}
+        metadata:{admin_id:user.id,plan:'7_day_administrator_access',amount_naira:7500}
       })
     });
     const result=await response.json().catch(()=>({}));
@@ -30,7 +30,7 @@ export default async request => {
     const {error:updateError}=await client.from('bank_admin_subscription_payments')
       .update({authorization_url:result.data.authorization_url}).eq('reference',reference);
     if(updateError) throw updateError;
-    return Response.json({authorization_url:result.data.authorization_url,reference,amount_kobo:1000000,currency:'NGN'});
+    return Response.json({authorization_url:result.data.authorization_url,reference,amount_kobo:750000,currency:'NGN'});
   } catch(error) {
     return Response.json({error:error.message||'Could not start administrator renewal.'},{status:400});
   }
