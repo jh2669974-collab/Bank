@@ -191,3 +191,13 @@ test('first seven-second bank-logo splash appears before the language picker, wi
   assert.match(styles, /\.region-choice\{min-height:116px/);
   for (const phrase of ['이 웹사이트에서 사용할 언어를 선택하세요.','このウェブサイトで使用する言語を選択してください。','เลือกภาษาที่คุณต้องการใช้บนเว็บไซต์นี้','Selecciona el idioma que deseas usar en este sitio web.']) assert.ok(translations.includes(phrase));
 });
+
+test('customer selects the resolved ID after password authentication and continues through the second splash', () => {
+  assert.match(html, /id="customerIdConfirmView"/);
+  assert.match(html, /id="customerIdOption"/);
+  assert.match(html, /id="continueCustomerId"/);
+  assert.match(app, /await loadAccount\(\);[\s\S]*customerId=account\.account_number/);
+  assert.match(app, /view\('customerIdConfirmView'\)/);
+  assert.match(app, /\$\('continueCustomerId'\)\.onclick=async\(\)=>\{[\s\S]*?await showBrandSplash\(selectedRegion\);[\s\S]*?view\('customerView'\)/);
+  assert.match(app, /sessionStorage\.setItem\('bankCustomerIdConfirmed',current\.id\)/);
+});
