@@ -56,7 +56,8 @@ grant execute on function public.bank_is_admin() to authenticated, service_role;
 -- Only the trusted server (service_role) can activate an already provider-verified payment.
 create or replace function public.bank_apply_verified_admin_payment(
   p_reference text,
-  p_provider_transaction_id text
+  p_provider_transaction_id text,
+  p_paid_at timestamptz default now()
 )
 returns timestamptz
 language plpgsql security definer set search_path = ''
@@ -82,21 +83,25 @@ begin
   end if;
   if v_payment.status <> 'pending' then raise exception 'This payment is not pending.'; end if;
 
+  if p_paid_at is null or p_paid_at > now() + interval '5 minutes' or p_paid_at < now() - interval '30 days' then
+    raise exception 'The provider payment timestamp is invalid.';
+  end if;
+
   update public.bank_admin_subscription_payments
-  set status = 'success', provider_transaction_id = p_provider_transaction_id, paid_at = now()
+  set status = 'success', provider_transaction_id = p_provider_transaction_id, paid_at = p_paid_at
   where id = v_payment.id;
 
   insert into public.bank_admin_subscriptions(admin_id, expires_at, updated_at)
-  values(v_payment.admin_id, now() + interval '7 days', now())
+  values(v_payment.admin_id, p_paid_at + interval '7 days', now())
   on conflict(admin_id) do update
-    set expires_at = greatest(public.bank_admin_subscriptions.expires_at, now()) + interval '7 days',
+    set expires_at = excluded.expires_at,
         updated_at = now()
   returning expires_at into v_expiry;
   return v_expiry;
 end;
 $function$;
-revoke all on function public.bank_apply_verified_admin_payment(text,text) from public, anon, authenticated;
-grant execute on function public.bank_apply_verified_admin_payment(text,text) to service_role;
+revoke all on function public.bank_apply_verified_admin_payment(text,text,timestamptz) from public, anon, authenticated;
+grant execute on function public.bank_apply_verified_admin_payment(text,text,timestamptz) to service_role;
 
 -- Expired administrators cannot use admin RPCs or generate usable customer codes.
 create or replace function public.bank_admin_join_code()
