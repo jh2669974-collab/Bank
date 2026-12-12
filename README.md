@@ -5,10 +5,10 @@ A multi-region banking portal with customer and administrator workspaces. It sup
 ## Customer workspace
 - Account registration, sign-in, password recovery and profile photo.
 - Account overview, balance and activity history.
-- Transfer to another registered account using the recipient's account number, registered name and email.
+- Submit a transfer request with recipient bank name, account name, account number, email, currency and amount. The request does not move money between customer accounts. After 15 seconds, the customer sees the latest administrator-published account note, or a Network error if no note is available.
 - Account notes and email notifications.
 
-The Deposit control is currently disabled. Transfers use the account database function and require end-to-end verification with two separately registered accounts before release.
+The Deposit control is currently disabled. Customer-to-customer money transfers are not enabled. Administrator credits are the only balance-increasing action and remain restricted to customers in that administrator's workspace.
 
 ## Administrator workspace
 - Private administrator workspaces and customer access codes.
