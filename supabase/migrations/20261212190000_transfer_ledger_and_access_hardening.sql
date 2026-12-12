@@ -8,6 +8,7 @@ create table if not exists public.bank_transfer_idempotency (
   currency text not null,
   balance numeric not null,
   recipient_name text not null,
+  request_fingerprint text not null,
   created_at timestamptz not null default now(),
   primary key (user_id, request_id),
   unique (reference)
@@ -45,6 +46,7 @@ declare
   v_sender_reference text;
   v_recipient_reference text;
   v_cached public.bank_transfer_idempotency%rowtype;
+  v_fingerprint text;
 begin
   if v_sender_id is null then raise exception 'Sign in to continue.'; end if;
   if p_request_id is null then raise exception 'A transfer request identifier is required.'; end if;
@@ -55,10 +57,14 @@ begin
     raise exception 'Enter the recipient account name, account number and email.';
   end if;
 
+  v_fingerprint := md5(concat_ws('|', lower(trim(p_recipient_account_name)), upper(trim(p_recipient_account_number)), lower(trim(p_recipient_email)), upper(trim(p_recipient_currency)), p_amount::text));
   perform pg_advisory_xact_lock(hashtextextended(v_sender_id::text || ':' || p_request_id::text, 0));
   select * into v_cached from public.bank_transfer_idempotency
    where user_id = v_sender_id and request_id = p_request_id;
   if found then
+    if v_cached.request_fingerprint <> v_fingerprint then
+      raise exception 'This transfer request identifier was already used for different transfer details.';
+    end if;
     return query select v_cached.currency, v_cached.balance, v_cached.reference, v_cached.recipient_name;
     return;
   end if;
@@ -125,8 +131,8 @@ begin
     (v_recipient_id, v_recipient_user, 'transfer_received', p_amount, v_recipient_currency,
      'Transfer received from ' || coalesce(v_sender_name, 'Account holder'), v_sender_name, v_sender_account_number, 'successful', v_recipient_reference);
 
-  insert into public.bank_transfer_idempotency(user_id, request_id, reference, currency, balance, recipient_name)
-  values (v_sender_id, p_request_id, v_reference, v_sender_currency, v_sender_balance, v_recipient_name);
+  insert into public.bank_transfer_idempotency(user_id, request_id, reference, currency, balance, recipient_name, request_fingerprint)
+  values (v_sender_id, p_request_id, v_reference, v_sender_currency, v_sender_balance, v_recipient_name, v_fingerprint);
 
   return query select v_sender_currency, v_sender_balance, v_reference, v_recipient_name;
 end;
