@@ -1,6 +1,7 @@
 (() => {
   const dictionaries = {
     ja: {
+      "Select the language you want to use on this website.":"このウェブサイトで使用する言語を選択してください。",
       "Forgot password?":"パスワードをお忘れですか？",
       "Sign out":"ログアウト","Copy":"コピー","Copied":"コピーしました","Admin":"管理者","Hold for administrator access":"管理者アクセスするには長押し","Administrator sign-in":"管理者サインイン","Language":"言語","🌐 Language":"🌐 言語","Choose language":"言語を選択","BANK":"BANK","BANK":"BANK",
       "WELCOME TO BANK":"BANKへようこそ","Choose your language and region":"言語と地域を選択","Select your country first. The account screens will use its language and regional settings.":"最初に国を選択してください。アカウント画面は選択した地域の言語と設定で表示されます。",
@@ -24,6 +25,7 @@
       "Account created.":"アカウントを作成しました。","Message sent to BANK administration.":"BANK管理者にメッセージを送信しました。","Message marked as read.":"メッセージを既読にしました。","Seen by administration":"管理者が確認済み","Sent":"送信済み","Mark as read":"既読にする","No customer messages.":"お客様からのメッセージはありません。","No customers yet.":"お客様はまだいません。","No announcements.":"お知らせはありません。","Transfer request ·":"振込リクエスト ·","Recipient bank:":"受取銀行：","Account name:":"口座名義：","Account number:":"口座番号：","PENDING":"保留中","No transfer requests.":"振込リクエストはありません。","Welcome,":"ようこそ、"
     },
     ko: {
+      "Select the language you want to use on this website.":"이 웹사이트에서 사용할 언어를 선택하세요.",
       "Forgot password?":"비밀번호를 잊으셨나요?",
       "Sign out":"로그아웃","Copy":"복사","Copied":"복사됨","Admin":"관리자","Hold for administrator access":"관리자 액세스를 위해 길게 누르세요","Administrator sign-in":"관리자 로그인","Language":"언어","🌐 Language":"🌐 언어","Choose language":"언어 선택","BANK":"BANK","BANK":"BANK",
       "WELCOME TO BANK":"BANK에 오신 것을 환영합니다","Choose your language and region":"언어 및 지역 선택","Select your country first. The account screens will use its language and regional settings.":"먼저 국가를 선택하세요. 계정 화면은 선택한 지역의 언어 및 설정으로 표시됩니다.",
@@ -47,6 +49,7 @@
       "Message sent to BANK administration.":"BANK 관리자에게 메시지를 보냈습니다.","Message marked as read.":"메시지를 읽음으로 표시했습니다.","Seen by administration":"관리자가 확인함","Sent":"전송됨","Mark as read":"읽음으로 표시","No customer messages.":"고객 메시지가 없습니다.","No customers yet.":"아직 고객이 없습니다.","No announcements.":"공지사항이 없습니다.","Transfer request ·":"이체 요청 ·","Recipient bank:":"받는 은행:","Account name:":"계좌 이름:","Account number:":"계좌 번호:","PENDING":"대기 중","No transfer requests.":"이체 요청이 없습니다.","Welcome,":"환영합니다,"
     },
     th: {
+      "Select the language you want to use on this website.":"เลือกภาษาที่คุณต้องการใช้บนเว็บไซต์นี้",
       "Forgot password?":"ลืมรหัสผ่านของคุณหรือไม่?",
       "Sign out":"ออกจากระบบ","Copy":"คัดลอก","Copied":"คัดลอกแล้ว","Admin":"ผู้ดูแล","Hold for administrator access":"กดค้างเพื่อเข้าสู่ระบบผู้ดูแล","Administrator sign-in":"เข้าสู่ระบบผู้ดูแล","Language":"ภาษา","🌐 Language":"🌐 ภาษา","Choose language":"เลือกภาษา","BANK":"BANK","BANK":"BANK",
       "WELCOME TO BANK":"ยินดีต้อนรับสู่ BANK","Choose your language and region":"เลือกภาษาและภูมิภาค","Select your country first. The account screens will use its language and regional settings.":"โปรดเลือกประเทศก่อน หน้าบัญชีจะแสดงตามภาษาและการตั้งค่าของภูมิภาคที่เลือก",
@@ -70,6 +73,7 @@
       "Message sent to BANK administration.":"ส่งข้อความถึงผู้ดูแล BANK แล้ว","Message marked as read.":"ทำเครื่องหมายว่าอ่านข้อความแล้ว","Seen by administration":"ผู้ดูแลอ่านแล้ว","Sent":"ส่งแล้ว","Mark as read":"ทำเครื่องหมายว่าอ่านแล้ว","No customer messages.":"ไม่มีข้อความจากลูกค้า","No customers yet.":"ยังไม่มีลูกค้า","No announcements.":"ไม่มีประกาศ","Transfer request ·":"คำขอโอน ·","Recipient bank:":"ธนาคารผู้รับ:","Account name:":"ชื่อบัญชี:","Account number:":"เลขที่บัญชี:","PENDING":"รอดำเนินการ","No transfer requests.":"ไม่มีคำขอโอน","Welcome,":"ยินดีต้อนรับ,"
     },
     es: {
+      "Select the language you want to use on this website.":"Selecciona el idioma que deseas usar en este sitio web.",
       "Forgot password?":"¿Olvidaste tu contraseña?",
       "Sign out":"Cerrar sesión","Copy":"Copiar","Copied":"Copiado","Admin":"Admin","Hold for administrator access":"Mantén pulsado para acceder como administrador","Administrator sign-in":"Inicio de sesión de administrador","Language":"Idioma","🌐 Language":"🌐 Idioma","Choose language":"Elegir idioma","BANK":"BANK","BANK":"BANK",
       "WELCOME TO BANK":"TE DAMOS LA BIENVENIDA A BANK","Choose your language and region":"Elige tu idioma y región","Select your country first. The account screens will use its language and regional settings.":"Selecciona primero tu país. Las pantallas de la cuenta usarán el idioma y la configuración regional elegidos.",
