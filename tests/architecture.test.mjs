@@ -154,3 +154,18 @@ test('administrator sign-in opens a distinct administrator screen and email head
   assert.match(emailBrand, /regionalLogoPng/);
   assert.match(emailBrand, /output=png/);
 });
+
+ 
+test('administrator shortcut routes to its separate screen after sign-out and survives refresh', () => {
+  assert.match(app, /adminHoldButton\.textContent='admin'/);
+  assert.match(app, /if\(localStorage\.getItem\('bankAdminMode'\)==='true'\)showAdminAuthScreen\(\)/);
+  assert.match(app, /adminAuthMount/);
+  assert.match(html, /id="adminAuthView" class="panel auth hidden"/);
+  assert.match(html, /id="adminAuthMount"/);
+});
+
+test('email header embeds the actual regional bank logo as a PNG and displays its name', () => {
+  assert.match(emailBrand, /regionalLogoPng/);
+  assert.match(emailBrand, /src="\'+regionalLogoPng\'+"/);
+  assert.match(emailBrand, /regionalName/);
+});
