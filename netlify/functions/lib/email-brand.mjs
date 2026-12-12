@@ -6,7 +6,7 @@ const palettes = {
   TH:{accent:'#00A94F',deep:'#075B49',soft:'#EFFAF6',glow:'#D7F4E9'},
   US:{accent:'#117ACA',deep:'#0B2D54',soft:'#F2F7FC',glow:'#DCEBFA'},
   EU:{accent:'#111820',deep:'#111820',soft:'#F1F3FF',glow:'#E1E5FF'},
-  MX:{accent:'#004481',deep:'#07345F',soft:'#EFF8FF',glow:'#D9EEFF'},
+  MX:{accent:'#001391',deep:'#07105C',soft:'#F0F3FF',glow:'#DDE4FF'},
   GB:{accent:'#DB0011',deep:'#4A1820',soft:'#FFF5F6',glow:'#FADDE1'}
 };
 const dashboard='https://bank-95d5.netlify.app/';
