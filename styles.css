@@ -372,3 +372,25 @@ body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-bo
 #adminAuthView{background:#fffdf5;border:1px solid #e8d28a;box-shadow:0 12px 34px rgba(65,48,8,.10)}
 #adminAuthView .eyebrow{color:#8a6500}
 #adminAuthView .auth-bank-identity{border-color:#e8d28a;border-left-color:#d5a900;background:#fff}
+
+
+/* Clearer language selection: larger tap targets and readable native-language labels. */
+#regionPicker{max-width:760px}
+#regionPicker h1{font-size:clamp(23px,3.5vw,30px);line-height:1.2;margin-bottom:10px}
+#regionPicker .muted{font-size:15px;line-height:1.55;max-width:100%}
+.region-choices{gap:13px}
+.region-choice{min-height:116px;padding:14px 12px 14px 66px;border-radius:12px}
+.region-choice .region-mark{width:46px;height:46px;left:11px}
+.region-choice b{font-size:14px;line-height:1.3}
+.region-choice small{font-size:12px;line-height:1.4}
+.region-choice em{font-size:12px;line-height:1.35}
+@media(max-width:520px){
+ #regionPicker{padding:17px}
+ #regionPicker h1{font-size:22px;max-width:100%}
+ #regionPicker .muted{font-size:13px;max-width:100%;line-height:1.45}
+ .region-choices{gap:10px}
+ .region-choice{min-height:112px;padding:12px 7px 12px 52px}
+ .region-choice .region-mark{left:6px;width:40px;height:40px}
+ .region-choice b{font-size:13px}
+ .region-choice small,.region-choice em{font-size:11px}
+}
