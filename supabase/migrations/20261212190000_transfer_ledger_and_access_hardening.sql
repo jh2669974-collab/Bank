@@ -187,3 +187,5 @@ drop function if exists public.bank_practice_deposit(numeric);
 drop function if exists public.bank_fun_deposit(numeric);
 drop function if exists public.bank_deposit(numeric);
 drop function if exists public.bank_admin_deposit(numeric);
+-- Remove the legacy transfer RPC so it cannot bypass the new ledger and idempotency checks.
+drop function if exists public.bank_fast_transfer(text,text,text,text,text,numeric);
