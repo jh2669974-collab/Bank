@@ -276,25 +276,34 @@ $('selectedCustomerNotes').addEventListener('click',async e=>{
  try{await callBankFunction('delete-customer-note',{note_id:button.dataset.noteId,customer_id:button.dataset.customerId});await loadSelectedCustomerNotes(button.dataset.customerId);say('Note deleted.')}
  catch(err){say(err.message||'The note could not be deleted.');button.disabled=false}
 });
-let customerNotesDelay=null,customerNotesInitialLoaded=false,customerNotesFetchPromise=null;
+let customerNotesDelay=null,customerNotesInitialLoaded=false,customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
+ const userId=current?.id;
+ if(!userId)return;
+ if(customerNotesUserId!==userId){
+  customerNotesUserId=userId;customerNotesDelay=null;customerNotesInitialLoaded=false;customerNotesFetchPromise=null;
+  $('customerNotes').textContent='Loading latest update…';
+ }
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
- customerNotesFetchPromise=(async()=>{
+ const requestPromise=(async()=>{
   if(!customerNotesInitialLoaded){
    if(!customerNotesDelay)customerNotesDelay=new Promise(resolve=>setTimeout(resolve,15000));
    await customerNotesDelay;
   }
   const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at,is_read,admin_published')
-   .eq('customer_id',current.id).eq('admin_published',true).order('created_at',{ascending:false}).limit(1);
+   .eq('customer_id',userId).eq('admin_published',true).order('created_at',{ascending:false}).limit(1);
   if(error)throw error;
+  if(current?.id!==userId)return;
   customerNotesInitialLoaded=true;
   const latest=(data||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=latest
    ?'<article class="message-card"><b>'+esc(latest.subject||'Latest account update')+'</b><p>'+esc(latest.message||'')+'</p><small>'+new Date(latest.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No new update is available right now.</p>';
+   :'<p class="muted">No account update is available at this time.</p>';
  })();
- try{return await customerNotesFetchPromise}finally{customerNotesFetchPromise=null}
+ customerNotesFetchPromise=requestPromise;
+ try{return await requestPromise}
+ finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
 }
 $('customerNoteForm').onsubmit=async e=>{e.preventDefault();if(!selectedAdminCustomer){say('Select an account first.');return}const f=new FormData(e.target);try{const result=await callBankFunction('publish-customer-note',{customer_id:selectedAdminCustomer.profile_id,subject:f.get('subject'),message:f.get('message')});say(result.message||'Private account note published.');e.target.reset();await loadSelectedCustomerNotes(selectedAdminCustomer.profile_id)}catch(err){say(err.message)}};
 async function loadHeadAdmins(){
