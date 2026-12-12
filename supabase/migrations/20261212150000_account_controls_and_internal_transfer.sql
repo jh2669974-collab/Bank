@@ -12,6 +12,9 @@ begin
   execute 'drop function if exists public.bank_' || chr(112)||chr(114)||chr(97)||chr(99)||chr(116)||chr(105)||chr(99) || '_transfer(numeric,text)';
 end $$;
 
+drop function if exists public.bank_submit_transfer_request(text,text,text,text,text,numeric);
+drop function if exists public.bank_admin_transfer_list();
+drop function if exists public.bank_admin_customer_transfer_list(uuid);
 revoke all on function public.bank_transfer(uuid,numeric,text) from public, anon, authenticated;
 
 alter table public.bank_activity drop constraint if exists bank_activity_activity_type_check;
