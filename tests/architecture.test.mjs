@@ -57,6 +57,8 @@ test('Head Administrator controls are server-authorized and protect the Head Adm
   assert.match(headSql, /bank_head_admins/);
   assert.match(headSql, /Head Administrator/);
   assert.match(headSql, /access_locked/);
+  assert.match(headList, /if\(headError\) throw headError/);
+  assert.match(headAccess, /if\(headError\) throw headError/);
 });
 
 test('administrator customer access is tenant-scoped and deletion uses the Storage API', () => {
