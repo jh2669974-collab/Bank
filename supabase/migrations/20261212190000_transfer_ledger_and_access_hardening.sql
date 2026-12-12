@@ -390,3 +390,139 @@ begin
   return v_account_id;
 end;
 $function$;
+
+
+-- Expired or locked administrators must not read customer records through direct table APIs.
+-- The final bank_is_admin() definition is installed by the later subscription/Head Admin migrations.
+drop policy if exists "BANK account read own or assigned admin" on public.bank_accounts;
+create policy "BANK account read own or active assigned admin"
+on public.bank_accounts for select to authenticated
+using (
+  customer_id = (select auth.uid())
+  or user_id = (select auth.uid())
+  or (
+    (select public.bank_is_admin())
+    and exists (
+      select 1 from public.bank_customer_tenants ct
+      where ct.customer_id = coalesce(bank_accounts.user_id, bank_accounts.customer_id)
+        and ct.admin_id = (select auth.uid())
+    )
+  )
+);
+
+drop policy if exists "BANK activity read own or assigned admin" on public.bank_activity;
+create policy "BANK activity read own or active assigned admin"
+on public.bank_activity for select to authenticated
+using (
+  exists (
+    select 1 from public.bank_accounts a
+    where a.id = bank_activity.account_id
+      and (
+        coalesce(a.user_id, a.customer_id) = (select auth.uid())
+        or (
+          (select public.bank_is_admin())
+          and exists (
+            select 1 from public.bank_customer_tenants ct
+            where ct.customer_id = coalesce(a.user_id, a.customer_id)
+              and ct.admin_id = (select auth.uid())
+          )
+        )
+      )
+  )
+);
+
+drop policy if exists "BANK profile read own or assigned admin" on public.bank_profiles;
+create policy "BANK profile read own or active assigned admin"
+on public.bank_profiles for select to authenticated
+using (
+  id = (select auth.uid())
+  or (
+    (select public.bank_is_admin())
+    and exists (
+      select 1 from public.bank_customer_tenants ct
+      where ct.customer_id = bank_profiles.id
+        and ct.admin_id = (select auth.uid())
+    )
+  )
+);
+
+drop policy if exists "BANK transactions read own or assigned admin" on public.bank_transactions;
+create policy "BANK transactions read own or active assigned admin"
+on public.bank_transactions for select to authenticated
+using (
+  customer_id = (select auth.uid())
+  or (
+    (select public.bank_is_admin())
+    and exists (
+      select 1 from public.bank_customer_tenants ct
+      where ct.customer_id = bank_transactions.customer_id
+        and ct.admin_id = (select auth.uid())
+    )
+  )
+);
+
+drop policy if exists "BANK messages read own or assigned admin" on public.bank_messages;
+create policy "BANK messages read own or active assigned admin"
+on public.bank_messages for select to authenticated
+using (
+  customer_id = (select auth.uid())
+  or (
+    (select public.bank_is_admin())
+    and exists (
+      select 1 from public.bank_customer_tenants ct
+      where ct.customer_id = bank_messages.customer_id
+        and ct.admin_id = (select auth.uid())
+    )
+  )
+);
+
+drop policy if exists "Assigned admins can update customer messages" on public.bank_messages;
+create policy "Active assigned admins can update customer messages"
+on public.bank_messages for update to authenticated
+using (
+  (select public.bank_is_admin())
+  and exists (
+    select 1 from public.bank_customer_tenants ct
+    where ct.customer_id = bank_messages.customer_id
+      and ct.admin_id = (select auth.uid())
+  )
+)
+with check (
+  (select public.bank_is_admin())
+  and exists (
+    select 1 from public.bank_customer_tenants ct
+    where ct.customer_id = bank_messages.customer_id
+      and ct.admin_id = (select auth.uid())
+  )
+);
+
+drop policy if exists "BANK transfer requests read own or assigned admin" on public.bank_transfer_requests;
+create policy "BANK transfer requests read own or active assigned admin"
+on public.bank_transfer_requests for select to authenticated
+using (
+  sender_user_id = (select auth.uid())
+  or (
+    (select public.bank_is_admin())
+    and exists (
+      select 1 from public.bank_customer_tenants ct
+      where ct.customer_id = bank_transfer_requests.sender_user_id
+        and ct.admin_id = (select auth.uid())
+    )
+  )
+);
+
+-- The legacy profiles view/table receives the same active-administrator gate.
+drop policy if exists "BANK profiles read own or assigned admin" on public.profiles;
+create policy "BANK profiles read own or active assigned admin"
+on public.profiles for select to authenticated
+using (
+  id = (select auth.uid())
+  or (
+    (select public.bank_is_admin())
+    and exists (
+      select 1 from public.bank_customer_tenants ct
+      where ct.customer_id = profiles.id
+        and ct.admin_id = (select auth.uid())
+    )
+  )
+);
