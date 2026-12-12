@@ -99,6 +99,12 @@ test('retired customer money RPCs are removed by the cleanup migration', () => {
 });
 
 
+test('KBank and Revolut use official brand-hosted logo assets and Revolut black', () => {
+  assert.match(app, /kasikornbank\.com\/SiteCollectionDocuments\/about\/img\/logo\/master-brand\.png/);
+  assert.match(app, /storage\.googleapis\.com\/revolut-prod-apps_cdn\/Brand\/Retail\/Logos\/Wordmark\/Revolut_Black\.svg/);
+  assert.match(styles, /body\[data-region="EU"\]\{--region-accent:#161618/);
+});
+
 test('every region keeps the same BANK dashboard and varies only the approved identity colors', () => {
   assert.match(styles, /All regions use the same BANK dashboard structure/);
   assert.match(styles, /\.region-dashboard\{display:flex;flex-direction:column;gap:18px\}/);
