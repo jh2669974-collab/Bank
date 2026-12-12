@@ -121,10 +121,10 @@ test('customer registration starts with readable language and bank selection, th
 
 test('saved customer email enables password-only return login and opening logo stays visible seven seconds', () => {
   assert.match(app, /localStorage\.getItem\('bankLoginEmail'\)/);
-  assert.match(app, /if\(saved\)\{email\.value=saved;label\.classList\.add\('hidden'\)\}/);
+  assert.match(app, /email\.type='hidden';email\.value=saved;\$\('loginEmailLabel'\)\.classList\.add\('hidden'\)/);
   assert.match(app, /7000-\(Date\.now\(\)-started\)/);
-  assert.match(app, /else showRegionPicker\('login'\)/);
-  assert.match(app, /function showRegionPicker\(purpose='login'\)/);
+  assert.match(app, /else\{localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\)\}/);
+  assert.match(app, /function showRegionPicker\(purpose='login'\)/);\n  assert.match(app, /if\(!user\)\{current=null;localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\);return\}/);\n  assert.match(html, /<input name="email" type="hidden" autocomplete="username">/);
   assert.match(app, /showRegionPicker\('signup'\)/);
 });
 
