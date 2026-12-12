@@ -54,10 +54,10 @@
   <section class="panel preview-services" aria-label="More banking services"><div class="section-heading"><div><p class="eyebrow">BANKING SERVICES</p><h2>Explore services</h2><p class="small">These services become available here when their corresponding bank connections are configured.</p></div></div><div id="previewServiceGrid" class="preview-service-grid" aria-live="polite"></div></section>
   <section id="depositPanel" class="panel settings-panel hidden"><div class="section-heading"><div><p class="eyebrow">FUN BANK DEPOSIT</p><h2>Add fun-bank funds</h2></div><button id="closeDepositPanel" class="icon-close" type="button" aria-label="Close">×</button></div><form id="depositForm"><label>Amount (<span id="depositCurrencyLabel">account currency</span>)<input name="amount" type="number" min="0.01" max="1000000" step="0.01" required></label><button class="primary" type="submit">Add funds</button><p class="small">This adds fun-bank balance to your FAST account and records the deposit in account history.</p></form></section>
   <section id="transactionPanel" class="panel transaction-panel hidden">
-    <div class="section-heading"><div><p class="eyebrow">TRANSFER REQUEST</p><h2>International transfer request</h2></div><button id="closeTransactionPanel" class="icon-close" type="button" aria-label="Close">×</button></div>
+    <div class="section-heading"><div><p class="eyebrow">FUN BANK TRANSFER</p><h2>FAST Fun Bank transfer</h2></div><button id="closeTransactionPanel" class="icon-close" type="button" aria-label="Close">×</button></div>
     <div class="transaction-columns">
       <form id="transferForm" class="transaction-form">
-        <h3>International transfer</h3>
+        <h3>FAST Fun Bank transfer</h3>
         <p class="small">Send fun-bank funds to another FAST customer. Enter their FAST account number, registered name and email.</p>
         <label>Recipient bank<input name="recipient_bank_name" value="FAST Fun Bank" readonly required></label>
         <label>Recipient account name<input name="recipient_account_name" maxlength="160" required></label>
