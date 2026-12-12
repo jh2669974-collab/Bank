@@ -18,6 +18,7 @@ const subscriptionSql = read('supabase/migrations/20261212210000_admin_weekly_su
 const headSql = read('supabase/migrations/20261212223000_head_admin_controls.sql');
 const accountSql = read('supabase/migrations/20261212235000_clean_customer_account_creation.sql');
 const retiredRpcSql = read('supabase/migrations/20261212234000_remove_legacy_customer_money_rpcs.sql');
+const truncateSql = read('supabase/migrations/20261213001000_revoke_api_table_truncate.sql');
 
 test('customer home exposes only the disabled deposit and transfer actions', () => {
   assert.match(html, /id="depositButton"[^>]*disabled[^>]*aria-disabled="true"/);
@@ -85,4 +86,11 @@ test('retired label is absent from customer-facing assets', () => {
     assert.equal(source.toLowerCase().includes(retiredLabel), false, name + ' still contains the retired label');
   }
   assert.doesNotMatch(html, /\b(?:practice|demo|simulated)\b/i);
+});
+
+
+test('API roles cannot truncate exposed public tables', () => {
+  assert.match(truncateSql, /revoke truncate on all tables in schema public from public, anon, authenticated/i);
+  assert.match(truncateSql, /alter default privileges for role postgres in schema public/i);
+  assert.match(truncateSql, /revoke truncate on tables from public, anon, authenticated/i);
 });
