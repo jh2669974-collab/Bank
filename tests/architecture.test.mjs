@@ -123,7 +123,9 @@ test('saved customer email enables password-only return login and opening logo s
   assert.match(app, /localStorage\.getItem\('bankLoginEmail'\)/);
   assert.match(app, /if\(saved\)\{email\.value=saved;label\.classList\.add\('hidden'\)\}/);
   assert.match(app, /7000-\(Date\.now\(\)-started\)/);
-  assert.match(app, /await showBrandSplash\(selectedRegion\);if\(localStorage\.getItem\('bankAdminMode'\)==='true'\)showAdminAuthScreen\(\);else showLoginScreen\(\)/);
+  assert.match(app, /else showRegionPicker\('login'\)/);
+  assert.match(app, /function showRegionPicker\(purpose='login'\)/);
+  assert.match(app, /showRegionPicker\('signup'\)/);
 });
 
 test('regional account emails use matching bank logos and the correct production website', () => {
