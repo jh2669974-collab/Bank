@@ -29,7 +29,7 @@ test('customer home exposes only the disabled deposit and transfer actions', () 
 test('customer transfer creates a request only, waits fifteen seconds, and checks the admin note', () => {
   assert.match(html, /name="recipient_bank_name"/);
   assert.match(app, /bank_create_transfer_request/);
-  assert.match(app, /setTimeout\\(resolve,15000\\)/);
+  assert.match(app, /setTimeout\(resolve,15000\)/);
   assert.match(app, /bank_messages/);
   assert.match(app, /Network error/);
   assert.doesNotMatch(app, /bank_internal_transfer/);
