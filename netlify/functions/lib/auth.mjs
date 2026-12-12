@@ -1,7 +1,7 @@
 import {createClient} from '@supabase/supabase-js';
 
 export function bearerToken(request) {
-  return (request.headers.get('authorization') || '').replace(/^Bearer\\s+/i, '').trim();
+  return (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
 }
 
 export async function getAuthenticatedUser(request, env) {
