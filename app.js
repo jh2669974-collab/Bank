@@ -130,6 +130,7 @@ document.querySelectorAll('[data-locale]').forEach(button=>button.addEventListen
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   languageMenu.classList.add('hidden');languageToggle.setAttribute('aria-expanded','false');
 }));
+await showBrandSplash(localStorage.getItem('bankSelectedRegion')||'US');
 if(!cfg.SUPABASE_URL||!cfg.SUPABASE_PUBLISHABLE_KEY||!window.supabase){$('regionIntro').textContent='BANK setup is incomplete. Supabase settings could not be loaded.';showRegionPicker('login');return}
 sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY);
 $('createAccountBtn').onclick=()=>{accountCreationRequested=true;showCustomerSignup()};
