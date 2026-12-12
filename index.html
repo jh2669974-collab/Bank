@@ -92,7 +92,7 @@
 <form id="emailForm" class="panel"><h3>Send account email</h3><input type="hidden" name="user_id" id="emailUserId"><label>Email subject<input name="subject" required maxlength="160" value="Your BANK account update"></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="primary" type="submit">Send email</button></form></div>
 <form id="customerNoteForm" class="panel"><h3>Publish a private account note</h3><label>Note title<input name="subject" maxlength="140" required></label><label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label><button class="primary" type="submit">Publish note</button><p class="small">Only the selected account holder can see this note.</p></form><div class="panel"><h3>Published notes</h3><div id="selectedCustomerNotes" class="activity">No published notes.</div></div><div class="panel"><h3>Transfer requests</h3><div id="selectedCustomerTransfers" class="activity">Select an account to view its transfer requests.</div></div></section>
 <div class="panel"><h2>Transfer requests</h2><div id="adminTransfers" class="activity">Loading transfer requests…</div></div></section>
-<p id="globalMessage" class="message" role="status"></p>
+<p id="globalMessage" class="message slide-down" role="status"></p>
 </main><footer>BANK</footer>
 <script src="/config.js"></script><script src="/i18n.js"></script><script src="/app.js"></script>
 </body></html>
