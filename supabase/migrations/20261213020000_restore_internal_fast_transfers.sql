@@ -25,6 +25,8 @@ declare
   v_recipient_id uuid;
   v_recipient_user uuid;
   v_recipient_currency text;
+  v_recipient_country text;
+  v_expected_bank text;
   v_recipient_name text;
   v_recipient_email text;
   v_recipient_account_number text;
@@ -64,15 +66,28 @@ begin
   limit 1;
   if v_sender_account is null then raise exception 'Your account is unavailable.'; end if;
 
-  select a.id, coalesce(a.user_id,a.customer_id), upper(coalesce(nullif(a.currency, ''), nullif(a.currency_code, ''), 'USD')),
+  select a.id, coalesce(a.user_id,a.customer_id), upper(coalesce(nullif(a.currency, ''), nullif(a.currency_code, ''), 'USD')), upper(coalesce(a.country_code,'')),
          coalesce(p.full_name, ''), coalesce(u.email, ''), coalesce(a.account_number, '')
-    into v_recipient_id, v_recipient_user, v_recipient_currency, v_recipient_name, v_recipient_email, v_recipient_account_number
+    into v_recipient_id, v_recipient_user, v_recipient_currency, v_recipient_country, v_recipient_name, v_recipient_email, v_recipient_account_number
   from public.bank_accounts a
   left join public.bank_profiles p on p.id = coalesce(a.user_id,a.customer_id)
   left join auth.users u on u.id = coalesce(a.user_id,a.customer_id)
   where upper(a.account_number) = upper(trim(p_recipient_account_number)) and a.account_status = 'active'
   limit 1;
   if v_recipient_id is null then raise exception 'The recipient account number was not found.'; end if;
+  v_expected_bank := case v_recipient_country
+    when 'US' then 'Chase'
+    when 'KR' then 'KB Kookmin Bank'
+    when 'JP' then 'MUFG Bank'
+    when 'TH' then 'Kasikornbank'
+    when 'EU' then 'Revolut'
+    when 'MX' then 'BBVA'
+    when 'GB' then 'HSBC'
+    else null
+  end;
+  if v_expected_bank is null or lower(trim(p_recipient_bank_name)) <> lower(v_expected_bank) then
+    raise exception 'The recipient bank name does not match the selected account.';
+  end if;
   if v_recipient_user = v_sender_id then raise exception 'You cannot transfer to your own account.'; end if;
   if lower(trim(v_recipient_name)) <> lower(trim(p_recipient_account_name))
      or lower(trim(v_recipient_email)) <> lower(trim(p_recipient_email)) then
