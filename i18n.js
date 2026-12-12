@@ -1,6 +1,13 @@
 (() => {
   const dictionaries = {
     ja: {
+      "Banking":"銀行サービス", "Selected language and region: South Korea · KRW":"選択した言語と地域：韓国 · KRW",
+      "Selected language and region: Japan · JPY":"選択した言語と地域：日本 · JPY",
+      "Selected language and region: Thailand · THB":"選択した言語と地域：タイ · THB",
+      "Selected language and region: United States · USD":"選択した言語と地域：アメリカ合衆国 · USD",
+      "Selected language and region: European Union · EUR":"選択した言語と地域：欧州連合 · EUR",
+      "Selected language and region: Mexico · MXN":"選択した言語と地域：メキシコ · MXN",
+      "Selected language and region: United Kingdom · GBP":"選択した言語と地域：イギリス · GBP",
       "Choose your language":"使用する言語を選択してください",
       "Select the language you want to use on this website.":"このウェブサイトで使用する言語を選択してください。",
       "Forgot password?":"パスワードをお忘れですか？",
@@ -26,6 +33,13 @@
       "Account created.":"アカウントを作成しました。","Message sent to BANK administration.":"BANK管理者にメッセージを送信しました。","Message marked as read.":"メッセージを既読にしました。","Seen by administration":"管理者が確認済み","Sent":"送信済み","Mark as read":"既読にする","No customer messages.":"お客様からのメッセージはありません。","No customers yet.":"お客様はまだいません。","No announcements.":"お知らせはありません。","Transfer request ·":"振込リクエスト ·","Recipient bank:":"受取銀行：","Account name:":"口座名義：","Account number:":"口座番号：","PENDING":"保留中","No transfer requests.":"振込リクエストはありません。","Welcome,":"ようこそ、"
     },
     ko: {
+      "Banking":"뱅킹", "Selected language and region: South Korea · KRW":"선택한 언어 및 지역: 대한민국 · KRW",
+      "Selected language and region: Japan · JPY":"선택한 언어 및 지역: 일본 · JPY",
+      "Selected language and region: Thailand · THB":"선택한 언어 및 지역: 태국 · THB",
+      "Selected language and region: United States · USD":"선택한 언어 및 지역: 미국 · USD",
+      "Selected language and region: European Union · EUR":"선택한 언어 및 지역: 유럽 연합 · EUR",
+      "Selected language and region: Mexico · MXN":"선택한 언어 및 지역: 멕시코 · MXN",
+      "Selected language and region: United Kingdom · GBP":"선택한 언어 및 지역: 영국 · GBP",
       "Choose your language":"사용할 언어를 선택하세요",
       "Select the language you want to use on this website.":"이 웹사이트에서 사용할 언어를 선택하세요.",
       "Forgot password?":"비밀번호를 잊으셨나요?",
@@ -51,6 +65,13 @@
       "Message sent to BANK administration.":"BANK 관리자에게 메시지를 보냈습니다.","Message marked as read.":"메시지를 읽음으로 표시했습니다.","Seen by administration":"관리자가 확인함","Sent":"전송됨","Mark as read":"읽음으로 표시","No customer messages.":"고객 메시지가 없습니다.","No customers yet.":"아직 고객이 없습니다.","No announcements.":"공지사항이 없습니다.","Transfer request ·":"이체 요청 ·","Recipient bank:":"받는 은행:","Account name:":"계좌 이름:","Account number:":"계좌 번호:","PENDING":"대기 중","No transfer requests.":"이체 요청이 없습니다.","Welcome,":"환영합니다,"
     },
     th: {
+      "Banking":"บริการธนาคาร", "Selected language and region: South Korea · KRW":"ภาษาและภูมิภาคที่เลือก: เกาหลีใต้ · KRW",
+      "Selected language and region: Japan · JPY":"ภาษาและภูมิภาคที่เลือก: ญี่ปุ่น · JPY",
+      "Selected language and region: Thailand · THB":"ภาษาและภูมิภาคที่เลือก: ประเทศไทย · THB",
+      "Selected language and region: United States · USD":"ภาษาและภูมิภาคที่เลือก: สหรัฐอเมริกา · USD",
+      "Selected language and region: European Union · EUR":"ภาษาและภูมิภาคที่เลือก: สหภาพยุโรป · EUR",
+      "Selected language and region: Mexico · MXN":"ภาษาและภูมิภาคที่เลือก: เม็กซิโก · MXN",
+      "Selected language and region: United Kingdom · GBP":"ภาษาและภูมิภาคที่เลือก: สหราชอาณาจักร · GBP",
       "Choose your language":"เลือกภาษาที่คุณต้องการใช้",
       "Select the language you want to use on this website.":"เลือกภาษาที่คุณต้องการใช้บนเว็บไซต์นี้",
       "Forgot password?":"ลืมรหัสผ่านของคุณหรือไม่?",
@@ -76,6 +97,13 @@
       "Message sent to BANK administration.":"ส่งข้อความถึงผู้ดูแล BANK แล้ว","Message marked as read.":"ทำเครื่องหมายว่าอ่านข้อความแล้ว","Seen by administration":"ผู้ดูแลอ่านแล้ว","Sent":"ส่งแล้ว","Mark as read":"ทำเครื่องหมายว่าอ่านแล้ว","No customer messages.":"ไม่มีข้อความจากลูกค้า","No customers yet.":"ยังไม่มีลูกค้า","No announcements.":"ไม่มีประกาศ","Transfer request ·":"คำขอโอน ·","Recipient bank:":"ธนาคารผู้รับ:","Account name:":"ชื่อบัญชี:","Account number:":"เลขที่บัญชี:","PENDING":"รอดำเนินการ","No transfer requests.":"ไม่มีคำขอโอน","Welcome,":"ยินดีต้อนรับ,"
     },
     es: {
+      "Banking":"Servicios bancarios", "Selected language and region: South Korea · KRW":"Idioma y región seleccionados: Corea del Sur · KRW",
+      "Selected language and region: Japan · JPY":"Idioma y región seleccionados: Japón · JPY",
+      "Selected language and region: Thailand · THB":"Idioma y región seleccionados: Tailandia · THB",
+      "Selected language and region: United States · USD":"Idioma y región seleccionados: Estados Unidos · USD",
+      "Selected language and region: European Union · EUR":"Idioma y región seleccionados: Unión Europea · EUR",
+      "Selected language and region: Mexico · MXN":"Idioma y región seleccionados: México · MXN",
+      "Selected language and region: United Kingdom · GBP":"Idioma y región seleccionados: Reino Unido · GBP",
       "Choose your language":"Elige el idioma que deseas usar",
       "Select the language you want to use on this website.":"Selecciona el idioma que deseas usar en este sitio web.",
       "Forgot password?":"¿Olvidaste tu contraseña?",
