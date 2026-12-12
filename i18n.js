@@ -181,6 +181,10 @@
   Object.assign(dictionaries.ja, {"FAST transfer successful":"FAST振込完了","FAST transfer not completed":"FAST振込未完了","FAST transfer sent":"FAST振込送信","FAST transfer received":"FAST振込受取"});
   Object.assign(dictionaries.th, {"FAST transfer successful":"โอน FAST สำเร็จ","FAST transfer not completed":"โอน FAST ไม่สำเร็จ","FAST transfer sent":"ส่ง FAST แล้ว","FAST transfer received":"ได้รับ FAST แล้ว"});
   Object.assign(dictionaries.es, {"FAST transfer successful":"Transferencia FAST completada","FAST transfer not completed":"Transferencia FAST no completada","FAST transfer sent":"Transferencia FAST enviada","FAST transfer received":"Transferencia FAST recibida"});
+  Object.assign(dictionaries.ko, {"Processing FAST transfer…":"FAST 송금 처리 중…"});
+  Object.assign(dictionaries.ja, {"Processing FAST transfer…":"FAST振込を処理中…"});
+  Object.assign(dictionaries.th, {"Processing FAST transfer…":"กำลังดำเนินการโอน FAST…"});
+  Object.assign(dictionaries.es, {"Processing FAST transfer…":"Procesando transferencia FAST…"});
   Object.entries(transferLabels).forEach(([language, labels]) => Object.assign(dictionaries[language], labels));
 
   Object.assign(dictionaries.ko, {
