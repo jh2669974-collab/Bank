@@ -230,7 +230,7 @@
       "Your customers and invitation code will be private to your workspace.":"고객과 초대 코드는 작업 공간에서 비공개로 유지됩니다.",
       "Six-digit invitation code":"6자리 초대 코드", "Enter the code supplied by your administrator.":"관리자가 제공한 코드를 입력하세요.",
       "Choose photo":"사진 선택", "Use at least 8 characters.":"8자 이상 입력하세요.",
-      "Your BANK password":"BANK 비밀번호", "Confirm your BANK password":"BANK 비밀번호 확인"
+      "Your BANK password":"BANK 비밀번호", "Confirm your BANK password":"BANK 비밀번호 확인", "Create administrator workspace":"관리자 작업 공간 만들기", "Create password":"비밀번호 만들기", "Confirm password":"비밀번호 확인", "Administrator sign-in. Use your administrator email and password.":"관리자 로그인입니다. 관리자 이메일과 비밀번호를 사용하세요.", "Administrator passwords do not match.":"관리자 비밀번호가 일치하지 않습니다.", "Creating administrator workspace…":"관리자 작업 공간을 만드는 중…"
     },
     ja: {
       "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"このメールアドレスがBANKのお客様アカウントに登録されている場合、ワンタイムサインインリンクが送信されます。この端末でリンクを開いてください。",
@@ -250,7 +250,7 @@
       "Create administrator account":"管理者アカウントを作成", "Back to sign in":"サインインに戻る",
       "Your customers and invitation code will be private to your workspace.":"お客様と招待コードはこのワークスペース内で非公開になります。",
       "Six-digit invitation code":"6桁の招待コード", "Enter the code supplied by your administrator.":"管理者から受け取ったコードを入力してください。",
-      "Choose photo":"写真を選択", "Use at least 8 characters.":"8文字以上で入力してください。"
+      "Choose photo":"写真を選択", "Use at least 8 characters.":"8文字以上で入力してください。", "Create administrator workspace":"管理者ワークスペースを作成", "Create password":"パスワードを作成", "Confirm password":"パスワードを確認", "Administrator sign-in. Use your administrator email and password.":"管理者サインインです。管理者用メールアドレスとパスワードを使用してください。", "Administrator passwords do not match.":"管理者パスワードが一致しません。", "Creating administrator workspace…":"管理者ワークスペースを作成しています…"
     },
     th: {
       "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"หากอีเมลนี้ลงทะเบียนกับบัญชีลูกค้า BANK ระบบจะส่งลิงก์เข้าสู่ระบบแบบใช้ครั้งเดียว โปรดเปิดลิงก์บนอุปกรณ์นี้",
@@ -270,7 +270,7 @@
       "Create administrator account":"สร้างบัญชีผู้ดูแล", "Back to sign in":"กลับไปเข้าสู่ระบบ",
       "Your customers and invitation code will be private to your workspace.":"ลูกค้าและรหัสเชิญของคุณจะเป็นข้อมูลส่วนตัวในพื้นที่ทำงานนี้",
       "Six-digit invitation code":"รหัสเชิญ 6 หลัก", "Enter the code supplied by your administrator.":"กรอกรหัสที่ได้รับจากผู้ดูแล",
-      "Choose photo":"เลือกรูปภาพ", "Use at least 8 characters.":"กรุณาใช้รหัสผ่านอย่างน้อย 8 ตัวอักษร"
+      "Choose photo":"เลือกรูปภาพ", "Use at least 8 characters.":"กรุณาใช้รหัสผ่านอย่างน้อย 8 ตัวอักษร", "Create administrator workspace":"สร้างพื้นที่ทำงานผู้ดูแล", "Create password":"สร้างรหัสผ่าน", "Confirm password":"ยืนยันรหัสผ่าน", "Administrator sign-in. Use your administrator email and password.":"เข้าสู่ระบบผู้ดูแล โปรดใช้อีเมลและรหัสผ่านผู้ดูแล", "Administrator passwords do not match.":"รหัสผ่านผู้ดูแลไม่ตรงกัน", "Creating administrator workspace…":"กำลังสร้างพื้นที่ทำงานผู้ดูแล…"
     },
     es: {
       "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"Si este correo pertenece a una cuenta de cliente BANK, se enviará un enlace de acceso de un solo uso. Ábrelo en este dispositivo.",
@@ -290,7 +290,7 @@
       "Create administrator account":"Crear cuenta de administrador", "Back to sign in":"Volver al inicio de sesión",
       "Your customers and invitation code will be private to your workspace.":"Tus clientes y tu código de invitación serán privados en tu espacio de trabajo.",
       "Six-digit invitation code":"Código de invitación de seis dígitos", "Enter the code supplied by your administrator.":"Introduce el código proporcionado por tu administrador.",
-      "Choose photo":"Elegir foto", "Use at least 8 characters.":"Usa al menos 8 caracteres."
+      "Choose photo":"Elegir foto", "Use at least 8 characters.":"Usa al menos 8 caracteres.", "Create administrator workspace":"Crear espacio de administración", "Create password":"Crear contraseña", "Confirm password":"Confirmar contraseña", "Administrator sign-in. Use your administrator email and password.":"Inicio de sesión de administrador. Usa tu correo y contraseña de administrador.", "Administrator passwords do not match.":"Las contraseñas de administrador no coinciden.", "Creating administrator workspace…":"Creando el espacio de administración…"
     }
   };
   Object.entries(authTranslations).forEach(([language, entries]) => Object.assign(dictionaries[language], entries));
