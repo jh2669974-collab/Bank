@@ -243,6 +243,19 @@ $('transferForm').onsubmit=async e=>{
 };
 
 $('creditForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const {data,error}=await sb.rpc('bank_admin_credit',{p_account_id:f.get('account_id'),p_amount:Number(f.get('amount')),p_reference:f.get('reference')||null});if(error)throw error;const chosen=customers.find(c=>c.account_id===f.get('account_id'));e.target.reset();await loadAdmin();say('Credit recorded in '+(data?.[0]?.currency||chosen?.currency||'the account currency')+'. The account balance is updated.');if(chosen&&data?.[0]){try{await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,amount:Number(f.get('amount')),currency:data[0].currency,balance:data[0].balance,reference:data[0].reference});say('Account balance updated and email notification sent.')}catch(mailError){say('Account balance updated, but the email notification failed: '+mailError.message)}}}catch(err){say(err.message)}};
+$('refundForm').onsubmit=async e=>{
+ e.preventDefault();if(!selectedAdminCustomer){say('Select a customer account first.');return}
+ const f=new FormData(e.target);const amount=Number(f.get('amount'));const chosen=selectedAdminCustomer;
+ const button=e.target.querySelector('button[type="submit"]');if(button)button.disabled=true;
+ try{
+  const {data,error}=await sb.rpc('bank_admin_refund',{p_account_id:chosen.account_id,p_amount:amount,p_reference:f.get('reference')||null});
+  if(error)throw error;
+  e.target.reset();await loadAdmin();
+  let emailMessage='Refund credit of '+money(amount,data?.[0]?.currency||chosen.currency)+' was added to your FAST fun-bank balance. Reference: '+(data?.[0]?.reference||'');
+  try{await callBankFunction('send-customer-email',{user_id:chosen.profile_id,subject:'Your FAST fun-bank refund',message:emailMessage});say('Refund credit posted and customer email sent.')}
+  catch(mailError){say('Refund credit posted. Customer email could not be sent: '+mailError.message)}
+ }catch(err){say(err.message||'Refund could not be posted.')}finally{if(button)button.disabled=false}
+};
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
 $('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='BANK password saved.';$('setPasswordForm').classList.add('hidden');await load()};
