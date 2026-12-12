@@ -221,7 +221,8 @@ alter table public.bank_activity
     'refund'::text,
     'deposit'::text,
     'transfer_sent'::text,
-    'transfer_received'::text
+    'transfer_received'::text,
+    'practice_deposit'::text -- preserve the existing historical row; legacy deposit RPCs are removed below
   ]));
 
 drop policy if exists "BANK profiles read own or admin" on public.profiles;
