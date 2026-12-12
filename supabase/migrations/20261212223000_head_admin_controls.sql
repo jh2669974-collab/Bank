@@ -1,0 +1,132 @@
+-- Protected Head Administrator and administrator access controls.
+create table if not exists public.bank_head_admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.bank_admin_access_controls (
+  admin_id uuid primary key references auth.users(id) on delete cascade,
+  access_locked boolean not null default false,
+  free_access boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+alter table public.bank_head_admins enable row level security;
+alter table public.bank_admin_access_controls enable row level security;
+revoke all on public.bank_head_admins, public.bank_admin_access_controls from public, anon, authenticated;
+grant all on public.bank_head_admins, public.bank_admin_access_controls to service_role;
+
+-- Bootstrap the already-existing Head Administrator account; no client can self-assign this role.
+insert into public.bank_head_admins(user_id)
+values ('8b09baf0-144b-4b96-8acd-356915b2ce5e')
+on conflict(user_id) do nothing;
+
+create or replace function public.bank_admin_access_status()
+returns table(is_admin boolean, is_active boolean, expires_at timestamptz, is_head_admin boolean, access_locked boolean, free_access boolean)
+language sql stable security definer set search_path = ''
+as $function$
+  select
+    exists(select 1 from public.bank_admins a where a.user_id = auth.uid()),
+    (
+      exists(select 1 from public.bank_head_admins h where h.user_id = auth.uid())
+      or (
+        coalesce((select c.access_locked from public.bank_admin_access_controls c where c.admin_id = auth.uid()), false) = false
+        and (
+          coalesce((select c.free_access from public.bank_admin_access_controls c where c.admin_id = auth.uid()), false)
+          or exists(select 1 from public.bank_admin_subscriptions s where s.admin_id = auth.uid() and s.expires_at > now())
+        )
+      )
+    ) and exists(select 1 from public.bank_admins a where a.user_id = auth.uid()),
+    (select s.expires_at from public.bank_admin_subscriptions s where s.admin_id = auth.uid()),
+    exists(select 1 from public.bank_head_admins h where h.user_id = auth.uid()),
+    coalesce((select c.access_locked from public.bank_admin_access_controls c where c.admin_id = auth.uid()), false),
+    coalesce((select c.free_access from public.bank_admin_access_controls c where c.admin_id = auth.uid()), false);
+$function$;
+revoke all on function public.bank_admin_access_status() from public, anon;
+grant execute on function public.bank_admin_access_status() to authenticated;
+
+create or replace function public.bank_is_admin()
+returns boolean
+language sql stable security definer set search_path = ''
+as $function$
+  select exists(select 1 from public.bank_admins a where a.user_id = auth.uid())
+    and (
+      exists(select 1 from public.bank_head_admins h where h.user_id = auth.uid())
+      or (
+        coalesce((select c.access_locked from public.bank_admin_access_controls c where c.admin_id = auth.uid()), false) = false
+        and (
+          coalesce((select c.free_access from public.bank_admin_access_controls c where c.admin_id = auth.uid()), false)
+          or exists(select 1 from public.bank_admin_subscriptions s where s.admin_id = auth.uid() and s.expires_at > now())
+        )
+      )
+    );
+$function$;
+revoke all on function public.bank_is_admin() from public, anon;
+grant execute on function public.bank_is_admin() to authenticated, service_role;
+
+-- A verified paid renewal clears a lock and grants exactly seven days from provider paid_at.
+create or replace function public.bank_apply_verified_admin_payment(
+  p_reference text,
+  p_provider_transaction_id text,
+  p_paid_at timestamptz default now()
+)
+returns timestamptz
+language plpgsql security definer set search_path = ''
+as $function$
+declare
+  v_payment public.bank_admin_subscription_payments%rowtype;
+  v_expiry timestamptz;
+begin
+  if nullif(trim(p_reference), '') is null or nullif(trim(p_provider_transaction_id), '') is null then
+    raise exception 'Payment reference and provider transaction ID are required.';
+  end if;
+  if p_paid_at is null or p_paid_at > now() + interval '5 minutes' or p_paid_at < now() - interval '30 days' then
+    raise exception 'The provider payment timestamp is invalid.';
+  end if;
+  select * into v_payment from public.bank_admin_subscription_payments where reference = p_reference for update;
+  if not found then raise exception 'Payment reference was not found.'; end if;
+  if v_payment.amount_kobo <> 750000 or v_payment.currency <> 'NGN' then raise exception 'The payment amount or currency is invalid.'; end if;
+  if v_payment.status = 'success' then
+    select expires_at into v_expiry from public.bank_admin_subscriptions where admin_id = v_payment.admin_id;
+    return v_expiry;
+  end if;
+  if v_payment.status <> 'pending' then raise exception 'This payment is not pending.'; end if;
+  update public.bank_admin_subscription_payments
+    set status='success', provider_transaction_id=p_provider_transaction_id, paid_at=p_paid_at
+    where id=v_payment.id;
+  insert into public.bank_admin_subscriptions(admin_id,expires_at,updated_at)
+    values(v_payment.admin_id,p_paid_at + interval '7 days',now())
+    on conflict(admin_id) do update set expires_at=excluded.expires_at,updated_at=now()
+    returning expires_at into v_expiry;
+  insert into public.bank_admin_access_controls(admin_id,access_locked,free_access,updated_at)
+    values(v_payment.admin_id,false,false,now())
+    on conflict(admin_id) do update set access_locked=false,free_access=false,updated_at=now();
+  return v_expiry;
+end;
+$function$;
+revoke all on function public.bank_apply_verified_admin_payment(text,text,timestamptz) from public, anon, authenticated;
+grant execute on function public.bank_apply_verified_admin_payment(text,text,timestamptz) to service_role;
+
+create or replace function public.bank_join_with_code(p_code text)
+returns uuid language plpgsql volatile security definer set search_path = ''
+as $function$
+declare v_uid uuid := auth.uid(); v_admin uuid;
+begin
+  if v_uid is null then raise exception 'Sign in is required'; end if;
+  if p_code is null or p_code !~ '^[0-9]{6}$' then raise exception 'Enter a valid six-digit administrator code'; end if;
+  if exists(select 1 from public.bank_customer_tenants where customer_id = v_uid) then
+    raise exception 'This customer account is already linked to an administrator';
+  end if;
+  select t.admin_id into v_admin
+  from public.bank_admin_tenants t
+  join public.bank_admins a on a.user_id=t.admin_id
+  left join public.bank_admin_subscriptions s on s.admin_id=t.admin_id
+  left join public.bank_admin_access_controls c on c.admin_id=t.admin_id
+  left join public.bank_head_admins h on h.user_id=t.admin_id
+  where t.join_code=p_code
+    and (h.user_id is not null or (coalesce(c.access_locked,false)=false and (coalesce(c.free_access,false) or s.expires_at>now())));
+  if v_admin is null then raise exception 'The administrator code is invalid or administrator access is unavailable.'; end if;
+  insert into public.bank_customer_tenants(customer_id,admin_id) values(v_uid,v_admin);
+  return v_admin;
+end;
+$function$;
+revoke all on function public.bank_join_with_code(text) from public, anon;
+grant execute on function public.bank_join_with_code(text) to authenticated;
