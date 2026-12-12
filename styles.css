@@ -308,3 +308,8 @@ body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-bo
 
 .danger-button{border:1px solid #c83d4d;background:#fff5f5;color:#a51f31;border-radius:9px;padding:9px 12px;font-weight:700;font-size:12px}
 .danger-button:disabled{opacity:.55;cursor:wait}
+
+.brand-service-label{display:block;font-size:9px;letter-spacing:.4px;font-weight:650;color:#dce9f7;line-height:1.2;margin-left:2px}
+.brand{display:flex;align-items:center;gap:8px}
+.topbar-bank-logo{flex:0 0 auto}
+@media(max-width:520px){.brand-service-label{display:none}.brand{gap:6px}.topbar-bank-logo{width:32px;height:28px}}
