@@ -314,3 +314,7 @@ body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-bo
 
 #globalMessage.slide-down{position:fixed;top:12px;left:50%;z-index:1200;width:min(92vw,560px);max-width:560px;margin:0;padding:13px 17px;border:1px solid var(--region-border,#dce5ef);border-left:5px solid var(--region-accent,#117ACA);border-radius:12px;background:#fff;color:#172b45;box-shadow:0 14px 38px rgba(16,43,85,.22);font-size:14px;font-weight:650;line-height:1.45;overflow-wrap:anywhere;opacity:0;transform:translate(-50%,-150%);pointer-events:none;transition:transform .28s ease,opacity .28s ease}#globalMessage.slide-down.visible{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){#globalMessage{transition:none}}
+
+.admin-billing-card{max-width:560px;margin:40px auto}
+#adminBillingView .primary{min-height:48px;font-size:15px}
+#adminBillingExpiry{padding:12px;border-radius:10px;background:#f2f6fb;color:#34445b}
