@@ -1,4 +1,4 @@
-(() => {
+(async () => {
 const $=id=>document.getElementById(id),cfg=window.BANK_CONFIG||{};
 const regions={US:['United States','USD','$','en'],KR:['South Korea','KRW','₩','ko'],JP:['Japan','JPY','¥','ja'],TH:['Thailand','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['Mexico','MXN','$','es'],GB:['United Kingdom','GBP','£','en']};
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
