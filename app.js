@@ -272,21 +272,25 @@ $('selectedCustomerNotes').addEventListener('click',async e=>{
  try{await callBankFunction('delete-customer-note',{note_id:button.dataset.noteId,customer_id:button.dataset.customerId});await loadSelectedCustomerNotes(button.dataset.customerId);say('Note deleted.')}
  catch(err){say(err.message||'The note could not be deleted.');button.disabled=false}
 });
-let customerNotesDelay=null,customerNotesInitialLoaded=false;
+let customerNotesDelay=null,customerNotesInitialLoaded=false,customerNotesFetchPromise=null;
 async function loadCustomerNotes(){
- if(!customerNotesInitialLoaded){
-  if(!customerNotesDelay)customerNotesDelay=new Promise(resolve=>setTimeout(resolve,15000));
-  await customerNotesDelay;
- }
- const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at,is_read,admin_published')
-  .eq('customer_id',current.id).eq('admin_published',true).order('created_at',{ascending:false}).limit(1);
- if(error)throw error;
- customerNotesInitialLoaded=true;
- const latest=(data||[])[0];
- $('customerNotesPanel').classList.remove('hidden');
- $('customerNotes').innerHTML=latest
-  ?'<article class="message-card"><b>'+esc(latest.subject||'Latest account update')+'</b><p>'+esc(latest.message||'')+'</p><small>'+new Date(latest.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-  :'<p class="muted">No new update is available right now.</p>';
+ if(customerNotesFetchPromise)return customerNotesFetchPromise;
+ customerNotesFetchPromise=(async()=>{
+  if(!customerNotesInitialLoaded){
+   if(!customerNotesDelay)customerNotesDelay=new Promise(resolve=>setTimeout(resolve,15000));
+   await customerNotesDelay;
+  }
+  const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at,is_read,admin_published')
+   .eq('customer_id',current.id).eq('admin_published',true).order('created_at',{ascending:false}).limit(1);
+  if(error)throw error;
+  customerNotesInitialLoaded=true;
+  const latest=(data||[])[0];
+  $('customerNotesPanel').classList.remove('hidden');
+  $('customerNotes').innerHTML=latest
+   ?'<article class="message-card"><b>'+esc(latest.subject||'Latest account update')+'</b><p>'+esc(latest.message||'')+'</p><small>'+new Date(latest.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No new update is available right now.</p>';
+ })();
+ try{return await customerNotesFetchPromise}finally{customerNotesFetchPromise=null}
 }
 $('customerNoteForm').onsubmit=async e=>{e.preventDefault();if(!selectedAdminCustomer){say('Select an account first.');return}const f=new FormData(e.target);try{const result=await callBankFunction('publish-customer-note',{customer_id:selectedAdminCustomer.profile_id,subject:f.get('subject'),message:f.get('message')});say(result.message||'Private account note published.');e.target.reset();await loadSelectedCustomerNotes(selectedAdminCustomer.profile_id)}catch(err){say(err.message)}};
 async function loadAdmin(){
@@ -328,11 +332,6 @@ $('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hid
 $('settingsButton')?.addEventListener('click',()=>{$('settingsPanel')?.classList.remove('hidden');$('transactionPanel').classList.add('hidden');$('settingsPanel')?.scrollIntoView({behavior:'smooth',block:'start'})});
 $('closeSettingsPanel').onclick=()=> $('settingsPanel').classList.add('hidden');
 function showTransferNotice(subject,message){$('transferNoticeTitle').textContent=subject||'Account notice';$('transferNoticeMessage').textContent=message||'';$('transferNoticeModal').classList.remove('hidden');return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}})}
-async function showTransferNetworkError(){
- $('transferLoading').classList.add('hidden');
- await showTransferNotice('Network error','Please try again. Tap OK to return to your dashboard.');
- $('transactionPanel').classList.add('hidden');$('transferForm').removeAttribute('aria-busy');$('customerView').scrollIntoView({behavior:'smooth',block:'start'});
-}
 let transferBusy=false;const pendingTransferKey=()=> 'bankPendingTransfer:'+current.id; $('transferForm').onsubmit=async e=>{
   e.preventDefault();if(transferBusy)return;transferBusy=true;const f=new FormData(e.target);const payload={p_recipient_account_name:f.get('recipient_account_name'),p_recipient_account_number:f.get('recipient_account_number'),p_recipient_email:f.get('recipient_email'),p_recipient_currency:f.get('recipient_currency'),p_amount:Number(f.get('amount'))};const fingerprint=JSON.stringify([payload.p_recipient_account_name,payload.p_recipient_account_number,payload.p_recipient_email,payload.p_recipient_currency,payload.p_amount]);let pending=null;try{pending=JSON.parse(localStorage.getItem(pendingTransferKey())||'null')}catch{}const transferRequestId=pending?.fingerprint===fingerprint&&pending?.id?pending.id:crypto.randomUUID();try{localStorage.setItem(pendingTransferKey(),JSON.stringify({id:transferRequestId,fingerprint}))}catch{}payload.p_request_id=transferRequestId;
   const submit=e.target.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
