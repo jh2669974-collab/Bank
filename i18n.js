@@ -213,6 +213,9 @@
 
   const authTranslations = {
     ko: {
+      "Link this device securely":"이 기기를 안전하게 연결", "Secure account access":"안전한 계정 액세스",
+      "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"새 기기에서는 등록된 이메일을 한 번 입력해 안전한 로그인 링크를 받으세요. 기기를 연결한 후에는 BANK 비밀번호만으로 로그인할 수 있습니다.",
+      "Registered email":"등록된 이메일", "Send secure sign-in link":"안전한 로그인 링크 보내기", "I forgot my BANK password":"BANK 비밀번호를 잊었습니다", "Back to login":"로그인으로 돌아가기",
       "CUSTOMER ACCESS":"고객 로그인", "Customer sign in":"고객 로그인",
       "Sign in to your customer account, or create a new customer account here.":"고객 계정에 로그인하거나 여기에서 새 고객 계정을 만드세요.",
       "Create New Account":"새 고객 계정 만들기", "Customer login":"고객 로그인",
@@ -225,6 +228,9 @@
       "Your BANK password":"BANK 비밀번호", "Confirm your BANK password":"BANK 비밀번호 확인"
     },
     ja: {
+      "Link this device securely":"この端末を安全に連携", "Secure account access":"安全なアカウントアクセス",
+      "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"新しい端末では、登録済みメールアドレスを一度入力して安全なサインインリンクを受け取ってください。連携後、この端末ではBANKパスワードだけでサインインできます。",
+      "Registered email":"登録済みメールアドレス", "Send secure sign-in link":"安全なサインインリンクを送信", "I forgot my BANK password":"BANKパスワードを忘れた場合", "Back to login":"ログインに戻る",
       "Choose your customer ID":"お客様IDを選択", "Tap your customer ID to select it, then continue to your account.":"お客様IDをタップして選択し、「続行」を押してアカウントに進んでください。", "Customer ID":"お客様ID", "Continue":"続行",
       "CUSTOMER ACCESS":"お客様ログイン", "Customer sign in":"お客様ログイン",
       "Sign in to your customer account, or create a new customer account here.":"お客様アカウントにサインインするか、ここで新しいお客様アカウントを作成してください。",
@@ -237,6 +243,9 @@
       "Choose photo":"写真を選択", "Use at least 8 characters.":"8文字以上で入力してください。"
     },
     th: {
+      "Link this device securely":"เชื่อมโยงอุปกรณ์นี้อย่างปลอดภัย", "Secure account access":"การเข้าถึงบัญชีอย่างปลอดภัย",
+      "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"บนอุปกรณ์ใหม่ ให้กรอกอีเมลที่ลงทะเบียนไว้หนึ่งครั้งเพื่อรับลิงก์เข้าสู่ระบบที่ปลอดภัย หลังจากเชื่อมโยงแล้ว คุณจะเข้าสู่ระบบบนอุปกรณ์นี้ด้วยรหัสผ่าน BANK เท่านั้น",
+      "Registered email":"อีเมลที่ลงทะเบียน", "Send secure sign-in link":"ส่งลิงก์เข้าสู่ระบบที่ปลอดภัย", "I forgot my BANK password":"ฉันลืมรหัสผ่าน BANK", "Back to login":"กลับไปเข้าสู่ระบบ",
       "Choose your customer ID":"เลือก ID ลูกค้าของคุณ", "Tap your customer ID to select it, then continue to your account.":"แตะ ID ลูกค้าของคุณเพื่อเลือก จากนั้นกดดำเนินการต่อเพื่อเข้าสู่บัญชี", "Customer ID":"ID ลูกค้า", "Continue":"ดำเนินการต่อ",
       "CUSTOMER ACCESS":"เข้าสู่ระบบลูกค้า", "Customer sign in":"เข้าสู่ระบบลูกค้า",
       "Sign in to your customer account, or create a new customer account here.":"เข้าสู่ระบบบัญชีลูกค้าของคุณ หรือสร้างบัญชีลูกค้าใหม่ที่นี่",
@@ -249,6 +258,9 @@
       "Choose photo":"เลือกรูปภาพ", "Use at least 8 characters.":"กรุณาใช้รหัสผ่านอย่างน้อย 8 ตัวอักษร"
     },
     es: {
+      "Link this device securely":"Vincular este dispositivo de forma segura", "Secure account access":"Acceso seguro a la cuenta",
+      "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"En un dispositivo nuevo, introduce una vez tu correo registrado para recibir un enlace seguro. Después de vincularlo, iniciarás sesión en este dispositivo solo con tu contraseña BANK.",
+      "Registered email":"Correo registrado", "Send secure sign-in link":"Enviar enlace seguro de acceso", "I forgot my BANK password":"Olvidé mi contraseña BANK", "Back to login":"Volver al inicio de sesión",
       "Choose your customer ID":"Elige tu ID de cliente", "Tap your customer ID to select it, then continue to your account.":"Toca tu ID de cliente para seleccionarlo y luego continúa a tu cuenta.", "Customer ID":"ID de cliente", "Continue":"Continuar",
       "CUSTOMER ACCESS":"ACCESO DE CLIENTES", "Customer sign in":"Inicio de sesión de clientes",
       "Sign in to your customer account, or create a new customer account here.":"Inicia sesión en tu cuenta de cliente o crea aquí una nueva cuenta de cliente.",
