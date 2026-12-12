@@ -181,6 +181,55 @@
     "HEAD ADMINISTRATOR":"ADMINISTRADOR PRINCIPAL","Administrator access control":"Control de acceso de administradores","View administrator accounts and control their access.":"Consulta las cuentas de administrador y gestiona sus accesos.","ADMINISTRATION CENTER":"CENTRO DE ADMINISTRACIÓN","Administrator workspace":"Espacio de administración","Your customer security code":"Código de seguridad de clientes","Create new code":"Crear código nuevo","Delete customer":"Eliminar cliente","Adjust balance":"Ajustar saldo","Post credit":"Registrar abono","Send account email":"Enviar correo de cuenta"
   });
 
+  const authTranslations = {
+    ko: {
+      "CUSTOMER ACCESS":"고객 로그인", "Customer sign in":"고객 로그인",
+      "Sign in to your customer account, or create a new customer account here.":"고객 계정에 로그인하거나 여기에서 새 고객 계정을 만드세요.",
+      "Create New Account":"새 고객 계정 만들기", "Customer login":"고객 로그인",
+      "Administrator sign in":"관리자 로그인", "ADMINISTRATOR ACCESS":"관리자 액세스",
+      "This is the separate administrator area. Customers should use the customer login screen.":"이곳은 별도의 관리자 영역입니다. 고객은 고객 로그인 화면을 이용하세요.",
+      "Create administrator account":"관리자 계정 만들기", "Back to sign in":"로그인으로 돌아가기",
+      "Your customers and invitation code will be private to your workspace.":"고객과 초대 코드는 작업 공간에서 비공개로 유지됩니다.",
+      "Six-digit invitation code":"6자리 초대 코드", "Enter the code supplied by your administrator.":"관리자가 제공한 코드를 입력하세요.",
+      "Choose photo":"사진 선택", "Use at least 8 characters.":"8자 이상 입력하세요.",
+      "Your BANK password":"BANK 비밀번호", "Confirm your BANK password":"BANK 비밀번호 확인"
+    },
+    ja: {
+      "CUSTOMER ACCESS":"お客様ログイン", "Customer sign in":"お客様ログイン",
+      "Sign in to your customer account, or create a new customer account here.":"お客様アカウントにサインインするか、ここで新しいお客様アカウントを作成してください。",
+      "Create New Account":"新しいお客様アカウントを作成", "Customer login":"お客様ログイン",
+      "Administrator sign in":"管理者サインイン", "ADMINISTRATOR ACCESS":"管理者アクセス",
+      "This is the separate administrator area. Customers should use the customer login screen.":"ここは管理者専用エリアです。お客様はお客様ログイン画面をご利用ください。",
+      "Create administrator account":"管理者アカウントを作成", "Back to sign in":"サインインに戻る",
+      "Your customers and invitation code will be private to your workspace.":"お客様と招待コードはこのワークスペース内で非公開になります。",
+      "Six-digit invitation code":"6桁の招待コード", "Enter the code supplied by your administrator.":"管理者から受け取ったコードを入力してください。",
+      "Choose photo":"写真を選択", "Use at least 8 characters.":"8文字以上で入力してください。"
+    },
+    th: {
+      "CUSTOMER ACCESS":"เข้าสู่ระบบลูกค้า", "Customer sign in":"เข้าสู่ระบบลูกค้า",
+      "Sign in to your customer account, or create a new customer account here.":"เข้าสู่ระบบบัญชีลูกค้าของคุณ หรือสร้างบัญชีลูกค้าใหม่ที่นี่",
+      "Create New Account":"สร้างบัญชีลูกค้าใหม่", "Customer login":"เข้าสู่ระบบลูกค้า",
+      "Administrator sign in":"เข้าสู่ระบบผู้ดูแล", "ADMINISTRATOR ACCESS":"สิทธิ์ผู้ดูแล",
+      "This is the separate administrator area. Customers should use the customer login screen.":"นี่คือพื้นที่สำหรับผู้ดูแลโดยเฉพาะ ลูกค้าควรใช้หน้าล็อกอินลูกค้า",
+      "Create administrator account":"สร้างบัญชีผู้ดูแล", "Back to sign in":"กลับไปเข้าสู่ระบบ",
+      "Your customers and invitation code will be private to your workspace.":"ลูกค้าและรหัสเชิญของคุณจะเป็นข้อมูลส่วนตัวในพื้นที่ทำงานนี้",
+      "Six-digit invitation code":"รหัสเชิญ 6 หลัก", "Enter the code supplied by your administrator.":"กรอกรหัสที่ได้รับจากผู้ดูแล",
+      "Choose photo":"เลือกรูปภาพ", "Use at least 8 characters.":"กรุณาใช้รหัสผ่านอย่างน้อย 8 ตัวอักษร"
+    },
+    es: {
+      "CUSTOMER ACCESS":"ACCESO DE CLIENTES", "Customer sign in":"Inicio de sesión de clientes",
+      "Sign in to your customer account, or create a new customer account here.":"Inicia sesión en tu cuenta de cliente o crea aquí una nueva cuenta de cliente.",
+      "Create New Account":"Crear nueva cuenta de cliente", "Customer login":"Acceso de clientes",
+      "Administrator sign in":"Inicio de sesión del administrador", "ADMINISTRATOR ACCESS":"ACCESO DE ADMINISTRADOR",
+      "This is the separate administrator area. Customers should use the customer login screen.":"Esta es el área exclusiva para administradores. Los clientes deben usar la pantalla de acceso de clientes.",
+      "Create administrator account":"Crear cuenta de administrador", "Back to sign in":"Volver al inicio de sesión",
+      "Your customers and invitation code will be private to your workspace.":"Tus clientes y tu código de invitación serán privados en tu espacio de trabajo.",
+      "Six-digit invitation code":"Código de invitación de seis dígitos", "Enter the code supplied by your administrator.":"Introduce el código proporcionado por tu administrador.",
+      "Choose photo":"Elegir foto", "Use at least 8 characters.":"Usa al menos 8 caracteres."
+    }
+  };
+  Object.entries(authTranslations).forEach(([language, entries]) => Object.assign(dictionaries[language], entries));
+
   let active = "en";
   const originalText = new WeakMap(), renderedText = new WeakMap();
   const originalAttrs = new WeakMap(), renderedAttrs = new WeakMap();
