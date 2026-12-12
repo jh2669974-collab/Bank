@@ -52,9 +52,11 @@ test('Live Sales waits fifteen seconds before fetching the latest note', () => {
 });
 
 test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
-  assert.match(app, /table:'bank_accounts',filter:'user_id=eq.'\+current\.id/);
+  assert.match(app, /table:'bank_accounts',filter:'id=eq.'\+account\.id/);
+  assert.match(app, /user_id\.eq\.'\+current\.id\+',customer_id\.eq\.'/);
   assert.match(app, /table:'bank_activity',filter:'account_id=eq.'\+account\.id/);
   assert.match(app, /setInterval\(refreshCurrentView,10000\)/);
+  assert.match(app, /Processing FAST transfer/);
   assert.match(app, /window\.addEventListener\('focus',refreshCurrentView\)/);
 });
 
