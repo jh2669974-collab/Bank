@@ -1,0 +1,23 @@
+name: Branch validation
+
+on:
+  push:
+    branches:
+      - fix/account-portal-cross-browser-no-deploy
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run JavaScript syntax checks
+        run: npm run build
