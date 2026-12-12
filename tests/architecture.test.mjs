@@ -135,8 +135,8 @@ test('saved customer email enables password-only return login and opening logo s
 test('regional account emails use matching bank logos and the correct production website', () => {
   assert.match(emailBrand, /const regionLogos=\{US:/);
   assert.match(emailBrand, /KR:'https:\/\/upload\.wikimedia\.org/);
-  assert.match(emailBrand, /const dashboard='https:\/\/bank-god9\.netlify\.app\/'/);
-  assert.doesNotMatch(emailBrand, /bank-95d5\.netlify\.app/i);
+  assert.match(emailBrand, /const dashboard='https:\/\/bank-m261\.netlify\.app\/'/);
+  assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
   assert.doesNotMatch(emailBrand, /\b(?:demo|demonstration|trial|practice)\b/i);
 });
 
@@ -147,7 +147,7 @@ test('administrator and customer remembered logins remain separate on the same d
   assert.match(app, /localStorage\.setItem\('bankLoginEmail'/);
   assert.match(app, /localStorage\.getItem\('bankAdminMode'\)==='true'/);
   assert.match(app, /localStorage\.removeItem\('bankAdminMode'\)/);
-  assert.match(app, /resetPasswordForEmail\(email,\{redirectTo:'https:\/\/bank-god9\.netlify\.app\/'\}\)/);
+  assert.match(app, /resetPasswordForEmail\(email,\{redirectTo:'https:\/\/bank-m261\.netlify\.app\/'\}\)/);
 });
 
 
