@@ -4,7 +4,7 @@ body[data-region="KR"]{--region-accent:#FFBC00;--region-action-text:#17243a;--re
 body[data-region="JP"]{--region-accent:#E60000;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
 body[data-region="TH"]{--region-accent:#00A950;--region-action-text:#17243a;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
 body[data-region="US"]{--region-accent:#005EB8;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
-body[data-region="EU"]{--region-accent:#1326FD;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
+body[data-region="EU"]{--region-accent:#161618;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
 body[data-region="MX"]{--region-accent:#001391;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
 body[data-region="GB"]{--region-accent:#DB0011;--region-navy:#102b55;--region-border:#dce5ef;--region-soft:#f7faff}
 body[data-region] .balance-card{background:#102b55}
