@@ -1,7 +1,7 @@
 import {createClient} from '@supabase/supabase-js';
 
 export function bearerToken(request) {
-  return (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  return (request.headers.get('authorization') || '').replace(/^Bearer\\s+/i, '').trim();
 }
 
 export async function getAuthenticatedUser(request, env) {
@@ -15,11 +15,21 @@ export async function getAuthenticatedUser(request, env) {
   return {client,user,token};
 }
 
-export async function requireAdmin(request, env) {
+export async function requireAdminMembership(request, env) {
   const result = await getAuthenticatedUser(request, env);
   const {data:membership,error} = await result.client.from('bank_admins')
     .select('user_id').eq('user_id',result.user.id).maybeSingle();
-  if (error || !membership) throw new Error('Administrator access required.');
+  if (error || !membership) throw new Error('Administrator account required.');
+  return result;
+}
+
+export async function requireAdmin(request, env) {
+  const result = await requireAdminMembership(request, env);
+  const {data:subscription,error} = await result.client.from('bank_admin_subscriptions')
+    .select('expires_at').eq('admin_id',result.user.id).maybeSingle();
+  if (error || !subscription || new Date(subscription.expires_at).getTime() <= Date.now()) {
+    throw new Error('Administrator access has expired. Renew for ₦10,000 to continue.');
+  }
   return result;
 }
 
