@@ -19,7 +19,8 @@ insert into public.bank_head_admins(user_id)
 values ('8b09baf0-144b-4b96-8acd-356915b2ce5e')
 on conflict(user_id) do nothing;
 
-create or replace function public.bank_admin_access_status()
+drop function if exists public.bank_admin_access_status();
+create function public.bank_admin_access_status()
 returns table(is_admin boolean, is_active boolean, expires_at timestamptz, is_head_admin boolean, access_locked boolean, free_access boolean)
 language sql stable security definer set search_path = ''
 as $function$
