@@ -100,7 +100,7 @@ test('API roles cannot truncate exposed public tables', () => {
 
 test('customer and administrator entry points are separated', () => {
   assert.ok(html.includes('id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Admin" title="Administrator access"></button>'));
-  assert.ok(html.includes('id="createAccountBtn" class="text-button" type="button">Create customer account</button>'));
+  assert.ok(html.includes('id="createAccountBtn" class="text-button" type="button">Create New Account</button>'));
   assert.match(html, /id="createAdminAccountBtn" class="text-button hidden"/);
   assert.match(html, /id="adminSignupForm" class="hidden"/);
   assert.match(app, /if\(isAdmin&&!adminLoginRequested\)/);
@@ -122,7 +122,7 @@ test('customer registration starts with readable language and bank selection, th
 test('saved customer email enables password-only return login and opening logo stays visible seven seconds', () => {
   assert.match(app, /localStorage\.getItem\('bankLoginEmail'\)/);
   assert.match(app, /email\.type='hidden';email\.value=saved;\$\('loginEmailLabel'\)\.classList\.add\('hidden'\)/);
-  assert.match(app, /7000-\(Date\.now\(\)-started\)/);
+  assert.match(app, /7000-\(Date\.now\(\)-started\)/);\n  assert.doesNotMatch(app.slice(app.indexOf('async function chooseRegion'), app.indexOf("document.querySelectorAll('.region-choice'")), /showBrandSplash/);
   assert.match(app, /else\{localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\)\}/);
   assert.match(app, /function showRegionPicker\(purpose='login'\)/ );
   assert.match(app, /if\(!user\)\{current=null;localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\);return\}/);
