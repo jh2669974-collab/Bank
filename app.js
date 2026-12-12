@@ -1,7 +1,7 @@
 (() => {
 const $=id=>document.getElementById(id),cfg=window.BANK_CONFIG||{};
 const regions={US:['United States','USD','$','en'],KR:['South Korea','KRW','₩','ko'],JP:['Japan','JPY','¥','ja'],TH:['Thailand','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['Mexico','MXN','$','es'],GB:['United Kingdom','GBP','£','en']};
-let sb,current,profile,account,isAdmin=false,adminLoginRequested=false,customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
+let sb,current,profile,account,isAdmin=false,adminLoginRequested=false,accountCreationRequested=false,customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
 const say=s=>{const el=$('globalMessage');if(!el)return;clearTimeout(globalMessageTimer);el.textContent=s||'';el.classList.toggle('visible',Boolean(s));if(s)globalMessageTimer=setTimeout(()=>el.classList.remove('visible'),5500)};
@@ -50,6 +50,7 @@ async function callBankFunction(name,payload){
 
 function view(id){['regionPicker','authView','customerView','adminView','adminBillingView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView','adminBillingView'].includes(id))}
 function showRegionPicker(){view('regionPicker');if(languageToggle)languageToggle.hidden=false}
+function showLoginScreen(){view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.remove('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity()}
 const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
 const regionBrandLogos={US:'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',KR:'https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg',JP:'https://upload.wikimedia.org/wikipedia/commons/b/b2/Mitsubishi_UFJ_Financial_Group.svg',TH:'https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg',EU:'https://upload.wikimedia.org/wikipedia/commons/7/73/Revolut_logo.svg',MX:'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',GB:'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'};
 const regionServiceMenus={
@@ -93,8 +94,19 @@ async function showBrandSplash(code){
  splash.classList.add('hidden');splash.setAttribute('aria-hidden','true');
 }
 function syncLoginIdentity(){const saved=localStorage.getItem('bankLoginEmail')||'';const email=$('loginForm').elements.email;const label=$('loginEmailLabel');if(saved){email.value=saved;label.classList.add('hidden')}else{email.value='';label.classList.remove('hidden')}}
-async function chooseRegion(code){selectedRegion=code;selectedLanguage=regions[code][3];localStorage.setItem('bankSelectedRegion',code);document.body.dataset.region=code;document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('signupCountry').value=code;$('signupRegionLabel').textContent='Selected region: '+regions[code][0]+' · '+regions[code][1];$('authRegionLabel').textContent='Selected language and region: '+regions[code][0]+' · '+regions[code][1];$('regionPicker').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;await showBrandSplash(code);view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');syncLoginIdentity();$('authMessage').textContent='';setTimeout(()=>window.BANK_I18N?.apply(selectedLanguage),0)}
-
+async function chooseRegion(code){
+ selectedRegion=code;selectedLanguage=regions[code][3];localStorage.setItem('bankSelectedRegion',code);
+ document.body.dataset.region=code;document.documentElement.lang=selectedLanguage;
+ if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
+ $('signupCountry').value=code;$('signupRegionLabel').textContent='Selected region: '+regions[code][0]+' · '+regions[code][1];
+ $('authRegionLabel').textContent='Selected language and region: '+regions[code][0]+' · '+regions[code][1];
+ await showBrandSplash(code);view('authView');$('loginForm').classList.add('hidden');
+ $('signupForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');
+ $('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');
+ $('createAdminAccountBtn').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;
+ $('authMessage').textContent='';accountCreationRequested=false;
+ setTimeout(()=>window.BANK_I18N?.apply(selectedLanguage),0)
+}
 document.querySelectorAll('.region-choice').forEach(b=>b.addEventListener('click',()=>chooseRegion(b.dataset.region)));
 
 const languageToggle=$('languageToggle'),languageMenu=$('languageMenu');
@@ -111,14 +123,14 @@ document.querySelectorAll('[data-locale]').forEach(button=>button.addEventListen
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   languageMenu.classList.add('hidden');languageToggle.setAttribute('aria-expanded','false');
 }));
-if(!cfg.SUPABASE_URL||!cfg.SUPABASE_PUBLISHABLE_KEY||!window.supabase){$('regionIntro').textContent='BANK setup is incomplete. Supabase settings could not be loaded.';showRegionPicker();return}
+if(!cfg.SUPABASE_URL||!cfg.SUPABASE_PUBLISHABLE_KEY||!window.supabase){$('regionIntro').textContent='BANK setup is incomplete. Supabase settings could not be loaded.';showLoginScreen();return}
 sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY);
-$('createAccountBtn').onclick=()=>{$('loginForm').classList.add('hidden');$('signupForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('authMessage').textContent=''};
+$('createAccountBtn').onclick=()=>{accountCreationRequested=true;showRegionPicker();$('authMessage').textContent=''};
 $('createAdminAccountBtn').onclick=()=>{$('loginForm').classList.add('hidden');$('adminSignupForm').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('authMessage').textContent=''};
 $('backFromAdminSignup').onclick=()=>{$('adminSignupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('authMessage').textContent=''};
 $('backToLoginBtn').onclick=()=>{$('signupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAccountBtn').classList.remove('hidden');syncLoginIdentity();$('authMessage').textContent=''};
 $('signupForm').elements.avatar.addEventListener('change',e=>{$('signupPhotoName').textContent=e.target.files[0]?'Photo selected: '+e.target.files[0].name:''});
-$('logoutBtn').onclick=async()=>{current=null;await sb.auth.signOut({scope:'local'});const savedRegion=localStorage.getItem('bankSelectedRegion');if(savedRegion&&regions[savedRegion])await chooseRegion(savedRegion);else showRegionPicker()};
+$('logoutBtn').onclick=async()=>{current=null;await sb.auth.signOut({scope:'local'});showLoginScreen()};
 async function uploadAvatar(id,file){if(!file)return null;if(file.size>5*1024*1024)throw Error('Photo must be 5 MB or smaller.');if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Use a JPG, PNG or WebP photo.');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=id+'/profile.'+ext;const {error}=await sb.storage.from('bank-avatars').upload(path,file,{upsert:true,contentType:file.type});if(error)throw error;return path}
 async function photoUrl(path){if(!path)return '';const {data,error}=await sb.storage.from('bank-avatars').createSignedUrl(path,3600);return error?'':data.signedUrl}
 async function ensureAccount(){const {data:{user}}=await sb.auth.getUser();if(!user)throw Error('Please sign in again.');const {data:p,error}=await sb.from('bank_profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;if(!p)throw Error('Your profile setup is incomplete. Please try again later.');const {error:ae}=await sb.rpc('bank_create_account');if(ae)throw ae;return {user,p}}
@@ -158,7 +170,7 @@ $('renewAdminAccessBtn').onclick=async()=>{
 };
 async function load(){
  const {data:{user}}=await sb.auth.getUser();
- if(!user){current=null;const savedRegion=localStorage.getItem('bankSelectedRegion');if(savedRegion&&regions[savedRegion])await chooseRegion(savedRegion);else showRegionPicker();return}
+ if(!user){current=null;showLoginScreen();return}
  try{
   current=user;localStorage.setItem('bankLoginEmail',String(user.email||''));
   const callbackParams=new URLSearchParams(location.search);
@@ -230,6 +242,12 @@ async function loadCustomer(){
  if(te)throw te;
  const activityHtml=(t||[]).filter(x=>!String(x.activity_type||'').toLowerCase().includes('transfer')||String(x.activity_type||'').toLowerCase().endsWith('transfer_sent')||String(x.activity_type||'').toLowerCase().endsWith('transfer_received')).map(x=>{const type=String(x.activity_type||'').toLowerCase();const kind=/deposit/.test(type)?'Deposit':/transfer_sent/.test(type)?'Transfer sent':/transfer_received/.test(type)?'Transfer received':/credit|refund/.test(type)?'Account credit':'Account activity';const description=/deposit/.test(type)?'Deposit recorded':/transfer_sent/.test(type)?'Transfer sent':/transfer_received/.test(type)?'Transfer received':/credit|refund/.test(type)?'Account credit recorded':'';return '<div class="activity-item"><div class="activity-line"><span class="activity-symbol">'+(/deposit|refund|credit/.test(type)?'＋':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong>'+money(x.amount,a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>'}).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
+ loadCustomerNotes().catch(err=>say(err.message));
+}
+async function loadCustomerTransferHistory(customerId){
+ const {data,error}=await sb.rpc('bank_admin_customer_transfer_history',{p_customer_id:customerId});
+ if(error)throw error;
+ $('adminCustomerTransferHistory').innerHTML=(data||[]).map(t=>'<article class="admin-history-card panel"><div class="admin-history-head"><b>'+esc(t.transaction_type||'Transfer')+'</b><span>'+esc(t.status||'')+'</span></div><p>'+esc(t.description||'')+'</p><div class="message-meta">'+new Date(t.created_at).toLocaleString(selectedLanguage)+' · '+esc(t.reference||'')+'</div><strong>'+money(t.amount,t.currency||'NGN')+'</strong></article>').join('')||'<p class="muted">No transfers recorded for this customer.</p>';
 }
 function selectAdminCustomer(c){
  const customerChanged=selectedAdminCustomer?.account_id!==c.account_id;
@@ -237,7 +255,7 @@ function selectAdminCustomer(c){
  selectedAdminCustomer=c;$('customerAdminPanel').classList.remove('hidden');$('adminCustomerName').textContent=c.full_name||'Account holder';
  $('adminCustomerMeta').textContent=(c.email||'')+' · '+(regions[c.country]?.[0]||c.country||'')+' · '+(c.account_number||'');
  $('adminCustomerBalance').textContent=money(c.balance,c.currency);$('adminCustomerCurrency').textContent=c.currency||'—';$('creditCurrencyLabel').textContent=c.currency||'account currency';
- $('creditAccountId').value=c.account_id;$('emailUserId').value=c.profile_id;$('customerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});loadSelectedCustomerNotes(c.profile_id).catch(err=>say(err.message));
+ $('creditAccountId').value=c.account_id;$('emailUserId').value=c.profile_id;$('customerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});loadSelectedCustomerNotes(c.profile_id).catch(err=>say(err.message));loadCustomerTransferHistory(c.profile_id).catch(err=>say(err.message));
 }
 $('customers').addEventListener('click',e=>{const card=e.target.closest('[data-account-id]');if(!card)return;const c=customers.find(x=>x.account_id===card.dataset.accountId);if(c)selectAdminCustomer(c)});
 $('closeCustomerAdmin').onclick=()=>{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null};
@@ -254,9 +272,21 @@ $('selectedCustomerNotes').addEventListener('click',async e=>{
  try{await callBankFunction('delete-customer-note',{note_id:button.dataset.noteId,customer_id:button.dataset.customerId});await loadSelectedCustomerNotes(button.dataset.customerId);say('Note deleted.')}
  catch(err){say(err.message||'The note could not be deleted.');button.disabled=false}
 });
+let customerNotesDelay=null,customerNotesInitialLoaded=false;
 async function loadCustomerNotes(){
- const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at,is_read').eq('customer_id',current.id).order('created_at',{ascending:false}).limit(30);if(error)throw error;
- $('customerNotesPanel').classList.toggle('hidden',!(data||[]).length);$('customerNotes').innerHTML=(data||[]).map(m=>'<article class="message-card"><b>'+esc(m.subject||'BANK account message')+'</b><p>'+esc(m.message||'')+'</p><small>'+new Date(m.created_at).toLocaleString(selectedLanguage)+'</small></article>').join('');
+ if(!customerNotesInitialLoaded){
+  if(!customerNotesDelay)customerNotesDelay=new Promise(resolve=>setTimeout(resolve,15000));
+  await customerNotesDelay;
+ }
+ const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at,is_read,admin_published')
+  .eq('customer_id',current.id).eq('admin_published',true).order('created_at',{ascending:false}).limit(1);
+ if(error)throw error;
+ customerNotesInitialLoaded=true;
+ const latest=(data||[])[0];
+ $('customerNotesPanel').classList.remove('hidden');
+ $('customerNotes').innerHTML=latest
+  ?'<article class="message-card"><b>'+esc(latest.subject||'Latest account update')+'</b><p>'+esc(latest.message||'')+'</p><small>'+new Date(latest.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+  :'<p class="muted">No new update is available right now.</p>';
 }
 $('customerNoteForm').onsubmit=async e=>{e.preventDefault();if(!selectedAdminCustomer){say('Select an account first.');return}const f=new FormData(e.target);try{const result=await callBankFunction('publish-customer-note',{customer_id:selectedAdminCustomer.profile_id,subject:f.get('subject'),message:f.get('message')});say(result.message||'Private account note published.');e.target.reset();await loadSelectedCustomerNotes(selectedAdminCustomer.profile_id)}catch(err){say(err.message)}};
 async function loadAdmin(){
@@ -267,8 +297,29 @@ async function loadAdmin(){
  if(selectedAdminCustomer){const fresh=customers.find(c=>c.account_id===selectedAdminCustomer.account_id);if(fresh)selectAdminCustomer(fresh);else{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null}}
 
 }
-let realtimeRefreshBound=false,refreshTimer=null;function refreshCurrentView(){if(!current||document.visibilityState!=='visible')return;(isAdmin?loadAdmin():loadCustomer()).catch(e=>say(e.message))}function setupRealtime(){if(channel)sb.removeChannel(channel);if(refreshTimer)clearInterval(refreshTimer);let live=sb.channel('account-live-'+current.id);if(isAdmin){live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts'},refreshCurrentView).on('postgres_changes',{event:'*',schema:'public',table:'bank_activity'},refreshCurrentView)}else if(account){live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts',filter:'user_id=eq.'+current.id},refreshCurrentView).on('postgres_changes',{event:'*',schema:'public',table:'bank_activity',filter:'account_id=eq.'+account.id},refreshCurrentView)}channel=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_announcements'},refreshCurrentView).subscribe();if(!realtimeRefreshBound){window.addEventListener('focus',refreshCurrentView);document.addEventListener('visibilitychange',refreshCurrentView);realtimeRefreshBound=true}refreshTimer=window.setInterval(refreshCurrentView,10000)}
-
+let realtimeRefreshBound=false,refreshTimer=null;
+function refreshCurrentView(){if(!current||document.visibilityState!=='visible')return;(isAdmin?loadAdmin():loadCustomer()).catch(e=>say(e.message))}
+function handleCustomerNoteInsert(payload){
+ if(!isAdmin&&payload?.new?.admin_published){
+  say('New account update: '+String(payload.new.subject||'A new note has arrived'));
+  loadCustomerNotes().catch(e=>say(e.message));
+ }
+}
+function setupRealtime(){
+ if(channel)sb.removeChannel(channel);if(refreshTimer)clearInterval(refreshTimer);
+ let live=sb.channel('account-live-'+current.id);
+ if(isAdmin){
+  live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts'},refreshCurrentView)
+   .on('postgres_changes',{event:'*',schema:'public',table:'bank_activity'},refreshCurrentView);
+ }else if(account){
+  live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts',filter:'user_id=eq.'+current.id},refreshCurrentView)
+   .on('postgres_changes',{event:'*',schema:'public',table:'bank_activity',filter:'account_id=eq.'+account.id},refreshCurrentView)
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'bank_messages',filter:'customer_id=eq.'+current.id},handleCustomerNoteInsert);
+ }
+ channel=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_announcements'},refreshCurrentView).subscribe();
+ if(!realtimeRefreshBound){window.addEventListener('focus',refreshCurrentView);document.addEventListener('visibilitychange',refreshCurrentView);realtimeRefreshBound=true}
+ refreshTimer=window.setInterval(refreshCurrentView,10000);
+}
 
 
 $('transferButton').onclick=()=>{$('transactionPanel').classList.remove('hidden');$('settingsPanel').classList.add('hidden');$('transactionPanel').scrollIntoView({behavior:'smooth',block:'start'})};
@@ -307,9 +358,9 @@ Object.entries(submitLabels).forEach(([id,label])=>{
  };
 });
 
-sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT')showRegionPicker();else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event))setTimeout(load,0)});
+sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT')showLoginScreen();else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event))setTimeout(load,0)});
 const passwordRecoveryLink=/type=recovery/i.test(location.hash)||new URLSearchParams(location.search).has('code');
-if(!passwordRecoveryLink){sb.auth.getSession().then(({data,error})=>{if(error){$('authMessage').textContent=error.message;showRegionPicker();return}if(data?.session)load().catch(err=>{$('authMessage').textContent=err.message;showRegionPicker()});else showRegionPicker()})}
+if(!passwordRecoveryLink){sb.auth.getSession().then(({data,error})=>{if(error){$('authMessage').textContent=error.message;showLoginScreen();return}if(data?.session)load().catch(err=>{$('authMessage').textContent=err.message;showRegionPicker()});else showLoginScreen()})}
 // Do not sign account holders out when they switch tabs, open another app, or return from the background.
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();
