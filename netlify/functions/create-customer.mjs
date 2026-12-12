@@ -3,11 +3,11 @@ import {sendBankEmail} from './lib/email-brand.mjs';
 
 const regions = {
   US:{currency:'USD',subject:'Welcome',heading:'Welcome',body:'Your account has been created. Use the secure button below to choose your password.'},
-  KR:{currency:'KRW',subject:'에 오신 것을 환영합니다',heading:'에 오신 것을 환영합니다',body:' 계정이 생성되었습니다. 아래의 안전한 버튼을 눌러  비밀번호를 설정하세요.'},
-  JP:{currency:'JPY',subject:'へようこそ',heading:'へようこそ',body:'アカウントが作成されました。下の安全なボタンからパスワードを設定してください。'},
-  TH:{currency:'THB',subject:'ยินดีต้อนรับสู่ ',heading:'ยินดีต้อนรับสู่ ',body:'สร้างบัญชี  แล้ว โปรดใช้ปุ่มที่ปลอดภัยด้านล่างเพื่อตั้งรหัสผ่าน '},
+  KR:{currency:'KRW',subject:'계정 생성 안내',heading:'계정이 생성되었습니다',body:'아래의 안전한 버튼을 눌러 비밀번호를 설정하세요.'},
+  JP:{currency:'JPY',subject:'アカウント作成のお知らせ',heading:'アカウントが作成されました',body:'下の安全なボタンからパスワードを設定してください。'},
+  TH:{currency:'THB',subject:'สร้างบัญชีเรียบร้อยแล้ว',heading:'สร้างบัญชีเรียบร้อยแล้ว',body:'โปรดใช้ปุ่มด้านล่างเพื่อตั้งรหัสผ่าน'},
   EU:{currency:'EUR',subject:'Welcome',heading:'Welcome',body:'Your account has been created. Use the secure button below to choose your password.'},
-  MX:{currency:'MXN',subject:'Te damos la bienvenida a ',heading:'Te damos la bienvenida a ',body:'Tu cuenta  ha sido creada. Usa el botón seguro para elegir tu contraseña .'},
+  MX:{currency:'MXN',subject:'Tu cuenta ha sido creada',heading:'Tu cuenta ha sido creada',body:'Usa el botón seguro para elegir tu contraseña.'},
   GB:{currency:'GBP',subject:'Welcome',heading:'Welcome',body:'Your account has been created. Use the secure button below to choose your password.'}
 };
 
