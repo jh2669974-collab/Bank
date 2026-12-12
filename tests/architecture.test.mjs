@@ -217,3 +217,7 @@ test('magic-link device linking preserves the verified session and only links ex
   assert.match(app, /else if\(magicLinkReturn\)\{sb\.auth\.getSession\(\)/);
   assert.match(app, /history\.replaceState\(null,'',location\.pathname\+location\.search\)/);
 });
+
+test('returning from customer registration restores password-only login and device-link recovery', () => {
+  assert.match(app, /\$\('backToLoginBtn'\)\.onclick=\(\)=>\{[\s\S]*?\$\('linkThisDeviceBtn'\)\.classList\.remove\('hidden'\)/);
+});
