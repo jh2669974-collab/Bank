@@ -107,16 +107,13 @@ async function chooseRegion(code){
  const purpose=regionPickerPurpose;regionPickerPurpose='login';
  if(languageToggle)languageToggle.hidden=true;
  if(purpose==='signup'){
-  view('authView');$('loginForm').classList.add('hidden');
-  $('signupForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');
-  $('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');
-  $('createAdminAccountBtn').classList.add('hidden');$('authMessage').textContent='';
-  accountCreationRequested=false;
+  showCustomerSignup();
  }else{
   showLoginScreen();
  }
  setTimeout(()=>window.BANK_I18N?.apply(selectedLanguage),0)
 }
+function showCustomerSignup(){adminLoginRequested=false;selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankLogo').src=brand.logo;$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;$('signupCountry').value=selectedRegion;$('signupRegionLabel').textContent='Selected region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);moveAdminControls('authView');view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');$('authMessage').textContent='';if(languageToggle)languageToggle.hidden=true;accountCreationRequested=false}
 document.querySelectorAll('.region-choice').forEach(b=>b.addEventListener('click',()=>chooseRegion(b.dataset.region)));
 
 const languageToggle=$('languageToggle'),languageMenu=$('languageMenu');
@@ -135,7 +132,7 @@ document.querySelectorAll('[data-locale]').forEach(button=>button.addEventListen
 }));
 if(!cfg.SUPABASE_URL||!cfg.SUPABASE_PUBLISHABLE_KEY||!window.supabase){$('regionIntro').textContent='BANK setup is incomplete. Supabase settings could not be loaded.';showRegionPicker('login');return}
 sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY);
-$('createAccountBtn').onclick=()=>{adminLoginRequested=false;accountCreationRequested=true;showRegionPicker('signup');$('authMessage').textContent=''};
+$('createAccountBtn').onclick=()=>{accountCreationRequested=true;showCustomerSignup()};
 $('createAdminAccountBtn').onclick=()=>{if(!adminLoginRequested)return;localStorage.setItem('bankAdminMode','true');$('loginForm').classList.add('hidden');$('adminSignupForm').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('authMessage').textContent=''};
 $('backFromAdminSignup').onclick=()=>{$('adminSignupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('loginEmailLabel').classList.remove('hidden');$('authMessage').textContent=''};
 $('backToLoginBtn').onclick=()=>{$('signupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAccountBtn').classList.remove('hidden');syncLoginIdentity();$('authMessage').textContent=''}; 
