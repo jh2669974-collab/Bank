@@ -18,7 +18,7 @@ export default async request => {
       admin_id:adminId,access_locked:locked,free_access:action==='unlock',updated_at:new Date().toISOString()
     },{onConflict:'admin_id'});
     if(error) throw error;
-    return Response.json({success:true,access_locked:locked,free_access:false,message:locked?'Administrator locked. Payment is required to regain access.':'Administrator unlocked with free access.'});
+    return Response.json({success:true,access_locked:locked,free_access:action==='unlock',message:locked?'Administrator locked. Payment is required to regain access.':'Administrator unlocked with free access.'});
   } catch(error) {
     return Response.json({error:error.message||'Administrator access could not be changed.'},{status:403});
   }
