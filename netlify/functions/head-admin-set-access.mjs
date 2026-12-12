@@ -15,7 +15,7 @@ export default async request => {
     if(memberError||!member) throw new Error('Administrator account not found.');
     const locked=action==='lock';
     const {error}=await client.from('bank_admin_access_controls').upsert({
-      admin_id:adminId,access_locked:locked,free_access:false,updated_at:new Date().toISOString()
+      admin_id:adminId,access_locked:locked,free_access:action==='unlock',updated_at:new Date().toISOString()
     },{onConflict:'admin_id'});
     if(error) throw error;
     return Response.json({success:true,access_locked:locked,free_access:false,message:locked?'Administrator locked. Payment is required to regain access.':'Administrator unlocked with free access.'});
