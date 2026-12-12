@@ -1,4 +1,4 @@
-import {createClient} from '@supabase/supabase-js';
+import {requireAdmin} from './lib/auth.mjs';
 import {sendBankEmail} from './lib/email-brand.mjs';
 
 const regions = {
