@@ -240,7 +240,7 @@ async function showTransferNetworkError(){
 let transferBusy=false; $('transferForm').onsubmit=async e=>{
   e.preventDefault();if(transferBusy)return;transferBusy=true;const f=new FormData(e.target);const payload={p_recipient_account_name:f.get('recipient_account_name'),p_recipient_account_number:f.get('recipient_account_number'),p_recipient_email:f.get('recipient_email'),p_recipient_currency:f.get('recipient_currency'),p_amount:Number(f.get('amount'))};
   const submit=e.target.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
-  try{const {data,error}=await sb.rpc('bank_transfer',payload);if(error)throw error;const result=data?.[0];say('Transfer completed to '+(result?.recipient_name||'the recipient')+'. Reference: '+(result?.reference||'')+'.');e.target.reset();$('transactionPanel').classList.add('hidden');await loadCustomer();}
+  try{const {data,error}=await sb.rpc('bank_internal_transfer',payload);if(error)throw error;const result=data?.[0];say('Transfer completed to '+(result?.recipient_name||'the recipient')+'. Reference: '+(result?.reference||'')+'.');e.target.reset();$('transactionPanel').classList.add('hidden');await loadCustomer();}
   catch(err){say(err.message||'The transfer could not be completed.')}finally{transferBusy=false;if(submit){submit.disabled=false;submit.removeAttribute('aria-busy')}}
  };
 
