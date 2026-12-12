@@ -48,7 +48,7 @@ async function callBankFunction(name,payload){
  return result;
 }
 
-function view(id){['regionPicker','authView','customerView','adminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView'].includes(id))}
+function view(id){['regionPicker','authView','customerView','adminView','adminBillingView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView','adminBillingView'].includes(id))}
 function showRegionPicker(){view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
 const regionBrandLogos={US:'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',KR:'https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg',JP:'https://upload.wikimedia.org/wikipedia/commons/b/b2/Mitsubishi_UFJ_Financial_Group.svg',TH:'https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg',EU:'https://upload.wikimedia.org/wikipedia/commons/7/73/Revolut_logo.svg',MX:'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',GB:'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'};
@@ -148,7 +148,71 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError)throw adminError;adminJoinCode=String(code||'');localStorage.setItem('bankLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const email=String(f.get('email')||localStorage.getItem('bankLoginEmail')||'').trim().toLowerCase();if(!email){$('authMessage').textContent='Enter your email once on this device, then future logins can use only your password.';return}$('authMessage').textContent='Signing in…';const {error}=await sb.auth.signInWithPassword({email,password:f.get('password')});if(error){$('authMessage').textContent=error.message;return}localStorage.setItem('bankLoginEmail',email);};
 $('forgotPasswordBtn').onclick=async()=>{const email=$('loginForm').elements.email.value.trim()||localStorage.getItem('bankLoginEmail')||'';if(!email){$('authMessage').textContent='Enter your account email first.';return} $('authMessage').textContent='Sending password reset email…';const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-95d5.netlify.app/'});$('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.'};
-async function load(){const {data:{user}}=await sb.auth.getUser();if(!user){current=null;const savedRegion=localStorage.getItem('bankSelectedRegion');if(savedRegion&&regions[savedRegion])await chooseRegion(savedRegion);else showRegionPicker();return}try{current=user;localStorage.setItem('bankLoginEmail',String(user.email||''));const {data:admin,error}=await sb.rpc('bank_is_admin');if(error)throw error;isAdmin=!!admin;if(adminLoginRequested&&!isAdmin){adminLoginRequested=false;current=null;await sb.auth.signOut({scope:'local'});view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('authMessage').textContent='This account is not an administrator.';return}if(isAdmin){selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';if(languageToggle)languageToggle.hidden=true;document.body.dataset.region=selectedRegion;await showBrandSplash(selectedRegion);document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);adminLoginRequested=false;view('adminView');await loadAdmin();setupRealtime();return}const x=await ensureAccount();current=x.user;profile=x.p;selectedRegion=profile.country||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';localStorage.setItem('bankSelectedRegion',selectedRegion);if(languageToggle)languageToggle.hidden=true;document.body.dataset.region=selectedRegion;await showBrandSplash(selectedRegion);document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);if(adminLoginRequested&&!isAdmin){adminLoginRequested=false;current=null;await sb.auth.signOut({scope:'local'});view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');document.querySelector('.tabs')?.classList.add('hidden');$('authMessage').textContent='This account is not authorized for private access.';return}if(isAdmin)adminLoginRequested=false;if(isAdmin){view('adminView');await loadAdmin()}else{view('customerView');await loadCustomer()}setupRealtime()}catch(err){$('authMessage').textContent=err.message;view('authView')}}
+$('renewAdminAccessBtn').onclick=async()=>{
+ const button=$('renewAdminAccessBtn');button.disabled=true;$('adminBillingMessage').textContent='Connecting to Paystack…';
+ try{
+  const result=await callBankFunction('create-admin-payment',{});
+  if(!result.authorization_url)throw new Error('Paystack did not return a payment page.');
+  window.location.assign(result.authorization_url);
+ }catch(error){$('adminBillingMessage').textContent=error.message||'Could not start renewal.';button.disabled=false}
+};
+async function load(){
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user){current=null;const savedRegion=localStorage.getItem('bankSelectedRegion');if(savedRegion&&regions[savedRegion])await chooseRegion(savedRegion);else showRegionPicker();return}
+ try{
+  current=user;localStorage.setItem('bankLoginEmail',String(user.email||''));
+  const callbackParams=new URLSearchParams(location.search);
+  const paymentReference=callbackParams.get('reference');
+  if(callbackParams.get('admin_payment')==='return'&&paymentReference){
+   $('adminBillingMessage').textContent='Checking your Paystack payment…';
+   try{
+    const verified=await callBankFunction('verify-admin-payment',{reference:paymentReference});
+    if(verified.paid){$('adminBillingMessage').textContent='Payment confirmed. Your seven-day administrator access is active.'}
+    else{$('adminBillingMessage').textContent='Payment is not confirmed yet. Please wait a moment and check again.'}
+   }catch(paymentError){$('adminBillingMessage').textContent=paymentError.message||'Payment verification is still pending.'}
+   history.replaceState({},document.title,location.pathname);
+  }
+  const {data:statusRows,error:statusError}=await sb.rpc('bank_admin_access_status');
+  if(statusError)throw statusError;
+  const adminStatus=Array.isArray(statusRows)?statusRows[0]:statusRows;
+  isAdmin=!!adminStatus?.is_admin;
+  if(adminLoginRequested&&!isAdmin){
+   adminLoginRequested=false;current=null;await sb.auth.signOut({scope:'local'});
+   view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');
+   $('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');
+   $('createAdminAccountBtn').classList.remove('hidden');$('authMessage').textContent='This account is not an administrator.';return;
+  }
+  if(isAdmin){
+   selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
+   selectedLanguage=regions[selectedRegion]?.[3]||'en';
+   if(languageToggle)languageToggle.hidden=true;
+   document.body.dataset.region=selectedRegion;
+   document.documentElement.lang=selectedLanguage;
+   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
+   adminLoginRequested=false;
+   if(!adminStatus?.is_active){
+    view('adminBillingView');
+    const expiry=adminStatus?.expires_at?new Date(adminStatus.expires_at):null;
+    $('adminBillingExpiry').textContent=expiry&&expiry.getTime()>Date.now()
+      ?'Your access expires '+expiry.toLocaleString(selectedLanguage)+'.'
+      :'Your administrator access has expired. Renew to reopen your workspace.';
+    $('renewAdminAccessBtn').disabled=false;
+    return;
+   }
+   await showBrandSplash(selectedRegion);
+   view('adminView');await loadAdmin();setupRealtime();return;
+  }
+  const x=await ensureAccount();current=x.user;profile=x.p;
+  selectedRegion=profile.country||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';
+  localStorage.setItem('bankSelectedRegion',selectedRegion);
+  if(languageToggle)languageToggle.hidden=true;
+  document.body.dataset.region=selectedRegion;
+  await showBrandSplash(selectedRegion);
+  document.documentElement.lang=selectedLanguage;
+  if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
+  view('customerView');await loadCustomer();setupRealtime();
+ }catch(err){$('authMessage').textContent=err.message;view('authView')}
+}
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').eq('user_id',current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
  const a=await loadAccount(),r=regions[profile.country]||regions.US;
