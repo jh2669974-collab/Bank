@@ -12,8 +12,8 @@ if(adminHoldButton){
  adminHoldButton.title='Administrator access';
  adminHoldButton.textContent='admin';
  adminHoldButton.addEventListener('click',async()=>{
-  if(current){current=null;await sb?.auth?.signOut({scope:'local'});}
   adminLoginRequested=true;localStorage.setItem('bankAdminMode','true');
+  if(current){current=null;await sb?.auth?.signOut({scope:'local'});}
   showAdminAuthScreen();
   $('loginForm').classList.remove('hidden');
   $('loginEmailLabel').classList.remove('hidden');
