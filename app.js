@@ -13,13 +13,14 @@ if(adminHoldButton){
  adminHoldButton.textContent='Admin';
  adminHoldButton.addEventListener('click',async()=>{
   if(current){current=null;await sb?.auth?.signOut({scope:'local'});}
-  adminLoginRequested=true;
+  adminLoginRequested=true;localStorage.setItem('bankAdminMode','true');
   view('authView');
   $('loginForm').classList.remove('hidden');
   $('loginEmailLabel').classList.remove('hidden');
   $('loginForm').elements.email.value=localStorage.getItem('bankAdminLoginEmail')||'';
   $('createAccountBtn').classList.add('hidden');
   $('createAdminAccountBtn').classList.remove('hidden');
+  $('backToCustomerLogin').classList.remove('hidden');
   $('signupForm').classList.add('hidden');
   $('adminSignupForm').classList.add('hidden');
   $('setPasswordForm').classList.add('hidden');
@@ -51,7 +52,7 @@ async function callBankFunction(name,payload){
 
 function view(id){['regionPicker','authView','customerView','adminView','adminBillingView','headAdminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView','adminBillingView','headAdminView'].includes(id))}
 function showRegionPicker(){view('regionPicker');if(languageToggle)languageToggle.hidden=false}
-function showLoginScreen(){adminLoginRequested=false;selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;applyRegionBrand(selectedRegion);if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out'}
+function showLoginScreen(){adminLoginRequested=false;selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;applyRegionBrand(selectedRegion);if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode')}
 const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
 const regionBrandLogos={US:'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',KR:'https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg',JP:'https://upload.wikimedia.org/wikipedia/commons/b/b2/Mitsubishi_UFJ_Financial_Group.svg',TH:'https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg',EU:'https://upload.wikimedia.org/wikipedia/commons/7/73/Revolut_logo.svg',MX:'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',GB:'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'};
 const regionServiceMenus={
@@ -127,12 +128,13 @@ document.querySelectorAll('[data-locale]').forEach(button=>button.addEventListen
 if(!cfg.SUPABASE_URL||!cfg.SUPABASE_PUBLISHABLE_KEY||!window.supabase){$('regionIntro').textContent='BANK setup is incomplete. Supabase settings could not be loaded.';showLoginScreen();return}
 sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY);
 $('createAccountBtn').onclick=()=>{adminLoginRequested=false;accountCreationRequested=true;showRegionPicker();$('authMessage').textContent=''};
-$('createAdminAccountBtn').onclick=()=>{if(!adminLoginRequested)return;$('loginForm').classList.add('hidden');$('adminSignupForm').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('authMessage').textContent=''};
+$('createAdminAccountBtn').onclick=()=>{if(!adminLoginRequested)return;localStorage.setItem('bankAdminMode','true');$('loginForm').classList.add('hidden');$('adminSignupForm').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('authMessage').textContent=''};
 $('backFromAdminSignup').onclick=()=>{$('adminSignupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('loginEmailLabel').classList.remove('hidden');$('authMessage').textContent=''};
 $('backToLoginBtn').onclick=()=>{$('signupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAccountBtn').classList.remove('hidden');syncLoginIdentity();$('authMessage').textContent=''}; 
 $('backRegionToLogin')?.addEventListener('click',()=>showLoginScreen());
 $('signupForm').elements.avatar.addEventListener('change',e=>{$('signupPhotoName').textContent=e.target.files[0]?'Photo selected: '+e.target.files[0].name:''});
 $('logoutBtn').onclick=async()=>{current=null;await sb.auth.signOut({scope:'local'});showLoginScreen()};
+$('backToCustomerLogin')?.addEventListener('click',()=>showLoginScreen());
 async function uploadAvatar(id,file){if(!file)return null;if(file.size>5*1024*1024)throw Error('Photo must be 5 MB or smaller.');if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Use a JPG, PNG or WebP photo.');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=id+'/profile.'+ext;const {error}=await sb.storage.from('bank-avatars').upload(path,file,{upsert:true,contentType:file.type});if(error)throw error;return path}
 async function photoUrl(path){if(!path)return '';const {data,error}=await sb.storage.from('bank-avatars').createSignedUrl(path,3600);return error?'':data.signedUrl}
 async function ensureAccount(){const {data:{user}}=await sb.auth.getUser();if(!user)throw Error('Please sign in again.');const {data:p,error}=await sb.from('bank_profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;if(!p)throw Error('Your profile setup is incomplete. Please try again later.');const {error:ae}=await sb.rpc('bank_create_account');if(ae)throw ae;return {user,p}}
@@ -160,8 +162,8 @@ $('signupForm').onsubmit=async e=>{
  }catch(err){$('authMessage').textContent=err.message||'Account setup failed.'}
 };
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
-$('loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const rememberedEmail=adminLoginRequested?localStorage.getItem('bankAdminLoginEmail'):localStorage.getItem('bankLoginEmail');const email=String(f.get('email')||rememberedEmail||'').trim().toLowerCase();if(!email){$('authMessage').textContent='Enter your email once on this device, then future logins can use only your password.';return}$('authMessage').textContent='Signing in…';const {error}=await sb.auth.signInWithPassword({email,password:f.get('password')});if(error){$('authMessage').textContent=error.message;return}localStorage.setItem(adminLoginRequested?'bankAdminLoginEmail':'bankLoginEmail',email);};
-$('forgotPasswordBtn').onclick=async()=>{const email=$('loginForm').elements.email.value.trim()||localStorage.getItem('bankLoginEmail')||'';if(!email){$('authMessage').textContent='Enter your account email first.';return} $('authMessage').textContent='Sending password reset email…';const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-95d5.netlify.app/'});$('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.'};
+$('loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const rememberedEmail=adminLoginRequested?localStorage.getItem('bankAdminLoginEmail'):localStorage.getItem('bankLoginEmail');const email=String(f.get('email')||rememberedEmail||'').trim().toLowerCase();if(!email){$('authMessage').textContent='Enter your email once on this device, then future logins can use only your password.';return}$('authMessage').textContent='Signing in…';const {error}=await sb.auth.signInWithPassword({email,password:f.get('password')});if(error){$('authMessage').textContent=error.message;return}localStorage.setItem(adminLoginRequested?'bankAdminLoginEmail':'bankLoginEmail',email);if(adminLoginRequested)localStorage.setItem('bankAdminMode','true');else localStorage.removeItem('bankAdminMode');};
+$('forgotPasswordBtn').onclick=async()=>{const rememberedEmail=adminLoginRequested?localStorage.getItem('bankAdminLoginEmail'):localStorage.getItem('bankLoginEmail');const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';if(!email){$('authMessage').textContent='Enter your account email first.';return} $('authMessage').textContent='Sending password reset email…';const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-god9.netlify.app/'});$('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.'};
 $('renewAdminAccessBtn').onclick=async()=>{
  const button=$('renewAdminAccessBtn');button.disabled=true;$('adminBillingMessage').textContent='Connecting to Paystack…';
  try{
@@ -173,6 +175,7 @@ $('renewAdminAccessBtn').onclick=async()=>{
 async function load(){
  const {data:{user}}=await sb.auth.getUser();
  if(!user){current=null;showLoginScreen();return}
+ if(!adminLoginRequested)adminLoginRequested=localStorage.getItem('bankAdminMode')==='true';
  try{
   current=user;
   const callbackParams=new URLSearchParams(location.search);
