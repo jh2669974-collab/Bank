@@ -1,26 +1,24 @@
-# BANK practice portal
+# FAST Banking Platform
 
-BANK is an independent practice environment, not a financial institution. Balances, deposits, transfers and credits are practice records. No real funds are held or moved.
+FAST is a multi-region banking platform with customer and administrator experiences for seven selected regions: United States, South Korea, Japan, Thailand, European Union, Mexico and United Kingdom.
 
 ## Customer experience
-- Registration and sign-in for seven regions: US, South Korea, Japan, Thailand, EU, Mexico and UK.
-- Regional language and currency selection.
-- Customer name and available practice balance, with a small profile photo in the balance banner.
-- One Deposit & Transfer action for practice deposits and international transfer requests.
-- Settings for account information.
-- Account activity and transfer-request history.
-- Private profile-photo storage and Supabase Realtime refresh.
+- Region and language selection with regional currency formatting.
+- Customer registration, sign-in, password recovery and profile management.
+- FAST account dashboard with available balance and account activity.
+- Transfer request submission and customer email notifications.
+- Customer access linked to the administrator workspace that issued the six-digit join code.
 
 ## Administrator experience
-- Administrator sign-in and password change using the current password.
-- Customer directory, practice balance credits, announcements and email tools.
-- Secure Netlify Functions for customer creation, welcome emails, customer emails and credit alerts.
-- Transfer-request review.
+- Administrator workspaces with customer separation.
+- Customer directory, account balance adjustments, customer announcements and email tools.
+- Customer and transfer-history management through authenticated server functions.
 
-The customer dashboard does not include a customer-to-administration messaging inbox.
+## Banking and payment connections
+FAST is designed to connect to authorized banking and payment providers. The current transfer submission function creates a pending request in the FAST database; it does not yet call a bank payment endpoint or receive a provider settlement callback. A provider integration must be configured before transfers can be marked completed or refunds can be issued. Provider credentials belong in secure server-side environment variables, never in browser code or Git.
 
 ## Supabase
-The existing Supabase schema and migrations are managed in the connected project. Do not rerun old migrations blindly.
+The connected Supabase project manages authentication, customer profiles, accounts, workspace membership and activity. Review the migrations before applying them to another project. Do not rerun old migrations blindly.
 
 ## Netlify environment variables
 Set these in Netlify Site configuration > Environment variables:
@@ -32,11 +30,7 @@ Set these in Netlify Site configuration > Environment variables:
 
 Never place the service-role key, Gmail password or administrator password in public website files or GitHub. Configure the deployed Netlify URL in Supabase Authentication URL Configuration.
 
-## Secret-scanning exception
-The public browser configuration in `config.js` includes the Supabase project URL. Netlify secret scanning omits only the `SUPABASE_URL` variable name because the project URL is public by design and is not an authentication secret. Do not add `BANK_SUPABASE_SERVICE_ROLE_KEY`, `EMAIL_PASSWORD`, or any other private credential to `SECRETS_SCAN_OMIT_KEYS`.
-
 ## Build and deploy
-Netlify publishes the project root and uses `netlify/functions` for serverless functions. The configured build command runs `npm run build`, which syntax-checks the browser JavaScript and all serverless function modules before deployment.
+Netlify publishes the project root and uses `netlify/functions` for serverless functions. The configured build command runs `npm run build`, which syntax-checks the browser JavaScript and serverless function modules before deployment.
 
-## Verification limits
-A successful build and deployment do not prove that every authenticated customer flow or email provider works. Registration, login, password recovery, photo upload, practice transactions, administrator actions, email delivery and cross-device synchronization require safe end-to-end tests with test accounts. BANK is a practice environment; it does not hold or move real money.
+A successful build does not replace end-to-end checks. Registration, login, password recovery, photo upload, administrator access separation, email delivery and provider settlement callbacks require testing in the connected environments.
