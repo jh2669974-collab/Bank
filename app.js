@@ -324,7 +324,7 @@ async function load(){
   }
  }catch(err){$('authMessage').textContent=err.message;view('authView')}
 }
-async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').eq('user_id',current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
+async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
  const a=await loadAccount(),r=regions[profile.country]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
@@ -473,7 +473,7 @@ function setupRealtime(){
   live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts'},refreshCurrentView)
    .on('postgres_changes',{event:'*',schema:'public',table:'bank_activity'},refreshCurrentView);
  }else if(account){
-  live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts',filter:'user_id=eq.'+current.id},refreshCurrentView)
+  live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts',filter:'id=eq.'+account.id},refreshCurrentView)
    .on('postgres_changes',{event:'*',schema:'public',table:'bank_activity',filter:'account_id=eq.'+account.id},refreshCurrentView)
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'bank_messages',filter:'customer_id=eq.'+current.id},handleCustomerNoteInsert);
  }
@@ -545,7 +545,7 @@ $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.targ
 
 $('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='BANK password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Submitting request…',creditForm:'Crediting account…',emailForm:'Sending email…',customerNoteForm:'Publishing note…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…',customerNoteForm:'Publishing note…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
