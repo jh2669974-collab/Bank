@@ -485,35 +485,51 @@ $('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hid
 $('settingsButton')?.addEventListener('click',()=>{$('settingsPanel')?.classList.remove('hidden');$('transactionPanel').classList.add('hidden');$('settingsPanel')?.scrollIntoView({behavior:'smooth',block:'start'})});
 $('closeSettingsPanel').onclick=()=> $('settingsPanel').classList.add('hidden');
 function showTransferNotice(subject,message){$('transferNoticeTitle').textContent=subject||'Account notice';$('transferNoticeMessage').textContent=message||'';$('transferNoticeModal').classList.remove('hidden');return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}})}
-let transferBusy=false;
+let transferBusy=false,transferRequestId=null;
+function newTransferRequestId(){
+ if(globalThis.crypto?.randomUUID)return globalThis.crypto.randomUUID();
+ const bytes=new Uint8Array(16);globalThis.crypto.getRandomValues(bytes);
+ bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+ const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+ return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
+}
+$('transferForm').addEventListener('input',()=>{if(!transferBusy)transferRequestId=null});
 $('transferForm').onsubmit=async e=>{
  e.preventDefault();if(transferBusy)return;transferBusy=true;
  const f=new FormData(e.target);
  const submit=e.target.querySelector('button[type="submit"]');
  if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
  try{
-  const {data:requestId,error:requestError}=await sb.rpc('bank_create_transfer_request',{
+  transferRequestId=transferRequestId||newTransferRequestId();
+  const {data,error}=await sb.rpc('bank_internal_transfer',{
    p_recipient_bank_name:f.get('recipient_bank_name'),
    p_recipient_account_name:f.get('recipient_account_name'),
    p_recipient_account_number:f.get('recipient_account_number'),
    p_recipient_email:f.get('recipient_email'),
    p_recipient_currency:f.get('recipient_currency'),
-   p_amount:Number(f.get('amount'))
+   p_amount:Number(f.get('amount')),
+   p_request_id:transferRequestId
   });
-  if(requestError)throw requestError;
-  await new Promise(resolve=>setTimeout(resolve,15000));
-  const {data:notes,error:noteError}=await sb.from('bank_messages').select('subject,message,created_at')
-   .eq('customer_id',current.id).eq('admin_published',true).order('created_at',{ascending:false}).limit(1);
-  if(noteError)throw noteError;
-  const latest=(notes||[])[0];
-  e.target.reset();
+  if(error)throw error;
+  const completed=Array.isArray(data)?data[0]:data;
+  if(!completed?.reference)throw new Error('The transfer result could not be confirmed.');
+  e.target.reset();transferRequestId=null;
   $('transactionPanel').classList.add('hidden');
-  if(latest) await showTransferNotice(latest.subject||'Account notice',latest.message||'');
-  else await showTransferNotice('Network error','No account update is available. Please return to your dashboard and try again later.');
-  await loadCustomer();
+  try{await loadCustomer()}catch(refreshError){say('FAST transfer completed. Refresh the account screen to view the latest balance.')}
+  const recipient=completed.recipient_name||'the recipient';
+  const reference=completed.reference;
+  const message=selectedLanguage==='ko'
+   ? recipient+'님에게 FAST 송금이 완료되었습니다. 참조 번호: '+reference
+   : selectedLanguage==='ja'
+    ? recipient+'さんへのFAST振込が完了しました。照会番号: '+reference
+    : selectedLanguage==='th'
+     ? 'โอน FAST ไปยัง '+recipient+' เรียบร้อยแล้ว หมายเลขอ้างอิง: '+reference
+     : selectedLanguage==='es'
+      ? 'La transferencia FAST a '+recipient+' se completó. Referencia: '+reference
+      : 'Your FAST transfer to '+recipient+' was completed. Reference: '+reference;
+  await showTransferNotice('FAST transfer successful',message);
  }catch(err){
-  await showTransferNotice('Network error',err.message||'The transfer request could not be completed. Please return to your dashboard.');
-  $('transactionPanel').classList.add('hidden');
+  await showTransferNotice('FAST transfer not completed',err.message||'Please check the recipient details and try again.');
  }finally{
   transferBusy=false;
   if(submit){submit.disabled=false;submit.removeAttribute('aria-busy')}
