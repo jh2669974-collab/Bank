@@ -396,6 +396,20 @@ end;
 $function$;
 
 
+-- Membership rows are needed by tenant-scoped RLS checks. Expose only a
+-- customer's own mapping or mappings owned by the signed-in active administrator.
+grant select on public.bank_customer_tenants to authenticated;
+drop policy if exists "BANK customer membership read own or active assigned admin" on public.bank_customer_tenants;
+create policy "BANK customer membership read own or active assigned admin"
+on public.bank_customer_tenants for select to authenticated
+using (
+  customer_id = (select auth.uid())
+  or (
+    (select public.bank_is_admin())
+    and admin_id = (select auth.uid())
+  )
+);
+
 -- Expired or locked administrators must not read customer records through direct table APIs.
 -- The final bank_is_admin() definition is installed by the later subscription/Head Admin migrations.
 drop policy if exists "BANK account read own or assigned admin" on public.bank_accounts;
