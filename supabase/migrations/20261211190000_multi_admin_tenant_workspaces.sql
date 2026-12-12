@@ -1,4 +1,4 @@
--- Multi-administrator tenancy for FAST account-record practice portal.
+-- Multi-administrator tenancy for the account portal.
 -- Each administrator owns a private customer roster through bank_customer_tenants.
 create table if not exists public.bank_admin_tenants (
   admin_id uuid primary key references auth.users(id) on delete cascade,
@@ -122,10 +122,10 @@ begin
   select upper(coalesce(nullif(p.country,''),nullif(a.country_code,''),'US')) into v_country
   from public.bank_accounts a left join public.bank_profiles p on p.id=a.user_id where a.id=p_account_id for update of a;
   v_currency:=public.bank_currency_for_country(v_country);
-  v_reference:=coalesce(nullif(trim(p_reference),''),'FAST-'||upper(substr(encode(extensions.gen_random_bytes(8),'hex'),1,12)));
+  v_reference:=coalesce(nullif(trim(p_reference),''),'TR-'||upper(substr(encode(extensions.gen_random_bytes(8),'hex'),1,12)));
   update public.bank_accounts set country_code=v_country,currency=v_currency,currency_code=v_currency,balance=balance+p_amount where id=p_account_id returning public.bank_accounts.balance into v_balance;
   insert into public.bank_activity(account_id,activity_type,amount,description,reference)
-  values(p_account_id,'admin_credit',p_amount,'FAST practice account-record credit',v_reference);
+  values(p_account_id,'admin_credit',p_amount,'Account credit',v_reference);
   return query select v_currency,v_balance,v_reference;
 end $$;
 
@@ -180,14 +180,14 @@ declare v_country text; v_currency text; v_account_id uuid; v_admin uuid;
 begin
   if auth.uid() is null then raise exception 'Sign in required'; end if;
   select country into v_country from public.bank_profiles where id=auth.uid();
-  if v_country is null then raise exception 'Complete your FAST profile first'; end if;
+  if v_country is null then raise exception 'Complete your profile first'; end if;
   select admin_id into v_admin from public.bank_customer_tenants where customer_id=auth.uid();
   if v_admin is null then raise exception 'A valid administrator invitation code is required'; end if;
   v_currency:=public.bank_currency_for_country(v_country);
   select id into v_account_id from public.bank_accounts where user_id=auth.uid() limit 1;
   if v_account_id is not null then return v_account_id; end if;
   insert into public.bank_accounts(id,customer_id,country_code,currency_code,balance,account_status,created_at,user_id,currency,account_number)
-  values(gen_random_uuid(),auth.uid(),v_country,v_currency,0,'active',now(),auth.uid(),v_currency,'FAST-'||upper(substr(encode(gen_random_bytes(8),'hex'),1,12)))
+  values(gen_random_uuid(),auth.uid(),v_country,v_currency,0,'active',now(),auth.uid(),v_currency,'TR-'||upper(substr(encode(gen_random_bytes(8),'hex'),1,12)))
   returning id into v_account_id;
   return v_account_id;
 end $$;
