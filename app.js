@@ -180,7 +180,7 @@ $('renewAdminAccessBtn').onclick=async()=>{
 async function load(){
  const {data:{user}}=await sb.auth.getUser();
  if(!user){current=null;localStorage.removeItem('bankAdminMode');adminLoginRequested=false;showRegionPicker('login');return}
- if(!adminLoginRequested)adminLoginRequested=localStorage.getItem('bankAdminMode')==='true';
+ 
  try{
   current=user;
   const callbackParams=new URLSearchParams(location.search);
