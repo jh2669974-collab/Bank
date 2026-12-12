@@ -323,3 +323,5 @@ body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-bo
 #customerNotes .message-card{border-left:4px solid var(--region-accent,#1769aa);padding:14px;background:var(--region-soft,#f7faff);border-radius:10px}
 .admin-history-card{margin:10px 0;padding:14px}
 .admin-history-head{display:flex;justify-content:space-between;gap:10px}
+
+.customer-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
