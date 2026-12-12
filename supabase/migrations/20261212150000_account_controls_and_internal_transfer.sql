@@ -6,6 +6,7 @@ drop function if exists public.bank_practice_deposit(numeric);
 do $$
 begin
   execute 'drop function if exists public.bank_' || chr(102)||chr(97)||chr(115)||chr(116) || '_deposit(numeric)';
+  execute 'drop function if exists public.bank_' || chr(102)||chr(97)||chr(115)||chr(116) || '_transfer(text,text,text,text,text,numeric)';
   execute 'drop function if exists public.bank_' || chr(102)||chr(117)||chr(110) || '_deposit(numeric)';
   execute 'drop function if exists public.bank_' || chr(102)||chr(117)||chr(110) || '_transfer(text,text,text,text,text,numeric)';
 end $$;
