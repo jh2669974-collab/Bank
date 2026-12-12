@@ -394,3 +394,8 @@ body[data-region="GB"]{--region-accent:#db0011;--region-navy:#68101a;--region-bo
  .region-choice b{font-size:13px}
  .region-choice small,.region-choice em{font-size:11px}
 }
+
+.customer-id-option{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:18px 0 8px;padding:18px 20px;border:2px solid #d6deea;border-radius:14px;background:#fff;color:#17243a;text-align:left;min-height:68px}
+.customer-id-option strong{font-size:18px;letter-spacing:.04em;overflow-wrap:anywhere}
+.customer-id-option.selected{border-color:#145da0;background:#eef6ff;box-shadow:0 0 0 3px #145da01a}
+.customer-id-option:focus-visible{outline:3px solid #6aa9e8;outline-offset:3px}
