@@ -6,6 +6,9 @@ export default async request => {
   try {
     const env=process.env;
     const {client,user}=await requireAdminMembership(request,env);
+    const {data:headAdmin,error:headError}=await client.from('bank_head_admins').select('user_id').eq('user_id',user.id).maybeSingle();
+    if(headError) throw headError;
+    if(headAdmin) throw new Error('The Head Administrator account does not require a subscription payment.');
     if(!env.PAYSTACK_SECRET_KEY) throw new Error('PAYSTACK_SECRET_KEY has not been added to Netlify yet.');
     const reference='ADM-'+randomUUID().replaceAll('-','').toUpperCase();
     const {error:insertError}=await client.from('bank_admin_subscription_payments').insert({
