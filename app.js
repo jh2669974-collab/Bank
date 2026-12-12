@@ -17,7 +17,7 @@ if(adminHoldButton){
   view('authView');
   $('loginForm').classList.remove('hidden');
   $('loginEmailLabel').classList.remove('hidden');
-  $('loginForm').elements.email.value='';
+  $('loginForm').elements.email.value=localStorage.getItem('bankAdminLoginEmail')||'';
   $('createAccountBtn').classList.add('hidden');
   $('createAdminAccountBtn').classList.remove('hidden');
   $('signupForm').classList.add('hidden');
@@ -159,8 +159,8 @@ $('signupForm').onsubmit=async e=>{
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
  }catch(err){$('authMessage').textContent=err.message||'Account setup failed.'}
 };
-$('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
-$('loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const email=String(f.get('email')||localStorage.getItem('bankLoginEmail')||'').trim().toLowerCase();if(!email){$('authMessage').textContent='Enter your email once on this device, then future logins can use only your password.';return}$('authMessage').textContent='Signing in…';const {error}=await sb.auth.signInWithPassword({email,password:f.get('password')});if(error){$('authMessage').textContent=error.message;return}localStorage.setItem('bankLoginEmail',email);};
+$('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
+$('loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const rememberedEmail=adminLoginRequested?localStorage.getItem('bankAdminLoginEmail'):localStorage.getItem('bankLoginEmail');const email=String(f.get('email')||rememberedEmail||'').trim().toLowerCase();if(!email){$('authMessage').textContent='Enter your email once on this device, then future logins can use only your password.';return}$('authMessage').textContent='Signing in…';const {error}=await sb.auth.signInWithPassword({email,password:f.get('password')});if(error){$('authMessage').textContent=error.message;return}localStorage.setItem(adminLoginRequested?'bankAdminLoginEmail':'bankLoginEmail',email);};
 $('forgotPasswordBtn').onclick=async()=>{const email=$('loginForm').elements.email.value.trim()||localStorage.getItem('bankLoginEmail')||'';if(!email){$('authMessage').textContent='Enter your account email first.';return} $('authMessage').textContent='Sending password reset email…';const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-95d5.netlify.app/'});$('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.'};
 $('renewAdminAccessBtn').onclick=async()=>{
  const button=$('renewAdminAccessBtn');button.disabled=true;$('adminBillingMessage').textContent='Connecting to Paystack…';
@@ -174,7 +174,7 @@ async function load(){
  const {data:{user}}=await sb.auth.getUser();
  if(!user){current=null;showLoginScreen();return}
  try{
-  current=user;localStorage.setItem('bankLoginEmail',String(user.email||''));
+  current=user;
   const callbackParams=new URLSearchParams(location.search);
   const paymentReference=callbackParams.get('reference');
   if(callbackParams.get('admin_payment')==='return'&&paymentReference){
@@ -203,6 +203,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
+   localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage=regions[selectedRegion]?.[3]||'en';
    if(languageToggle)languageToggle.hidden=true;
@@ -226,6 +227,7 @@ async function load(){
    await showBrandSplash(selectedRegion);
    view('adminView');await loadAdmin();setupRealtime();return;
   }
+  localStorage.setItem('bankLoginEmail',String(user.email||''));
   const x=await ensureAccount();current=x.user;profile=x.p;
   selectedRegion=profile.country||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';
   localStorage.setItem('bankSelectedRegion',selectedRegion);
