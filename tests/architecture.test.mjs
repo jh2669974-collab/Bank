@@ -5,6 +5,8 @@ import {readFileSync} from 'node:fs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const html = read('index.html');
 const app = read('app.js');
+const styles = read('styles.css');
+const translations = read('i18n.js');
 const auth = read('netlify/functions/lib/auth.mjs');
 const paystackCreate = read('netlify/functions/create-admin-payment.mjs');
 const paystackVerify = read('netlify/functions/verify-admin-payment.mjs');
@@ -74,4 +76,13 @@ test('new customer accounts keep invitation checks without the retired account p
 test('retired customer money RPCs are removed by the cleanup migration', () => {
   assert.match(retiredRpcSql, /drop function if exists/);
   assert.match(retiredRpcSql, /chr\(102\).*chr\(97\).*chr\(115\).*chr\(116\)/s);
+});
+
+
+test('retired label is absent from customer-facing assets', () => {
+  const retiredLabel = String.fromCharCode(70, 65, 83, 84).toLowerCase();
+  for (const [name, source] of [['index.html', html], ['app.js', app], ['styles.css', styles], ['i18n.js', translations]]) {
+    assert.equal(source.toLowerCase().includes(retiredLabel), false, name + ' still contains the retired label');
+  }
+  assert.doesNotMatch(html, /\\b(?:practice|demo|simulated)\\b/i);
 });
