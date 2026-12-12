@@ -99,8 +99,8 @@ test('API roles cannot truncate exposed public tables', () => {
 
 
 test('customer and administrator entry points are separated', () => {
-  assert.match(html, /id="adminHoldButton"[^>]*>Admin<\/button>/);
-  assert.match(html, /id="createAccountBtn"[^>]*>Create new account<\/button>/);
+  assert.match(html, /id="adminHoldButton"[^>]*>Admin<\\/button>/i);
+  assert.match(html, /id="createAccountBtn"[^>]*>Create customer account<\\/button>/);
   assert.match(html, /id="createAdminAccountBtn" class="text-button hidden"/);
   assert.match(html, /id="adminSignupForm" class="hidden"/);
   assert.match(app, /if\(isAdmin&&!adminLoginRequested\)/);
@@ -147,6 +147,9 @@ test('administrator and customer remembered logins remain separate on the same d
 
 test('administrator sign-in opens a distinct administrator screen and email header renders a PNG bank mark', () => {
   assert.match(html, /id="adminAuthView"/);
+  assert.match(html, /CUSTOMER ACCESS/);
+  assert.match(html, /Customer sign in/);
+  assert.match(html, /Create customer account/);
   assert.match(html, /id="adminAuthMount"/);
   assert.match(app, /function showAdminAuthScreen\(\)/);
   assert.match(app, /moveAdminControls\('adminAuthMount'\)/);
