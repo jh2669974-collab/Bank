@@ -2,54 +2,41 @@ import {requireAdminCustomer} from './lib/auth.mjs';
 
 export default async request => {
   if (request.method !== 'POST') return Response.json({error:'Method not allowed.'},{status:405});
+  let client=null;
+  let customerId='';
+  let wasBanned=false;
   try {
-    const body = await request.json();
-    const customerId = String(body.customer_id || '');
-    const {client, user:adminUser} = await requireAdminCustomer(request, process.env, customerId);
+    const body=await request.json();
+    customerId=String(body.customer_id||'');
+    const authorized=await requireAdminCustomer(request,process.env,customerId);
+    client=authorized.client;
+    const adminUser=authorized.user;
 
-    // Remove dependent rows before deleting the Auth identity. The live foreign
-    // keys from bank_transactions to bank_accounts and auth.users do not cascade.
-    const {data:accounts,error:accountLookupError} = await client
-      .from('bank_accounts').select('id').or('user_id.eq.'+customerId+',customer_id.eq.'+customerId);
-    if (accountLookupError) throw accountLookupError;
-    const accountIds = (accounts || []).map(row => row.id);
+    // Block sign-in before removing data. The database cleanup itself is one
+    // transaction inside the service-only RPC below.
+    const {error:banError}=await client.auth.admin.updateUserById(customerId,{ban_duration:'876000h'});
+    if(banError) throw banError;
+    wasBanned=true;
 
-    const deletions = [
-      client.from('bank_transactions').delete().eq('customer_id', customerId),
-      client.from('bank_transfer_requests').delete().eq('sender_user_id', customerId),
-      client.from('bank_messages').delete().eq('customer_id', customerId),
-    ];
-    for (const operation of deletions) {
-      const {error} = await operation;
-      if (error) throw error;
+    const {error:cleanupError}=await client.rpc('bank_admin_delete_customer',{
+      p_admin_id:adminUser.id,
+      p_customer_id:customerId
+    });
+    if(cleanupError) {
+      // Restore access only when the database transaction did not complete.
+      const {error:unbanError}=await client.auth.admin.updateUserById(customerId,{ban_duration:'none'});
+      if(unbanError) throw new Error('Customer data was not removed, but sign-in remains blocked because access could not be restored. '+cleanupError.message);
+      wasBanned=false;
+      throw cleanupError;
     }
 
-    if (accountIds.length) {
-      const {error:transactionError} = await client.from('bank_transactions').delete().in('account_id', accountIds);
-      if (transactionError) throw transactionError;
-      const {error:activityError} = await client.from('bank_activity').delete().in('account_id', accountIds);
-      if (activityError) throw activityError;
-      const {error:requestError} = await client.from('bank_transfer_requests').delete().in('sender_account_id', accountIds);
-      if (requestError) throw requestError;
+    const {error:authDeleteError}=await client.auth.admin.deleteUser(customerId);
+    if(authDeleteError) {
+      throw new Error('Customer records were removed and sign-in remains blocked, but the login identity could not be deleted. '+authDeleteError.message);
     }
-
-    const {error:accountsError} = await client.from('bank_accounts').delete().or('user_id.eq.'+customerId+',customer_id.eq.'+customerId);
-    if (accountsError) throw accountsError;
-
-    const {error:profileError} = await client.from('bank_profiles').delete().eq('id', customerId);
-    if (profileError) throw profileError;
-
-    // Keep the tenant mapping until identity deletion succeeds; its FK may
-    // cascade the mapping as part of successful Auth deletion.
-    const {error:authDeleteError} = await client.auth.admin.deleteUser(customerId);
-    if (authDeleteError) throw authDeleteError;
-
-    const {error:tenantError} = await client.from('bank_customer_tenants')
-      .delete().eq('customer_id', customerId).eq('admin_id', adminUser.id);
-    if (tenantError) throw tenantError;
-
-    return Response.json({message:'Customer login revoked and customer records removed.'});
-  } catch (error) {
-    return Response.json({error:error.message || 'Customer account could not be deleted.'},{status:400});
+    wasBanned=false;
+    return Response.json({message:'Customer login and assigned customer records have been removed.'});
+  } catch(error) {
+    return Response.json({error:error.message||'Customer account could not be deleted.',sign_in_blocked:wasBanned},{status:400});
   }
 };
