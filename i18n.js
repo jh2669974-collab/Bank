@@ -213,6 +213,11 @@
 
   const authTranslations = {
     ko: {
+      "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"이 이메일이 BANK 고객 계정에 등록되어 있다면 일회용 로그인 링크가 전송됩니다. 이 기기에서 링크를 여세요.",
+      "The secure link could not be sent. Check the registered email and try again later.":"보안 링크를 보낼 수 없습니다. 등록된 이메일을 확인하고 나중에 다시 시도하세요.",
+      "Enter your registered email first.":"먼저 등록된 이메일을 입력하세요.", "Sending a secure sign-in link…":"보안 로그인 링크를 보내는 중…",
+      "Sending a password reset link…":"비밀번호 재설정 링크를 보내는 중…",
+      "If this email belongs to a BANK account, a password reset link has been sent.":"이 이메일이 BANK 계정에 등록되어 있다면 비밀번호 재설정 링크가 전송됩니다.",
       "Link this device securely":"이 기기를 안전하게 연결", "Secure account access":"안전한 계정 액세스",
       "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"새 기기에서는 등록된 이메일을 한 번 입력해 안전한 로그인 링크를 받으세요. 기기를 연결한 후에는 BANK 비밀번호만으로 로그인할 수 있습니다.",
       "Registered email":"등록된 이메일", "Send secure sign-in link":"안전한 로그인 링크 보내기", "I forgot my BANK password":"BANK 비밀번호를 잊었습니다", "Back to login":"로그인으로 돌아가기",
@@ -228,6 +233,11 @@
       "Your BANK password":"BANK 비밀번호", "Confirm your BANK password":"BANK 비밀번호 확인"
     },
     ja: {
+      "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"このメールアドレスがBANKのお客様アカウントに登録されている場合、ワンタイムサインインリンクが送信されます。この端末でリンクを開いてください。",
+      "The secure link could not be sent. Check the registered email and try again later.":"安全なリンクを送信できませんでした。登録済みメールアドレスを確認して、後でもう一度お試しください。",
+      "Enter your registered email first.":"先に登録済みメールアドレスを入力してください。", "Sending a secure sign-in link…":"安全なサインインリンクを送信中…",
+      "Sending a password reset link…":"パスワードリセットリンクを送信中…",
+      "If this email belongs to a BANK account, a password reset link has been sent.":"このメールアドレスがBANKアカウントに登録されている場合、パスワードリセットリンクが送信されます。",
       "Link this device securely":"この端末を安全に連携", "Secure account access":"安全なアカウントアクセス",
       "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"新しい端末では、登録済みメールアドレスを一度入力して安全なサインインリンクを受け取ってください。連携後、この端末ではBANKパスワードだけでサインインできます。",
       "Registered email":"登録済みメールアドレス", "Send secure sign-in link":"安全なサインインリンクを送信", "I forgot my BANK password":"BANKパスワードを忘れた場合", "Back to login":"ログインに戻る",
@@ -243,6 +253,11 @@
       "Choose photo":"写真を選択", "Use at least 8 characters.":"8文字以上で入力してください。"
     },
     th: {
+      "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"หากอีเมลนี้ลงทะเบียนกับบัญชีลูกค้า BANK ระบบจะส่งลิงก์เข้าสู่ระบบแบบใช้ครั้งเดียว โปรดเปิดลิงก์บนอุปกรณ์นี้",
+      "The secure link could not be sent. Check the registered email and try again later.":"ไม่สามารถส่งลิงก์ที่ปลอดภัยได้ โปรดตรวจสอบอีเมลที่ลงทะเบียนแล้วลองอีกครั้งภายหลัง",
+      "Enter your registered email first.":"กรอกอีเมลที่ลงทะเบียนก่อน", "Sending a secure sign-in link…":"กำลังส่งลิงก์เข้าสู่ระบบที่ปลอดภัย…",
+      "Sending a password reset link…":"กำลังส่งลิงก์รีเซ็ตรหัสผ่าน…",
+      "If this email belongs to a BANK account, a password reset link has been sent.":"หากอีเมลนี้ลงทะเบียนกับบัญชี BANK ระบบจะส่งลิงก์รีเซ็ตรหัสผ่าน",
       "Link this device securely":"เชื่อมโยงอุปกรณ์นี้อย่างปลอดภัย", "Secure account access":"การเข้าถึงบัญชีอย่างปลอดภัย",
       "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"บนอุปกรณ์ใหม่ ให้กรอกอีเมลที่ลงทะเบียนไว้หนึ่งครั้งเพื่อรับลิงก์เข้าสู่ระบบที่ปลอดภัย หลังจากเชื่อมโยงแล้ว คุณจะเข้าสู่ระบบบนอุปกรณ์นี้ด้วยรหัสผ่าน BANK เท่านั้น",
       "Registered email":"อีเมลที่ลงทะเบียน", "Send secure sign-in link":"ส่งลิงก์เข้าสู่ระบบที่ปลอดภัย", "I forgot my BANK password":"ฉันลืมรหัสผ่าน BANK", "Back to login":"กลับไปเข้าสู่ระบบ",
@@ -258,6 +273,11 @@
       "Choose photo":"เลือกรูปภาพ", "Use at least 8 characters.":"กรุณาใช้รหัสผ่านอย่างน้อย 8 ตัวอักษร"
     },
     es: {
+      "If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.":"Si este correo pertenece a una cuenta de cliente BANK, se enviará un enlace de acceso de un solo uso. Ábrelo en este dispositivo.",
+      "The secure link could not be sent. Check the registered email and try again later.":"No se pudo enviar el enlace seguro. Comprueba el correo registrado e inténtalo más tarde.",
+      "Enter your registered email first.":"Primero introduce tu correo registrado.", "Sending a secure sign-in link…":"Enviando un enlace seguro de acceso…",
+      "Sending a password reset link…":"Enviando un enlace para restablecer la contraseña…",
+      "If this email belongs to a BANK account, a password reset link has been sent.":"Si este correo pertenece a una cuenta BANK, se ha enviado un enlace para restablecer la contraseña.",
       "Link this device securely":"Vincular este dispositivo de forma segura", "Secure account access":"Acceso seguro a la cuenta",
       "On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your BANK password.":"En un dispositivo nuevo, introduce una vez tu correo registrado para recibir un enlace seguro. Después de vincularlo, iniciarás sesión en este dispositivo solo con tu contraseña BANK.",
       "Registered email":"Correo registrado", "Send secure sign-in link":"Enviar enlace seguro de acceso", "I forgot my BANK password":"Olvidé mi contraseña BANK", "Back to login":"Volver al inicio de sesión",
