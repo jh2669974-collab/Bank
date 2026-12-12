@@ -84,7 +84,9 @@ begin
   end if;
   select * into v_payment from public.bank_admin_subscription_payments where reference = p_reference for update;
   if not found then raise exception 'Payment reference was not found.'; end if;
-  if v_payment.amount_kobo <> 750000 or v_payment.currency <> 'NGN' then raise exception 'The payment amount or currency is invalid.'; end if;
+  if v_payment.amount_kobo <> 750000 or v_payment.currency <> 'NGN' then
+    raise exception 'The payment amount or currency is invalid.';
+  end if;
   if v_payment.status = 'success' then
     select expires_at into v_expiry from public.bank_admin_subscriptions where admin_id = v_payment.admin_id;
     return v_expiry;
@@ -106,15 +108,21 @@ $function$;
 revoke all on function public.bank_apply_verified_admin_payment(text,text,timestamptz) from public, anon, authenticated;
 grant execute on function public.bank_apply_verified_admin_payment(text,text,timestamptz) to service_role;
 
+-- Retain the one-hour join-code guessing limit while checking administrator access.
 create or replace function public.bank_join_with_code(p_code text)
-returns uuid language plpgsql volatile security definer set search_path = ''
+returns uuid
+language plpgsql volatile security definer set search_path = ''
 as $function$
-declare v_uid uuid := auth.uid(); v_admin uuid; v_attempts integer;
+declare
+  v_uid uuid := auth.uid();
+  v_admin uuid;
+  v_attempts integer;
 begin
   if v_uid is null then raise exception 'Sign in is required'; end if;
   if exists(select 1 from public.bank_customer_tenants where customer_id = v_uid) then
     raise exception 'This customer account is already linked to an administrator';
   end if;
+
   insert into public.bank_join_code_attempts(customer_id,attempts,window_started_at)
   values(v_uid,1,now())
   on conflict(customer_id) do update set
@@ -127,23 +135,11 @@ begin
       else public.bank_join_code_attempts.window_started_at
     end
   returning attempts into v_attempts;
-  if v_attempts>10 then raise exception 'Too many code attempts. Try again in one hour.'; end if;
-  if p_code is null or p_code !~ '^[0-9]{6}
-  from public.bank_admin_tenants t
-  join public.bank_admins a on a.user_id=t.admin_id
-  left join public.bank_admin_subscriptions s on s.admin_id=t.admin_id
-  left join public.bank_admin_access_controls c on c.admin_id=t.admin_id
-  left join public.bank_head_admins h on h.user_id=t.admin_id
-  where t.join_code=p_code
-    and (h.user_id is not null or (coalesce(c.access_locked,false)=false and (coalesce(c.free_access,false) or s.expires_at>now())));
-  if v_admin is null then raise exception 'The administrator code is invalid or administrator access is unavailable.'; end if;
-  insert into public.bank_customer_tenants(customer_id,admin_id) values(v_uid,v_admin);
-  return v_admin;
-end;
-$function$;
-revoke all on function public.bank_join_with_code(text) from public, anon;
-grant execute on function public.bank_join_with_code(text) to authenticated;
- then raise exception 'Enter a valid six-digit administrator code'; end if;
+
+  -- Return normally for invalid attempts so the counter update is committed.
+  if v_attempts > 10 then return null; end if;
+  if p_code is null or p_code !~ '^[0-9]{6}$' then return null; end if;
+
   select t.admin_id into v_admin
   from public.bank_admin_tenants t
   join public.bank_admins a on a.user_id=t.admin_id
@@ -151,8 +147,15 @@ grant execute on function public.bank_join_with_code(text) to authenticated;
   left join public.bank_admin_access_controls c on c.admin_id=t.admin_id
   left join public.bank_head_admins h on h.user_id=t.admin_id
   where t.join_code=p_code
-    and (h.user_id is not null or (coalesce(c.access_locked,false)=false and (coalesce(c.free_access,false) or s.expires_at>now())));
-  if v_admin is null then raise exception 'The administrator code is invalid or administrator access is unavailable.'; end if;
+    and (
+      h.user_id is not null
+      or (
+        coalesce(c.access_locked,false)=false
+        and (coalesce(c.free_access,false) or s.expires_at>now())
+      )
+    );
+
+  if v_admin is null then return null; end if;
   insert into public.bank_customer_tenants(customer_id,admin_id) values(v_uid,v_admin);
   return v_admin;
 end;
