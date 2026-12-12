@@ -526,3 +526,68 @@ using (
     )
   )
 );
+
+
+-- Remove legacy transfer/deposit RPCs so only the current protected transfer path remains.
+drop function if exists public.bank_transfer(uuid,numeric,text);
+drop function if exists public.bank_practice_transfer(numeric,text);
+drop function if exists public.bank_submit_transfer_request(text,text,text,text,text,numeric);
+
+-- Keep administrator account credits, but enforce active access and strict tenant ownership.
+create or replace function public.bank_admin_credit(
+  p_account_id uuid,
+  p_amount numeric,
+  p_reference text default null
+)
+returns table(currency text,balance numeric,reference text)
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_currency text;
+  v_country text;
+  v_balance numeric;
+  v_reference text;
+  v_customer uuid;
+begin
+  if auth.uid() is null or not public.bank_is_admin() then
+    raise exception 'Administrator access required.';
+  end if;
+  if p_amount is null or p_amount <= 0 or p_amount > 100000000000 then
+    raise exception 'Invalid account credit amount.';
+  end if;
+
+  select coalesce(a.user_id,a.customer_id)
+    into v_customer
+  from public.bank_accounts a
+  where a.id=p_account_id
+  for update;
+  if v_customer is null or not exists(
+    select 1 from public.bank_customer_tenants ct
+    where ct.customer_id=v_customer and ct.admin_id=auth.uid()
+  ) then
+    raise exception 'Account not found in your administrator workspace.';
+  end if;
+
+  select upper(coalesce(nullif(p.country,''),nullif(a.country_code,''),'US'))
+    into v_country
+  from public.bank_accounts a
+  left join public.bank_profiles p on p.id=coalesce(a.user_id,a.customer_id)
+  where a.id=p_account_id;
+  v_currency:=public.bank_currency_for_country(v_country);
+  v_reference:=coalesce(nullif(trim(p_reference),''),upper(substr(encode(extensions.gen_random_bytes(8),'hex'),1,12)));
+
+  update public.bank_accounts
+    set country_code=v_country,currency=v_currency,currency_code=v_currency,balance=balance+p_amount
+    where id=p_account_id
+    returning public.bank_accounts.balance into v_balance;
+
+  insert into public.bank_activity(account_id,activity_type,amount,description,reference)
+    values(p_account_id,'admin_credit',p_amount,'Administrator account credit',v_reference);
+
+  return query select v_currency,v_balance,v_reference;
+end;
+$function$;
+revoke all on function public.bank_admin_credit(uuid,numeric,text) from public,anon;
+grant execute on function public.bank_admin_credit(uuid,numeric,text) to authenticated;
