@@ -141,7 +141,7 @@ sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY);
 $('createAccountBtn').onclick=()=>{accountCreationRequested=true;showCustomerSignup()};
 $('createAdminAccountBtn').onclick=()=>{if(!adminLoginRequested)return;localStorage.setItem('bankAdminMode','true');$('loginForm').classList.add('hidden');$('adminSignupForm').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('authMessage').textContent=''};
 $('backFromAdminSignup').onclick=()=>{$('adminSignupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('loginEmailLabel').classList.remove('hidden');$('authMessage').textContent=''};
-$('backToLoginBtn').onclick=()=>{$('signupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAccountBtn').classList.remove('hidden');syncLoginIdentity();$('authMessage').textContent=''}; 
+$('backToLoginBtn').onclick=()=>{$('signupForm').classList.add('hidden');$('deviceLinkPanel').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAccountBtn').classList.remove('hidden');$('linkThisDeviceBtn').classList.remove('hidden');syncLoginIdentity();$('authMessage').textContent=''}; 
 $('backRegionToLogin')?.addEventListener('click',()=>showLoginScreen());
 $('signupForm').elements.avatar.addEventListener('change',e=>{$('signupPhotoName').textContent=e.target.files[0]?'Photo selected: '+e.target.files[0].name:''});
 $('customerIdOption').onclick=()=>{
