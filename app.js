@@ -14,7 +14,7 @@ if(adminHoldButton){
  adminHoldButton.addEventListener('click',async()=>{
   if(current){current=null;await sb?.auth?.signOut({scope:'local'});}
   adminLoginRequested=true;localStorage.setItem('bankAdminMode','true');
-  view('authView');
+  showAdminAuthScreen();
   $('loginForm').classList.remove('hidden');
   $('loginEmailLabel').classList.remove('hidden');
   $('loginForm').elements.email.value=localStorage.getItem('bankAdminLoginEmail')||'';
@@ -50,9 +50,11 @@ async function callBankFunction(name,payload){
  return result;
 }
 
-function view(id){['regionPicker','authView','customerView','adminView','adminBillingView','headAdminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView','adminBillingView','headAdminView'].includes(id))}
+function view(id){['regionPicker','authView','adminAuthView','customerView','adminView','adminBillingView','headAdminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerView','adminView','adminBillingView','headAdminView'].includes(id))}
 function showRegionPicker(){view('regionPicker');if(languageToggle)languageToggle.hidden=false}
-function showLoginScreen(){adminLoginRequested=false;selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;applyRegionBrand(selectedRegion);if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode')}
+function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
+function showAdminAuthScreen(){adminLoginRequested=true;selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';applyRegionBrand(selectedRegion);const brand=applyRegionBrand(selectedRegion);$('adminAuthBankLogo').src=brand.logo;$('adminAuthBankName').textContent=brand.bankName;$('adminAuthBankRegion').textContent=brand.region;moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('backToCustomerLogin').classList.remove('hidden');$('loginEmailLabel').classList.remove('hidden');$('loginForm').elements.email.value=localStorage.getItem('bankAdminLoginEmail')||'';$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showLoginScreen(){adminLoginRequested=false;selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankLogo').src=brand.logo;$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode')}
 const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
 const regionBrandLogos={US:'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',KR:'https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg',JP:'https://upload.wikimedia.org/wikipedia/commons/b/b2/Mitsubishi_UFJ_Financial_Group.svg',TH:'https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg',EU:'https://upload.wikimedia.org/wikipedia/commons/7/73/Revolut_logo.svg',MX:'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',GB:'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'};
 const regionServiceMenus={
@@ -174,7 +176,7 @@ $('renewAdminAccessBtn').onclick=async()=>{
 };
 async function load(){
  const {data:{user}}=await sb.auth.getUser();
- if(!user){current=null;showLoginScreen();return}
+ if(!user){current=null;if(localStorage.getItem('bankAdminMode')==='true')showAdminAuthScreen();else showLoginScreen();return}
  if(!adminLoginRequested)adminLoginRequested=localStorage.getItem('bankAdminMode')==='true';
  try{
   current=user;
@@ -196,10 +198,7 @@ async function load(){
   isHeadAdmin=!!adminStatus?.is_head_admin;
   if(adminLoginRequested&&!isAdmin){
    adminLoginRequested=false;current=null;await sb.auth.signOut({scope:'local'});
-   view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');
-   $('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');
-   $('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.remove('hidden');
-   $('loginEmailLabel').classList.remove('hidden');$('authMessage').textContent='This account does not have administrator access.';return;
+   showAdminAuthScreen();$('authMessage').textContent='This account does not have administrator access.';return;
   }
   if(isAdmin&&!adminLoginRequested){
    current=null;await sb.auth.signOut({scope:'local'});isAdmin=false;isHeadAdmin=false;
