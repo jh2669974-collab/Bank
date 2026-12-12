@@ -143,3 +143,14 @@ test('administrator and customer remembered logins remain separate on the same d
   assert.match(app, /localStorage\.removeItem\('bankAdminMode'\)/);
   assert.match(app, /resetPasswordForEmail\(email,\{redirectTo:'https:\/\/bank-god9\.netlify\.app\/'\}\)/);
 });
+
+
+test('administrator sign-in opens a distinct administrator screen and email header renders a PNG bank mark', () => {
+  assert.match(html, /id="adminAuthView"/);
+  assert.match(html, /id="adminAuthMount"/);
+  assert.match(app, /function showAdminAuthScreen\(\)/);
+  assert.match(app, /moveAdminControls\('adminAuthMount'\)/);
+  assert.match(app, /showAdminAuthScreen\(\)/);
+  assert.match(emailBrand, /regionalLogoPng/);
+  assert.match(emailBrand, /output=png/);
+});
