@@ -292,8 +292,8 @@ async function loadCustomerNotes(){
   }
   const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at,is_read,admin_published')
    .eq('customer_id',userId).eq('admin_published',true).order('created_at',{ascending:false}).limit(1);
-  if(error)throw error;
   if(current?.id!==userId)return;
+  if(error)throw error;
   customerNotesInitialLoaded=true;
   const latest=(data||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
