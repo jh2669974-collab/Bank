@@ -184,7 +184,7 @@ test('email header uses each selected bank original logo without a conversion se
 test('first seven-second bank-logo splash appears before the language picker, with a second splash after customer login', () => {
   assert.match(app, /const browserLanguage=\(navigator\.language\|\|'en'\)\.slice\(0,2\)\.toLowerCase\(\);[\s\S]*?await showBrandSplash\(initialRegion\);\s*if\(!cfg\.SUPABASE_URL/);
   assert.match(app, /const remaining=Math\.max\(0,7000-\(Date\.now\(\)-started\)\)/);
-  assert.match(app, /await showBrandSplash\(selectedRegion\);\s*document\.documentElement\.lang=selectedLanguage/);
+  assert.match(app, /\$\('continueCustomerId'\)\.onclick=async\(\)=>\{[\s\S]*?await showBrandSplash\(selectedRegion\);[\s\S]*?document\.documentElement\.lang=selectedLanguage/);
   assert.match(html, /id="regionTitle">Choose your language</);
   assert.ok(translations.includes('사용할 언어를 선택하세요'));
   assert.match(html, /id="regionIntro" class="muted">Select the language you want to use on this website\./);
