@@ -25,8 +25,10 @@ export async function verifyAndApplyPaystackPayment(client, env, reference, expe
   if(tx?.status!=='success') return {paid:false,payment_status:tx?.status||'pending'};
   if(Number(tx.amount)!==750000 || String(tx.currency).toUpperCase()!=='NGN') throw new Error('The verified payment does not match ₦7,500 NGN.');
   if(String(tx.reference)!==reference) throw new Error('The verified payment reference does not match.');
+  const paidAt=tx.paid_at||tx.paidAt;
+  if(!paidAt||!Number.isFinite(Date.parse(paidAt))) throw new Error('Paystack did not return a valid successful payment timestamp. Access cannot be activated without it.');
   const {data:expiresAt,error:applyError}=await client.rpc('bank_apply_verified_admin_payment',{
-    p_reference:reference,p_provider_transaction_id:String(tx.id),p_paid_at:tx.paid_at||tx.paidAt||new Date().toISOString()
+    p_reference:reference,p_provider_transaction_id:String(tx.id),p_paid_at:paidAt
   });
   if(applyError) throw applyError;
   return {paid:true,expires_at:expiresAt,already_applied:false};
