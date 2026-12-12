@@ -173,7 +173,7 @@ begin
   if p_amount is null or p_amount <= 0 or p_amount > 100000000000 then
     raise exception 'Invalid account credit amount';
   end if;
-  select a.user_id into v_customer
+  select coalesce(a.user_id,a.customer_id) into v_customer
   from public.bank_accounts a where a.id = p_account_id;
   if v_customer is null or not exists (
     select 1 from public.bank_customer_tenants ct
@@ -184,7 +184,7 @@ begin
   select upper(coalesce(nullif(p.country,''),nullif(a.country_code,''),'US'))
     into v_country
   from public.bank_accounts a
-  left join public.bank_profiles p on p.id = a.user_id
+  left join public.bank_profiles p on p.id = coalesce(a.user_id,a.customer_id)
   where a.id = p_account_id
   for update of a;
   v_currency := public.bank_currency_for_country(v_country);
