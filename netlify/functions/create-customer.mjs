@@ -26,7 +26,7 @@ export default async request => {
     const {data:membership,error:memberError}=await admin.from('bank_admins').select('user_id').eq('user_id',adminUser.id).maybeSingle();
     if(memberError||!membership) throw new Error('Administrator access required.');
     const {data:subscription,error:subscriptionError}=await admin.from('bank_admin_subscriptions').select('expires_at').eq('admin_id',adminUser.id).maybeSingle();
-    if(subscriptionError||!subscription||new Date(subscription.expires_at).getTime()<=Date.now()) throw new Error('Administrator access has expired. Renew for ₦10,000 to continue.');
+    if(subscriptionError||!subscription||new Date(subscription.expires_at).getTime()<=Date.now()) throw new Error('Administrator access has expired. Renew for ₦7,500 to continue.');
 
     const body=await request.json();
     const full_name=String(body.full_name||'').trim().slice(0,160);
