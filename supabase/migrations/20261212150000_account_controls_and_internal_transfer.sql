@@ -14,20 +14,22 @@ end $$;
 revoke all on function public.bank_transfer(uuid,numeric,text) from public, anon, authenticated;
 
 alter table public.bank_activity drop constraint if exists bank_activity_activity_type_check;
+update public.bank_activity
+set activity_type = case
+  when right(activity_type, 7) = 'deposit' then 'deposit'
+  when right(activity_type, 13) = 'transfer_sent' then 'transfer_sent'
+  when right(activity_type, 17) = 'transfer_received' then 'transfer_received'
+  else activity_type
+end
+where right(activity_type, 7) = 'deposit'
+   or right(activity_type, 13) = 'transfer_sent'
+   or right(activity_type, 17) = 'transfer_received';
 alter table public.bank_activity add constraint bank_activity_activity_type_check
 check (activity_type = any (array[
-  'practice_deposit'::text,
-  'practice_transfer_sent'::text,
-  'practice_transfer_received'::text,
   'admin_credit'::text,
   'transfer_request'::text,
   'refund'::text,
-  'fun_deposit'::text,
-  'fun_transfer_sent'::text,
-  'fun_transfer_received'::text,
-  'fast_deposit'::text,
-  'fast_transfer_sent'::text,
-  'fast_transfer_received'::text,
+  'deposit'::text,
   'transfer_sent'::text,
   'transfer_received'::text
 ]));
