@@ -22,6 +22,7 @@ create index if not exists bank_admin_subscription_payments_admin_created_idx
 alter table public.bank_admin_subscriptions enable row level security;
 alter table public.bank_admin_subscription_payments enable row level security;
 revoke all on public.bank_admin_subscriptions, public.bank_admin_subscription_payments from public, anon, authenticated;
+grant all on public.bank_admin_subscriptions, public.bank_admin_subscription_payments to service_role;
 
 create or replace function public.bank_admin_access_status()
 returns table(is_admin boolean, is_active boolean, expires_at timestamptz)
