@@ -1,5 +1,5 @@
 -- Weekly paid administrator access through Paystack.
--- Amount is NGN 10,000 (1,000,000 kobo) for seven days.
+-- Amount is NGN 7,500 (750,000 kobo) for seven days.
 create table if not exists public.bank_admin_subscriptions (
   admin_id uuid primary key references auth.users(id) on delete cascade,
   expires_at timestamptz not null,
@@ -9,7 +9,7 @@ create table if not exists public.bank_admin_subscription_payments (
   id uuid primary key default gen_random_uuid(),
   admin_id uuid not null references auth.users(id) on delete cascade,
   reference text not null unique,
-  amount_kobo bigint not null check (amount_kobo = 1000000),
+  amount_kobo bigint not null check (amount_kobo = 750000),
   currency text not null default 'NGN' check (currency = 'NGN'),
   status text not null default 'pending' check (status in ('pending','success','failed')),
   provider_transaction_id text unique,
@@ -73,7 +73,7 @@ begin
   where reference = p_reference
   for update;
   if not found then raise exception 'Payment reference was not found.'; end if;
-  if v_payment.amount_kobo <> 1000000 or v_payment.currency <> 'NGN' then
+  if v_payment.amount_kobo <> 750000 or v_payment.currency <> 'NGN' then
     raise exception 'The payment amount or currency is invalid.';
   end if;
   if v_payment.status = 'success' then
