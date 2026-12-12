@@ -179,3 +179,14 @@ test('email header uses each selected bank original logo without a conversion se
   assert.match(emailBrand, /regionalName/);
   assert.doesNotMatch(emailBrand, /regionalLogoPng|images\\.weserv\\.nl|output=png/);
 });
+
+
+test('first seven-second bank-logo splash appears before the language picker, with a second splash after customer login', () => {
+  assert.match(app, /await showBrandSplash\(localStorage\.getItem\('bankSelectedRegion'\)\|\|'US'\);\s*if\(!cfg\.SUPABASE_URL/);
+  assert.match(app, /const remaining=Math\.max\(0,7000-\(Date\.now\(\)-started\)\)/);
+  assert.match(app, /await showBrandSplash\(selectedRegion\);\s*document\.documentElement\.lang=selectedLanguage/);
+  assert.match(html, /id="regionTitle">Choose your language</);
+  assert.match(html, /id="regionIntro" class="muted">Select the language you want to use on this website\./);
+  assert.match(styles, /\.region-choice\{min-height:116px/);
+  for (const phrase of ['이 웹사이트에서 사용할 언어를 선택하세요。','このウェブサイトで使用する言語を選択してください。','เลือกภาษาที่คุณต้องการใช้บนเว็บไซต์นี้','Selecciona el idioma que deseas usar en este sitio web.']) assert.ok(translations.includes(phrase));
+});
