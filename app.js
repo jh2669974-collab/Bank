@@ -69,19 +69,19 @@ GB:['Current accounts','Savings accounts','International services','Credit cards
 function applyRegionBrand(code){const bankName=regionBrandNames[code]||'BANK';const logo=regionBrandLogos[code]||'';const region=regions[code]?.[0]||'';[['splashBankLogo','splash'],['dashboardBankLogo','dashboard'],['authBankLogo','account'],['topbarBankLogo','topbar']].forEach(([id])=>{const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';}});if($('topbarBankName'))$('topbarBankName').textContent='';if($('dashboardBankName'))$('dashboardBankName').textContent='';if($('authBankName'))$('authBankName').textContent='';if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;if($('dashboardBankRegion'))$('dashboardBankRegion').textContent=bankName+' · '+region;const serviceGrid=$('previewServiceGrid');if(serviceGrid){serviceGrid.innerHTML=(regionServiceMenus[code]||regionServiceMenus.US).map((label,i)=>'<button type="button" class="preview-service" data-service="'+i+'"><span>▦</span><b>'+esc(label)+'</b><small>Open service</small></button>').join('');serviceGrid.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>{const label=button.querySelector('b')?.textContent||'Service';$('serviceNoticeTitle').textContent=label;$('serviceNoticeMessage').textContent=label+' is available in your  account workspace.';$('serviceNoticeModal').classList.remove('hidden')}));}return {bankName,logo,region};}
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
- const started=Date.now();
  const brand=applyRegionBrand(code);
  $('splashBrandName').textContent=brand.bankName;
  $('splashBrandRegion').textContent=brand.region;
  document.body.dataset.region=code;
  const preload=new Image();preload.decoding='sync';
- let timedOut=false;
+ 
  const logoReady=new Promise(resolve=>{
   let settled=false;const finish=()=>{if(settled)return;settled=true;resolve()};
-  preload.onload=finish;preload.onerror=finish;setTimeout(()=>{timedOut=true;finish()},3500);
+  preload.onload=finish;preload.onerror=finish;setTimeout(finish,3500);
  });
  preload.src=brand.logo;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
+ const started=Date.now();
  if(preload.complete)await Promise.resolve();
  else await logoReady;
  const logoFailed=preload.naturalWidth===0;
