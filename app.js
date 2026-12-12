@@ -207,9 +207,11 @@ async function load(){
    if(!adminStatus?.is_active){
     view('adminBillingView');
     const expiry=adminStatus?.expires_at?new Date(adminStatus.expires_at):null;
-    $('adminBillingExpiry').textContent=expiry&&expiry.getTime()>Date.now()
-      ?'Your access expires '+expiry.toLocaleString(selectedLanguage)+'.'
-      :'Your administrator access has expired. Renew to reopen your workspace.';
+    $('adminBillingExpiry').textContent=adminStatus?.access_locked
+      ?'Your administrator access is locked. Pay ₦7,500 to regain access, or wait for the Head Administrator to unlock it with free access.'
+      :expiry&&expiry.getTime()>Date.now()
+        ?'Your access expires '+expiry.toLocaleString(selectedLanguage)+'.'
+        :'Your administrator access has expired. Renew to reopen your workspace.';
     $('renewAdminAccessBtn').disabled=false;
     return;
    }
@@ -342,9 +344,11 @@ async function refreshCurrentView(){
    if(!status?.is_active){
     view('adminBillingView');
     const expiry=status?.expires_at?new Date(status.expires_at):null;
-    $('adminBillingExpiry').textContent=expiry&&expiry.getTime()>Date.now()
-      ?'Your access expires '+expiry.toLocaleString(selectedLanguage)+'.'
-      :'Your administrator access has expired. Renew to reopen your workspace.';
+    $('adminBillingExpiry').textContent=status?.access_locked
+      ?'Your administrator access is locked. Pay ₦7,500 to regain access, or wait for the Head Administrator to unlock it with free access.'
+      :expiry&&expiry.getTime()>Date.now()
+        ?'Your access expires '+expiry.toLocaleString(selectedLanguage)+'.'
+        :'Your administrator access has expired. Renew to reopen your workspace.';
     return;
    }
    if(isHeadAdmin){view('headAdminView');await loadHeadAdmins();return;}
