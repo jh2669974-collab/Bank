@@ -3,7 +3,7 @@ import {createClient} from '@supabase/supabase-js';
 export default async request => {
   if (request.method !== 'POST') return Response.json({error:'Method not allowed.'},{status:405});
   try {
-    const token=(request.headers.get('authorization')||'').replace(/^Bearer\\s+/i,'').trim();
+    const token=(request.headers.get('authorization')||'').replace(/^Bearer\s+/i,'').trim();
     if(!token) throw new Error('Sign-in required.');
     const env=process.env;
     if(!env.SUPABASE_URL||!env.BANK_SUPABASE_SERVICE_ROLE_KEY) throw new Error('Server Supabase settings are incomplete.');
