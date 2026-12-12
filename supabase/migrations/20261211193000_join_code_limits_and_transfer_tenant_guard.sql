@@ -38,14 +38,13 @@ begin
  if length(trim(coalesce(p_recipient_bank_name,'')))<2 or length(trim(coalesce(p_recipient_account_name,'')))<2 or length(trim(coalesce(p_recipient_account_number,'')))<4 or v_email !~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$' then raise exception 'Enter the recipient bank, account name, account number and a valid email.'; end if;
  if v_currency not in ('USD','KRW','JPY','THB','EUR','MXN','GBP') then raise exception 'Choose a supported recipient currency.'; end if;
  select * into v_account from public.bank_accounts where user_id=auth.uid() limit 1;
- if not found then raise exception 'FAST account not found.'; end if;
+ if not found then raise exception 'Account not found.'; end if;
  v_reference:='TR-'||upper(substr(encode(gen_random_bytes(8),'hex'),1,12));
  insert into public.bank_transfer_requests(sender_user_id,sender_account_id,recipient_bank_name,recipient_account_name,recipient_account_number,recipient_email,amount,currency,recipient_currency,status)
  values(auth.uid(),v_account.id,trim(p_recipient_bank_name),trim(p_recipient_account_name),trim(p_recipient_account_number),v_email,p_amount,v_account.currency,v_currency,'pending') returning id into v_request_id;
  insert into public.bank_activity(account_id,activity_type,amount,description,reference)
- values(v_account.id,'transfer_request',p_amount,'FAST pending practice transfer request to '||trim(p_recipient_bank_name)||' · '||trim(p_recipient_account_name)||' · '||trim(p_recipient_account_number)||' · recipient currency '||v_currency,v_reference);
+ values(v_account.id,'transfer_request',p_amount,'Pending transfer request to '||trim(p_recipient_bank_name)||' · '||trim(p_recipient_account_name)||' · '||trim(p_recipient_account_number)||' · recipient currency '||v_currency,v_reference);
  return v_request_id;
 end $$;
-revoke execute on function public.bank_practice_deposit(numeric) from public,anon,authenticated;
 revoke execute on function public.bank_admin_deposit(numeric) from public,anon,authenticated;
 grant execute on function public.bank_submit_transfer_request(text,text,text,text,text,numeric) to authenticated;
