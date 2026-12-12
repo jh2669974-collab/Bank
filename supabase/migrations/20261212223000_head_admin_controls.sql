@@ -162,3 +162,66 @@ end;
 $function$;
 revoke all on function public.bank_join_with_code(text) from public, anon;
 grant execute on function public.bank_join_with_code(text) to authenticated;
+
+
+-- Locked or expired administrators must not retrieve or rotate customer join codes.
+-- Head Administrators remain active through bank_is_admin().
+create or replace function public.bank_admin_join_code()
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_uid uuid := auth.uid();
+  v_code text;
+begin
+  if v_uid is null or not public.bank_is_admin() then
+    raise exception 'Active administrator access required.';
+  end if;
+
+  select t.join_code into v_code
+  from public.bank_admin_tenants t
+  where t.admin_id = v_uid;
+
+  if v_code is null then
+    v_code := public.bank_new_join_code();
+    insert into public.bank_admin_tenants(admin_id, join_code)
+    values(v_uid, v_code);
+  end if;
+
+  return v_code;
+end;
+$function$;
+revoke all on function public.bank_admin_join_code() from public, anon;
+grant execute on function public.bank_admin_join_code() to authenticated;
+
+create or replace function public.bank_rotate_join_code()
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_uid uuid := auth.uid();
+  v_code text;
+begin
+  if v_uid is null or not public.bank_is_admin() then
+    raise exception 'Active administrator access required.';
+  end if;
+
+  v_code := public.bank_new_join_code();
+  update public.bank_admin_tenants
+    set join_code = v_code
+    where admin_id = v_uid;
+
+  if not found then
+    insert into public.bank_admin_tenants(admin_id, join_code)
+    values(v_uid, v_code);
+  end if;
+
+  return v_code;
+end;
+$function$;
+revoke all on function public.bank_rotate_join_code() from public, anon;
+grant execute on function public.bank_rotate_join_code() to authenticated;
