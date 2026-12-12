@@ -33,6 +33,8 @@
       "Account created.":"アカウントを作成しました。","Message sent to BANK administration.":"BANK管理者にメッセージを送信しました。","Message marked as read.":"メッセージを既読にしました。","Seen by administration":"管理者が確認済み","Sent":"送信済み","Mark as read":"既読にする","No customer messages.":"お客様からのメッセージはありません。","No customers yet.":"お客様はまだいません。","No announcements.":"お知らせはありません。","Transfer request ·":"振込リクエスト ·","Recipient bank:":"受取銀行：","Account name:":"口座名義：","Account number:":"口座番号：","PENDING":"保留中","No transfer requests.":"振込リクエストはありません。","Welcome,":"ようこそ、"
     },
     ko: {
+      "Choose your customer ID":"고객 ID를 선택하세요", "Tap your customer ID to select it, then continue to your account.":"고객 ID를 눌러 선택한 다음 계속을 눌러 계정으로 이동하세요.",
+      "Customer ID":"고객 ID", "Continue":"계속",
       "Banking":"뱅킹", "Selected language and region: South Korea · KRW":"선택한 언어 및 지역: 대한민국 · KRW",
       "Selected language and region: Japan · JPY":"선택한 언어 및 지역: 일본 · JPY",
       "Selected language and region: Thailand · THB":"선택한 언어 및 지역: 태국 · THB",
