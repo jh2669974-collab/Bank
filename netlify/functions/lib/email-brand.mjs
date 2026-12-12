@@ -31,7 +31,7 @@ export async function sendBankEmail(env,{to,subject,heading,paragraphs=[],action
   const theme=palettes[code]||palettes.US;
   const regionalName=regionNames[code]||'BANK ACCOUNT SERVICES';
   const regionalLogo=regionLogos[code]||'';
-  const regionalLogoPng=regionalLogo?'https://images.weserv.nl/?url='+encodeURIComponent(regionalLogo.replace(/^https?:\\/\\//,''))+'&w=120&h=120&fit=contain&output=png':'';
+  const regionalLogoPng=regionalLogo?'https://images.weserv.nl/?url='+encodeURIComponent(regionalLogo)+'&w=120&h=120&fit=contain&output=png':'';
   const copy=emailCopy[code]||emailCopy.US;
   const safeParagraphs=paragraphs.map(p=>'<p style="font-size:15px;line-height:1.75;margin:0 0 14px;color:#344256">'+escapeHtml(p)+'</p>').join('');
   const destination=actionUrl||dashboard;
