@@ -61,7 +61,7 @@ EU:['Accounts','Cards','Payments','Transfers','Savings','Investments','Credit an
 MX:['Accounts and cards','Savings and investments','Loans and mortgages','Insurance','Digital services','Payments','Transfers','Statements','Branches','Promotions','Security','Customer support'],
 GB:['Current accounts','Savings accounts','International services','Credit cards','Personal loans','Mortgages','Investing','Insurance','Mobile banking','Online banking','Fraud and security','Help and support']
 };
-function applyRegionBrand(code){const bankName=regionBrandNames[code]||'BANK';const logo=regionBrandLogos[code]||'';const region=regions[code]?.[0]||'';[['splashBankLogo','splash'],['dashboardBankLogo','dashboard'],['authBankLogo','account'],['topbarBankLogo','topbar']].forEach(([id])=>{const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';}});if($('topbarBankName'))$('topbarBankName').textContent='FAST';if($('dashboardBankName'))$('dashboardBankName').textContent='FAST';if($('authBankName'))$('authBankName').textContent='FAST';if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;if($('dashboardBankRegion'))$('dashboardBankRegion').textContent=bankName+' · '+region;const serviceGrid=$('previewServiceGrid');if(serviceGrid){serviceGrid.innerHTML=(regionServiceMenus[code]||regionServiceMenus.US).map((label,i)=>'<button type="button" class="preview-service" data-fast-service="'+i+'"><span>▦</span><b>'+esc(label)+'</b><small>Open service</small></button>').join('');serviceGrid.querySelectorAll('[data-fast-service]').forEach(button=>button.addEventListener('click',()=>{const label=button.querySelector('b')?.textContent||'Service';$('serviceNoticeTitle').textContent=label;$('serviceNoticeMessage').textContent=label+' is available in your FAST account workspace.';$('serviceNoticeModal').classList.remove('hidden')}));}return {bankName,logo,region};}
+function applyRegionBrand(code){const bankName=regionBrandNames[code]||'BANK';const logo=regionBrandLogos[code]||'';const region=regions[code]?.[0]||'';[['splashBankLogo','splash'],['dashboardBankLogo','dashboard'],['authBankLogo','account'],['topbarBankLogo','topbar']].forEach(([id])=>{const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';}});if($('topbarBankName'))$('topbarBankName').textContent='';if($('dashboardBankName'))$('dashboardBankName').textContent='';if($('authBankName'))$('authBankName').textContent='';if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;if($('dashboardBankRegion'))$('dashboardBankRegion').textContent=bankName+' · '+region;const serviceGrid=$('previewServiceGrid');if(serviceGrid){serviceGrid.innerHTML=(regionServiceMenus[code]||regionServiceMenus.US).map((label,i)=>'<button type="button" class="preview-service" data-service="'+i+'"><span>▦</span><b>'+esc(label)+'</b><small>Open service</small></button>').join('');serviceGrid.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>{const label=button.querySelector('b')?.textContent||'Service';$('serviceNoticeTitle').textContent=label;$('serviceNoticeMessage').textContent=label+' is available in your  account workspace.';$('serviceNoticeModal').classList.remove('hidden')}));}return {bankName,logo,region};}
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
@@ -69,7 +69,7 @@ async function showBrandSplash(code){
  $('splashBrandRegion').textContent=brand.region;
  document.body.dataset.region=code;
  // Wait for the selected bank logo to load before showing the opening screen.
- // This prevents the FAST splash from appearing with an empty/broken logo slot.
+ // This prevents the  splash from appearing with an empty/broken logo slot.
  const preload=new Image();preload.decoding='sync';
  let timedOut=false;
  const logoReady=new Promise(resolve=>{
@@ -124,9 +124,9 @@ async function photoUrl(path){if(!path)return '';const {data,error}=await sb.sto
 async function ensureAccount(){const {data:{user}}=await sb.auth.getUser();if(!user)throw Error('Please sign in again.');const {data:p,error}=await sb.from('bank_profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;if(!p)throw Error('Your profile setup is incomplete. Please try again later.');const {error:ae}=await sb.rpc('bank_create_account');if(ae)throw ae;return {user,p}}
 $('signupForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target);
- if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Your FAST passwords do not match.';
+ if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Your  passwords do not match.';
  if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';
- $('authMessage').textContent='Creating your FAST account…';
+ $('authMessage').textContent='Creating your  account…';
  try{
   const {data:{user:existingUser}}=await sb.auth.getUser();let signupUser=existingUser;let createdNewUser=false;
   if(!signupUser){const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob'),address:f.get('address'),country:selectedRegion}}});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');signupUser=data.user;createdNewUser=true;}
@@ -222,10 +222,10 @@ async function loadAdmin(){
  if(selectedAdminCustomer){const fresh=customers.find(c=>c.account_id===selectedAdminCustomer.account_id);if(fresh)selectAdminCustomer(fresh);else{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null}}
  await loadAdminTransfers();
 }
-let realtimeRefreshBound=false;function setupRealtime(){if(channel)sb.removeChannel(channel);channel=sb.channel('fast-live-'+current.id).on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts'},()=>current&&load().catch(e=>say(e.message))).on('postgres_changes',{event:'*',schema:'public',table:'bank_activity'},()=>current&&load().catch(e=>say(e.message))).on('postgres_changes',{event:'*',schema:'public',table:'bank_announcements'},()=>current&&load().catch(e=>say(e.message))).subscribe();if(!realtimeRefreshBound){const refresh=()=>{if(current&&document.visibilityState==='visible')load().catch(e=>say(e.message))};window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',refresh);realtimeRefreshBound=true}}
-$('depositButton').disabled=false;$('depositButton').removeAttribute('aria-disabled');$('depositButton').onclick=()=>{$('depositPanel').classList.remove('hidden');$('settingsPanel').classList.add('hidden');$('transactionPanel').classList.add('hidden');$('depositPanel').scrollIntoView({behavior:'smooth',block:'start'})};
-$('closeDepositPanel').onclick=()=> $('depositPanel').classList.add('hidden');
-let depositBusy=false; $('depositForm').onsubmit=async e=>{e.preventDefault();if(depositBusy)return;depositBusy=true;const f=new FormData(e.target);const button=e.target.querySelector('button[type="submit"]');if(button){button.disabled=true;button.setAttribute('aria-busy','true')}try{const {data,error}=await sb.rpc('bank_fast_deposit',{p_amount:Number(f.get('amount'))});if(error)throw error;e.target.reset();$('depositPanel').classList.add('hidden');await loadCustomer();say('Deposit completed. Reference: '+(data?.[0]?.reference||'')+'.')}catch(err){say(err.message||'Deposit could not be completed.')}finally{depositBusy=false;if(button){button.disabled=false;button.removeAttribute('aria-busy')}}};
+let realtimeRefreshBound=false,refreshTimer=null;function refreshCurrentView(){if(!current||document.visibilityState!=='visible')return;(isAdmin?loadAdmin():loadCustomer()).catch(e=>say(e.message))}function setupRealtime(){if(channel)sb.removeChannel(channel);if(refreshTimer)clearInterval(refreshTimer);let live=sb.channel('account-live-'+current.id);if(isAdmin){live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts'},refreshCurrentView).on('postgres_changes',{event:'*',schema:'public',table:'bank_activity'},refreshCurrentView)}else if(account){live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts',filter:'user_id=eq.'+current.id},refreshCurrentView).on('postgres_changes',{event:'*',schema:'public',table:'bank_activity',filter:'account_id=eq.'+account.id},refreshCurrentView)}channel=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_announcements'},refreshCurrentView).subscribe();if(!realtimeRefreshBound){window.addEventListener('focus',refreshCurrentView);document.addEventListener('visibilitychange',refreshCurrentView);realtimeRefreshBound=true}refreshTimer=window.setInterval(refreshCurrentView,10000)}
+
+
+
 $('transferButton').onclick=()=>{$('transactionPanel').classList.remove('hidden');$('settingsPanel').classList.add('hidden');$('transactionPanel').scrollIntoView({behavior:'smooth',block:'start'})};
 $('closeServiceNotice').onclick=()=> $('serviceNoticeModal').classList.add('hidden');
 $('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hidden');
@@ -238,11 +238,11 @@ async function showTransferNetworkError(){
  $('transactionPanel').classList.add('hidden');$('transferForm').removeAttribute('aria-busy');$('customerView').scrollIntoView({behavior:'smooth',block:'start'});
 }
 let transferBusy=false; $('transferForm').onsubmit=async e=>{
- e.preventDefault();if(transferBusy)return;transferBusy=true;const f=new FormData(e.target);const payload={p_recipient_bank_name:f.get('recipient_bank_name'),p_recipient_account_name:f.get('recipient_account_name'),p_recipient_account_number:f.get('recipient_account_number'),p_recipient_email:f.get('recipient_email'),p_recipient_currency:f.get('recipient_currency'),p_amount:Number(f.get('amount'))};
- const submit=e.target.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
- try{const {data,error}=await sb.rpc('bank_fast_transfer',payload);if(error)throw error;const result=data?.[0];say('FAST transfer completed to '+(result?.recipient_name||'the FAST recipient')+'. Reference: '+(result?.reference||'')+'.');e.target.reset();$('transactionPanel').classList.add('hidden');await loadCustomer();}
- catch(err){say(err.message||'The FAST transfer could not be completed.')}finally{if(submit)submit.disabled=false}
-};
+  e.preventDefault();if(transferBusy)return;transferBusy=true;const f=new FormData(e.target);const payload={p_recipient_account_name:f.get('recipient_account_name'),p_recipient_account_number:f.get('recipient_account_number'),p_recipient_email:f.get('recipient_email'),p_recipient_currency:f.get('recipient_currency'),p_amount:Number(f.get('amount'))};
+  const submit=e.target.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
+  try{const {data,error}=await sb.rpc('bank_transfer',payload);if(error)throw error;const result=data?.[0];say('Transfer completed to '+(result?.recipient_name||'the recipient')+'. Reference: '+(result?.reference||'')+'.');e.target.reset();$('transactionPanel').classList.add('hidden');await loadCustomer();}
+  catch(err){say(err.message||'The transfer could not be completed.')}finally{transferBusy=false;if(submit){submit.disabled=false;submit.removeAttribute('aria-busy')}}
+ };
 
 $('creditForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const {data,error}=await sb.rpc('bank_admin_credit',{p_account_id:f.get('account_id'),p_amount:Number(f.get('amount')),p_reference:f.get('reference')||null});if(error)throw error;const chosen=customers.find(c=>c.account_id===f.get('account_id'));e.target.reset();await loadAdmin();say('Credit recorded in '+(data?.[0]?.currency||chosen?.currency||'the account currency')+'. The account balance is updated.');if(chosen&&data?.[0]){try{await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,amount:Number(f.get('amount')),currency:data[0].currency,balance:data[0].balance,reference:data[0].reference});say('Account balance updated and email notification sent.')}catch(mailError){say('Account balance updated, but the email notification failed: '+mailError.message)}}}catch(err){say(err.message)}};
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
@@ -264,7 +264,7 @@ Object.entries(submitLabels).forEach(([id,label])=>{
 
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT')showRegionPicker();else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event))setTimeout(load,0)});
 const passwordRecoveryLink=/type=recovery/i.test(location.hash)||new URLSearchParams(location.search).has('code');
-if(!passwordRecoveryLink)sb.auth.signOut({scope:'local'}).finally(showRegionPicker);
+if(!passwordRecoveryLink){sb.auth.getSession().then(({data,error})=>{if(error){$('authMessage').textContent=error.message;showRegionPicker();return}if(data?.session)load().catch(err=>{$('authMessage').textContent=err.message;showRegionPicker()});else showRegionPicker()})}
 // Do not sign account holders out when they switch tabs, open another app, or return from the background.
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();
