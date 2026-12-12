@@ -99,7 +99,7 @@ test('API roles cannot truncate exposed public tables', () => {
 
 
 test('customer and administrator entry points are separated', () => {
-  assert.ok(html.includes('id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Admin" title="Administrator access">admin</button>'));
+  assert.ok(html.includes('id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Admin" title="Administrator access"></button>'));
   assert.ok(html.includes('id="createAccountBtn" class="text-button" type="button">Create customer account</button>'));
   assert.match(html, /id="createAdminAccountBtn" class="text-button hidden"/);
   assert.match(html, /id="adminSignupForm" class="hidden"/);
@@ -145,7 +145,7 @@ test('administrator and customer remembered logins remain separate on the same d
 });
 
 
-test('administrator sign-in opens a distinct administrator screen and email header renders a PNG bank mark', () => {
+test('administrator sign-in opens a distinct administrator screen and email header uses the original bank logo', () => {
   assert.match(html, /id="adminAuthView"/);
   assert.match(html, /CUSTOMER ACCESS/);
   assert.match(html, /Customer sign in/);
@@ -154,7 +154,7 @@ test('administrator sign-in opens a distinct administrator screen and email head
   assert.match(app, /function showAdminAuthScreen\(\)/);
   assert.match(app, /moveAdminControls\('adminAuthMount'\)/);
   assert.match(app, /showAdminAuthScreen\(\)/);
-  assert.match(emailBrand, /src="\+'regionalLogo\+'/);
+  assert.ok(emailBrand.includes("src=\"'+regionalLogo+'\""));
   assert.doesNotMatch(emailBrand, /regionalLogoPng|images\.weserv\.nl|output=png/);
 });
 
