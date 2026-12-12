@@ -237,7 +237,7 @@ async function showTransferNetworkError(){
  await showTransferNotice('Network error','Please try again. Tap OK to return to your dashboard.');
  $('transactionPanel').classList.add('hidden');$('transferForm').removeAttribute('aria-busy');$('customerView').scrollIntoView({behavior:'smooth',block:'start'});
 }
-$('transferForm').onsubmit=async e=>{
+let transferBusy=false; $('transferForm').onsubmit=async e=>{
  e.preventDefault();if(transferBusy)return;transferBusy=true;const f=new FormData(e.target);const payload={p_recipient_bank_name:f.get('recipient_bank_name'),p_recipient_account_name:f.get('recipient_account_name'),p_recipient_account_number:f.get('recipient_account_number'),p_recipient_email:f.get('recipient_email'),p_recipient_currency:f.get('recipient_currency'),p_amount:Number(f.get('amount'))};
  const submit=e.target.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
  try{const {data,error}=await sb.rpc('bank_fun_transfer',payload);if(error)throw error;const result=data?.[0];say('FAST transfer completed to '+(result?.recipient_name||'the FAST recipient')+'. Reference: '+(result?.reference||'')+'.');e.target.reset();$('transactionPanel').classList.add('hidden');await loadCustomer();}
