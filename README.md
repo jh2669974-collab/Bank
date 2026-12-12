@@ -1,42 +1,29 @@
-# BANK practice portal
+# FAST
 
-BANK is an independent practice environment, not a financial institution. Balances, deposits, transfers and credits are practice records. No real funds are held or moved.
+FAST is a multi-region account platform with customer and administrator workspaces. It supports seven regional themes: United States, South Korea, Japan, Thailand, European Union, Mexico and United Kingdom.
 
-## Customer experience
-- Registration and sign-in for seven regions: US, South Korea, Japan, Thailand, EU, Mexico and UK.
-- Regional language and currency selection.
-- Customer name and available practice balance, with a small profile photo in the balance banner.
-- One Deposit & Transfer action for practice deposits and international transfer requests.
-- Settings for account information.
-- Account activity and transfer-request history.
-- Private profile-photo storage and Supabase Realtime refresh.
+## Customer features
+- Regional selection, language display and currency formatting.
+- Customer registration, sign-in, password recovery and profile photo.
+- Account dashboard with current balance and activity history.
+- Deposit balance to a FAST account.
+- Transfer balance to another FAST customer using the recipient's FAST account number, registered name and email.
+- Account notes and email notifications.
 
-## Administrator experience
-- Administrator sign-in and password change using the current password.
-- Customer directory, practice balance credits, announcements and email tools.
-- Secure Netlify Functions for customer creation, welcome emails, customer emails and credit alerts.
-- Transfer-request review.
+## Administrator features
+- Private administrator workspaces and six-digit customer access codes.
+- Customer directory scoped to each administrator.
+- Post FAST balance credits.
+- Send customer emails and private account notes.
+- Review transfer history and manage customer accounts.
 
-The customer dashboard does not include a customer-to-administration messaging inbox.
+## Account operations
+Deposits and transfers are recorded in the FAST account ledger in Supabase. Transfers update the sender and recipient balances together in a single database transaction. The current transaction engine is the FAST ledger; third-party bank settlement connections are not configured.
 
-## Supabase
-The existing Supabase schema and migrations are managed in the connected project. Do not rerun old migrations blindly.
+## Supabase and Netlify
+The app uses Supabase Auth, database functions and Realtime for account sign-in, customer workspaces, balances, transaction history and cross-browser updates. Netlify hosts the website and serverless email functions.
 
-## Netlify environment variables
-Set these in Netlify Site configuration > Environment variables:
-- `SUPABASE_URL`
-- `SUPABASE_PUBLISHABLE_KEY`
-- `BANK_SUPABASE_SERVICE_ROLE_KEY` (private server-side key)
-- `EMAIL_USERNAME` (Gmail address)
-- `EMAIL_PASSWORD` (Google App Password)
+Keep the Supabase service-role secret and email credentials in Netlify server-side environment variables only. Never put private keys or passwords in browser code or Git.
 
-Never place the service-role key, Gmail password or administrator password in public website files or GitHub. Configure the deployed Netlify URL in Supabase Authentication URL Configuration.
-
-## Secret-scanning exception
-The public browser configuration in `config.js` includes the Supabase project URL. Netlify secret scanning omits only the `SUPABASE_URL` variable name because the project URL is public by design and is not an authentication secret. Do not add `BANK_SUPABASE_SERVICE_ROLE_KEY`, `EMAIL_PASSWORD`, or any other private credential to `SECRETS_SCAN_OMIT_KEYS`.
-
-## Build and deploy
-Netlify publishes the project root and uses `netlify/functions` for serverless functions. The configured build command runs `npm run build`, which syntax-checks the browser JavaScript and all serverless function modules before deployment.
-
-## Verification limits
-A successful build and deployment do not prove that every authenticated customer flow or email provider works. Registration, login, password recovery, photo upload, practice transactions, administrator actions, email delivery and cross-device synchronization require safe end-to-end tests with test accounts. BANK is a practice environment; it does not hold or move real money.
+## Build and deployment
+Netlify publishes the repository root and uses `netlify/functions` for serverless functions. The configured build command runs `npm run build`. Authenticated flows, account actions, email delivery and administrator separation still require end-to-end testing in the deployed preview.

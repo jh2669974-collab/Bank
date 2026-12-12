@@ -1,24 +1,24 @@
-import {requireAdmin} from './lib/auth.mjs';
+import {requireAdminCustomer} from './lib/auth.mjs';
 import {sendBankEmail} from './lib/email-brand.mjs';
 
 const locales = {US:'en-US',EU:'en-IE',GB:'en-GB',KR:'ko-KR',JP:'ja-JP',TH:'th-TH',MX:'es-MX'};
 const messages = {
-  US:{subject:'BANK account update',heading:'Your BANK account was updated',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'An account credit was recorded for '+amount+' '+currency+'.',balance:(amount,currency)=>'Your updated account-record balance is '+amount+' '+currency+'.'},
-  EU:{subject:'BANK account update',heading:'Your BANK account was updated',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'An account credit was recorded for '+amount+' '+currency+'.',balance:(amount,currency)=>'Your updated account-record balance is '+amount+' '+currency+'.'},
-  GB:{subject:'BANK account update',heading:'Your BANK account was updated',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'An account credit was recorded for '+amount+' '+currency+'.',balance:(amount,currency)=>'Your updated account-record balance is '+amount+' '+currency+'.'},
-  KR:{subject:'BANK 계정 업데이트',heading:'BANK 계정이 업데이트되었습니다',greeting:name=>name+'님, 안녕하세요.',credit:(amount,currency)=>amount+' '+currency+'의 계정 입금 기록이 등록되었습니다.',balance:(amount,currency)=>'업데이트된 계정 기록 잔액은 '+amount+' '+currency+'입니다.'},
-  JP:{subject:'BANKアカウントのお知らせ',heading:'BANKアカウントが更新されました',greeting:name=>name+'様',credit:(amount,currency)=>amount+' '+currency+'の入金記録が登録されました。',balance:(amount,currency)=>'更新後の口座記録残高は'+amount+' '+currency+'です。'},
-  TH:{subject:'อัปเดตบัญชี BANK',heading:'บัญชี BANK ของคุณได้รับการอัปเดตแล้ว',greeting:name=>'สวัสดีคุณ'+name,credit:(amount,currency)=>'มีการบันทึกรายการเครดิต '+amount+' '+currency+' ในบัญชีของคุณ',balance:(amount,currency)=>'ยอดคงเหลือในบันทึกบัญชีล่าสุดคือ '+amount+' '+currency},
-  MX:{subject:'Actualización de tu cuenta BANK',heading:'Tu cuenta BANK ha sido actualizada',greeting:name=>'Hola '+name+',',credit:(amount,currency)=>'Se registró un abono de '+amount+' '+currency+' en tu cuenta.',balance:(amount,currency)=>'El saldo actualizado en el registro de tu cuenta es '+amount+' '+currency+'.'}
+  US:{subject:'FAST account update',heading:'Your FAST account was updated',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'A credit of '+amount+' '+currency+' was posted to your FAST account.',balance:(amount,currency)=>'Your updated FAST account balance is '+amount+' '+currency+'.'},
+  EU:{subject:'FAST account update',heading:'Your FAST account was updated',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'A credit of '+amount+' '+currency+' was posted to your FAST account.',balance:(amount,currency)=>'Your updated FAST account balance is '+amount+' '+currency+'.'},
+  GB:{subject:'FAST account update',heading:'Your FAST account was updated',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'A credit of '+amount+' '+currency+' was posted to your FAST account.',balance:(amount,currency)=>'Your updated FAST account balance is '+amount+' '+currency+'.'},
+  KR:{subject:'FAST 계정 업데이트',heading:'FAST 계정이 업데이트되었습니다',greeting:name=>name+'님, 안녕하세요.',credit:(amount,currency)=>amount+' '+currency+'의 크레딧이 FAST 계정에 반영되었습니다.',balance:(amount,currency)=>'업데이트된 FAST 계정 잔액은 '+amount+' '+currency+'입니다.'},
+  JP:{subject:'FASTアカウントのお知らせ',heading:'FASTアカウントが更新されました',greeting:name=>name+'様',credit:(amount,currency)=>amount+' '+currency+'のクレジットがFASTアカウントに反映されました。',balance:(amount,currency)=>'更新後のFASTアカウント残高は'+amount+' '+currency+'です。'},
+  TH:{subject:'อัปเดตบัญชี FAST',heading:'บัญชี FAST ของคุณได้รับการอัปเดตแล้ว',greeting:name=>'สวัสดีคุณ'+name,credit:(amount,currency)=>'มีการเพิ่มเครดิตในบัญชี FAST จำนวน '+amount+' '+currency, balance:(amount,currency)=>'ยอดคงเหลือในบัญชี FAST ล่าสุดคือ '+amount+' '+currency},
+  MX:{subject:'Actualización de tu cuenta FAST',heading:'Tu cuenta FAST ha sido actualizada',greeting:name=>'Hola '+name+',',credit:(amount,currency)=>'Se acreditó '+amount+' '+currency+' en tu cuenta FAST.',balance:(amount,currency)=>'El saldo actualizado de tu cuenta FAST es '+amount+' '+currency+'.'}
 };
 
 export default async request => {
   if(request.method!=='POST') return Response.json({error:'Method not allowed.'},{status:405});
   try {
     const env=process.env;
-    const {client}=await requireAdmin(request,env);
     const body=await request.json();
     const profileId=String(body.profile_id||'');
+    const {client}=await requireAdminCustomer(request,env,profileId);
     const amount=Number(body.amount),balance=Number(body.balance);
     const currency=String(body.currency||'');
     if(!profileId||!Number.isFinite(amount)||amount<=0||!Number.isFinite(balance)||!currency) throw new Error('Credit alert details are invalid.');

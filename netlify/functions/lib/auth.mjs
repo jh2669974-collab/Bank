@@ -22,3 +22,14 @@ export async function requireAdmin(request, env) {
   if (error || !membership) throw new Error('Administrator access required.');
   return result;
 }
+
+export async function requireAdminCustomer(request, env, customerId) {
+  const result = await requireAdmin(request, env);
+  if (!customerId || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(customerId)) {
+    throw new Error('Invalid customer account.');
+  }
+  const {data:membership,error} = await result.client.from('bank_customer_tenants')
+    .select('customer_id').eq('customer_id',customerId).eq('admin_id',result.user.id).maybeSingle();
+  if (error || !membership) throw new Error('This customer is not in your administrator workspace.');
+  return result;
+}

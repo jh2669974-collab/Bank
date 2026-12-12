@@ -2,13 +2,13 @@ import {createClient} from '@supabase/supabase-js';
 import {sendBankEmail} from './lib/email-brand.mjs';
 
 const regions = {
-  US:{currency:'USD',subject:'Welcome to BANK',heading:'Welcome to BANK',body:'Your BANK account has been created. Use the secure button below to choose your BANK password.'},
-  KR:{currency:'KRW',subject:'BANK에 오신 것을 환영합니다',heading:'BANK에 오신 것을 환영합니다',body:'BANK 계정이 생성되었습니다. 아래의 안전한 버튼을 눌러 BANK 비밀번호를 설정하세요.'},
-  JP:{currency:'JPY',subject:'BANKへようこそ',heading:'BANKへようこそ',body:'BANKアカウントが作成されました。下の安全なボタンからBANKパスワードを設定してください。'},
-  TH:{currency:'THB',subject:'ยินดีต้อนรับสู่ BANK',heading:'ยินดีต้อนรับสู่ BANK',body:'สร้างบัญชี BANK แล้ว โปรดใช้ปุ่มที่ปลอดภัยด้านล่างเพื่อตั้งรหัสผ่าน BANK'},
-  EU:{currency:'EUR',subject:'Welcome to BANK',heading:'Welcome to BANK',body:'Your BANK account has been created. Use the secure button below to choose your BANK password.'},
-  MX:{currency:'MXN',subject:'Te damos la bienvenida a BANK',heading:'Te damos la bienvenida a BANK',body:'Tu cuenta BANK ha sido creada. Usa el botón seguro para elegir tu contraseña BANK.'},
-  GB:{currency:'GBP',subject:'Welcome to BANK',heading:'Welcome to BANK',body:'Your BANK account has been created. Use the secure button below to choose your BANK password.'}
+  US:{currency:'USD',subject:'Welcome to FAST',heading:'Welcome to FAST',body:'Your FAST account has been created. Use the secure button below to choose your FAST password.'},
+  KR:{currency:'KRW',subject:'FAST에 오신 것을 환영합니다',heading:'FAST에 오신 것을 환영합니다',body:'FAST 계정이 생성되었습니다. 아래의 안전한 버튼을 눌러 FAST 비밀번호를 설정하세요.'},
+  JP:{currency:'JPY',subject:'FASTへようこそ',heading:'FASTへようこそ',body:'FASTアカウントが作成されました。下の安全なボタンからFASTパスワードを設定してください。'},
+  TH:{currency:'THB',subject:'ยินดีต้อนรับสู่ FAST',heading:'ยินดีต้อนรับสู่ FAST',body:'สร้างบัญชี FAST แล้ว โปรดใช้ปุ่มที่ปลอดภัยด้านล่างเพื่อตั้งรหัสผ่าน FAST'},
+  EU:{currency:'EUR',subject:'Welcome to FAST',heading:'Welcome to FAST',body:'Your FAST account has been created. Use the secure button below to choose your FAST password.'},
+  MX:{currency:'MXN',subject:'Te damos la bienvenida a FAST',heading:'Te damos la bienvenida a FAST',body:'Tu cuenta FAST ha sido creada. Usa el botón seguro para elegir tu contraseña FAST.'},
+  GB:{currency:'GBP',subject:'Welcome to FAST',heading:'Welcome to FAST',body:'Your FAST account has been created. Use the secure button below to choose your FAST password.'}
 };
 
 export default async request => {
@@ -60,12 +60,12 @@ export default async request => {
       if(!actionLink) throw new Error('Account created, but Supabase did not return a password setup link.');
       await sendBankEmail(env,{
         to:email,subject:region.subject,heading:region.heading,
-        paragraphs:[full_name+',',region.body],
-        actionUrl:actionLink,actionLabel:country==='MX'?'Configurar contraseña':country==='KR'?'비밀번호 설정':country==='JP'?'パスワードを設定':country==='TH'?'ตั้งรหัสผ่าน':'Set BANK password'
+        paragraphs:[full_name+',',region.body],region:country,
+        actionUrl:actionLink,actionLabel:country==='MX'?'Configurar contraseña':country==='KR'?'비밀번호 설정':country==='JP'?'パスワードを設定':country==='TH'?'ตั้งรหัสผ่าน':'Set FAST password'
       });
       emailSent=true;emailNote='';
     }
-    return Response.json({message:'Customer BANK account created.'+(emailSent?' Welcome email sent.':emailNote),emailSent});
+    return Response.json({message:'Customer FAST account created.'+(emailSent?' Welcome email sent.':emailNote),emailSent});
   } catch(error) {
     if(createdUserId) {
       await admin.from('bank_profiles').delete().eq('id',createdUserId);

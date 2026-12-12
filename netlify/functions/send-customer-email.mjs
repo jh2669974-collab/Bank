@@ -1,13 +1,13 @@
-import {requireAdmin} from './lib/auth.mjs';
+import {requireAdminCustomer} from './lib/auth.mjs';
 import {sendBankEmail} from './lib/email-brand.mjs';
 
 export default async request => {
   if(request.method!=='POST') return Response.json({error:'Method not allowed.'},{status:405});
   try {
     const env=process.env;
-    const {client}=await requireAdmin(request,env);
     const body=await request.json();
     const userId=String(body.user_id||'');
+    const {client}=await requireAdminCustomer(request,env,userId);
     const subject=String(body.subject||'').trim().slice(0,160);
     const message=String(body.message||'').trim().slice(0,5000);
     if(!userId||!subject||!message) throw new Error('Choose a customer and enter a subject and message.');
