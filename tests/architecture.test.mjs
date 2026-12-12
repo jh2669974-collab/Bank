@@ -124,7 +124,9 @@ test('saved customer email enables password-only return login and opening logo s
   assert.match(app, /email\.type='hidden';email\.value=saved;\$\('loginEmailLabel'\)\.classList\.add\('hidden'\)/);
   assert.match(app, /7000-\(Date\.now\(\)-started\)/);
   assert.match(app, /else\{localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\)\}/);
-  assert.match(app, /function showRegionPicker\(purpose='login'\)/);\n  assert.match(app, /if\(!user\)\{current=null;localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\);return\}/);\n  assert.match(html, /<input name="email" type="hidden" autocomplete="username">/);
+  assert.match(app, /function showRegionPicker\(purpose='login'\)/ );
+  assert.match(app, /if\(!user\)\{current=null;localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\);return\}/);
+  assert.match(html, /<input name="email" type="hidden" autocomplete="username">/);
   assert.match(app, /showRegionPicker\('signup'\)/);
 });
 
