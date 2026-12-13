@@ -3,10 +3,6 @@ const $=id=>document.getElementById(id),cfg=window.BANK_CONFIG||{};
 const regions={US:['United States','USD','$','en'],KR:['South Korea','KRW','₩','ko'],JP:['Japan','JPY','¥','ja'],TH:['Thailand','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['Mexico','MXN','$','es'],GB:['United Kingdom','GBP','£','en']};
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
 function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
-function fastTransferSuccessMessage(recipient,reference){
- const messages={en:'Your FAST account-to-account transfer to '+recipient+' was posted to the internal account ledger. Reference: '+reference,ko:recipient+'님에게 보낸 FAST 계정 간 송금이 내부 계정 원장에 기록되었습니다. 참조 번호: '+reference,ja:recipient+'さんへのFAST口座間振込が内部口座台帳に記録されました。照会番号: '+reference,th:'บันทึกการโอน FAST ไปยัง '+recipient+' ในบัญชีภายในแล้ว หมายเลขอ้างอิง: '+reference,es:'La transferencia FAST a '+recipient+' se registró en el libro interno de cuentas. Referencia: '+reference};
- return messages[selectedLanguage]||messages.en;
-}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
