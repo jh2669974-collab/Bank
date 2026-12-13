@@ -400,3 +400,27 @@ test('FAST transfer and sender-aware credit RPCs use an atomic ledger and store 
   assert.match(app,/bank_admin_credit_with_sender/);
   assert.match(app,/data-reference/);
 });
+
+test('credit alerts show sender, masked account and customer phone without a Reason field',()=>{
+  assert.match(sendCreditAlert,/heading:'Credit alert'/);
+  assert.match(sendCreditAlert,/select\('full_name,country,phone'\)/);
+  assert.match(sendCreditAlert,/account_number/);
+  assert.match(sendCreditAlert,/maskedAccountNumber/);
+  assert.match(sendCreditAlert,/Phone number: '\+customerPhone/);
+  assert.match(app,/\['Account number',maskAccountNumber\(details\.accountNumber\)\]/);
+  assert.match(app,/\['Phone number',details\.phoneNumber\|\|'—'\]/);
+  assert.match(app,/\['Available balance',money\(details\.availableBalance\?\?0,currency\)\]/);
+  assert.doesNotMatch(app,/\['Reason',details\.reason\|\|'FAST'\]\]\s*;/);
+});
+test('only pending receipts render Reason and debit confirmation remains visible for seven seconds',()=>{
+  assert.match(app,/const isPending=!credited&&String\(details\.status\|\|'\'\)\.toUpperCase\(\)==='PENDING'/);
+  assert.match(app,/\.\.\.\(isPending\?\[\['Reason',details\.reason\|\|'FAST'\]\]:\[\]\)/);
+  assert.match(app,/setTimeout\(\(\)=>el\.classList\.add\('hidden'\),7000\)/);
+  assert.match(app,/showDebitAlert\(amount,posted\.balance,posted\.currency\|\|account\.currency\)/);
+  assert.match(html,/id="debitAlertToast"/);
+});
+test('Kasikornbank uses the official current logo asset consistently',()=>{
+  const official='https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg';
+  assert.ok(app.includes(official));assert.ok(html.includes(official));assert.ok(emailBrand.includes(official));
+  assert.doesNotMatch(app,/kasikornbank\.com\/SiteCollectionDocuments\/about\/img\/logo\/master-brand\.png/);
+});
