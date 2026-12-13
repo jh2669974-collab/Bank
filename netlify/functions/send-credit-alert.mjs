@@ -59,7 +59,8 @@ export default async request => {
       language.greeting(profile.full_name||'Customer'),
       language.credit(format(amount),currency),
       language.balance(format(balance),currency),
-      'Sent by: '+receipt.sender_name,\n      'Thanks for banking with us.',
+      'Sent by: '+receipt.sender_name,
+      'Thanks for banking with us.',
       'Reference: '+reference.slice(0,160)
     ];
     const delivery=await sendBankEmail(env,{to:data.user.email,subject:language.subject,heading:language.heading,paragraphs,region:country});
