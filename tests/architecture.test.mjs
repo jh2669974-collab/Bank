@@ -265,14 +265,13 @@ test('administrator sign-in uses a separate FAST design without a regional bank 
   assert.doesNotMatch(adminView, /Chase|HSBC|BBVA|Revolut|KB Kookmin|MUFG|Kasikornbank/);
 });
 
-test('administrator authentication and registration follow the selected language', () => {
+test('administrator authentication and registration remain English-only', () => {
   const adminScreen = app.slice(app.indexOf('function showAdminAuthScreen'), app.indexOf('function showLoginScreen'));
-  assert.match(adminScreen, /BANK_I18N\.apply\(selectedLanguage\)/);
+  assert.ok(adminScreen.includes("selectedLanguage='en'"));
+  assert.ok(adminScreen.includes("BANK_I18N.apply('en')"));
+  assert.ok(!adminScreen.includes('BANK_I18N.apply(selectedLanguage)'));
   for (const phrase of ['Create administrator workspace','Create password','Confirm password','Administrator passwords do not match.','Creating administrator workspace…']) {
     assert.ok(translations.includes('"'+phrase+'"'), phrase);
-  }
-  for (const translation of ['관리자 작업 공간 만들기','管理者ワークスペースを作成','สร้างพื้นที่ทำงานผู้ดูแล','Crear espacio de administración']) {
-    assert.ok(translations.includes(translation), translation);
   }
 });
 
@@ -427,4 +426,16 @@ test('Kasikornbank uses the official current logo asset consistently',()=>{
   const official='https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg';
   assert.ok(app.includes(official));assert.ok(html.includes(official));assert.ok(emailBrand.includes(official));
   assert.doesNotMatch(app,/kasikornbank\.com\/SiteCollectionDocuments\/about\/img\/logo\/master-brand\.png/);
+});
+
+
+test('administrator sign-in and workspace always use English regardless of selected customer region', () => {
+  const adminAuth = app.slice(app.indexOf('function showAdminAuthScreen'), app.indexOf('function showLoginScreen'));
+  const adminStart = app.indexOf("document.body.classList.add('admin-mode');if($('topbarBankName')");
+  const adminLoad = app.slice(adminStart, app.indexOf("localStorage.setItem('bankLoginEmail'", adminStart));
+  assert.ok(adminAuth.includes("selectedLanguage='en'"));
+  assert.ok(adminAuth.includes("BANK_I18N.apply('en')"));
+  assert.ok(adminLoad.includes("selectedLanguage='en'"));
+  assert.ok(adminLoad.includes("BANK_I18N.apply('en')"));
+  assert.ok(translations.includes('document.body?.classList.contains("admin-mode") ? "en"'));
 });

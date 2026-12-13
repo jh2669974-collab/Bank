@@ -347,7 +347,8 @@
     nodes.forEach(translateTextNode); translateAttributes(root);
   }
   function apply(language) {
-    active = dictionaries[language] ? language : "en";
+    // The administration workspace is always English, regardless of customer region.
+    active = document.body?.classList.contains("admin-mode") ? "en" : (dictionaries[language] ? language : "en");
     document.documentElement.lang = active;
     document.title = active==="ja"?"BANK | アカウントポータル":active==="ko"?"BANK | 계정 포털":active==="th"?"BANK | พอร์ทัลบัญชี":active==="es"?"BANK | Portal de cuenta":"BANK | Account Portal";
     walk(document.body); document.body.dataset.language = active;
