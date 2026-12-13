@@ -39,6 +39,7 @@ test('customer transfer form is a notice request and does not execute a money tr
   const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
   assert.doesNotMatch(handler,/bank_internal_transfer|bank_create_transfer_request|newTransferRequestId/);
   assert.match(handler,/bank_announcements/);
+  assert.match(handler,/Promise\.allSettled/);
   assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
   assert.match(handler,/Internet connection issue/);
   assert.doesNotMatch(handler,/loadCustomer\(\)|FAST transfer successful/);
