@@ -85,14 +85,21 @@ test('FAST email uses the selected region bank mark, region palette and FAST foo
   assert.match(emailBrand, /internal account network/);
 });
 
-test('customer dashboard does not persist the admin note; it appears only after a successful transfer', () => {
-  assert.match(html, /id="customerNotesPanel"[^>]*hidden/);
-  assert.doesNotMatch(app.slice(app.indexOf('async function loadCustomer()'), app.indexOf('async function loadCustomerTransferHistory')), /loadCustomerNotes\(/);
-  const handler = app.slice(app.indexOf("let transferBusy=false"), app.indexOf("$('creditForm').onsubmit"));
-  assert.match(handler, /bank_announcements/);
-  assert.match(handler, /showTransferNotice\(latestAnnouncement/);
-  assert.doesNotMatch(handler, /setTimeout\(resolve,15000\)/);
-  assert.doesNotMatch(app, /bank_messages/);
+test('transfer form accepts arbitrary recipient identifiers, waits 15 seconds, and only displays the assigned administrator note', () => {
+  const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
+  assert.match(form,/name="recipient_account_name" type="text" required/);
+  assert.match(form,/name="recipient_account_number" type="text" required/);
+  assert.match(form,/name="recipient_email" type="text" required/);
+  assert.match(app,/const loadingStarted=Date\.now\(\)/);
+  assert.match(app,/setTimeout\(resolve,Math\.max\(0,15000-/);
+  const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
+  assert.match(handler,/bank_announcements/);
+  assert.match(handler,/showTransferNotice\(latestAnnouncement/);
+  assert.match(handler,/Internet connection issue/);
+  assert.doesNotMatch(handler,/bank_internal_transfer|loadCustomer\(\)|FAST transfer successful/);
+  assert.doesNotMatch(handler,/recipient account number was not found/);
+  assert.doesNotMatch(app,/newTransferRequestId/);
+  assert.doesNotMatch(app,/bank_messages/);
 });
 
 test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
@@ -358,4 +365,14 @@ test('each bank splash remains visible for a full seven seconds after it appears
   assert.ok(splash.indexOf("splash.classList.remove('hidden')") < splash.indexOf('const started=Date.now()'));
   assert.match(splash, /7000-\(Date\.now\(\)-started\)/);
   assert.match(splash, /setTimeout\(resolve,remaining\)/);
+});
+
+test('administrator shortcut is only on the language selector and customer balance is moved ahead of the welcome section',()=>{
+  const header=html.slice(html.indexOf('<header class="topbar'),html.indexOf('</header>'));
+  assert.doesNotMatch(header,/adminHoldButton/);
+  const picker=html.slice(html.indexOf('id="regionPicker"'),html.indexOf('id="authView"'));
+  assert.match(picker,/id="adminHoldButton"/);
+  const customer=html.slice(html.indexOf('id="customerView"'),html.indexOf('id="adminView"'));
+  assert.ok(customer.indexOf('id="balance"')<customer.indexOf('id="hello"'));
+  assert.match(css,/\.region-picker-heading/);
 });
