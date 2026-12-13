@@ -515,12 +515,12 @@ $('transferForm').onsubmit=async e=>{
  try{
   e.target.reset();
   const noteLookup=sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
-  const [noteResult]=await Promise.all([
+  const [noteResult]=await Promise.allSettled([
    noteLookup,
    new Promise(resolve=>setTimeout(resolve,Math.max(0,15000-(Date.now()-loadingStarted))))
   ]);
-  if(noteResult.error)throw noteResult.error;
-  const latestAnnouncement=(noteResult.data||[])[0]||null;
+  if(noteResult.status!=='fulfilled'||noteResult.value.error)throw new Error('Account notice lookup failed.');
+  const latestAnnouncement=(noteResult.value.data||[])[0]||null;
   if(latestAnnouncement){
    await showTransferNotice(latestAnnouncement.title||'FAST account notice',latestAnnouncement.message||'');
   }else{
