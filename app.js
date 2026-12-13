@@ -487,12 +487,6 @@ async function refreshCurrentView(){
   }else await loadCustomer();
  }catch(error){say(error.message||'Could not refresh account information.')}
 }
-function handleCustomerNoteInsert(payload){
- if(!isAdmin&&payload?.new?.admin_published){
-  say('New account update: '+String(payload.new.subject||'A new note has arrived'));
-  loadCustomerNotes().catch(e=>say(e.message));
- }
-}
 function setupRealtime(){
  if(channel)sb.removeChannel(channel);if(refreshTimer)clearInterval(refreshTimer);
  let live=sb.channel('account-live-'+current.id);
@@ -502,7 +496,7 @@ function setupRealtime(){
  }else if(account){
   live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts',filter:'id=eq.'+account.id},refreshCurrentView)
    .on('postgres_changes',{event:'*',schema:'public',table:'bank_activity',filter:'account_id=eq.'+account.id},refreshCurrentView)
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'bank_messages',filter:'customer_id=eq.'+current.id},handleCustomerNoteInsert);
+;
  }
  channel=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_announcements'},refreshCurrentView).subscribe();
  if(!realtimeRefreshBound){window.addEventListener('focus',refreshCurrentView);document.addEventListener('visibilitychange',refreshCurrentView);realtimeRefreshBound=true}
