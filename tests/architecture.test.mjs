@@ -182,7 +182,7 @@ test('API roles cannot truncate exposed public tables', () => {
 
 
 test('customer and administrator entry points are separated', () => {
-  assert.ok(html.includes('id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Admin" title="Administrator access"></button>'));
+  assert.ok(html.includes('id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Open separate sign-in" title="Separate sign-in">↗</button>'));
   assert.ok(html.includes('id="createAccountBtn" class="text-button" type="button">Create New Account</button>'));
   assert.match(html, /id="createAdminAccountBtn" class="text-button hidden"/);
   assert.match(html, /id="adminSignupForm" class="hidden"/);
