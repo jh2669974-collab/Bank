@@ -83,15 +83,20 @@ function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remo
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.remove('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
+ const flags={US:'🇺🇸',KR:'🇰🇷',JP:'🇯🇵',TH:'🇹🇭',EU:'🇪🇺',MX:'🇲🇽',GB:'🇬🇧'};
+ const flag=flags[code]||'🌐';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.removeAttribute('src');img.hidden=true;img.alt='';}
+ });
+ ['authRegionFlag','dashboardRegionFlag'].forEach(id=>{
+  const mark=$(id);if(mark){mark.textContent=flag;mark.setAttribute('aria-label',region+' flag');}
  });
  if($('topbarBankName'))$('topbarBankName').textContent='FAST';
  if($('dashboardBankName'))$('dashboardBankName').textContent='FAST';
  if($('authBankName'))$('authBankName').textContent='FAST';
- if($('authBankRegion'))$('authBankRegion').textContent='Independent FAST account service · '+region;
- if($('dashboardBankRegion'))$('dashboardBankRegion').textContent='INDEPENDENT FAST ACCOUNT SERVICE · '+region.toUpperCase();
- return {bankName:'FAST',logo:'',region};
+ if($('authBankRegion'))$('authBankRegion').textContent='FAST · '+region;
+ if($('dashboardBankRegion'))$('dashboardBankRegion').textContent='FAST · '+region.toUpperCase();
+ return {bankName:'FAST',logo:'',region,flag};
 }
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
