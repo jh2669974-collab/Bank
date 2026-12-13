@@ -173,7 +173,7 @@ test('every region keeps the same BANK dashboard and varies only the approved id
 
 test('FAST customer-facing copy labels the debit workflow as DEMO', () => {
   assert.doesNotMatch(app, /FAST transfer successful|account-to-account transfer .* was posted/);
-  assert.match(app, /FAST transfer sent/);
+  assert.match(app, /Debited/);\n  assert.match(app, /Credited/);
   assert.match(translations, /FAST transfer successful/);
   assert.match(app,/DEMO/);
 });
@@ -351,7 +351,7 @@ test('email sender verifies SMTP and reports mail-server acceptance',()=>{
   assert.match(emailBrand,/transport\.sendMail/);assert.match(emailBrand,/result\.accepted/);
   assert.match(sendCreditAlert,/receipt\.sender_name/);
   assert.match(sendCreditAlert,/sendBankEmail/);assert.match(sendWelcome,/sendBankEmail/);
-  assert.match(sendCreditAlert,/Credit notification accepted by the mail server/);
+  assert.match(sendCreditAlert,/DEMO credit notification accepted by the mail server/);
 });
 
 test('each bank splash remains visible for a full seven seconds after it appears', () => {
