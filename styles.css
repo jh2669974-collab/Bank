@@ -440,7 +440,7 @@ body.admin-mode #topbarBankLogo,body.admin-mode #authBankLogo,body.admin-mode #d
 body.admin-mode .fast-admin-mark{color:#fff!important}
 
 /* Seven-second debit confirmation shown above the pending receipt. */
-.debit-alert-toast{position:fixed;z-index:3000;top:14px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),560px);padding:15px 18px;border-radius:12px;background:#102b55;color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.24);font-size:14px;font-weight:750;line-height:1.55;text-align:center}
+.debit-alert-toast{position:fixed;z-index:11000;top:14px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),560px);padding:15px 18px;border-radius:12px;background:#102b55;color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.24);font-size:14px;font-weight:750;line-height:1.55;text-align:center}
 /* FAST receipt watermark and tappable account history rows. */
 .pending-receipt-card .receipt-body{position:relative;isolation:isolate;overflow:hidden}
 .receipt-watermark{position:absolute;z-index:-1;right:22px;top:80px;width:210px;height:210px;object-fit:contain;opacity:.055;pointer-events:none}
