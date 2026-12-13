@@ -577,6 +577,13 @@ $('createCustomerForm').onsubmit=async e=>{
   else say('Customer account created, but the setup email failed: '+(result.emailError||'Check the FAST email settings.'));
  }catch(error){say(error.message||'Customer account could not be created.')}
 };
+$('sendCustomerInviteBtn').onclick=async()=>{
+ if(!selectedAdminCustomer){say('Select a customer first.');return}
+ const button=$('sendCustomerInviteBtn');button.disabled=true;
+ try{const result=await callBankFunction('send-customer-invitation',{customer_id:selectedAdminCustomer.profile_id});say(result.message||'Account setup email accepted by the mail server.')}
+ catch(error){say('Account setup email failed: '+error.message)}
+ finally{button.disabled=false}
+};
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
 $('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='BANK password saved.';$('setPasswordForm').classList.add('hidden');await load()};
