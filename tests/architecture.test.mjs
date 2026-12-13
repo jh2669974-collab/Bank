@@ -156,7 +156,7 @@ test('retired customer money RPCs are removed by the cleanup migration', () => {
 
 
 test('KBank and Revolut use official brand-hosted logo assets and Revolut black', () => {
-  assert.match(app, /kasikornbank\.com\/SiteCollectionDocuments\/about\/img\/logo\/master-brand\.png/);
+  assert.ok(app.includes('https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg'));
   assert.ok(app.includes('https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif'));
   assert.ok(app.includes('https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif'));
   assert.match(app, /storage\.googleapis\.com\/revolut-prod-apps_cdn\/Brand\/Retail\/Logos\/Wordmark\/Revolut_Black\.svg/);
@@ -410,7 +410,10 @@ test('credit alerts show sender, masked account and customer phone without a Rea
   assert.ok(app.includes("['Account number',maskAccountNumber(details.accountNumber)]"));
   assert.ok(app.includes("['Phone number',details.phoneNumber||'—']"));
   assert.ok(app.includes("['Available balance',money(details.availableBalance??0,currency)]"));
-  assert.ok(!app.includes("['Reason',details.reason||'FAST']"));
+  const creditFieldsStart=app.indexOf("const fields=credited");
+  const creditFieldsEnd=app.indexOf(":[['Recipient name'",creditFieldsStart);
+  assert.ok(creditFieldsStart>=0&&creditFieldsEnd>creditFieldsStart);
+  assert.doesNotMatch(app.slice(creditFieldsStart,creditFieldsEnd),/Reason/);
 });
 test('only pending receipts render Reason and debit confirmation remains visible for seven seconds',()=>{
   assert.ok(app.includes("const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING'"));
