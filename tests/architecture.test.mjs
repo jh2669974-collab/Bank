@@ -413,11 +413,12 @@ test('only pending receipts render Reason and debit confirmation remains visible
   assert.ok(html.includes('id="debitAlertToast"'));
   assert.match(styles,/\.debit-alert-toast\{position:fixed;z-index:11000/);
 });
-test('no third-party bank marks or bank impersonation language remain in customer-facing resources',()=>{
-  assert.doesNotMatch(app,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|regionBrandLogos/);
-  assert.doesNotMatch(html,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|upload\.wikimedia\.org|kbstar\.com/);
+test('regional logo presentation remains separate from FAST account-service disclosures and email branding',()=>{
+  assert.match(app,/regionBrandLogos/);
+  assert.match(html,/Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
   assert.doesNotMatch(emailBrand,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|\.logo/);
   assert.match(html,/Never enter a bank password, PIN, one-time code/);
+  assert.match(html,/FAST records internal account activity only/);
 });
 
 
@@ -454,11 +455,11 @@ test('Phone Demo buttons are restricted to administrator dashboard markup', () =
  assert.doesNotMatch(customerView, /Phone Demo/);
 });
 
-test('customer sign-in and dashboard display the selected regional flag with FAST branding', () => {
-  assert.match(html, /id="authRegionFlag"/);
-  assert.match(html, /id="dashboardRegionFlag"/);
-  assert.match(app, /const flags=\{US:'🇺🇸',KR:'🇰🇷',JP:'🇯🇵',TH:'🇹🇭',EU:'🇪🇺',MX:'🇲🇽',GB:'🇬🇧'\}/);
-  assert.match(app, /mark\.textContent=flag/);
+test('customer sign-in and dashboard display the selected region bank logos', () => {
+  assert.match(html, /id="authBankLogo"/);
+  assert.match(html, /id="dashboardBankLogo"/);
+  assert.match(app, /regionBrandLogos/);
+  assert.match(app, /img\.src=logo/);
 });
 
 
