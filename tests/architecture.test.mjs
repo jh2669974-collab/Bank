@@ -24,7 +24,7 @@ const truncateSql = read('supabase/migrations/20261213001000_revoke_api_table_tr
 const announcementSql = read('supabase/migrations/20261211200000_scope_announcements_to_admin_workspace.sql');
 
 test('customer home exposes FAST network limits and only the disabled deposit and transfer actions', () => {
-  assert.match(html, /FAST account network: transfers are recorded only between active accounts/);
+  assert.match(html, /id="fastNetworkNotice" class="notice" role="note">FAST<\/div>/);
   assert.match(html, /id="depositButton"[^>]*disabled[^>]*aria-disabled="true"/);
   assert.match(html, /id="transferButton"/);
   assert.doesNotMatch(html, /\bRefund\b/i);
@@ -40,7 +40,8 @@ test('customer transfer posts one idempotent FAST ledger transfer and then displ
   assert.match(handler, /await loadCustomer\(\)/);
   assert.doesNotMatch(handler, /bank_create_transfer_request|bank_messages/);
   assert.ok(handler.includes('bank_announcements'));
-  assert.ok(handler.includes('setTimeout(resolve,5000)'));
+  assert.ok(handler.includes('setTimeout(resolve,15000)'));
+  assert.match(handler, /transferLoading/);
   assert.match(fastTransferSql, /create or replace function public\.bank_internal_transfer/);
   assert.match(fastTransferSql, /bank_transfer_idempotency/);
   assert.match(fastTransferSql, /v_expected_bank := case v_recipient_country/);
@@ -51,12 +52,16 @@ test('customer transfer posts one idempotent FAST ledger transfer and then displ
   assert.match(fastTransferSql, /drop function if exists public\.bank_create_transfer_request/);
 });
 
-test('group notices support create, edit and delete within the publishing administrator workspace', () => {
+test('each administrator has one FAST note with one save control and one delete control', () => {
   assert.match(html, /id="announcementForm"/);
+  assert.match(html, /id="announcementSubmit"[^>]*>Save note/);
+  assert.match(html, /id="announcementDelete"[^>]*>Delete note/);
+  assert.doesNotMatch(html, /id="adminAnnouncements"|customerNoteForm|selectedCustomerNotes/);
   assert.match(app, /loadAdminAnnouncements/);
   assert.match(app, /insert\(\{\.\.\.values,created_by:current\.id\}\)/);
   assert.match(app, /update\(values\)/);
-  assert.match(app, /data-announcement-delete/);
+  assert.match(app, /announcementDelete/);
+  assert.match(app, /delete\(\)\.in\('id',duplicates\)/);
   assert.match(app, /eq\('created_by',current\.id\)/);
   assert.match(announcementSql, /is_published=true/);
   assert.match(announcementSql, /ct\.admin_id=bank_announcements\.created_by/);
@@ -68,10 +73,11 @@ test('account history signs outgoing entries negative and incoming entries posit
   assert.ok(app.includes("outgoing?'−':incoming?'+':''"));
 });
 
-test('FAST account updates load from private notes and workspace announcements without an artificial delay', () => {
+test('customer sees the latest workspace FAST note and the transfer notice waits fifteen seconds', () => {
   assert.match(app, /bank_announcements/);
-  assert.match(app, /No current account update/);
-  assert.ok(!app.includes('setTimeout(resolve,15000)'));
+  assert.match(app, /No current FAST note/);
+  assert.doesNotMatch(app, /bank_messages/);
+  assert.ok(app.includes('setTimeout(resolve,15000)'));
 });
 
 test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
@@ -224,7 +230,8 @@ test('administrator sign-in uses a separate FAST design without a regional bank 
   assert.match(html, /id="adminAuthView"/);
   assert.match(html, /fast-admin-mark/);
   assert.match(html, /id="announcementForm"/);
-  assert.match(html, /id="adminAnnouncements"/);
+  assert.match(html, /id="announcementDelete"/);
+  assert.match(html, /id="announcementStatus"/);
   assert.ok(app.includes('function showAdminAuthScreen()'));
   assert.ok(app.includes("document.body.classList.add('admin-mode')"));
   assert.ok(app.includes("moveAdminControls('adminAuthMount')"));
