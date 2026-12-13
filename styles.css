@@ -349,3 +349,30 @@ body[data-region="GB"]{--region-accent:#DB0011;--region-action-text:#fff;--regio
 .region-choice[data-region="KR"] .region-mark img,
 .region-choice[data-region="JP"] .region-mark img,
 .region-choice[data-region="TH"] .region-mark img{width:100%;height:100%}
+
+/* FAST identity, group notices and signed account activity. */
+#fastNetworkNotice{margin:14px auto 0;max-width:1100px;border:1px solid #e2d7ad;border-radius:10px;background:#fff9e8;color:#624d14;font-weight:650;line-height:1.55}
+body.admin-mode #fastNetworkNotice{display:none}
+body.admin-mode #topbarBankLogo{display:none!important}
+body.admin-mode .brand-copy span{display:inline-block!important;color:#fff;font-size:18px;font-weight:900;letter-spacing:2px}
+body.admin-mode .brand-service-label{display:none}
+.fast-admin-mark{font-size:24px;font-weight:950;letter-spacing:4px;color:#145da0;margin:0 0 18px}
+body[data-region] #adminAuthView .primary{background:#145da0!important;color:#fff!important}
+body[data-region] #adminAuthView .eyebrow{color:#4675a9!important}
+body.admin-mode .topbar{background:#102b55!important}
+.amount-negative{color:#c43c45!important}
+.amount-positive{color:#16834a!important}
+.announcement-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.announcement-actions button{width:auto;min-width:110px}
+.announcement-actions .primary{margin:0}
+.admin-announcements-panel{margin-top:18px}
+#adminAnnouncements .message-card{margin:10px 0}
+@media(max-width:520px){.announcement-actions button{flex:1}}
+
+/* Keep every administrator screen on one fixed FAST palette. */
+body.admin-mode .primary{background:#145da0!important;color:#fff!important}
+body.admin-mode .eyebrow{color:#4675a9!important}
+body.admin-mode .pill{background:#e8f2fc;color:#205b91}
+body.admin-mode .tab.active{color:#145da0;border-color:#145da0}
+body.admin-mode .quick-action{background:#145da0;color:#fff}
+body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;border-color:#dce5ef}

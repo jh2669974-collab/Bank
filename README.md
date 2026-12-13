@@ -5,8 +5,8 @@ A multi-region banking portal with customer and administrator workspaces. It sup
 ## Customer workspace
 - Account registration, sign-in, password recovery and profile photo.
 - Account overview, balance and activity history.
-- Submit a transfer request with recipient bank name, account name, account number, email, currency and amount. The request does not move money between customer accounts. After 15 seconds, the customer sees the latest administrator-published account note, or a Network error if no note is available.
-- Account notes and email notifications.
+- Submit a FAST transfer between active accounts registered on this platform, after the recipient's bank, account name, account number, email and currency are validated. The transfer updates the two internal account ledgers; it does not settle through external bank networks. After the transfer, the customer sees the latest published workspace notice, or a clear transfer result if no notice is available.
+- Private account notes, administrator group notices scoped to each administrator's registered customers, and FAST-branded email notifications. Group notices can be published, edited and deleted from the administrator workspace.
 
 The Deposit control is currently disabled. Customer-to-customer money transfers are not enabled. Administrator credits are the only balance-increasing action and remain restricted to customers in that administrator's workspace.
 
@@ -17,7 +17,7 @@ The Deposit control is currently disabled. Customer-to-customer money transfers 
 - Transfer history and customer account management.
 
 ## Infrastructure
-The website uses Supabase Auth, Postgres and Realtime, with Netlify hosting and serverless functions. Payment-provider processing must be verified against the provider's actual integration and credentials before describing deposits or transfers as externally settled.
+The website uses Supabase Auth, Postgres and Realtime, with Netlify hosting and serverless functions. FAST-branded email messages identify the internal account network and do not use external bank logos. Payment-provider processing must be verified against the provider's actual integration and credentials before describing deposits or transfers as externally settled.
 
 Keep all private credentials in server-side environment variables. Never place service-role keys or provider secrets in browser code or Git.
 
