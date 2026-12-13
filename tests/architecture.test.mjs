@@ -242,10 +242,11 @@ test('administrator shortcut routes to its separate screen after sign-out and su
   assert.match(html, /id="adminAuthMount"/);
 });
 
-test('email header uses each selected bank original logo without a conversion service', () => {
-  assert.ok(emailBrand.includes("src=\"'+regionalLogo+'\""));
-  assert.match(emailBrand, /regionalName/);
-  assert.doesNotMatch(emailBrand, /regionalLogoPng|images\\.weserv\\.nl|output=png/);
+test('email notifications use FAST branding and clearly describe internal account activity', () => {
+  assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
+  assert.match(emailBrand, /FAST Account Services/);
+  assert.match(emailBrand, /does not confirm settlement through an external bank/);
+  assert.doesNotMatch(emailBrand, /regionalLogo|Chase|HSBC|BBVA|Revolut/);
 });
 
 
