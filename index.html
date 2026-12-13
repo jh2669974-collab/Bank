@@ -5,23 +5,23 @@
 <title>FAST | Independent Internal Account Service</title><meta name="description" content="FAST is an independent internal account service. It is not a bank and is not affiliated with or endorsed by any external bank. FAST records internal account activity only; it does not send funds through external bank networks."><link rel="stylesheet" href="/styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<div id="brandSplash" class="brand-splash hidden" aria-hidden="true" role="status" aria-live="polite"><div class="splash-brand-card"><div class="splash-brand-mark"><strong>FAST</strong></div><div id="splashBrandName" class="splash-brand-name">FAST Online Account Service</div><div id="splashBrandRegion" class="splash-brand-region"></div></div></div>
+<div id="brandSplash" class="brand-splash hidden" aria-hidden="true" role="status" aria-live="polite"><div class="splash-brand-card"><div class="splash-brand-mark"><strong>FAST</strong></div><div id="splashBrandName" class="splash-brand-name">Digital First Account Service</div><div id="splashBrandRegion" class="splash-brand-region"></div></div></div>
 <header class="topbar hidden"><div class="brand" aria-label="FAST account services"><div class="brand-copy"><strong>FAST</strong><small class="brand-service-label">Independent account services</small></div></div><div class="top-actions"><button id="logoutBtn" class="secondary hidden" type="button">Sign out</button></div></header>
 <main class="wrap">
-<div id="fastNetworkNotice" class="notice" role="note">FAST</div><p class="service-disclosure" role="note"><strong>Important:</strong> FAST is an independent internal account service, not a bank. It is not affiliated with or endorsed by any bank. FAST records activity within its own account network only; it does not send or settle funds through external bank networks. Never enter a bank password, PIN, one-time code, or card security code here.</p><div id="debitAlertToast" class="debit-alert-toast hidden" role="status" aria-live="polite"></div>
+<div id="fastNetworkNotice" class="notice" role="note">FAST</div><div id="debitAlertToast" class="debit-alert-toast hidden" role="status" aria-live="polite"></div>
 <section id="regionPicker" class="panel auth">
 <div class="region-picker-heading"><h1 id="regionTitle">Choose your language</h1><button id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Open separate sign-in" title="Separate sign-in">↗</button></div><p id="regionIntro" class="muted">Select the language you want to use on this website.</p>
 <div class="region-choices">
-<button type="button" class="region-choice" data-region="US" aria-label="Select United States"><b>United States</b><small>English · USD</small></button>
-<button type="button" class="region-choice" data-region="KR" aria-label="Select South Korea"><b>South Korea</b><small>한국어 · KRW</small></button>
-<button type="button" class="region-choice" data-region="JP" aria-label="Select Japan"><b>Japan</b><small>日本語 · JPY</small></button>
-<button type="button" class="region-choice" data-region="TH" aria-label="Select Thailand"><b>Thailand</b><small>ไทย · THB</small></button>
-<button type="button" class="region-choice" data-region="EU" aria-label="Select European Union"><b>European Union</b><small>English · EUR</small></button>
-<button type="button" class="region-choice" data-region="MX" aria-label="Select Mexico"><b>Mexico</b><small>Español · MXN</small></button>
-<button type="button" class="region-choice" data-region="GB" aria-label="Select United Kingdom"><b>United Kingdom</b><small>English · GBP</small></button>
+<button type="button" class="region-choice" data-region="US" aria-label="Select United States"><span class="country-flag" aria-hidden="true">🇺🇸</span><b>United States</b><small>English · USD</small></button>
+<button type="button" class="region-choice" data-region="KR" aria-label="Select South Korea"><span class="country-flag" aria-hidden="true">🇰🇷</span><b>South Korea</b><small>한국어 · KRW</small></button>
+<button type="button" class="region-choice" data-region="JP" aria-label="Select Japan"><span class="country-flag" aria-hidden="true">🇯🇵</span><b>Japan</b><small>日本語 · JPY</small></button>
+<button type="button" class="region-choice" data-region="TH" aria-label="Select Thailand"><span class="country-flag" aria-hidden="true">🇹🇭</span><b>Thailand</b><small>ไทย · THB</small></button>
+<button type="button" class="region-choice" data-region="EU" aria-label="Select European Union"><span class="country-flag" aria-hidden="true">🇪🇺</span><b>European Union</b><small>English · EUR</small></button>
+<button type="button" class="region-choice" data-region="MX" aria-label="Select Mexico"><span class="country-flag" aria-hidden="true">🇲🇽</span><b>Mexico</b><small>Español · MXN</small></button>
+<button type="button" class="region-choice" data-region="GB" aria-label="Select United Kingdom"><span class="country-flag" aria-hidden="true">🇬🇧</span><b>United Kingdom</b><small>English · GBP</small></button>
 </div><button id="backRegionToLogin" class="text-button" type="button">Back to login</button></section>
 <section id="authView" class="panel auth hidden">
-<div class="auth-bank-identity"><div><strong id="authBankName">FAST</strong><span id="authBankRegion">Independent account services</span></div></div>
+<div class="auth-bank-identity"><div><strong id="authBankName">FAST</strong><span id="authBankRegion">Independent account services</span></div></div><p class="small service-disclosure">Never enter a bank password, PIN, one-time code, or card security code here.</p>
 <p class="eyebrow">FAST ACCOUNT ACCESS</p><h1>FAST account sign in</h1><p class="muted">Sign in to your FAST account or create a new FAST account. Do not use credentials from another bank.</p><p id="authRegionLabel" class="small auth-region-label">Selected language and region: United States · USD</p>
 <form id="loginForm"><label id="loginEmailLabel">Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" placeholder="FAST password" required autocomplete="current-password"></label><button class="primary">Log in</button><button id="forgotPasswordBtn" class="text-button" type="button">Forgot password?</button></form>
 <button id="linkThisDeviceBtn" class="text-button" type="button">Link this device securely</button>
