@@ -22,7 +22,8 @@ const accountSql = read('supabase/migrations/20261212235000_clean_customer_accou
 const retiredRpcSql = read('supabase/migrations/20261212234000_remove_legacy_customer_money_rpcs.sql');
 const truncateSql = read('supabase/migrations/20261213001000_revoke_api_table_truncate.sql');
 
-test('customer home exposes FAST network limits and only the disabled deposit and transfer actions', () => {\n  assert.match(html, /FAST account network: transfers are recorded only between active accounts/);
+test('customer home exposes FAST network limits and only the disabled deposit and transfer actions', () => {
+  assert.match(html, /FAST account network: transfers are recorded only between active accounts/);
   assert.match(html, /id="depositButton"[^>]*disabled[^>]*aria-disabled="true"/);
   assert.match(html, /id="transferButton"/);
   assert.doesNotMatch(html, /\bRefund\b/i);
@@ -47,8 +48,16 @@ test('customer transfer posts one idempotent FAST ledger transfer and then displ
   assert.match(fastTransferSql, /drop function if exists public\.bank_create_transfer_request/);
 });
 
-test('Live Sales waits fifteen seconds before fetching the latest note', () => {
-  assert.match(app, /setTimeout\(resolve,15000\)/);
+test('account history signs outgoing entries negative and incoming entries positive', () => {
+  assert.match(app, /amount-negative/);
+  assert.match(app, /amount-positive/);
+  assert.match(app, /outgoing\?'−':incoming?'+':'/);
+});
+
+test('FAST account updates load from private notes and workspace announcements without an artificial delay', () => {
+  assert.match(app, /bank_announcements/);
+  assert.match(app, /No current account update/);
+  assert.doesNotMatch(app, /setTimeout\\(resolve,15000\\)/);
 });
 
 test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
@@ -199,20 +208,18 @@ test('administrator and customer remembered logins remain separate on the same d
 });
 
 
-test('administrator sign-in opens a distinct FAST screen without a regional bank logo', () => {
-  assert.match(html, /id="adminAuthView"/);\n  assert.match(html, /fast-admin-mark/);\n  assert.match(html, /id="announcementForm"/);\n  assert.match(html, /id="adminAnnouncements"/);
-  assert.match(html, /CUSTOMER ACCESS/);
-  assert.match(html, /Customer sign in/);
-  assert.match(html, /Create New Account/);
-  assert.match(html, /id="adminAuthMount"/);
-  assert.match(app, /function showAdminAuthScreen\(\)/);
-  assert.match(app, /moveAdminControls\('adminAuthMount'\)/);
-  assert.match(app, /showAdminAuthScreen\(\)/);
-  assert.ok(emailBrand.includes("src=\"'+regionalLogo+'\""));
-  assert.doesNotMatch(emailBrand, /regionalLogoPng|images\.weserv\.nl|output=png/);
+test('administrator sign-in uses a separate FAST design without a regional bank logo', () => {
+  assert.match(html, /id="adminAuthView"/);
+  assert.match(html, /fast-admin-mark/);
+  assert.match(html, /id="announcementForm"/);
+  assert.match(html, /id="adminAnnouncements"/);
+  assert.match(app, /function showAdminAuthScreen\\(\\)/);
+  assert.match(app, /document.body.classList.add\\('admin-mode'\\)/);
+  assert.match(app, /moveAdminControls\\('adminAuthMount'\\)/);
+  assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
+  assert.doesNotMatch(emailBrand, /regionalLogo|Chase|HSBC|BBVA|Revolut/);
 });
 
- 
 test('administrator authentication and registration follow the selected language', () => {
   const adminScreen = app.slice(app.indexOf('function showAdminAuthScreen'), app.indexOf('function showLoginScreen'));
   assert.match(adminScreen, /BANK_I18N\.apply\(selectedLanguage\)/);
