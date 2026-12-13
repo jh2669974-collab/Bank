@@ -154,10 +154,10 @@ test('retired customer money RPCs are removed by the cleanup migration', () => {
 });
 
 
-test('regional identity selection uses FAST branding without third-party bank logos', () => {
-  assert.match(app, /bankName:'FAST'/);
-  assert.doesNotMatch(app, /Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|regionBrandLogos/);
-  assert.doesNotMatch(html, /upload\.wikimedia\.org|kbstar\.com|mufg\.jp|kasikornbank|revolut-prod-apps|BBVA_2019|HSBC_logo/);
+test('regional identity selection restores the seven original approved logo assets while retaining FAST service branding', () => {
+  assert.match(app, /regionBrandLogos/);
+  for (const brand of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(app.includes(brand));
+  assert.match(html, /FAST is an independent internal account service/);
   assert.match(styles, /body\[data-region="EU"\]\{--region-accent:#161618/);
 });
 
@@ -196,10 +196,11 @@ test('customer and administrator entry points are separated', () => {
   assert.match(app, /Return to login/);
 });
 
-test('customer registration starts with region and language selection without third-party bank identity', () => {
+test('customer registration starts with region and language selection and its corresponding approved bank logo', () => {
   assert.match(html, /id="regionPicker"/);
   assert.match(html, /class="region-choice" data-region="KR"/);
-  assert.doesNotMatch(html, /Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|upload\.wikimedia\.org|kbstar\.com/);
+  assert.match(html, /KB Kookmin Bank/);
+  assert.match(html, /Chase_logo_2007\.svg/);
   assert.match(html, /FAST is an independent internal account service/);
   const form = html.slice(html.indexOf('id="signupForm"'), html.indexOf('</form>', html.indexOf('id="signupForm"')));
   const fields = ['name="full_name"', 'name="email"', 'name="phone"', 'name="dob"', 'name="address"', 'name="admin_code"', 'name="avatar"', 'name="password"'];
