@@ -519,61 +519,80 @@ function showPendingTransferReceipt(details){
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
- const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt);
- const fields=[
-  ['Recipient name',details.recipientName],
-  ['Recipient bank',details.recipientBank],
-  ['Account number',details.accountNumber],
-  ['Amount',amount],
-  ['Date',date],
-  ['Reference',details.reference],
-  ['Reason',details.reason]
- ];
+ const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
+ const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
+ const fields=credited
+  ?[['Sender',details.senderName],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'DEMO']]
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'DEMO']];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><div class="receipt-bank-mark"><img src="'+esc(logo)+'" alt="'+esc(bank)+' regional logo"><span>'+esc(bank)+'</span></div></div><div class="receipt-body"><p class="receipt-kicker">FAST INTERNAL ACCOUNT NETWORK</p><h2 id="transferNoticeTitle">Pending transfer receipt</h2><span class="receipt-status">PENDING</span><p class="receipt-disclaimer">This is a pending FAST account request only. No funds were sent and this is not confirmation of external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><div class="receipt-bank-mark"><img src="'+esc(logo)+'" alt="'+esc(bank)+' regional logo"><span>'+esc(bank)+'</span></div></div><div class="receipt-body"><img class="receipt-watermark" src="'+esc(logo)+'" alt="" aria-hidden="true"><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit receipt':'Pending transfer receipt')+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':'')+'">'+(credited?'CREDITED':'PENDING')+'</span><p class="receipt-disclaimer">DEMO</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
+$('activity').addEventListener('click',async e=>{
+ const item=e.target.closest('.activity-receipt-trigger');if(!item)return;
+ const reference=item.dataset.reference;if(!reference)return;
+ item.disabled=true;
+ try{
+  const {data:transaction,error}=await sb.from('bank_transactions').select('transaction_type,amount,currency_code,description,recipient_name,recipient_account,recipient_bank,sender_name,reason,status,reference,created_at').eq('account_id',account.id).eq('reference',reference).maybeSingle();
+  if(error)throw error;
+  const outgoing=/transfer_sent|debit|withdrawal/.test(item.dataset.type||'');
+  const credited=transaction?String(transaction.transaction_type||'').toLowerCase()==='credit_received':!outgoing;
+  const details=transaction?{
+   amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
+   createdAt:new Date(transaction.created_at),reference:transaction.reference,
+   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
+   accountNumber:transaction.recipient_account,reason:transaction.reason||transaction.description||'DEMO'
+  }:{
+   amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
+   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   recipientName:'—',recipientBank:'—',accountNumber:'—',reason:item.dataset.description||'DEMO'
+  };
+  await showPendingTransferReceipt(details);
+ }catch(error){say(error.message||'This receipt could not be opened.')}
+ finally{item.disabled=false}
+});
 let transferBusy=false;
 $('transferForm').onsubmit=async e=>{
  e.preventDefault();if(transferBusy)return;transferBusy=true;
  const submit=e.target.querySelector('button[type="submit"]');
  if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
- const formData=new FormData(e.target);
+ const formData=new FormData(e.target),started=Date.now();
  const amount=Number(formData.get('amount'));
- const receiptDetails={
-  amount,
-  currency:String(formData.get('recipient_currency')||'USD'),
-  recipientName:String(formData.get('recipient_account_name')||''),
-  recipientBank:String(formData.get('recipient_bank_name')||''),
-  accountNumber:String(formData.get('recipient_account_number')||''),
-  createdAt:new Date(),
-  reference:'FAST-PEND-'+Date.now().toString(36).toUpperCase()+'-'+crypto.randomUUID().slice(0,8).toUpperCase()
- };
  $('transactionPanel').classList.add('hidden');
  $('transferLoading').classList.remove('hidden');
- const loadingStarted=Date.now();
  try{
-  const [noteResult]=await Promise.allSettled([
-   sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1),
-   new Promise(resolve=>setTimeout(resolve,Math.max(0,15000-(Date.now()-loadingStarted))))
-  ]);
-  if(noteResult.status!=='fulfilled'||noteResult.value.error)throw new Error('Account notice lookup failed.');
-  const latestAnnouncement=(noteResult.value.data||[])[0]||null;
-  if(latestAnnouncement&&String(latestAnnouncement.message||'').trim()){
-   receiptDetails.reason=latestAnnouncement.message;
-   e.target.reset();
-   $('transferLoading').classList.add('hidden');
-   await showPendingTransferReceipt(receiptDetails);
-  }else{
-   e.target.reset();
-   $('transferLoading').classList.add('hidden');
-   await showTransferNotice('Internet connection issue','A network issue prevented this request from receiving an account notice. Please check your internet connection and try again.');
-  }
+  const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
+  if(noticeError)throw noticeError;
+  const latestAnnouncement=(announcements||[])[0]||null;
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published DEMO reason is available. Ask your administrator to publish the reason before submitting.');
+  const requestId=crypto.randomUUID();
+  const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
+   p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
+   p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
+   p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
+   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
+   p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
+  });
+  if(error)throw error;
+  const posted=Array.isArray(data)?data[0]:data;
+  if(!posted?.reference)throw new Error('The DEMO debit could not be verified.');
+  await new Promise(resolve=>setTimeout(resolve,Math.max(0,15000-(Date.now()-started))));
+  const receiptDetails={
+   amount,currency:posted.currency||account.currency,recipientName:String(formData.get('recipient_account_name')||''),
+   recipientBank:String(formData.get('recipient_bank_name')||''),accountNumber:String(formData.get('recipient_account_number')||''),
+   createdAt:new Date(),reference:posted.reference,reason:String(latestAnnouncement.message).trim(),status:'PENDING'
+  };
+  e.target.reset();
+  $('transferLoading').classList.add('hidden');
+  await loadCustomer().catch(()=>{});
+  await showPendingTransferReceipt(receiptDetails);
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('Internet connection issue','A network issue prevented this request from receiving an account notice. Please check your internet connection and try again.');
+  await showTransferNotice('DEMO request not completed',err.message||'The DEMO request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -581,15 +600,26 @@ $('transferForm').onsubmit=async e=>{
  }
 };
 
-$('creditForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const {data,error}=await sb.rpc('bank_admin_credit',{p_account_id:f.get('account_id'),p_amount:Number(f.get('amount')),p_reference:f.get('reference')||null});if(error)throw error;const chosen=customers.find(c=>c.account_id===f.get('account_id'));e.target.reset();await loadAdmin();say('Credit recorded in '+(data?.[0]?.currency||chosen?.currency||'the account currency')+'. The account balance is updated.');if(chosen&&data?.[0]){try{await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,amount:Number(f.get('amount')),currency:data[0].currency,balance:data[0].balance,reference:data[0].reference});say('Account balance updated. The email server accepted the notification; inbox delivery is not yet confirmed.')}catch(mailError){say('Account balance updated, but the email could not be sent: '+mailError.message)}}}catch(err){say(err.message)}};
-$('createCustomerForm').onsubmit=async e=>{
+$('creditForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target);
+ const senderName=String(f.get('sender_name')||'').trim();
+ if(!senderName){say('Enter the sender name.');return}
  try{
-  const result=await callBankFunction('create-customer',{full_name:f.get('full_name'),email:f.get('email'),phone:f.get('phone'),country:f.get('country')});
-  await loadAdmin();e.target.reset();
-  if(result.emailSent)say('Customer account created. The account setup email was accepted by the email server.');
-  else say('Customer account created, but the setup email failed: '+(result.emailError||'Check the FAST email settings.'));
- }catch(error){say(error.message||'Customer account could not be created.')}
+  const {data,error}=await sb.rpc('bank_admin_credit_with_sender',{
+   p_account_id:f.get('account_id'),p_amount:Number(f.get('amount')),
+   p_reference:f.get('reference')||null,p_sender_name:senderName
+  });
+  if(error)throw error;
+  const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
+  e.target.reset();await loadAdmin();
+  say('DEMO credit recorded. The account balance and credited history are updated.');
+  if(chosen&&credit){
+   try{
+    await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
+    say('DEMO credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('DEMO credit recorded, but the email could not be sent: '+mailError.message)}
+  }
+ }catch(err){say(err.message)}
 };
 $('sendCustomerInviteBtn').onclick=async()=>{
  if(!selectedAdminCustomer){say('Select a customer first.');return}
@@ -602,7 +632,7 @@ $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.targ
 
 $('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='BANK password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={createCustomerForm:'Creating customer account…',loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;

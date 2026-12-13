@@ -38,6 +38,13 @@ export default async request => {
       .order('created_at',{ascending:false})
       .limit(1).maybeSingle();
     if(creditError||!credit) throw new Error('The referenced account credit could not be verified.');
+    const {data:receipt,error:receiptError}=await client.from('bank_transactions')
+      .select('sender_name')
+      .eq('account_id',account.id)
+      .eq('reference',reference)
+      .eq('transaction_type','credit_received')
+      .maybeSingle();
+    if(receiptError||!receipt?.sender_name) throw new Error('The credited sender name could not be verified.');
     const amount=Number(credit.amount),balance=Number(account.balance);
     const currency=String(account.currency||account.currency_code||'').toUpperCase();
     if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(balance)||!currency) throw new Error('Verified account-credit details are incomplete.');
@@ -52,11 +59,11 @@ export default async request => {
       language.greeting(profile.full_name||'Customer'),
       language.credit(format(amount),currency),
       language.balance(format(balance),currency),
-      'Thanks for banking with us.',
+      'Sent by: '+receipt.sender_name,\n      'Thanks for banking with us.',
       'Reference: '+reference.slice(0,160)
     ];
     const delivery=await sendBankEmail(env,{to:data.user.email,subject:language.subject,heading:language.heading,paragraphs,region:country});
-    return Response.json({message:'Credit notification accepted by the mail server. Inbox delivery is not yet confirmed.',delivery});
+    return Response.json({message:'DEMO credit notification accepted by the mail server. Inbox delivery is not yet confirmed.',delivery});
   } catch(error) {
     return Response.json({error:error.message||'Credit alert could not be sent.'},{status:400});
   }
