@@ -460,3 +460,11 @@ test('customer sign-in and dashboard display the selected regional flag with FAS
   assert.match(app, /const flags=\{US:'🇺🇸',KR:'🇰🇷',JP:'🇯🇵',TH:'🇹🇭',EU:'🇪🇺',MX:'🇲🇽',GB:'🇬🇧'\}/);
   assert.match(app, /mark\.textContent=flag/);
 });
+
+
+test('restores all seven original regional bank logo brands and logo image targets', async () => {
+ const html=await read('index.html'),app=await read('app.js');
+ for(const id of ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo']) assert.ok(html.includes('id="'+id+'"'),'missing '+id);
+ for(const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(app.includes(name),'missing '+name);
+ assert.match(app,/regionBrandLogos/);
+});
