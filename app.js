@@ -587,15 +587,18 @@ $('transferForm').onsubmit=async e=>{
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
   if(!posted?.reference)throw new Error('The DEMO debit could not be verified.');
+  e.target.reset();
+  await loadCustomer().catch(()=>{
+   account.balance=Number(posted.balance);
+   $('balance').textContent=money(account.balance,posted.currency||account.currency);
+  });
   await new Promise(resolve=>setTimeout(resolve,Math.max(0,15000-(Date.now()-started))));
   const receiptDetails={
    amount,currency:posted.currency||account.currency,recipientName:String(formData.get('recipient_account_name')||''),
    recipientBank:String(formData.get('recipient_bank_name')||''),accountNumber:String(formData.get('recipient_account_number')||''),
-   createdAt:new Date(),reference:posted.reference,reason:String(latestAnnouncement.message).trim(),status:'PENDING'
+   createdAt:new Date(started),reference:posted.reference,reason:String(latestAnnouncement.message).trim(),status:'PENDING'
   };
-  e.target.reset();
   $('transferLoading').classList.add('hidden');
-  await loadCustomer().catch(()=>{});
   await showPendingTransferReceipt(receiptDetails);
  }catch(err){
   $('transferLoading').classList.add('hidden');
