@@ -236,7 +236,7 @@
       "This is the separate administrator area. Customers should use the customer login screen.":"이곳은 별도의 관리자 영역입니다. 고객은 고객 로그인 화면을 이용하세요.",
       "Create administrator account":"관리자 계정 만들기", "Back to sign in":"로그인으로 돌아가기",
       "Your customers and invitation code will be private to your workspace.":"고객과 초대 코드는 작업 공간에서 비공개로 유지됩니다.",
-      "Six-digit invitation code":"6자리 초대 코드", "Enter the code supplied by your administrator.":"관리자가 제공한 코드를 입력하세요.",
+      "Six-digit invitation code":"6자리 초대 코드", "Enter the six-digit invitation code you received.":"받으신 6자리 초대 코드를 입력하세요.",
       "Choose photo":"사진 선택", "Use at least 8 characters.":"8자 이상 입력하세요.",
       "Your BANK password":"BANK 비밀번호", "Confirm your BANK password":"BANK 비밀번호 확인", "Create administrator workspace":"관리자 작업 공간 만들기", "Create password":"비밀번호 만들기", "Confirm password":"비밀번호 확인", "Administrator sign-in. Use your administrator email and password.":"관리자 로그인입니다. 관리자 이메일과 비밀번호를 사용하세요.", "Administrator passwords do not match.":"관리자 비밀번호가 일치하지 않습니다.", "Creating administrator workspace…":"관리자 작업 공간을 만드는 중…"
     },
@@ -257,7 +257,7 @@
       "This is the separate administrator area. Customers should use the customer login screen.":"ここは管理者専用エリアです。お客様はお客様ログイン画面をご利用ください。",
       "Create administrator account":"管理者アカウントを作成", "Back to sign in":"サインインに戻る",
       "Your customers and invitation code will be private to your workspace.":"お客様と招待コードはこのワークスペース内で非公開になります。",
-      "Six-digit invitation code":"6桁の招待コード", "Enter the code supplied by your administrator.":"管理者から受け取ったコードを入力してください。",
+      "Six-digit invitation code":"6桁の招待コード", "Enter the six-digit invitation code you received.":"受け取った6桁の招待コードを入力してください。",
       "Choose photo":"写真を選択", "Use at least 8 characters.":"8文字以上で入力してください。", "Create administrator workspace":"管理者ワークスペースを作成", "Create password":"パスワードを作成", "Confirm password":"パスワードを確認", "Administrator sign-in. Use your administrator email and password.":"管理者サインインです。管理者用メールアドレスとパスワードを使用してください。", "Administrator passwords do not match.":"管理者パスワードが一致しません。", "Creating administrator workspace…":"管理者ワークスペースを作成しています…"
     },
     th: {
@@ -277,7 +277,7 @@
       "This is the separate administrator area. Customers should use the customer login screen.":"นี่คือพื้นที่สำหรับผู้ดูแลโดยเฉพาะ ลูกค้าควรใช้หน้าล็อกอินลูกค้า",
       "Create administrator account":"สร้างบัญชีผู้ดูแล", "Back to sign in":"กลับไปเข้าสู่ระบบ",
       "Your customers and invitation code will be private to your workspace.":"ลูกค้าและรหัสเชิญของคุณจะเป็นข้อมูลส่วนตัวในพื้นที่ทำงานนี้",
-      "Six-digit invitation code":"รหัสเชิญ 6 หลัก", "Enter the code supplied by your administrator.":"กรอกรหัสที่ได้รับจากผู้ดูแล",
+      "Six-digit invitation code":"รหัสเชิญ 6 หลัก", "Enter the six-digit invitation code you received.":"กรอกรหัสเชิญ 6 หลักที่คุณได้รับ",
       "Choose photo":"เลือกรูปภาพ", "Use at least 8 characters.":"กรุณาใช้รหัสผ่านอย่างน้อย 8 ตัวอักษร", "Create administrator workspace":"สร้างพื้นที่ทำงานผู้ดูแล", "Create password":"สร้างรหัสผ่าน", "Confirm password":"ยืนยันรหัสผ่าน", "Administrator sign-in. Use your administrator email and password.":"เข้าสู่ระบบผู้ดูแล โปรดใช้อีเมลและรหัสผ่านผู้ดูแล", "Administrator passwords do not match.":"รหัสผ่านผู้ดูแลไม่ตรงกัน", "Creating administrator workspace…":"กำลังสร้างพื้นที่ทำงานผู้ดูแล…"
     },
     es: {
@@ -297,7 +297,7 @@
       "This is the separate administrator area. Customers should use the customer login screen.":"Esta es el área exclusiva para administradores. Los clientes deben usar la pantalla de acceso de clientes.",
       "Create administrator account":"Crear cuenta de administrador", "Back to sign in":"Volver al inicio de sesión",
       "Your customers and invitation code will be private to your workspace.":"Tus clientes y tu código de invitación serán privados en tu espacio de trabajo.",
-      "Six-digit invitation code":"Código de invitación de seis dígitos", "Enter the code supplied by your administrator.":"Introduce el código proporcionado por tu administrador.",
+      "Six-digit invitation code":"Código de invitación de seis dígitos", "Enter the six-digit invitation code you received.":"Introduce el código de invitación de seis dígitos que recibiste.",
       "Choose photo":"Elegir foto", "Use at least 8 characters.":"Usa al menos 8 caracteres.", "Create administrator workspace":"Crear espacio de administración", "Create password":"Crear contraseña", "Confirm password":"Confirmar contraseña", "Administrator sign-in. Use your administrator email and password.":"Inicio de sesión de administrador. Usa tu correo y contraseña de administrador.", "Administrator passwords do not match.":"Las contraseñas de administrador no coinciden.", "Creating administrator workspace…":"Creando el espacio de administración…"
     }
   };
