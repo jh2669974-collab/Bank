@@ -431,7 +431,11 @@ test('Kasikornbank uses the official current logo asset consistently',()=>{
 
 
 test('administrator sign-in and workspace always use English regardless of selected customer region', () => {
-  assert.match(app, /function showAdminAuthScreen\(\)[\\s\\S]*?selectedLanguage='en'[\\s\\S]*?BANK_I18N\\.apply\\('en'\)/);
-  assert.match(app, /if\(isAdmin\)\{[\\s\\S]*?selectedLanguage='en'[\\s\\S]*?BANK_I18N\\.apply\\('en'\)/);
-  assert.match(translations, /document\.body\?\.classList\.contains\("admin-mode"\) \? "en"/);
+  const adminAuth = app.slice(app.indexOf('function showAdminAuthScreen'), app.indexOf('function showLoginScreen'));
+  const adminLoad = app.slice(app.indexOf('if(isAdmin){'), app.indexOf("localStorage.setItem('bankLoginEmail'"));
+  assert.ok(adminAuth.includes("selectedLanguage='en'"));
+  assert.ok(adminAuth.includes("BANK_I18N.apply('en')"));
+  assert.ok(adminLoad.includes("selectedLanguage='en'"));
+  assert.ok(adminLoad.includes("BANK_I18N.apply('en')"));
+  assert.ok(translations.includes('document.body?.classList.contains("admin-mode") ? "en"'));
 });
