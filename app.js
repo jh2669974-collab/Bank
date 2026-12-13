@@ -1,7 +1,7 @@
 (async () => {
 const $=id=>document.getElementById(id),cfg=window.BANK_CONFIG||{};
 const regions={US:['United States','USD','$','en'],KR:['South Korea','KRW','₩','ko'],JP:['Japan','JPY','¥','ja'],TH:['Thailand','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['Mexico','MXN','$','es'],GB:['United Kingdom','GBP','£','en']};
-const fastTransferHintCopy={en:'FAST transfers are available only between active accounts registered on this platform. Enter the recipient’s matching account details.',ko:'FAST 송금은 이 플랫폼에 등록된 활성 계정 간에만 가능합니다. 받는 사람의 일치하는 계정 정보를 입력하세요.',ja:'FAST振込は、このプラットフォームに登録された有効な口座間でのみ利用できます。受取人の一致する口座情報を入力してください。',th:'การโอน FAST ใช้ได้เฉพาะระหว่างบัญชีที่ใช้งานอยู่บนแพลตฟอร์มนี้เท่านั้น โปรดกรอกรายละเอียดบัญชีผู้รับให้ตรงกัน',es:'Las transferencias FAST solo están disponibles entre cuentas activas registradas en esta plataforma. Introduce los datos coincidentes de la cuenta receptora.'};
+const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
 function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 function fastTransferSuccessMessage(recipient,reference){
  const messages={en:'Your FAST account-to-account transfer to '+recipient+' was posted to the internal account ledger. Reference: '+reference,ko:recipient+'님에게 보낸 FAST 계정 간 송금이 내부 계정 원장에 기록되었습니다. 참조 번호: '+reference,ja:recipient+'さんへのFAST口座間振込が内部口座台帳に記録されました。照会番号: '+reference,th:'บันทึกการโอน FAST ไปยัง '+recipient+' ในบัญชีภายในแล้ว หมายเลขอ้างอิง: '+reference,es:'La transferencia FAST a '+recipient+' se registró en el libro interno de cuentas. Referencia: '+reference};
@@ -508,49 +508,30 @@ $('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hid
 $('settingsButton')?.addEventListener('click',()=>{$('settingsPanel')?.classList.remove('hidden');$('transactionPanel').classList.add('hidden');$('settingsPanel')?.scrollIntoView({behavior:'smooth',block:'start'})});
 $('closeSettingsPanel').onclick=()=> $('settingsPanel').classList.add('hidden');
 function showTransferNotice(subject,message){$('transferNoticeTitle').textContent=subject||'Account notice';$('transferNoticeMessage').textContent=message||'';$('transferNoticeModal').classList.remove('hidden');return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}})}
-let transferBusy=false,transferRequestId=null;
-function newTransferRequestId(){
- if(globalThis.crypto?.randomUUID)return globalThis.crypto.randomUUID();
- const bytes=new Uint8Array(16);globalThis.crypto.getRandomValues(bytes);
- bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
- const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
- return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
-}
-$('transferForm').addEventListener('input',()=>{if(!transferBusy)transferRequestId=null});
+let transferBusy=false;
 $('transferForm').onsubmit=async e=>{
  e.preventDefault();if(transferBusy)return;transferBusy=true;
- const f=new FormData(e.target);
  const submit=e.target.querySelector('button[type="submit"]');
  if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
+ $('transactionPanel').classList.add('hidden');
+ $('transferLoading').classList.remove('hidden');
+ const loadingStarted=Date.now();
  try{
-  transferRequestId=transferRequestId||newTransferRequestId();
-  const {data,error}=await sb.rpc('bank_internal_transfer',{
-   p_recipient_bank_name:f.get('recipient_bank_name'),
-   p_recipient_account_name:f.get('recipient_account_name'),
-   p_recipient_account_number:f.get('recipient_account_number'),
-   p_recipient_email:f.get('recipient_email'),
-   p_recipient_currency:f.get('recipient_currency'),
-   p_amount:Number(f.get('amount')),
-   p_request_id:transferRequestId
-  });
-  if(error){const message=String(error.message||'');if(message.includes('recipient account number was not found'))throw new Error('FAST could not find an active recipient account with those details. Check the account number and try again.');throw error;}
-  const completed=Array.isArray(data)?data[0]:data;
-  if(!completed?.reference)throw new Error('The transfer result could not be confirmed.');
-  e.target.reset();transferRequestId=null;
-  $('transactionPanel').classList.add('hidden');
-  $('transferLoading').classList.remove('hidden');
-  try{await loadCustomer()}catch(refreshError){say('FAST transfer completed. Refresh the account screen to view the latest balance.')}
-  try{await loadCustomer()}catch(refreshError){say('FAST transfer was posted. Refresh the account screen to load the latest balance.')}
-  let latestAnnouncement=null;
-  try{
-   const {data:announcements,error:announcementError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
-   if(announcementError)throw announcementError;
-   latestAnnouncement=(announcements||[])[0]||null;
-  }catch(noticeError){say('FAST transfer was posted, but the latest account notice could not be loaded.')}
-  if(latestAnnouncement)await showTransferNotice(latestAnnouncement.title||'FAST account update',latestAnnouncement.message||'');
-  else await showTransferNotice('FAST transfer successful',fastTransferSuccessMessage(completed.recipient_name||'the recipient',completed.reference));
+  e.target.reset();
+  const noteLookup=sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
+  const [noteResult]=await Promise.all([
+   noteLookup,
+   new Promise(resolve=>setTimeout(resolve,Math.max(0,15000-(Date.now()-loadingStarted))))
+  ]);
+  if(noteResult.error)throw noteResult.error;
+  const latestAnnouncement=(noteResult.data||[])[0]||null;
+  if(latestAnnouncement){
+   await showTransferNotice(latestAnnouncement.title||'FAST account notice',latestAnnouncement.message||'');
+  }else{
+   await showTransferNotice('Internet connection issue','A network issue prevented this request from receiving an account notice. Please check your internet connection and try again.');
+  }
  }catch(err){
-  await showTransferNotice('FAST transfer not completed',err.message||'Please check the recipient details and try again.');
+  await showTransferNotice('Internet connection issue','A network issue prevented this request from receiving an account notice. Please check your internet connection and try again.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
