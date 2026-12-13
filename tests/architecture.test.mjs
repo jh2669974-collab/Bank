@@ -236,7 +236,7 @@ test('administrator shortcut routes to its separate screen after sign-out and su
   assert.match(html, /id="adminHoldButton"[^>]*><\/button>/);
   assert.doesNotMatch(app, /if\(!adminLoginRequested\)adminLoginRequested=localStorage\.getItem\('bankAdminMode'\)==='true'/);
   assert.match(app, /adminAuthMount/);
-  assert.match(html, /id="adminAuthView" class="panel auth hidden"/);
+  assert.match(html, /id="adminAuthView" class="panel auth admin-auth-view hidden"/);
   assert.match(html, /id="adminAuthMount"/);
 });
 
