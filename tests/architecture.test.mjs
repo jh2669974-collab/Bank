@@ -428,3 +428,10 @@ test('Kasikornbank uses the official current logo asset consistently',()=>{
   assert.ok(app.includes(official));assert.ok(html.includes(official));assert.ok(emailBrand.includes(official));
   assert.doesNotMatch(app,/kasikornbank\.com\/SiteCollectionDocuments\/about\/img\/logo\/master-brand\.png/);
 });
+
+
+test('administrator sign-in and workspace always use English regardless of selected customer region', () => {
+  assert.match(app, /function showAdminAuthScreen\(\)[\\s\\S]*?selectedLanguage='en'[\\s\\S]*?BANK_I18N\\.apply\\('en'\)/);
+  assert.match(app, /if\(isAdmin\)\{[\\s\\S]*?selectedLanguage='en'[\\s\\S]*?BANK_I18N\\.apply\\('en'\)/);
+  assert.match(translations, /document\.body\?\.classList\.contains\("admin-mode"\) \? "en"/);
+});
