@@ -21,6 +21,7 @@ const headSql = read('supabase/migrations/20261212223000_head_admin_controls.sql
 const accountSql = read('supabase/migrations/20261212235000_clean_customer_account_creation.sql');
 const retiredRpcSql = read('supabase/migrations/20261212234000_remove_legacy_customer_money_rpcs.sql');
 const truncateSql = read('supabase/migrations/20261213001000_revoke_api_table_truncate.sql');
+const announcementSql = read('supabase/migrations/20261211200000_scope_announcements_to_admin_workspace.sql');
 
 test('customer home exposes FAST network limits and only the disabled deposit and transfer actions', () => {
   assert.match(html, /FAST account network: transfers are recorded only between active accounts/);
@@ -48,6 +49,17 @@ test('customer transfer posts one idempotent FAST ledger transfer and then displ
   assert.match(fastTransferSql, /transfer_received/);
   assert.match(fastTransferSql, /grant execute on function public\.bank_internal_transfer/);
   assert.match(fastTransferSql, /drop function if exists public\.bank_create_transfer_request/);
+});
+
+test('group notices support create, edit and delete within the publishing administrator workspace', () => {
+  assert.match(html, /id="announcementForm"/);
+  assert.match(app, /loadAdminAnnouncements/);
+  assert.match(app, /insert\(\{\.\.\.values,created_by:current\.id\}\)/);
+  assert.match(app, /update\(values\)/);
+  assert.match(app, /data-announcement-delete/);
+  assert.match(app, /eq\('created_by',current\.id\)/);
+  assert.match(announcementSql, /is_published=true/);
+  assert.match(announcementSql, /ct\.admin_id=bank_announcements\.created_by/);
 });
 
 test('account history signs outgoing entries negative and incoming entries positive', () => {
