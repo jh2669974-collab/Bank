@@ -11,7 +11,7 @@ const palettes={
 const copy={
   US:{preheader:'A FAST account update is ready.',label:'FAST ACCOUNT UPDATE',button:'Open FAST account',disclosure:'This email reports an update within the FAST internal account network. It does not confirm settlement through an external bank.',footer:'FAST'},
   EU:{preheader:'A FAST account update is ready.',label:'FAST ACCOUNT UPDATE',button:'Open FAST account',disclosure:'This email reports an update within the FAST internal account network. It does not confirm settlement through an external bank.',footer:'FAST'},
-  GB:{preheader:'A FAST account update is ready.',label:'FAST ACCOUNT UPDATE',button:'Open FAST account',disclosure:'This email reports an update within the FAST internal account network. It does not confirm settlement through an external bank.',footer:'FAST account services · Automated notification.'},
+  GB:{preheader:'A FAST account update is ready.',label:'FAST ACCOUNT UPDATE',button:'Open FAST account',disclosure:'This email reports an update within the FAST internal account network. It does not confirm settlement through an external bank.',footer:'FAST'},
   KR:{preheader:'FAST 계정 업데이트가 도착했습니다.',label:'FAST 계정 업데이트',button:'FAST 계정 열기',disclosure:'이 이메일은 FAST 내부 계정 네트워크의 업데이트를 알립니다. 외부 은행을 통한 결제를 확인하는 내용은 아닙니다.',footer:'FAST'},
   JP:{preheader:'FASTアカウントの更新があります。',label:'FASTアカウント更新',button:'FASTアカウントを開く',disclosure:'このメールはFAST内部アカウントネットワーク内の更新をお知らせするものです。外部銀行での決済を確認するものではありません。',footer:'FAST'},
   TH:{preheader:'มีการอัปเดตบัญชี FAST',label:'อัปเดตบัญชี FAST',button:'เปิดบัญชี FAST',disclosure:'อีเมลนี้แจ้งการอัปเดตภายในเครือข่ายบัญชี FAST เท่านั้น ไม่ใช่การยืนยันการชำระเงินผ่านธนาคารภายนอก',footer:'FAST'},
