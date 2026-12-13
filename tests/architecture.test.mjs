@@ -217,15 +217,15 @@ test('customer registration starts with readable language and bank selection, th
   assert.deepEqual(positions, [...positions].sort((a,b) => a-b));
 });
 
-test('saved customer email enables password-only return login and opening logo stays visible seven seconds', () => {
+test('cross-device login asks for the registered email once, then supports password-only return login and keeps the seven-second splash', () => {
   assert.match(app, /localStorage\.getItem\('bankLoginEmail'\)/);
-  assert.match(app, /email\.type='hidden';email\.value=saved;\$\('loginEmailLabel'\)\.classList\.add\('hidden'\)/);
+  assert.match(app, /email\.type=saved\?'hidden':'email';email\.required=!saved;email\.value=saved/);
   assert.match(app, /7000-\(Date\.now\(\)-started\)/);
   assert.match(app.slice(app.indexOf('async function chooseRegion'), app.indexOf("document.querySelectorAll('.region-choice'")), /await showBrandSplash\(code\)/);
   assert.match(app, /if\(data\?\.session\)await sb\.auth\.signOut\(\{scope:'local'\}\);localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\)/);
   assert.match(app, /function showRegionPicker\(purpose='login'\)/ );
   assert.match(app, /if\(!user\)\{current=null;localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\);return\}/);
-  assert.match(html, /<input name="email" type="hidden" autocomplete="username">/);
+  assert.match(html, /<input name="email" type="email" autocomplete="username" required>/);
   assert.match(app, /\$\('createAccountBtn'\)\.onclick=\(\)=>\{accountCreationRequested=true;showCustomerSignup\(\)\}/);
   assert.match(app, /function showCustomerSignup\(\)/);
 });
@@ -316,12 +316,12 @@ test('customer selects the resolved ID after password authentication and continu
   assert.match(app, /sessionStorage\.setItem\('bankCustomerIdConfirmed',current\.id\)/);
 });
 
-test('new devices can be securely linked by one-time email magic link without exposing email on normal login', () => {
+test('new devices can sign in with registered email and password; optional secure email linking remains available', () => {
   assert.match(html, /id="linkThisDeviceBtn"/);
   assert.match(html, /id="deviceLinkPanel"/);
   assert.match(html, /id="deviceLinkForm"/);
   assert.match(app, /signInWithOtp\(\{email,options:\{shouldCreateUser:false,emailRedirectTo:/);
-  assert.match(app, /if\(!email\)\{\$\('linkThisDeviceBtn'\)\.click\(\)/);
+  assert.match(app, /Enter your registered customer email and password on a new device/);
   assert.match(app, /localStorage\.setItem\('bankLoginEmail',String\(user\.email\|\|''\)\)/);
 });
 
@@ -438,4 +438,13 @@ test('administrator sign-in and workspace always use English regardless of selec
   assert.ok(adminLoad.includes("selectedLanguage='en'"));
   assert.ok(adminLoad.includes("BANK_I18N.apply('en')"));
   assert.ok(translations.includes('document.body?.classList.contains("admin-mode") ? "en"'));
+});
+
+test('customer and administrator accounts can authenticate from a fresh browser without relying on device-local saved email',()=>{
+  assert.match(html, /<label id="loginEmailLabel">Email<input name="email" type="email" autocomplete="username" required><\/label>/);
+  assert.match(app, /function syncLoginIdentity\(\)\{const saved=localStorage\.getItem\('bankLoginEmail'\)\|\|'';const email=\$\('loginForm'\)\.elements\.email;email\.type=saved\?'hidden':'email';email\.required=!saved/);
+  assert.match(app, /function syncAdminLoginIdentity\(\)\{const saved=localStorage\.getItem\('bankAdminLoginEmail'\)\|\|'';const email=\$\('loginForm'\)\.elements\.email;email\.type=saved\?'hidden':'email';email\.required=!saved/);
+  assert.match(app, /signInWithPassword\(\{email,password:f\.get\('password'\)\}\)/);
+  assert.match(app, /localStorage\.setItem\(adminLoginRequested\?'bankAdminLoginEmail':'bankLoginEmail',email\)/);
+  assert.match(app, /Enter your administrator email and password on this device/);
 });
