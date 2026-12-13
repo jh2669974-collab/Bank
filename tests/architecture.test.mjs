@@ -173,7 +173,8 @@ test('every region keeps the same BANK dashboard and varies only the approved id
 
 test('FAST customer-facing copy labels the debit workflow as DEMO', () => {
   assert.doesNotMatch(app, /FAST transfer successful|account-to-account transfer .* was posted/);
-  assert.match(app, /Debited/);\n  assert.match(app, /Credited/);
+  assert.match(app, /Debited/);
+  assert.match(app, /Credited/);
   assert.match(translations, /FAST transfer successful/);
   assert.match(app,/DEMO/);
 });
