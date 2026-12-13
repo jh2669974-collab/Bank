@@ -272,7 +272,7 @@ test('administrator authentication and registration follow the selected language
 
 test('administrator shortcut routes to its separate screen after sign-out and survives refresh', () => {
   assert.match(app, /adminHoldButton\.textContent='↗'/);
-  assert.match(html, /id="adminHoldButton"[^>]*><\/button>/);
+  assert.match(html, /id="adminHoldButton"[^>]*>↗<\/button>/);
   assert.doesNotMatch(app, /if\(!adminLoginRequested\)adminLoginRequested=localStorage\.getItem\('bankAdminMode'\)==='true'/);
   assert.match(app, /adminAuthMount/);
   assert.match(html, /id="adminAuthView" class="panel auth admin-auth-view hidden"/);
