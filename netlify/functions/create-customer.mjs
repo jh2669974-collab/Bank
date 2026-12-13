@@ -2,20 +2,19 @@ import {requireAdmin} from './lib/auth.mjs';
 import {sendBankEmail} from './lib/email-brand.mjs';
 
 const regions = {
-  US:{currency:'USD',subject:'Welcome',heading:'Welcome',body:'Your account has been created. Use the secure button below to choose your password.'},
-  KR:{currency:'KRW',subject:'계정 생성 안내',heading:'계정이 생성되었습니다',body:'아래의 안전한 버튼을 눌러 비밀번호를 설정하세요.'},
-  JP:{currency:'JPY',subject:'アカウント作成のお知らせ',heading:'アカウントが作成されました',body:'下の安全なボタンからパスワードを設定してください。'},
-  TH:{currency:'THB',subject:'สร้างบัญชีเรียบร้อยแล้ว',heading:'สร้างบัญชีเรียบร้อยแล้ว',body:'โปรดใช้ปุ่มด้านล่างเพื่อตั้งรหัสผ่าน'},
-  EU:{currency:'EUR',subject:'Welcome',heading:'Welcome',body:'Your account has been created. Use the secure button below to choose your password.'},
-  MX:{currency:'MXN',subject:'Tu cuenta ha sido creada',heading:'Tu cuenta ha sido creada',body:'Usa el botón seguro para elegir tu contraseña.'},
-  GB:{currency:'GBP',subject:'Welcome',heading:'Welcome',body:'Your account has been created. Use the secure button below to choose your password.'}
+  US:{subject:'FAST account setup',heading:'Your FAST account is ready',body:'Use the secure button below to choose your account password.'},
+  KR:{subject:'FAST 계정 설정',heading:'FAST 계정이 준비되었습니다',body:'아래의 안전한 버튼을 눌러 계정 비밀번호를 설정하세요.'},
+  JP:{subject:'FASTアカウント設定',heading:'FASTアカウントの準備ができました',body:'下の安全なボタンからアカウントのパスワードを設定してください。'},
+  TH:{subject:'ตั้งค่าบัญชี FAST',heading:'บัญชี FAST ของคุณพร้อมแล้ว',body:'ใช้ปุ่มที่ปลอดภัยด้านล่างเพื่อตั้งรหัสผ่านบัญชีของคุณ'},
+  EU:{subject:'FAST account setup',heading:'Your FAST account is ready',body:'Use the secure button below to choose your account password.'},
+  MX:{subject:'Configuración de cuenta FAST',heading:'Tu cuenta FAST está lista',body:'Usa el botón seguro para elegir la contraseña de tu cuenta.'},
+  GB:{subject:'FAST account setup',heading:'Your FAST account is ready',body:'Use the secure button below to choose your account password.'}
 };
 
 export default async request => {
   if(request.method!=='POST') return Response.json({error:'Method not allowed.'},{status:405});
   const env=process.env;
-  let createdUserId=null;
-  let admin=null;
+  let createdUserId=null,admin=null,provisioned=false;
   try {
     const authorized=await requireAdmin(request,env);
     admin=authorized.client;
@@ -23,9 +22,9 @@ export default async request => {
     const body=await request.json();
     const full_name=String(body.full_name||'').trim().slice(0,160);
     const email=String(body.email||'').trim().toLowerCase();
-    const country=String(body.country||'US');
+    const country=String(body.country||'US').toUpperCase();
     const region=regions[country];
-    if(!full_name||!email||!/^[-.\w]+@[^\s@]+\.[^\s@]+$/.test(email)||!region) throw new Error('Enter a valid customer name, email and region.');
+    if(!full_name||!email||!/^[-.\\w]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||!region) throw new Error('Enter a valid customer name, email and region.');
 
     const {data:created,error:createError}=await admin.auth.admin.createUser({
       email,email_confirm:true,
@@ -45,30 +44,31 @@ export default async request => {
     if(tenantError) throw tenantError;
 
     const {error:accountError}=await admin.rpc('bank_admin_create_account',{p_user_id:createdUserId});
-    if(accountError) throw new Error('Account setup failed. Apply migration 003_bank_admin_create_account.sql in Supabase first. '+accountError.message);
+    if(accountError) throw new Error('Customer account setup failed: '+accountError.message);
+    provisioned=true;
 
-    let emailSent=false;
-    let emailNote=' Email delivery is not configured.';
-    if(env.EMAIL_USERNAME&&env.EMAIL_PASSWORD) {
+    let emailSent=false,emailError=null;
+    try {
       const redirectTo=(env.URL||'https://bank-m261.netlify.app')+'/';
-      const {data:linkData,error:linkError}=await admin.auth.admin.generateLink({
-        type:'recovery',email,options:{redirectTo}
-      });
-      if(linkError) throw new Error('Account created, but secure password link could not be generated: '+linkError.message);
+      const {data:linkData,error:linkError}=await admin.auth.admin.generateLink({type:'recovery',email,options:{redirectTo}});
+      if(linkError) throw new Error('Password setup link could not be generated: '+linkError.message);
       const actionLink=linkData?.properties?.action_link;
-      if(!actionLink) throw new Error('Account created, but Supabase did not return a password setup link.');
-      await sendBankEmail(env,{
+      if(!actionLink) throw new Error('Supabase did not return a password setup link.');
+      const delivery=await sendBankEmail(env,{
         to:email,subject:region.subject,heading:region.heading,
-        paragraphs:[full_name+',',region.body],region:country,
-        actionUrl:actionLink,actionLabel:country==='MX'?'Configurar contraseña':country==='KR'?'비밀번호 설정':country==='JP'?'パスワードを設定':country==='TH'?'ตั้งรหัสผ่าน':'Set password'
+        paragraphs:[full_name+',',region.body],region:country,actionUrl:actionLink,
+        actionLabel:country==='MX'?'Configurar contraseña':country==='KR'?'비밀번호 설정':country==='JP'?'パスワードを設定':country==='TH'?'ตั้งรหัสผ่าน':'Set password'
       });
-      emailSent=true;emailNote='';
+      emailSent=true;
+      return Response.json({message:'Customer account created. Email accepted by the mail server.',emailSent,delivery});
+    } catch(mailError) {
+      emailError=mailError.message||'Email could not be sent.';
     }
-    return Response.json({message:'Customer account created.'+(emailSent?' Welcome email sent.':emailNote),emailSent});
+    return Response.json({message:'Customer account created, but the account setup email was not sent.',emailSent,emailError,customer_id:createdUserId});
   } catch(error) {
-    if(createdUserId) {
-      await admin.from('bank_profiles').delete().eq('id',createdUserId);
-      await admin.auth.admin.deleteUser(createdUserId);
+    if(createdUserId&&!provisioned) {
+      if(admin) await admin.from('bank_profiles').delete().eq('id',createdUserId);
+      if(admin) await admin.auth.admin.deleteUser(createdUserId);
     }
     return Response.json({error:error.message||'Customer account could not be created.'},{status:400});
   }
