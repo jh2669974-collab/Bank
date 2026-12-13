@@ -83,21 +83,25 @@ test('FAST email uses the selected region bank mark, region palette and FAST foo
   assert.match(emailBrand, /internal account network/);
 });
 
-test('transfer form accepts arbitrary recipient identifiers, waits 15 seconds, and only displays the assigned administrator note', () => {
+test('transfer form accepts recipient identifiers and produces a pending receipt after 15 seconds',()=>{
   const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
   assert.match(form,/name="recipient_account_name" type="text" required/);
   assert.match(form,/name="recipient_account_number" type="text" required/);
   assert.match(form,/name="recipient_email" type="text" required/);
-  assert.match(app,/const loadingStarted=Date\.now\(\)/);
-  assert.match(app,/setTimeout\(resolve,Math\.max\(0,15000-/);
   const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
   assert.match(handler,/bank_announcements/);
-  assert.match(handler,/showTransferNotice\(latestAnnouncement/);
+  assert.match(handler,/Promise\.allSettled/);
+  assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
+  assert.match(handler,/showPendingTransferReceipt\(receiptDetails\)/);
+  assert.match(handler,/receiptDetails\.reason=latestAnnouncement\.message/);
+  assert.match(handler,/FAST-PEND-/);
   assert.match(handler,/Internet connection issue/);
   assert.doesNotMatch(handler,/bank_internal_transfer|loadCustomer\(\)|FAST transfer successful/);
-  assert.doesNotMatch(handler,/recipient account number was not found/);
-  assert.doesNotMatch(app,/newTransferRequestId/);
-  assert.doesNotMatch(app,/bank_messages/);
+  assert.match(app,/Pending transfer receipt/);
+  assert.match(app,/No funds were sent/);
+  assert.match(app,/\['Reason',details\.reason\]/);
+  assert.match(app,/card\.classList\.remove\('pending-receipt-card'\)/);
+  assert.doesNotMatch(app,/newTransferRequestId|bank_messages/);
 });
 
 test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
