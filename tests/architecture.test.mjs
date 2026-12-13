@@ -182,7 +182,7 @@ test('API roles cannot truncate exposed public tables', () => {
 
 
 test('customer and administrator entry points are separated', () => {
-  assert.ok(html.includes('id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Admin" title="Administrator access"></button>'));
+  assert.ok(html.includes('id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Open separate sign-in" title="Separate sign-in">↗</button>'));
   assert.ok(html.includes('id="createAccountBtn" class="text-button" type="button">Create New Account</button>'));
   assert.match(html, /id="createAdminAccountBtn" class="text-button hidden"/);
   assert.match(html, /id="adminSignupForm" class="hidden"/);
@@ -222,6 +222,10 @@ test('saved customer email enables password-only return login and opening logo s
   assert.match(html, /<input name="email" type="hidden" autocomplete="username">/);
   assert.match(app, /\$\('createAccountBtn'\)\.onclick=\(\)=>\{accountCreationRequested=true;showCustomerSignup\(\)\}/);
   assert.match(app, /function showCustomerSignup\(\)/);
+});
+
+test('email regional accents match the approved website regional colors', () => {
+  for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(emailBrand.includes(color), color);
 });
 
 test('account emails use FAST branding and the correct production website', () => {
@@ -267,8 +271,8 @@ test('administrator authentication and registration follow the selected language
 });
 
 test('administrator shortcut routes to its separate screen after sign-out and survives refresh', () => {
-  assert.match(app, /adminHoldButton\.textContent=''/);
-  assert.match(html, /id="adminHoldButton"[^>]*><\/button>/);
+  assert.match(app, /adminHoldButton\.textContent='↗'/);
+  assert.match(html, /id="adminHoldButton"[^>]*>↗<\/button>/);
   assert.doesNotMatch(app, /if\(!adminLoginRequested\)adminLoginRequested=localStorage\.getItem\('bankAdminMode'\)==='true'/);
   assert.match(app, /adminAuthMount/);
   assert.match(html, /id="adminAuthView" class="panel auth admin-auth-view hidden"/);

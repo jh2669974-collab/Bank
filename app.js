@@ -14,9 +14,9 @@ const say=s=>{const el=$('globalMessage');if(!el)return;clearTimeout(globalMessa
 
 const adminHoldButton=$('adminHoldButton');
 if(adminHoldButton){
- adminHoldButton.setAttribute('aria-label','Admin');
- adminHoldButton.title='Administrator access';
- adminHoldButton.textContent='';
+ adminHoldButton.setAttribute('aria-label','Open separate sign-in');
+ adminHoldButton.title='Separate sign-in';
+ adminHoldButton.textContent='↗';
  adminHoldButton.addEventListener('click',async()=>{
   adminLoginRequested=true;localStorage.setItem('bankAdminMode','true');
   if(current){current=null;await sb?.auth?.signOut({scope:'local'});}
