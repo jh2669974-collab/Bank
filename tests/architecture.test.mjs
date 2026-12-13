@@ -22,6 +22,10 @@ const accountSql = read('supabase/migrations/20261212235000_clean_customer_accou
 const retiredRpcSql = read('supabase/migrations/20261212234000_remove_legacy_customer_money_rpcs.sql');
 const truncateSql = read('supabase/migrations/20261213001000_revoke_api_table_truncate.sql');
 const announcementSql = read('supabase/migrations/20261211200000_scope_announcements_to_admin_workspace.sql');
+const createCustomer = read('netlify/functions/create-customer.mjs');
+const invitation = read('netlify/functions/send-customer-invitation.mjs');
+const sendCreditAlert = read('netlify/functions/send-credit-alert.mjs');
+const sendWelcome = read('netlify/functions/send-account-welcome.mjs');
 
 test('customer home exposes FAST network limits and only the disabled deposit and transfer actions', () => {
   assert.match(html, /id="fastNetworkNotice" class="notice" role="note">FAST<\/div>/);
@@ -311,6 +315,27 @@ test('returning from customer registration restores password-only login and devi
   assert.match(app, /\$\('backToLoginBtn'\)\.onclick=\(\)=>\{[\s\S]*?\$\('linkThisDeviceBtn'\)\.classList\.remove\('hidden'\)/);
 });
 
+
+test('administrator can create a customer account and resend the account setup email',()=>{
+  const form=html.slice(html.indexOf('id="createCustomerForm"'),html.indexOf('</form>',html.indexOf('id="createCustomerForm"')));
+  assert.match(form,/name="full_name"/);assert.match(form,/name="email"/);assert.match(form,/name="country"/);
+  assert.match(app,/callBankFunction\('create-customer'/);
+  assert.match(html,/id="sendCustomerInviteBtn"/);
+  assert.match(app,/callBankFunction\('send-customer-invitation'/);
+  assert.match(createCustomer,/bank_admin_create_account/);
+  assert.match(createCustomer,/emailError/);
+  assert.match(createCustomer,/provisioned=true/);
+  assert.match(invitation,/generateLink/);
+  assert.match(invitation,/sendBankEmail/);
+});
+
+test('email sender verifies SMTP and reports mail-server acceptance',()=>{
+  assert.match(emailBrand,/EMAIL_USERNAME/);assert.match(emailBrand,/EMAIL_PASSWORD/);
+  assert.match(emailBrand,/EMAIL_HOST/);assert.match(emailBrand,/transport\.verify\(\)/);
+  assert.match(emailBrand,/transport\.sendMail/);assert.match(emailBrand,/result\.accepted/);
+  assert.match(sendCreditAlert,/sendBankEmail/);assert.match(sendWelcome,/sendBankEmail/);
+  assert.match(sendCreditAlert,/Credit notification accepted by the mail server/);
+});
 
 test('each bank splash remains visible for a full seven seconds after it appears', () => {
   const splash = app.slice(app.indexOf('async function showBrandSplash'), app.indexOf('function syncLoginIdentity'));
