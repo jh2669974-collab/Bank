@@ -15,7 +15,8 @@ const headList = read('netlify/functions/head-admin-list.mjs');
 const headAccess = read('netlify/functions/head-admin-set-access.mjs');
 const deletion = read('netlify/functions/delete-customer.mjs');
 const transferSql = read('supabase/migrations/20261212190000_transfer_ledger_and_access_hardening.sql');
-const fastTransferSql = read('supabase/migrations/20261213020000_restore_internal_fast_transfers.sql');\nconst demoLedgerSql = read('supabase/migrations/20261213030000_demo_pending_debit_and_receipt_metadata.sql');
+const fastTransferSql = read('supabase/migrations/20261213020000_restore_internal_fast_transfers.sql');
+const demoLedgerSql = read('supabase/migrations/20261213030000_demo_pending_debit_and_receipt_metadata.sql');
 const subscriptionSql = read('supabase/migrations/20261212210000_admin_weekly_subscription_paystack.sql');
 const headSql = read('supabase/migrations/20261212223000_head_admin_controls.sql');
 const accountSql = read('supabase/migrations/20261212235000_clean_customer_account_creation.sql');
@@ -348,7 +349,8 @@ test('email sender verifies SMTP and reports mail-server acceptance',()=>{
   assert.match(emailBrand,/EMAIL_USERNAME/);assert.match(emailBrand,/EMAIL_PASSWORD/);
   assert.match(emailBrand,/EMAIL_HOST/);assert.match(emailBrand,/transport\.verify\(\)/);
   assert.match(emailBrand,/transport\.sendMail/);assert.match(emailBrand,/result\.accepted/);
-  assert.match(sendCreditAlert,/receipt\.sender_name/);\n  assert.match(sendCreditAlert,/sendBankEmail/);assert.match(sendWelcome,/sendBankEmail/);
+  assert.match(sendCreditAlert,/receipt\.sender_name/);
+  assert.match(sendCreditAlert,/sendBankEmail/);assert.match(sendWelcome,/sendBankEmail/);
   assert.match(sendCreditAlert,/Credit notification accepted by the mail server/);
 });
 
@@ -376,7 +378,8 @@ test('administrator experience uses a black monochrome theme and skips regional 
   assert.match(styles,/body\.admin-mode #brandSplash\{display:none!important/);
   assert.match(styles,/body\.admin-mode \.topbar\{background:#05070a!important/);
 });
-test('credit email uses the requested wording and sender identity with DEMO disclosure and regional branding',()=>{\n  assert.match(sendCreditAlert,/receipt\.sender_name/);
+test('credit email uses the requested wording and sender identity with DEMO disclosure and regional branding',()=>{
+  assert.match(sendCreditAlert,/receipt\.sender_name/);
   assert.match(sendCreditAlert,/was created to your account/);
   assert.match(sendCreditAlert,/Your available account balance is/);
   assert.match(sendCreditAlert,/Thanks for banking with us/);
