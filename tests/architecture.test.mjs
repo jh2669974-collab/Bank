@@ -22,13 +22,13 @@ const accountSql = read('supabase/migrations/20261212235000_clean_customer_accou
 const retiredRpcSql = read('supabase/migrations/20261212234000_remove_legacy_customer_money_rpcs.sql');
 const truncateSql = read('supabase/migrations/20261213001000_revoke_api_table_truncate.sql');
 
-test('customer home exposes only the disabled deposit and transfer actions', () => {
+test('customer home exposes FAST network limits and only the disabled deposit and transfer actions', () => {\n  assert.match(html, /FAST account network: transfers are recorded only between active accounts/);
   assert.match(html, /id="depositButton"[^>]*disabled[^>]*aria-disabled="true"/);
   assert.match(html, /id="transferButton"/);
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer posts one idempotent FAST ledger transfer and refreshes the account', () => {
+test('customer transfer posts one idempotent FAST ledger transfer and then displays the workspace notice', () => {
   assert.match(html, /name="recipient_bank_name"/);
   const handler = app.slice(app.indexOf("let transferBusy=false"), app.indexOf("$('creditForm').onsubmit"));
   assert.match(handler, /bank_internal_transfer/);
@@ -36,7 +36,7 @@ test('customer transfer posts one idempotent FAST ledger transfer and refreshes 
   assert.match(handler, /newTransferRequestId/);
   assert.match(handler, /FAST transfer successful/);
   assert.match(handler, /await loadCustomer\(\)/);
-  assert.doesNotMatch(handler, /bank_create_transfer_request|setTimeout|bank_messages/);
+  assert.doesNotMatch(handler, /bank_create_transfer_request|bank_messages/);
   assert.match(fastTransferSql, /create or replace function public\.bank_internal_transfer/);
   assert.match(fastTransferSql, /bank_transfer_idempotency/);
   assert.match(fastTransferSql, /v_expected_bank := case v_recipient_country/);
@@ -199,8 +199,8 @@ test('administrator and customer remembered logins remain separate on the same d
 });
 
 
-test('administrator sign-in opens a distinct administrator screen and email header uses the original bank logo', () => {
-  assert.match(html, /id="adminAuthView"/);
+test('administrator sign-in opens a distinct FAST screen without a regional bank logo', () => {
+  assert.match(html, /id="adminAuthView"/);\n  assert.match(html, /fast-admin-mark/);\n  assert.match(html, /id="announcementForm"/);\n  assert.match(html, /id="adminAnnouncements"/);
   assert.match(html, /CUSTOMER ACCESS/);
   assert.match(html, /Customer sign in/);
   assert.match(html, /Create New Account/);
