@@ -502,7 +502,15 @@ $('closeServiceNotice').onclick=()=> $('serviceNoticeModal').classList.add('hidd
 $('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hidden');
 $('settingsButton')?.addEventListener('click',()=>{$('settingsPanel')?.classList.remove('hidden');$('transactionPanel').classList.add('hidden');$('settingsPanel')?.scrollIntoView({behavior:'smooth',block:'start'})});
 $('closeSettingsPanel').onclick=()=> $('settingsPanel').classList.add('hidden');
-function showTransferNotice(subject,message){$('transferNoticeTitle').textContent=subject||'Account notice';$('transferNoticeMessage').textContent=message||'';$('transferNoticeModal').classList.remove('hidden');return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}})}
+function showTransferNotice(subject,message){
+ const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
+ card.classList.remove('pending-receipt-card');
+ card.innerHTML='<p class="eyebrow" id="transferNoticeEyebrow">ACCOUNT NOTICE</p><h2 id="transferNoticeTitle"></h2><p id="transferNoticeMessage"></p><button id="transferNoticeOk" class="primary" type="button">OK</button>';
+ $('transferNoticeTitle').textContent=subject||'Account notice';
+ $('transferNoticeMessage').textContent=message||'';
+ $('transferNoticeModal').classList.remove('hidden');
+ return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
+}
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
