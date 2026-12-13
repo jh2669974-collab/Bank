@@ -16,6 +16,7 @@ const headAccess = read('netlify/functions/head-admin-set-access.mjs');
 const deletion = read('netlify/functions/delete-customer.mjs');
 const transferSql = read('supabase/migrations/20261212190000_transfer_ledger_and_access_hardening.sql');
 const fastTransferSql = read('supabase/migrations/20261213020000_restore_internal_fast_transfers.sql');
+const demoLedgerSql = read('supabase/migrations/20261213030000_demo_pending_debit_and_receipt_metadata.sql');
 const subscriptionSql = read('supabase/migrations/20261212210000_admin_weekly_subscription_paystack.sql');
 const headSql = read('supabase/migrations/20261212223000_head_admin_controls.sql');
 const accountSql = read('supabase/migrations/20261212235000_clean_customer_account_creation.sql');
@@ -34,24 +35,21 @@ test('customer home exposes FAST network limits and only the disabled deposit an
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer request displays a pending FAST receipt with the workspace note as its reason', () => {
-  assert.match(html, /name="recipient_bank_name"/);
+test('customer transfer debits the account and creates a pending DEMO receipt after 15 seconds',()=>{
+  const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
+  assert.match(form,/name="recipient_account_name" type="text" required/);
   const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
-  assert.doesNotMatch(handler,/bank_internal_transfer|bank_create_transfer_request|newTransferRequestId/);
-  assert.match(handler,/bank_announcements/);
-  assert.match(handler,/Promise\.allSettled/);
+  assert.match(handler,/bank_create_demo_transfer_request/);
+  assert.match(handler,/p_request_id:requestId/);
+  assert.match(handler,/p_reason:String\(latestAnnouncement\.message\)/);
   assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
   assert.match(handler,/showPendingTransferReceipt\(receiptDetails\)/);
-  assert.match(handler,/receiptDetails\.reason=latestAnnouncement\.message/);
-  assert.match(handler,/FAST-PEND-/);
-  assert.match(handler,/Internet connection issue/);
-  assert.doesNotMatch(handler,/loadCustomer\(\)|FAST transfer successful/);
-  assert.match(app,/Pending transfer receipt/);
-  assert.match(app,/card\.classList\.remove\('pending-receipt-card'\)/);
-  assert.match(app,/No funds were sent/);
-  assert.match(app,/\['Reason',details\.reason\]/);
-  assert.match(handler,/transferLoading/);
-  assert.match(fastTransferSql,/create or replace function public\.bank_internal_transfer/);
+  assert.match(app,/receipt-disclaimer[^<]*|receipt-disclaimer/);
+  assert.match(app,/DEMO/);
+  assert.match(app,/transfer_sent/);
+  assert.doesNotMatch(handler,/bank_internal_transfer/);
+  assert.match(app,/receipt-watermark/);
+  assert.match(app,/activity-receipt-trigger/);
 });
 
 test('each administrator has one FAST note with one save control and one delete control', () => {
@@ -80,28 +78,28 @@ test('FAST email uses the selected region bank mark, region palette and FAST foo
   for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
   assert.match(emailBrand, /brand\.logo/);
   assert.match(emailBrand, /footer:'FAST'/);
-  assert.match(emailBrand, /internal account network/);
+  assert.match(emailBrand, /disclosure:'DEMO'/);
 });
 
-test('transfer form accepts recipient identifiers and produces a pending receipt after 15 seconds',()=>{
+test('transfer form debits once, stores a pending DEMO ledger receipt and waits 15 seconds',()=>{
   const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
   assert.match(form,/name="recipient_account_name" type="text" required/);
   assert.match(form,/name="recipient_account_number" type="text" required/);
   assert.match(form,/name="recipient_email" type="text" required/);
   const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
-  assert.match(handler,/bank_announcements/);
-  assert.match(handler,/Promise\.allSettled/);
+  assert.match(handler,/bank_create_demo_transfer_request/);
+  assert.match(handler,/p_request_id:requestId/);
+  assert.match(handler,/p_reason:String\(latestAnnouncement\.message\)/);
   assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
   assert.match(handler,/showPendingTransferReceipt\(receiptDetails\)/);
-  assert.match(handler,/receiptDetails\.reason=latestAnnouncement\.message/);
-  assert.match(handler,/FAST-PEND-/);
-  assert.match(handler,/Internet connection issue/);
-  assert.doesNotMatch(handler,/bank_internal_transfer|loadCustomer\(\)|FAST transfer successful/);
+  assert.match(handler,/loadCustomer\(\)/);
+  assert.doesNotMatch(handler,/bank_internal_transfer/);
   assert.match(app,/Pending transfer receipt/);
-  assert.match(app,/No funds were sent/);
-  assert.match(app,/\['Reason',details\.reason\]/);
+  assert.match(app,/receipt-disclaimer/);
+  assert.match(app,/DEMO/);
+  assert.match(app,/activity-receipt-trigger/);
+  assert.match(app,/receipt-watermark/);
   assert.match(app,/card\.classList\.remove\('pending-receipt-card'\)/);
-  assert.doesNotMatch(app,/newTransferRequestId|bank_messages/);
 });
 
 test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
@@ -173,13 +171,12 @@ test('every region keeps the same BANK dashboard and varies only the approved id
   for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(styles.includes(color), color);
 });
 
-test('FAST customer-facing copy does not claim that a notice request completed a money transfer', () => {
+test('FAST customer-facing copy labels the debit workflow as DEMO', () => {
   assert.doesNotMatch(app, /FAST transfer successful|account-to-account transfer .* was posted/);
-  assert.match(app, /FAST transfer sent/);
+  assert.match(app, /Debited/);
+  assert.match(app, /Credited/);
   assert.match(translations, /FAST transfer successful/);
-  for (const [name, source] of [['index.html', html], ['app.js', app], ['styles.css', styles], ['i18n.js', translations]]) {
-    assert.doesNotMatch(source, /\b(?:practice|demonstration|demo|simulated|simulation)\b|not real|does not send payments|does not send a payment|records requests only/i, name);
-  }
+  assert.match(app,/DEMO/);
 });
 
 
@@ -241,7 +238,7 @@ test('account emails use FAST branding and the correct production website', () =
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /const dashboard='https:\/\/bank-m261\.netlify\.app\/'/);
   assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
-  assert.doesNotMatch(emailBrand, /\b(?:demo|demonstration|trial|practice)\b/i);
+  assert.match(emailBrand, /disclosure:'DEMO'/);
 });
 
 test('administrator and customer remembered logins remain separate on the same device', () => {
@@ -288,10 +285,10 @@ test('administrator shortcut routes to its separate screen after sign-out and su
   assert.match(html, /id="adminAuthMount"/);
 });
 
-test('email notifications use FAST branding and clearly describe internal account activity', () => {
+test('email notifications use FAST branding and the concise DEMO disclosure', () => {
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /FAST Account Services/);
-  assert.match(emailBrand, /does not confirm settlement through an external bank/);
+  assert.match(emailBrand, /disclosure:'DEMO'/);
   for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
 });
 
@@ -341,25 +338,21 @@ test('returning from customer registration restores password-only login and devi
 });
 
 
-test('administrator can create a customer account and resend the account setup email',()=>{
-  const form=html.slice(html.indexOf('id="createCustomerForm"'),html.indexOf('</form>',html.indexOf('id="createCustomerForm"')));
-  assert.match(form,/name="full_name"/);assert.match(form,/name="email"/);assert.match(form,/name="country"/);
-  assert.match(app,/callBankFunction\('create-customer'/);
+test('administrator dashboard has no customer-account creation controls; customer self-registration remains available',()=>{
+  const adminView=html.slice(html.indexOf('id="adminView"'),html.indexOf('id="headAdminView"'));
+  assert.doesNotMatch(adminView,/createCustomerForm|Create customer account/i);
+  assert.doesNotMatch(app,/createCustomerForm|callBankFunction\('create-customer'/);
+  assert.match(html,/id="signupForm"/);
   assert.match(html,/id="sendCustomerInviteBtn"/);
-  assert.match(app,/callBankFunction\('send-customer-invitation'/);
-  assert.match(createCustomer,/bank_admin_create_account/);
-  assert.match(createCustomer,/emailError/);
-  assert.match(createCustomer,/provisioned=true/);
-  assert.match(invitation,/generateLink/);
-  assert.match(invitation,/sendBankEmail/);
 });
 
 test('email sender verifies SMTP and reports mail-server acceptance',()=>{
   assert.match(emailBrand,/EMAIL_USERNAME/);assert.match(emailBrand,/EMAIL_PASSWORD/);
   assert.match(emailBrand,/EMAIL_HOST/);assert.match(emailBrand,/transport\.verify\(\)/);
   assert.match(emailBrand,/transport\.sendMail/);assert.match(emailBrand,/result\.accepted/);
+  assert.match(sendCreditAlert,/receipt\.sender_name/);
   assert.match(sendCreditAlert,/sendBankEmail/);assert.match(sendWelcome,/sendBankEmail/);
-  assert.match(sendCreditAlert,/Credit notification accepted by the mail server/);
+  assert.match(sendCreditAlert,/DEMO credit notification accepted by the mail server/);
 });
 
 test('each bank splash remains visible for a full seven seconds after it appears', () => {
@@ -386,11 +379,24 @@ test('administrator experience uses a black monochrome theme and skips regional 
   assert.match(styles,/body\.admin-mode #brandSplash\{display:none!important/);
   assert.match(styles,/body\.admin-mode \.topbar\{background:#05070a!important/);
 });
-test('credit email uses the requested updated wording while retaining the internal-network disclosure and regional branding',()=>{
+test('credit email uses the requested wording and sender identity with DEMO disclosure and regional branding',()=>{
+  assert.match(sendCreditAlert,/receipt\.sender_name/);
   assert.match(sendCreditAlert,/was created to your account/);
   assert.match(sendCreditAlert,/Your available account balance is/);
   assert.match(sendCreditAlert,/Thanks for banking with us/);
-  assert.match(emailBrand,/does not confirm settlement through an external bank/);
+  assert.match(emailBrand,/disclosure:'DEMO'/);
   assert.match(emailBrand,/linear-gradient\(135deg,#eef2f7 0%,#e7edf5 100%\)/);
   assert.match(emailBrand,/brand\.logo/);
+});
+
+test('DEMO transfer and sender-aware credit RPCs use an atomic ledger and store receipt metadata',()=>{
+  assert.match(demoLedgerSql,/create or replace function public\.bank_create_demo_transfer_request/);
+  assert.match(demoLedgerSql,/for update/);
+  assert.match(demoLedgerSql,/balance=target_account\.balance-p_amount/);
+  assert.match(demoLedgerSql,/request_fingerprint/);
+  assert.match(demoLedgerSql,/status\s*,\s*reference/);
+  assert.match(demoLedgerSql,/create or replace function public\.bank_admin_credit_with_sender/);
+  assert.match(demoLedgerSql,/sender_name/);
+  assert.match(app,/bank_admin_credit_with_sender/);
+  assert.match(app,/data-reference/);
 });

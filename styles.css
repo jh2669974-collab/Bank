@@ -438,3 +438,10 @@ body.admin-mode input,body.admin-mode select,body.admin-mode textarea{background
 body.admin-mode input::placeholder,body.admin-mode textarea::placeholder{color:#8894a4!important}
 body.admin-mode #topbarBankLogo,body.admin-mode #authBankLogo,body.admin-mode #dashboardBankLogo,body.admin-mode #splashBankLogo,body.admin-mode .auth-bank-logo,body.admin-mode .dashboard-bank-logo,body.admin-mode #brandSplash{display:none!important}
 body.admin-mode .fast-admin-mark{color:#fff!important}
+
+/* DEMO receipt watermark and tappable account history rows. */
+.pending-receipt-card .receipt-body{position:relative;isolation:isolate;overflow:hidden}
+.receipt-watermark{position:absolute;z-index:-1;right:22px;top:80px;width:210px;height:210px;object-fit:contain;opacity:.055;pointer-events:none}
+.receipt-status-credited{background:#e7f7ed;color:#176b3b;border-color:#b9e4c8}
+button.activity-item.activity-receipt-trigger{display:block;width:100%;text-align:left;background:transparent;border:0;color:inherit;cursor:pointer}
+button.activity-item.activity-receipt-trigger:focus-visible{outline:2px solid var(--region-accent,#145da0);outline-offset:2px}
