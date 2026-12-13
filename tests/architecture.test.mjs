@@ -251,7 +251,8 @@ test('administrator sign-in uses a separate FAST design without a regional bank 
   assert.ok(app.includes("document.body.classList.add('admin-mode')"));
   assert.ok(app.includes("moveAdminControls('adminAuthMount')"));
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
-  const adminView = html.slice(html.indexOf('id="adminAuthView"'), html.indexOf('id="adminAuthView"') + 1800);\n  assert.doesNotMatch(adminView, /Chase|HSBC|BBVA|Revolut|KB Kookmin|MUFG|Kasikornbank/);
+  const adminView = html.slice(html.indexOf('id="adminAuthView"'), html.indexOf('id="adminAuthView"') + 1800);
+  assert.doesNotMatch(adminView, /Chase|HSBC|BBVA|Revolut|KB Kookmin|MUFG|Kasikornbank/);
 });
 
 test('administrator authentication and registration follow the selected language', () => {
