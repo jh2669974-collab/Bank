@@ -289,7 +289,7 @@ async function load(){
    if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
    adminLoginRequested=false;
    $('logoutBtn').textContent='Return to login';
-   if(isHeadAdmin){await showBrandSplash(selectedRegion);view('headAdminView');await loadHeadAdmins();setupRealtime();return;}
+   if(isHeadAdmin){view('headAdminView');await loadHeadAdmins();setupRealtime();return;}
    if(!adminStatus?.is_active){
     view('adminBillingView');
     const expiry=adminStatus?.expires_at?new Date(adminStatus.expires_at):null;
@@ -301,7 +301,6 @@ async function load(){
     $('renewAdminAccessBtn').disabled=false;
     return;
    }
-   await showBrandSplash(selectedRegion);
    view('adminView');await loadAdmin();setupRealtime();return;
   }
   localStorage.setItem('bankLoginEmail',String(user.email||''));
@@ -504,29 +503,68 @@ $('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hid
 $('settingsButton')?.addEventListener('click',()=>{$('settingsPanel')?.classList.remove('hidden');$('transactionPanel').classList.add('hidden');$('settingsPanel')?.scrollIntoView({behavior:'smooth',block:'start'})});
 $('closeSettingsPanel').onclick=()=> $('settingsPanel').classList.add('hidden');
 function showTransferNotice(subject,message){$('transferNoticeTitle').textContent=subject||'Account notice';$('transferNoticeMessage').textContent=message||'';$('transferNoticeModal').classList.remove('hidden');return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}})}
+function showPendingTransferReceipt(details){
+ const code=selectedRegion||'US';
+ const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const bank=regionBrandNames[code]||'Regional account';
+ const logo=regionBrandLogos[code]||'';
+ const locale=regions[code]?.[3]||'en';
+ const currency=details.currency||'USD';
+ const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
+ const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt);
+ const fields=[
+  ['Recipient name',details.recipientName],
+  ['Recipient bank',details.recipientBank],
+  ['Account number',details.accountNumber],
+  ['Amount',amount],
+  ['Date',date],
+  ['Reference',details.reference],
+  ['Reason',details.reason]
+ ];
+ const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
+ card.classList.add('pending-receipt-card');
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><div class="receipt-bank-mark"><img src="'+esc(logo)+'" alt="'+esc(bank)+' regional logo"><span>'+esc(bank)+'</span></div></div><div class="receipt-body"><p class="receipt-kicker">FAST INTERNAL ACCOUNT NETWORK</p><h2 id="transferNoticeTitle">Pending transfer receipt</h2><span class="receipt-status">PENDING</span><p class="receipt-disclaimer">This is a pending FAST account request only. No funds were sent and this is not confirmation of external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ $('transferNoticeModal').classList.remove('hidden');
+ return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
+}
 let transferBusy=false;
 $('transferForm').onsubmit=async e=>{
  e.preventDefault();if(transferBusy)return;transferBusy=true;
  const submit=e.target.querySelector('button[type="submit"]');
  if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
+ const formData=new FormData(e.target);
+ const amount=Number(formData.get('amount'));
+ const receiptDetails={
+  amount,
+  currency:String(formData.get('recipient_currency')||'USD'),
+  recipientName:String(formData.get('recipient_account_name')||''),
+  recipientBank:String(formData.get('recipient_bank_name')||''),
+  accountNumber:String(formData.get('recipient_account_number')||''),
+  createdAt:new Date(),
+  reference:'FAST-PEND-'+Date.now().toString(36).toUpperCase()+'-'+crypto.randomUUID().slice(0,8).toUpperCase()
+ };
  $('transactionPanel').classList.add('hidden');
  $('transferLoading').classList.remove('hidden');
  const loadingStarted=Date.now();
  try{
-  e.target.reset();
-  const noteLookup=sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   const [noteResult]=await Promise.allSettled([
-   noteLookup,
+   sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1),
    new Promise(resolve=>setTimeout(resolve,Math.max(0,15000-(Date.now()-loadingStarted))))
   ]);
   if(noteResult.status!=='fulfilled'||noteResult.value.error)throw new Error('Account notice lookup failed.');
   const latestAnnouncement=(noteResult.value.data||[])[0]||null;
-  if(latestAnnouncement){
-   await showTransferNotice(latestAnnouncement.title||'FAST account notice',latestAnnouncement.message||'');
+  if(latestAnnouncement&&String(latestAnnouncement.message||'').trim()){
+   receiptDetails.reason=latestAnnouncement.message;
+   e.target.reset();
+   $('transferLoading').classList.add('hidden');
+   await showPendingTransferReceipt(receiptDetails);
   }else{
+   e.target.reset();
+   $('transferLoading').classList.add('hidden');
    await showTransferNotice('Internet connection issue','A network issue prevented this request from receiving an account notice. Please check your internet connection and try again.');
   }
  }catch(err){
+  $('transferLoading').classList.add('hidden');
   await showTransferNotice('Internet connection issue','A network issue prevented this request from receiving an account notice. Please check your internet connection and try again.');
  }finally{
   $('transferLoading').classList.add('hidden');
