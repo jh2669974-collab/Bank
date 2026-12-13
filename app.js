@@ -1,9 +1,8 @@
 (async () => {
 const $=id=>document.getElementById(id),cfg=window.BANK_CONFIG||{};
 const regions={US:['United States','USD','$','en'],KR:['South Korea','KRW','₩','ko'],JP:['Japan','JPY','¥','ja'],TH:['Thailand','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['Mexico','MXN','$','es'],GB:['United Kingdom','GBP','£','en']};
-const fastNetworkCopy={en:'FAST account network: transfers are recorded only between active accounts on this platform. External bank settlement is not available.',ko:'FAST 계정 네트워크: 이 플랫폼에 등록된 활성 계정 간에만 이체가 기록됩니다. 외부 은행 결제는 지원되지 않습니다.',ja:'FAST口座ネットワーク：このプラットフォームに登録された有効な口座間のみ振込が記録されます。外部銀行への決済には対応していません。',th:'เครือข่ายบัญชี FAST: บันทึกการโอนระหว่างบัญชีที่ใช้งานอยู่บนแพลตฟอร์มนี้เท่านั้น ไม่รองรับการชำระเงินผ่านธนาคารภายนอก',es:'Red de cuentas FAST: las transferencias se registran únicamente entre cuentas activas de esta plataforma. No se realizan liquidaciones bancarias externas.'};
 const fastTransferHintCopy={en:'FAST transfers are available only between active accounts registered on this platform. Enter the recipient’s matching account details.',ko:'FAST 송금은 이 플랫폼에 등록된 활성 계정 간에만 가능합니다. 받는 사람의 일치하는 계정 정보를 입력하세요.',ja:'FAST振込は、このプラットフォームに登録された有効な口座間でのみ利用できます。受取人の一致する口座情報を入力してください。',th:'การโอน FAST ใช้ได้เฉพาะระหว่างบัญชีที่ใช้งานอยู่บนแพลตฟอร์มนี้เท่านั้น โปรดกรอกรายละเอียดบัญชีผู้รับให้ตรงกัน',es:'Las transferencias FAST solo están disponibles entre cuentas activas registradas en esta plataforma. Introduce los datos coincidentes de la cuenta receptora.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent=fastNetworkCopy[selectedLanguage]||fastNetworkCopy.en;const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 function fastTransferSuccessMessage(recipient,reference){
  const messages={en:'Your FAST account-to-account transfer to '+recipient+' was posted to the internal account ledger. Reference: '+reference,ko:recipient+'님에게 보낸 FAST 계정 간 송금이 내부 계정 원장에 기록되었습니다. 참조 번호: '+reference,ja:recipient+'さんへのFAST口座間振込が内部口座台帳に記録されました。照会番号: '+reference,th:'บันทึกการโอน FAST ไปยัง '+recipient+' ในบัญชีภายในแล้ว หมายเลขอ้างอิง: '+reference,es:'La transferencia FAST a '+recipient+' se registró en el libro interno de cuentas. Referencia: '+reference};
  return messages[selectedLanguage]||messages.en;
@@ -349,7 +348,6 @@ async function loadCustomer(){
  if(te)throw te;
  const activityHtml=(t||[]).filter(x=>!String(x.activity_type||'').toLowerCase().includes('transfer')||String(x.activity_type||'').toLowerCase().endsWith('transfer_sent')||String(x.activity_type||'').toLowerCase().endsWith('transfer_received')).map(x=>{const type=String(x.activity_type||'').toLowerCase();const kind=/deposit/.test(type)?'Deposit':/transfer_sent/.test(type)?'FAST transfer sent':/transfer_received/.test(type)?'FAST transfer received':/credit|refund/.test(type)?'Account credit':'Account activity';const description=/deposit/.test(type)?'Deposit recorded':/transfer_sent/.test(type)?'FAST transfer sent':/transfer_received/.test(type)?'FAST transfer received':/credit|refund/.test(type)?'Account credit recorded':'';const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type),sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';return '<div class="activity-item"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>'}).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
- loadCustomerNotes().catch(err=>say(err.message));
 }
 async function loadCustomerTransferHistory(customerId){
  const {data,error}=await sb.rpc('bank_admin_customer_transfer_history',{p_customer_id:customerId});
@@ -542,7 +540,6 @@ $('transferForm').onsubmit=async e=>{
   $('transactionPanel').classList.add('hidden');
   $('transferLoading').classList.remove('hidden');
   try{await loadCustomer()}catch(refreshError){say('FAST transfer completed. Refresh the account screen to view the latest balance.')}
-  await new Promise(resolve=>setTimeout(resolve,15000));
   try{await loadCustomer()}catch(refreshError){say('FAST transfer was posted. Refresh the account screen to load the latest balance.')}
   let latestAnnouncement=null;
   try{

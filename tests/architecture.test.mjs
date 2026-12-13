@@ -44,7 +44,7 @@ test('customer transfer posts one idempotent FAST ledger transfer and then displ
   assert.match(handler, /await loadCustomer\(\)/);
   assert.doesNotMatch(handler, /bank_create_transfer_request|bank_messages/);
   assert.ok(handler.includes('bank_announcements'));
-  assert.ok(handler.includes('setTimeout(resolve,15000)'));
+  assert.doesNotMatch(handler, /setTimeout\(resolve,15000\)/);
   assert.match(handler, /transferLoading/);
   assert.match(fastTransferSql, /create or replace function public\.bank_internal_transfer/);
   assert.match(fastTransferSql, /bank_transfer_idempotency/);
@@ -77,11 +77,22 @@ test('account history signs outgoing entries negative and incoming entries posit
   assert.ok(app.includes("outgoing?'−':incoming?'+':''"));
 });
 
-test('customer sees the latest workspace FAST note and the transfer notice waits fifteen seconds', () => {
-  assert.match(app, /bank_announcements/);
-  assert.match(app, /No current FAST note/);
+test('FAST email uses the selected region bank mark, region palette and FAST footer', () => {
+  assert.match(emailBrand, /regionalBrand/);
+  for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
+  assert.match(emailBrand, /brand\.logo/);
+  assert.match(emailBrand, /footer:'FAST'/);
+  assert.match(emailBrand, /internal account network/);
+});
+
+test('customer dashboard does not persist the admin note; it appears only after a successful transfer', () => {
+  assert.match(html, /id="customerNotesPanel"[^>]*hidden/);
+  assert.doesNotMatch(app.slice(app.indexOf('async function loadCustomer()'), app.indexOf('async function loadCustomerTransferHistory')), /loadCustomerNotes\(/);
+  const handler = app.slice(app.indexOf("let transferBusy=false"), app.indexOf("$('creditForm').onsubmit"));
+  assert.match(handler, /bank_announcements/);
+  assert.match(handler, /showTransferNotice\(latestAnnouncement/);
+  assert.doesNotMatch(handler, /setTimeout\(resolve,15000\)/);
   assert.doesNotMatch(app, /bank_messages/);
-  assert.ok(app.includes('setTimeout(resolve,15000)'));
 });
 
 test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
@@ -240,7 +251,8 @@ test('administrator sign-in uses a separate FAST design without a regional bank 
   assert.ok(app.includes("document.body.classList.add('admin-mode')"));
   assert.ok(app.includes("moveAdminControls('adminAuthMount')"));
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
-  assert.doesNotMatch(emailBrand, /regionalLogo|Chase|HSBC|BBVA|Revolut/);
+  const adminView = html.slice(html.indexOf('id="adminAuthView"'), html.indexOf('id="adminAuthView"') + 1800);
+  assert.doesNotMatch(adminView, /Chase|HSBC|BBVA|Revolut|KB Kookmin|MUFG|Kasikornbank/);
 });
 
 test('administrator authentication and registration follow the selected language', () => {
@@ -267,7 +279,7 @@ test('email notifications use FAST branding and clearly describe internal accoun
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /FAST Account Services/);
   assert.match(emailBrand, /does not confirm settlement through an external bank/);
-  assert.doesNotMatch(emailBrand, /regionalLogo|Chase|HSBC|BBVA|Revolut/);
+  for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
 });
 
 
