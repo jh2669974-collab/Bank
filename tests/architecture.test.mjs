@@ -161,8 +161,8 @@ test('every region keeps the same BANK dashboard and varies only the approved id
   for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(styles.includes(color), color);
 });
 
-test('FAST is the customer-facing transfer label and obsolete explanatory notes are absent', () => {
-  assert.match(app, /FAST transfer successful/);
+test('FAST customer-facing copy does not claim that a notice request completed a money transfer', () => {
+  assert.doesNotMatch(app, /FAST transfer successful|account-to-account transfer .* was posted/);
   assert.match(app, /FAST transfer sent/);
   assert.match(translations, /FAST transfer successful/);
   for (const [name, source] of [['index.html', html], ['app.js', app], ['styles.css', styles], ['i18n.js', translations]]) {
