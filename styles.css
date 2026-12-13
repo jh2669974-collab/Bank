@@ -388,3 +388,14 @@ body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;bor
 #transferLoading .transfer-loading-card{min-height:180px;justify-content:center}
 #sendCustomerInviteBtn{margin:0 0 12px}
 @media(max-width:620px){.admin-create-customer-panel form{grid-template-columns:1fr}.admin-create-customer-panel form button{width:100%}}
+
+/* Selector-only administrator shortcut and tighter customer dashboard spacing. */
+.region-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+.region-picker-heading h1{margin:0}
+.region-picker-heading .admin-hold-button{flex:0 0 42px;width:42px!important;height:42px!important;background:#f2c94c;color:#25200b;border:1px solid #d3a900;border-radius:10px;font-size:22px;box-shadow:0 3px 10px rgba(16,43,85,.16)}
+.topbar .admin-hold-button{display:none!important}
+#customerView .account-brand-strip{margin-bottom:8px}
+#customerView .welcome-row.customer-welcome{margin:4px 0 8px}
+#customerView .region-dashboard{gap:14px}
+#customerView .region-balance{margin-top:0}
+@media(max-width:520px){#customerView .account-brand-strip{margin-bottom:5px}#customerView .welcome-row.customer-welcome{margin:2px 0 6px}}
