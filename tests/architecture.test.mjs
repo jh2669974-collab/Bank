@@ -35,7 +35,7 @@ test('customer home exposes FAST network limits and only the disabled deposit an
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer debits the account and creates a pending DEMO receipt after 15 seconds',()=>{
+test('customer transfer debits the account and creates a pending FAST receipt after 15 seconds',()=>{
   const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
   assert.match(form,/name="recipient_account_name" type="text" required/);
   const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
@@ -45,7 +45,7 @@ test('customer transfer debits the account and creates a pending DEMO receipt af
   assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
   assert.match(handler,/showPendingTransferReceipt\(receiptDetails\)/);
   assert.match(app,/receipt-disclaimer[^<]*|receipt-disclaimer/);
-  assert.match(app,/DEMO/);
+  assert.match(app,/FAST/);
   assert.match(app,/transfer_sent/);
   assert.doesNotMatch(handler,/bank_internal_transfer/);
   assert.match(app,/receipt-watermark/);
@@ -78,10 +78,10 @@ test('FAST email uses the selected region bank mark, region palette and FAST foo
   for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
   assert.match(emailBrand, /brand\.logo/);
   assert.match(emailBrand, /footer:'FAST'/);
-  assert.match(emailBrand, /disclosure:'DEMO'/);
+  assert.match(emailBrand, /disclosure:'FAST'/);
 });
 
-test('transfer form debits once, stores a pending DEMO ledger receipt and waits 15 seconds',()=>{
+test('transfer form debits once, stores a pending FAST ledger receipt and waits 15 seconds',()=>{
   const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
   assert.match(form,/name="recipient_account_name" type="text" required/);
   assert.match(form,/name="recipient_account_number" type="text" required/);
@@ -96,7 +96,7 @@ test('transfer form debits once, stores a pending DEMO ledger receipt and waits 
   assert.doesNotMatch(handler,/bank_internal_transfer/);
   assert.match(app,/Pending transfer receipt/);
   assert.match(app,/receipt-disclaimer/);
-  assert.match(app,/DEMO/);
+  assert.match(app,/FAST/);
   assert.match(app,/activity-receipt-trigger/);
   assert.match(app,/receipt-watermark/);
   assert.match(app,/card\.classList\.remove\('pending-receipt-card'\)/);
@@ -171,12 +171,12 @@ test('every region keeps the same BANK dashboard and varies only the approved id
   for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(styles.includes(color), color);
 });
 
-test('FAST customer-facing copy labels the debit workflow as DEMO', () => {
+test('FAST customer-facing copy uses FAST branding for the debit workflow', () => {
   assert.doesNotMatch(app, /FAST transfer successful|account-to-account transfer .* was posted/);
   assert.match(app, /Debited/);
   assert.match(app, /Credited/);
   assert.match(translations, /FAST transfer successful/);
-  assert.match(app,/DEMO/);
+  assert.match(app,/FAST/);
 });
 
 
@@ -238,7 +238,7 @@ test('account emails use FAST branding and the correct production website', () =
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /const dashboard='https:\/\/bank-m261\.netlify\.app\/'/);
   assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
-  assert.match(emailBrand, /disclosure:'DEMO'/);
+  assert.match(emailBrand, /disclosure:'FAST'/);
 });
 
 test('administrator and customer remembered logins remain separate on the same device', () => {
@@ -285,10 +285,10 @@ test('administrator shortcut routes to its separate screen after sign-out and su
   assert.match(html, /id="adminAuthMount"/);
 });
 
-test('email notifications use FAST branding and the concise DEMO disclosure', () => {
+test('email notifications use FAST branding and the concise FAST label', () => {
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /FAST Account Services/);
-  assert.match(emailBrand, /disclosure:'DEMO'/);
+  assert.match(emailBrand, /disclosure:'FAST'/);
   for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
 });
 
@@ -352,7 +352,7 @@ test('email sender verifies SMTP and reports mail-server acceptance',()=>{
   assert.match(emailBrand,/transport\.sendMail/);assert.match(emailBrand,/result\.accepted/);
   assert.match(sendCreditAlert,/receipt\.sender_name/);
   assert.match(sendCreditAlert,/sendBankEmail/);assert.match(sendWelcome,/sendBankEmail/);
-  assert.match(sendCreditAlert,/DEMO credit notification accepted by the mail server/);
+  assert.match(sendCreditAlert,/FAST credit notification accepted by the mail server/);
 });
 
 test('each bank splash remains visible for a full seven seconds after it appears', () => {
@@ -379,17 +379,17 @@ test('administrator experience uses a black monochrome theme and skips regional 
   assert.match(styles,/body\.admin-mode #brandSplash\{display:none!important/);
   assert.match(styles,/body\.admin-mode \.topbar\{background:#05070a!important/);
 });
-test('credit email uses the requested wording and sender identity with DEMO disclosure and regional branding',()=>{
+test('credit email uses the requested wording and sender identity with FAST label and regional branding',()=>{
   assert.match(sendCreditAlert,/receipt\.sender_name/);
   assert.match(sendCreditAlert,/was created to your account/);
   assert.match(sendCreditAlert,/Your available account balance is/);
   assert.match(sendCreditAlert,/Thanks for banking with us/);
-  assert.match(emailBrand,/disclosure:'DEMO'/);
+  assert.match(emailBrand,/disclosure:'FAST'/);
   assert.match(emailBrand,/linear-gradient\(135deg,#eef2f7 0%,#e7edf5 100%\)/);
   assert.match(emailBrand,/brand\.logo/);
 });
 
-test('DEMO transfer and sender-aware credit RPCs use an atomic ledger and store receipt metadata',()=>{
+test('FAST transfer and sender-aware credit RPCs use an atomic ledger and store receipt metadata',()=>{
   assert.match(demoLedgerSql,/create or replace function public\.bank_create_demo_transfer_request/);
   assert.match(demoLedgerSql,/for update/);
   assert.match(demoLedgerSql,/balance=target_account\.balance-p_amount/);

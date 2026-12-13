@@ -9,13 +9,13 @@ const palettes={
   GB:{accent:'#DB0011',deep:'#4A1820',soft:'#FFF5F6',glow:'#FADDE1'}
 };
 const copy={
-  US:{preheader:'A FAST account update is ready.',label:'FAST ACCOUNT UPDATE',button:'Open FAST account',disclosure:'DEMO',footer:'FAST'},
-  EU:{preheader:'A FAST account update is ready.',label:'FAST ACCOUNT UPDATE',button:'Open FAST account',disclosure:'DEMO',footer:'FAST'},
-  GB:{preheader:'A FAST account update is ready.',label:'FAST ACCOUNT UPDATE',button:'Open FAST account',disclosure:'DEMO',footer:'FAST'},
-  KR:{preheader:'FAST 계정 업데이트가 도착했습니다.',label:'FAST 계정 업데이트',button:'FAST 계정 열기',disclosure:'DEMO',footer:'FAST'},
-  JP:{preheader:'FASTアカウントの更新があります。',label:'FASTアカウント更新',button:'FASTアカウントを開く',disclosure:'DEMO',footer:'FAST'},
-  TH:{preheader:'มีการอัปเดตบัญชี FAST',label:'อัปเดตบัญชี FAST',button:'เปิดบัญชี FAST',disclosure:'DEMO',footer:'FAST'},
-  MX:{preheader:'Hay una actualización de tu cuenta FAST.',label:'ACTUALIZACIÓN DE CUENTA FAST',button:'Abrir cuenta FAST',disclosure:'DEMO',footer:'FAST'}
+  US:{preheader:'A FAST account update is ready.',label:'FAST ACCOUNT UPDATE',button:'Open FAST account',disclosure:'FAST',footer:'FAST'},
+  EU:{preheader:'A FAST account update is ready.',label:'FAST ACCOUNT UPDATE',button:'Open FAST account',disclosure:'FAST',footer:'FAST'},
+  GB:{preheader:'A FAST account update is ready.',label:'FAST ACCOUNT UPDATE',button:'Open FAST account',disclosure:'FAST',footer:'FAST'},
+  KR:{preheader:'FAST 계정 업데이트가 도착했습니다.',label:'FAST 계정 업데이트',button:'FAST 계정 열기',disclosure:'FAST',footer:'FAST'},
+  JP:{preheader:'FASTアカウントの更新があります。',label:'FASTアカウント更新',button:'FASTアカウントを開く',disclosure:'FAST',footer:'FAST'},
+  TH:{preheader:'มีการอัปเดตบัญชี FAST',label:'อัปเดตบัญชี FAST',button:'เปิดบัญชี FAST',disclosure:'FAST',footer:'FAST'},
+  MX:{preheader:'Hay una actualización de tu cuenta FAST.',label:'ACTUALIZACIÓN DE CUENTA FAST',button:'Abrir cuenta FAST',disclosure:'FAST',footer:'FAST'}
 };
 const regionalBrand={US:{name:'Chase',region:'UNITED STATES',logo:'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg'},KR:{name:'KB Kookmin Bank',region:'SOUTH KOREA',logo:'https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif'},JP:{name:'MUFG Bank',region:'JAPAN',logo:'https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif'},TH:{name:'Kasikornbank',region:'THAILAND',logo:'https://www.kasikornbank.com/SiteCollectionDocuments/about/img/logo/master-brand.png'},EU:{name:'Revolut',region:'EUROPEAN UNION',logo:'https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg'},MX:{name:'BBVA',region:'MEXICO',logo:'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg'},GB:{name:'HSBC',region:'UNITED KINGDOM',logo:'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'}};
 const dashboard='https://bank-m261.netlify.app/';
