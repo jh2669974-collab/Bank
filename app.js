@@ -80,19 +80,23 @@ function setAdminPhoneDemo(enabled){
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
 function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
-function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.remove('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankLogo').src=brand.logo;$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
+function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.remove('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
+ const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
+ const regionBrandLogos={"US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
+ const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
-  const img=$(id);if(img){img.removeAttribute('src');img.hidden=true;img.alt='';}
+  const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
  if($('topbarBankName'))$('topbarBankName').textContent='FAST';
- if($('dashboardBankName'))$('dashboardBankName').textContent='FAST';
- if($('authBankName'))$('authBankName').textContent='FAST';
- if($('authBankRegion'))$('authBankRegion').textContent='Independent FAST account service · '+region;
- if($('dashboardBankRegion'))$('dashboardBankRegion').textContent='INDEPENDENT FAST ACCOUNT SERVICE · '+region.toUpperCase();
- return {bankName:'FAST',logo:'',region};
+ if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
+ if($('authBankName'))$('authBankName').textContent=bankName;
+ if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
+ if($('dashboardBankRegion'))$('dashboardBankRegion').textContent=bankName+' · '+region.toUpperCase();
+ return {bankName,logo,region};
 }
+
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
@@ -123,7 +127,7 @@ async function chooseRegion(code){
  }
  setTimeout(()=>window.BANK_I18N?.apply(selectedLanguage),0)
 }
-function showCustomerSignup(){adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankLogo').src=brand.logo;$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;$('signupCountry').value=selectedRegion;$('signupRegionLabel').textContent='Selected region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);moveAdminControls('authView');view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');$('authMessage').textContent='';if(languageToggle)languageToggle.hidden=true;accountCreationRequested=false}
+function showCustomerSignup(){adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;$('signupCountry').value=selectedRegion;$('signupRegionLabel').textContent='Selected region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);moveAdminControls('authView');view('authView');$('loginForm').classList.add('hidden');$('signupForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');$('authMessage').textContent='';if(languageToggle)languageToggle.hidden=true;accountCreationRequested=false}
 document.querySelectorAll('.region-choice').forEach(b=>b.addEventListener('click',()=>chooseRegion(b.dataset.region)));
 
 const languageToggle=$('languageToggle'),languageMenu=$('languageMenu');
@@ -192,7 +196,7 @@ $('signupForm').onsubmit=async e=>{
   if(joinError||!joinedAdmin){
     if(createdNewUser){const {data:{session}}=await sb.auth.getSession();if(session){await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});}}
     if(joinError)throw joinError;
-    throw Error('The administrator code is invalid or has reached its attempt limit. Check the code and try again later.');
+    throw Error('The invitation code is invalid or has reached its attempt limit. Check the code and try again later.');
   }
   localStorage.setItem('bankLoginEmail',String(f.get('email')).trim().toLowerCase());localStorage.setItem('bankSelectedRegion',selectedRegion);
   let avatar=null;if(f.get('avatar')?.size)avatar=await uploadAvatar(signupUser.id,f.get('avatar'));
@@ -308,7 +312,7 @@ async function load(){
   }
   localStorage.setItem('bankLoginEmail',String(user.email||''));
   const x=await ensureAccount();current=x.user;profile=x.p;
-  selectedRegion=profile.country||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();
+  selectedRegion=profile.country||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';applyRegionBrand(selectedRegion);updateFastNetworkNotice();
   localStorage.setItem('bankSelectedRegion',selectedRegion);
   if(languageToggle)languageToggle.hidden=true;
   document.body.dataset.region=selectedRegion;

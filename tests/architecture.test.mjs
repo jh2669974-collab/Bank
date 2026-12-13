@@ -154,17 +154,18 @@ test('retired customer money RPCs are removed by the cleanup migration', () => {
 });
 
 
-test('regional identity selection uses FAST branding without third-party bank logos', () => {
-  assert.match(app, /bankName:'FAST'/);
-  assert.doesNotMatch(app, /Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|regionBrandLogos/);
-  assert.doesNotMatch(html, /upload\.wikimedia\.org|kbstar\.com|mufg\.jp|kasikornbank|revolut-prod-apps|BBVA_2019|HSBC_logo/);
+test('regional identity selection restores the seven original approved logo assets while retaining FAST service branding', () => {
+  assert.match(app, /regionBrandLogos/);
+  for (const brand of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(app.includes(brand));
+  assert.match(html, /FAST is an independent internal account service/);
   assert.match(styles, /body\[data-region="EU"\]\{--region-accent:#161618/);
 });
 
-test('every region keeps the same BANK dashboard and varies only the approved identity colors', () => {
-  assert.match(styles, /All regions use the same BANK dashboard structure/);
+test('each regional customer account keeps its own approved palette', () => {
   assert.match(styles, /\.region-dashboard\{display:flex;flex-direction:column;gap:18px\}/);
-  assert.doesNotMatch(styles, /body\[data-region="(?:KR|JP|TH|US|EU|MX|GB)"\] \.region-dashboard/);
+  assert.match(styles, /body\[data-region\] #customerView \.region-balance/);
+  assert.match(styles, /linear-gradient\(120deg,var\(--region-navy\),var\(--region-accent\)\)/);
+  assert.match(styles, /body\[data-region\] #authView \.auth-bank-identity/);
   assert.doesNotMatch(app, /regionServiceMenus|previewServiceGrid/);
   for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(styles.includes(color), color);
 });
@@ -195,10 +196,11 @@ test('customer and administrator entry points are separated', () => {
   assert.match(app, /Return to login/);
 });
 
-test('customer registration starts with region and language selection without third-party bank identity', () => {
+test('customer registration starts with region and language selection and its corresponding approved bank logo', () => {
   assert.match(html, /id="regionPicker"/);
   assert.match(html, /class="region-choice" data-region="KR"/);
-  assert.doesNotMatch(html, /Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|upload\.wikimedia\.org|kbstar\.com/);
+  assert.match(html, /KB Kookmin Bank/);
+  assert.match(html, /Chase_logo_2007\.svg/);
   assert.match(html, /FAST is an independent internal account service/);
   const form = html.slice(html.indexOf('id="signupForm"'), html.indexOf('</form>', html.indexOf('id="signupForm"')));
   const fields = ['name="full_name"', 'name="email"', 'name="phone"', 'name="dob"', 'name="address"', 'name="admin_code"', 'name="avatar"', 'name="password"'];
@@ -412,11 +414,12 @@ test('only pending receipts render Reason and debit confirmation remains visible
   assert.ok(html.includes('id="debitAlertToast"'));
   assert.match(styles,/\.debit-alert-toast\{position:fixed;z-index:11000/);
 });
-test('no third-party bank marks or bank impersonation language remain in customer-facing resources',()=>{
-  assert.doesNotMatch(app,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|regionBrandLogos/);
-  assert.doesNotMatch(html,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|upload\.wikimedia\.org|kbstar\.com/);
+test('regional logo presentation remains separate from FAST account-service disclosures and email branding',()=>{
+  assert.match(app,/regionBrandLogos/);
+  assert.match(html,/Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
   assert.doesNotMatch(emailBrand,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|\.logo/);
   assert.match(html,/Never enter a bank password, PIN, one-time code/);
+  assert.match(html,/FAST records internal account activity only/);
 });
 
 
@@ -451,4 +454,19 @@ test('Phone Demo buttons are restricted to administrator dashboard markup', () =
  assert.match(html, /id="headAdminPhoneDemoButton"/);
  const customerView = html.match(/<section id="customerView"[\s\S]*?<\/section>/)?.[0] || '';
  assert.doesNotMatch(customerView, /Phone Demo/);
+});
+
+test('customer sign-in and dashboard display the selected region bank logos', () => {
+  assert.match(html, /id="authBankLogo"/);
+  assert.match(html, /id="dashboardBankLogo"/);
+  assert.match(app, /regionBrandLogos/);
+  assert.match(app, /img\.src=logo/);
+});
+
+
+test('restores all seven original regional bank logo brands and logo image targets', async () => {
+ const html=await read('index.html'),app=await read('app.js');
+ for(const id of ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo']) assert.ok(html.includes('id="'+id+'"'),'missing '+id);
+ for(const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(app.includes(name),'missing '+name);
+ assert.match(app,/regionBrandLogos/);
 });
