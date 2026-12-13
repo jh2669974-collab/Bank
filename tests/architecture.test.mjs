@@ -191,14 +191,12 @@ test('saved customer email enables password-only return login and opening logo s
   assert.match(app, /function showCustomerSignup\(\)/);
 });
 
-test('regional account emails use matching bank logos and the correct production website', () => {
-  assert.match(emailBrand, /const regionLogos=\{US:/);
-  assert.match(emailBrand, /KR:'https:\/\/upload\.wikimedia\.org/);
+test('account emails use FAST branding and the correct production website', () => {
+  assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /const dashboard='https:\/\/bank-m261\.netlify\.app\/'/);
   assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
   assert.doesNotMatch(emailBrand, /\b(?:demo|demonstration|trial|practice)\b/i);
 });
-
 
 test('administrator and customer remembered logins remain separate on the same device', () => {
   assert.match(html, /id="backToCustomerLogin" class="text-button hidden"/);
