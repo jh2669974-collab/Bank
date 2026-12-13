@@ -368,3 +368,11 @@ body.admin-mode .topbar{background:#102b55!important}
 .admin-announcements-panel{margin-top:18px}
 #adminAnnouncements .message-card{margin:10px 0}
 @media(max-width:520px){.announcement-actions button{flex:1}}
+
+/* Keep every administrator screen on one fixed FAST palette. */
+body.admin-mode .primary{background:#145da0!important;color:#fff!important}
+body.admin-mode .eyebrow{color:#4675a9!important}
+body.admin-mode .pill{background:#e8f2fc;color:#205b91}
+body.admin-mode .tab.active{color:#145da0;border-color:#145da0}
+body.admin-mode .quick-action{background:#145da0;color:#fff}
+body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;border-color:#dce5ef}
