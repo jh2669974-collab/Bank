@@ -64,7 +64,7 @@ export default async request => {
       'Reference: '+reference.slice(0,160)
     ];
     const delivery=await sendBankEmail(env,{to:data.user.email,subject:language.subject,heading:language.heading,paragraphs,region:country});
-    return Response.json({message:'DEMO credit notification accepted by the mail server. Inbox delivery is not yet confirmed.',delivery});
+    return Response.json({message:'FAST credit notification accepted by the mail server. Inbox delivery is not yet confirmed.',delivery});
   } catch(error) {
     return Response.json({error:error.message||'Credit alert could not be sent.'},{status:400});
   }

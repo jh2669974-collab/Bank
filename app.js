@@ -529,11 +529,11 @@ function showPendingTransferReceipt(details){
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
  const fields=credited
-  ?[['Sender',details.senderName],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'DEMO']]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'DEMO']];
+  ?[['Sender',details.senderName],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'FAST']]
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'FAST']];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><div class="receipt-bank-mark"><img src="'+esc(logo)+'" alt="'+esc(bank)+' regional logo"><span>'+esc(bank)+'</span></div></div><div class="receipt-body"><img class="receipt-watermark" src="'+esc(logo)+'" alt="" aria-hidden="true"><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit receipt':'Pending transfer receipt')+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':'')+'">'+(credited?'CREDITED':'PENDING')+'</span><p class="receipt-disclaimer">DEMO</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><div class="receipt-bank-mark"><img src="'+esc(logo)+'" alt="'+esc(bank)+' regional logo"><span>'+esc(bank)+'</span></div></div><div class="receipt-body"><img class="receipt-watermark" src="'+esc(logo)+'" alt="" aria-hidden="true"><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit receipt':'Pending transfer receipt')+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':'')+'">'+(credited?'CREDITED':'PENDING')+'</span><p class="receipt-disclaimer">FAST</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -551,11 +551,11 @@ $('activity').addEventListener('click',async e=>{
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
    status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
-   accountNumber:transaction.recipient_account,reason:transaction.reason||'DEMO'
+   accountNumber:transaction.recipient_account,reason:transaction.reason||'FAST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
    reference,status:credited?'CREDITED':'PENDING',senderName:'—',
-   recipientName:'—',recipientBank:'—',accountNumber:'—',reason:item.dataset.description||'DEMO'
+   recipientName:'—',recipientBank:'—',accountNumber:'—',reason:item.dataset.description||'FAST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -574,7 +574,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published DEMO reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -586,7 +586,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The DEMO debit could not be verified.');
+  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -602,7 +602,7 @@ $('transferForm').onsubmit=async e=>{
   await showPendingTransferReceipt(receiptDetails);
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('DEMO request not completed',err.message||'The DEMO request could not be completed.');
+  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -622,12 +622,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();await loadAdmin();
-  say('DEMO credit recorded. The account balance and credited history are updated.');
+  say('FAST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('DEMO credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('DEMO credit recorded, but the email could not be sent: '+mailError.message)}
+    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
