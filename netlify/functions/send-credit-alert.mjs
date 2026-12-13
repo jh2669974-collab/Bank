@@ -54,8 +54,8 @@ export default async request => {
       language.balance(format(balance),currency),
       'Reference: '+reference.slice(0,160)
     ];
-    await sendBankEmail(env,{to:data.user.email,subject:language.subject,heading:language.heading,paragraphs,region:country});
-    return Response.json({message:'Customer credit alert sent.'});
+    const delivery=await sendBankEmail(env,{to:data.user.email,subject:language.subject,heading:language.heading,paragraphs,region:country});
+    return Response.json({message:'Credit notification accepted by the mail server. Inbox delivery is not yet confirmed.',delivery});
   } catch(error) {
     return Response.json({error:error.message||'Credit alert could not be sent.'},{status:400});
   }

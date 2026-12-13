@@ -358,48 +358,33 @@ async function loadCustomerTransferHistory(customerId){
 }
 function selectAdminCustomer(c){
  const customerChanged=selectedAdminCustomer?.account_id!==c.account_id;
- if(customerChanged){$('creditForm').reset();$('emailForm').reset();$('customerNoteForm').reset()}
+ if(customerChanged){$('creditForm').reset();$('emailForm').reset()}
  selectedAdminCustomer=c;$('customerAdminPanel').classList.remove('hidden');$('adminCustomerName').textContent=c.full_name||'Account holder';
  $('adminCustomerMeta').textContent=(c.email||'')+' · '+(regions[c.country]?.[0]||c.country||'')+' · '+(c.account_number||'');
  $('adminCustomerBalance').textContent=money(c.balance,c.currency);$('adminCustomerCurrency').textContent=c.currency||'—';$('creditCurrencyLabel').textContent=c.currency||'account currency';
- $('creditAccountId').value=c.account_id;$('emailUserId').value=c.profile_id;const creditAmount=$('creditForm').elements.amount;creditAmount.min=['KRW','JPY'].includes(c.currency)?'1':'0.01';creditAmount.step=['KRW','JPY'].includes(c.currency)?'1':'0.01';$('customerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});loadSelectedCustomerNotes(c.profile_id).catch(err=>say(err.message));loadCustomerTransferHistory(c.profile_id).catch(err=>say(err.message));
+ $('creditAccountId').value=c.account_id;$('emailUserId').value=c.profile_id;const creditAmount=$('creditForm').elements.amount;creditAmount.min=['KRW','JPY'].includes(c.currency)?'1':'0.01';creditAmount.step=['KRW','JPY'].includes(c.currency)?'1':'0.01';$('customerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});loadCustomerTransferHistory(c.profile_id).catch(err=>say(err.message));
 }
 $('customers').addEventListener('click',e=>{const card=e.target.closest('[data-account-id]');if(!card)return;const c=customers.find(x=>x.account_id===card.dataset.accountId);if(c)selectAdminCustomer(c)});
 $('closeCustomerAdmin').onclick=()=>{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null};
 $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(!window.confirm('Permanently delete this customer account and all its account records and history? The customer will no longer be able to sign in.'))return;const button=$('deleteCustomerButton');button.disabled=true;try{await callBankFunction('delete-customer',{customer_id:selectedAdminCustomer.profile_id});selectedAdminCustomer=null;$('customerAdminPanel').classList.add('hidden');say('Customer account and related records deleted.');await loadAdmin()}catch(err){say(err.message||'Customer account could not be deleted.')}finally{button.disabled=false}};
-async function loadSelectedCustomerNotes(customerId){
- const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at').eq('customer_id',customerId).eq('admin_published',true).order('created_at',{ascending:false}).limit(50);
- if(error)throw error;
- $('selectedCustomerNotes').innerHTML=(data||[]).map(n=>'<article class="message-card"><b>'+esc(n.subject)+'</b><p>'+esc(n.message)+'</p><div class="message-meta">'+new Date(n.created_at).toLocaleString(selectedLanguage)+'</div><button type="button" class="secondary delete-account-note" data-note-id="'+esc(n.id)+'" data-customer-id="'+esc(customerId)+'">Delete note</button></article>').join('')||'<p>No published notes.</p>';
-}
-$('selectedCustomerNotes').addEventListener('click',async e=>{
- const button=e.target.closest('[data-note-id]');if(!button)return;
- if(!window.confirm('Delete this published note?'))return;
- button.disabled=true;
- try{await callBankFunction('delete-customer-note',{note_id:button.dataset.noteId,customer_id:button.dataset.customerId});await loadSelectedCustomerNotes(button.dataset.customerId);say('Note deleted.')}
- catch(err){say(err.message||'The note could not be deleted.');button.disabled=false}
-});
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest updates…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
-  const [{data:messages,error:messageError},{data:announcements,error:announcementError}]=await Promise.all([
-   sb.from('bank_messages').select('id,subject,message,created_at').eq('customer_id',userId).eq('admin_published',true).order('created_at',{ascending:false}).limit(1),
-   sb.from('bank_announcements').select('id,title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1)
-  ]);
+  const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(current?.id!==userId)return;
-  if(messageError)throw messageError;if(announcementError)throw announcementError;
-  const cards=[],announcement=(announcements||[])[0],privateNote=(messages||[])[0];
-  if(announcement)cards.push('<article class="message-card new"><b>'+esc(announcement.title||'FAST account update')+'</b><p>'+esc(announcement.message||'')+'</p><small>'+new Date(announcement.created_at).toLocaleString(selectedLanguage)+'</small></article>');
-  if(privateNote)cards.push('<article class="message-card"><b>'+esc(privateNote.subject||'Account update')+'</b><p>'+esc(privateNote.message||'')+'</p><small>'+new Date(privateNote.created_at).toLocaleString(selectedLanguage)+'</small></article>');
-  $('customerNotesPanel').classList.remove('hidden');$('customerNotes').innerHTML=cards.join('')||'<p class="muted">No current account update.</p>';
+  if(error)throw error;
+  const note=(announcements||[])[0];
+  $('customerNotesPanel').classList.remove('hidden');
+  $('customerNotes').innerHTML=note
+   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current FAST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
 }
-$('customerNoteForm').onsubmit=async e=>{e.preventDefault();if(!selectedAdminCustomer){say('Select an account first.');return}const f=new FormData(e.target);try{const result=await callBankFunction('publish-customer-note',{customer_id:selectedAdminCustomer.profile_id,subject:f.get('subject'),message:f.get('message')});say(result.message||'Private account note published.');e.target.reset();await loadSelectedCustomerNotes(selectedAdminCustomer.profile_id)}catch(err){say(err.message)}};
 async function loadHeadAdmins(){
  const {data:{session}}=await sb.auth.getSession();
  if(!session)throw new Error('Your session has expired. Please sign in again.');
@@ -429,39 +414,48 @@ $('headAdminAccounts').addEventListener('click',async e=>{
   await loadHeadAdmins();
  }catch(error){say(error.message||'Administrator access could not be changed.');button.disabled=false}
 });
-let editingAnnouncementId=null;
+let adminFastNoteId=null;
 async function loadAdminAnnouncements(){
- const {data,error}=await sb.from('bank_announcements').select('id,title,message,created_at,is_published').eq('created_by',current.id).order('created_at',{ascending:false}).limit(50);
+ const {data,error}=await sb.from('bank_announcements').select('id,title,message,created_at,is_published').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
  if(error)throw error;
- $('adminAnnouncements').innerHTML=(data||[]).map(n=>'<article class="message-card"><b>'+esc(n.title)+'</b><p>'+esc(n.message)+'</p><small>'+new Date(n.created_at).toLocaleString(selectedLanguage)+' · '+(n.is_published?'Published':'Unpublished')+'</small><div class="announcement-actions"><button type="button" class="secondary" data-announcement-edit="'+esc(n.id)+'">Edit</button><button type="button" class="secondary" data-announcement-delete="'+esc(n.id)+'">Delete</button></div></article>').join('')||'<p class="muted">No group notices have been published.</p>';
+ const note=(data||[])[0]||null;
+ adminFastNoteId=note?.id||null;
+ $('announcementForm').elements.message.value=note?.message||'';
+ $('announcementStatus').textContent=note?'Saved note · '+new Date(note.created_at).toLocaleString(selectedLanguage):'No saved note.';
+ $('announcementDelete').disabled=!note;
 }
 $('announcementForm').onsubmit=async e=>{
- e.preventDefault();const f=new FormData(e.target),title=String(f.get('title')||'').trim(),message=String(f.get('message')||'').trim();
- if(!title||!message){say('Enter a title and message.');return}
+ e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
+ if(!message){say('Type your FAST note before saving.');return}
+ const save=$('announcementSubmit');save.disabled=true;
  try{
-  const values={title,message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
-  const result=editingAnnouncementId
-   ?await sb.from('bank_announcements').update(values).eq('id',editingAnnouncementId).eq('created_by',current.id).select('id')
-   :await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
-  if(result.error)throw result.error;if(!result.data?.length)throw new Error('The notice could not be saved for this administrator workspace.');
-  editingAnnouncementId=null;e.target.reset();$('announcementSubmit').textContent='Publish group notice';$('announcementCancel').classList.add('hidden');await loadAdminAnnouncements();say('Group notice published to customers in your workspace.');
- }catch(error){say(error.message||'The group notice could not be saved.')}
+  const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
+  if(readError)throw readError;
+  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  let result;
+  if(existing?.length){
+   result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
+   if(result.error)throw result.error;
+   const duplicates=existing.slice(1).map(row=>row.id);
+   if(duplicates.length){const removed=await sb.from('bank_announcements').delete().in('id',duplicates).eq('created_by',current.id);if(removed.error)throw removed.error}
+  }else{
+   result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
+   if(result.error)throw result.error;
+  }
+  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The FAST note could not be saved.')}
+ finally{save.disabled=false}
 };
-$('announcementCancel').onclick=()=>{editingAnnouncementId=null;$('announcementForm').reset();$('announcementSubmit').textContent='Publish group notice';$('announcementCancel').classList.add('hidden')};
-$('adminAnnouncements').addEventListener('click',async e=>{
- const edit=e.target.closest('[data-announcement-edit]'),del=e.target.closest('[data-announcement-delete]');
- if(edit){
-  const {data,error}=await sb.from('bank_announcements').select('id,title,message').eq('id',edit.dataset.announcementEdit).eq('created_by',current.id).maybeSingle();
-  if(error||!data){say(error?.message||'Notice not found.');return}
-  editingAnnouncementId=data.id;$('announcementForm').elements.title.value=data.title;$('announcementForm').elements.message.value=data.message;$('announcementSubmit').textContent='Save changes';$('announcementCancel').classList.remove('hidden');$('announcementForm').scrollIntoView({behavior:'smooth',block:'center'});
- }
- if(del){
-  if(!window.confirm('Delete this group notice for all customers in your workspace?'))return;
-  del.disabled=true;
-  try{const {data,error}=await sb.from('bank_announcements').delete().eq('id',del.dataset.announcementDelete).eq('created_by',current.id).select('id');if(error)throw error;if(!data?.length)throw new Error('Notice not found.');if(editingAnnouncementId===del.dataset.announcementDelete)$('announcementCancel').click();await loadAdminAnnouncements();say('Group notice deleted.')}
-  catch(error){say(error.message||'Notice could not be deleted.');del.disabled=false}
- }
-});
+$('announcementDelete').onclick=async()=>{
+ const button=$('announcementDelete');if(button.disabled)return;
+ if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ button.disabled=true;
+ try{
+  const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
+  if(error)throw error;
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+};
 async function loadAdmin(){
  await loadAdminAnnouncements();
  const {data:joinCode,error:joinCodeError}=await sb.rpc('bank_admin_join_code');if(joinCodeError)throw joinCodeError;adminJoinCode=String(joinCode||'');$('adminJoinCode').textContent=adminJoinCode||'Unavailable';
@@ -493,12 +487,6 @@ async function refreshCurrentView(){
   }else await loadCustomer();
  }catch(error){say(error.message||'Could not refresh account information.')}
 }
-function handleCustomerNoteInsert(payload){
- if(!isAdmin&&payload?.new?.admin_published){
-  say('New account update: '+String(payload.new.subject||'A new note has arrived'));
-  loadCustomerNotes().catch(e=>say(e.message));
- }
-}
 function setupRealtime(){
  if(channel)sb.removeChannel(channel);if(refreshTimer)clearInterval(refreshTimer);
  let live=sb.channel('account-live-'+current.id);
@@ -508,7 +496,7 @@ function setupRealtime(){
  }else if(account){
   live=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_accounts',filter:'id=eq.'+account.id},refreshCurrentView)
    .on('postgres_changes',{event:'*',schema:'public',table:'bank_activity',filter:'account_id=eq.'+account.id},refreshCurrentView)
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'bank_messages',filter:'customer_id=eq.'+current.id},handleCustomerNoteInsert);
+;
  }
  channel=live.on('postgres_changes',{event:'*',schema:'public',table:'bank_announcements'},refreshCurrentView).subscribe();
  if(!realtimeRefreshBound){window.addEventListener('focus',refreshCurrentView);document.addEventListener('visibilitychange',refreshCurrentView);realtimeRefreshBound=true}
@@ -547,13 +535,14 @@ $('transferForm').onsubmit=async e=>{
    p_amount:Number(f.get('amount')),
    p_request_id:transferRequestId
   });
-  if(error)throw error;
+  if(error){const message=String(error.message||'');if(message.includes('recipient account number was not found'))throw new Error('FAST could not find an active recipient account with those details. Check the account number and try again.');throw error;}
   const completed=Array.isArray(data)?data[0]:data;
   if(!completed?.reference)throw new Error('The transfer result could not be confirmed.');
   e.target.reset();transferRequestId=null;
   $('transactionPanel').classList.add('hidden');
+  $('transferLoading').classList.remove('hidden');
   try{await loadCustomer()}catch(refreshError){say('FAST transfer completed. Refresh the account screen to view the latest balance.')}
-  await new Promise(resolve=>setTimeout(resolve,5000));
+  await new Promise(resolve=>setTimeout(resolve,15000));
   try{await loadCustomer()}catch(refreshError){say('FAST transfer was posted. Refresh the account screen to load the latest balance.')}
   let latestAnnouncement=null;
   try{
@@ -566,17 +555,34 @@ $('transferForm').onsubmit=async e=>{
  }catch(err){
   await showTransferNotice('FAST transfer not completed',err.message||'Please check the recipient details and try again.');
  }finally{
+  $('transferLoading').classList.add('hidden');
   transferBusy=false;
   if(submit){submit.disabled=false;submit.removeAttribute('aria-busy')}
  }
 };
 
-$('creditForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const {data,error}=await sb.rpc('bank_admin_credit',{p_account_id:f.get('account_id'),p_amount:Number(f.get('amount')),p_reference:f.get('reference')||null});if(error)throw error;const chosen=customers.find(c=>c.account_id===f.get('account_id'));e.target.reset();await loadAdmin();say('Credit recorded in '+(data?.[0]?.currency||chosen?.currency||'the account currency')+'. The account balance is updated.');if(chosen&&data?.[0]){try{await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,amount:Number(f.get('amount')),currency:data[0].currency,balance:data[0].balance,reference:data[0].reference});say('Account balance updated and email notification sent.')}catch(mailError){say('Account balance updated, but the email notification failed: '+mailError.message)}}}catch(err){say(err.message)}};
+$('creditForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const {data,error}=await sb.rpc('bank_admin_credit',{p_account_id:f.get('account_id'),p_amount:Number(f.get('amount')),p_reference:f.get('reference')||null});if(error)throw error;const chosen=customers.find(c=>c.account_id===f.get('account_id'));e.target.reset();await loadAdmin();say('Credit recorded in '+(data?.[0]?.currency||chosen?.currency||'the account currency')+'. The account balance is updated.');if(chosen&&data?.[0]){try{await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,amount:Number(f.get('amount')),currency:data[0].currency,balance:data[0].balance,reference:data[0].reference});say('Account balance updated. The email server accepted the notification; inbox delivery is not yet confirmed.')}catch(mailError){say('Account balance updated, but the email could not be sent: '+mailError.message)}}}catch(err){say(err.message)}};
+$('createCustomerForm').onsubmit=async e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ try{
+  const result=await callBankFunction('create-customer',{full_name:f.get('full_name'),email:f.get('email'),phone:f.get('phone'),country:f.get('country')});
+  await loadAdmin();e.target.reset();
+  if(result.emailSent)say('Customer account created. The account setup email was accepted by the email server.');
+  else say('Customer account created, but the setup email failed: '+(result.emailError||'Check the FAST email settings.'));
+ }catch(error){say(error.message||'Customer account could not be created.')}
+};
+$('sendCustomerInviteBtn').onclick=async()=>{
+ if(!selectedAdminCustomer){say('Select a customer first.');return}
+ const button=$('sendCustomerInviteBtn');button.disabled=true;
+ try{const result=await callBankFunction('send-customer-invitation',{customer_id:selectedAdminCustomer.profile_id});say(result.message||'Account setup email accepted by the mail server.')}
+ catch(error){say('Account setup email failed: '+error.message)}
+ finally{button.disabled=false}
+};
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
 $('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='BANK password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…',customerNoteForm:'Publishing note…'};
+const submitLabels={createCustomerForm:'Creating customer account…',loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
