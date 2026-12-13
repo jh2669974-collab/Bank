@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - fix/account-portal-cross-browser-no-deploy
-      - fix/fast-group-notices-and-account-ui
   pull_request:
     branches:
       - main
