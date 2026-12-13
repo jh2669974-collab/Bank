@@ -418,6 +418,7 @@ test('only pending receipts render Reason and debit confirmation remains visible
   assert.ok(app.includes("setTimeout(()=>el.classList.add('hidden'),7000)"));
   assert.ok(app.includes("showDebitAlert(amount,posted.balance,posted.currency||account.currency)"));
   assert.ok(html.includes('id="debitAlertToast"'));
+  assert.match(styles,/\.debit-alert-toast\{position:fixed;z-index:11000/);
 });
 test('Kasikornbank uses the official current logo asset consistently',()=>{
   const official='https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg';
