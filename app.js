@@ -349,9 +349,9 @@ async function loadCustomer(){
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
   const rawDescription=String(x.description||'');
-  const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\\s+credit/i.test(rawDescription)
+  const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
-   : rawDescription.replace(/\\badmin(?:istration|istrator)?\\b/gi,'').replace(/\\s{2,}/g,' ').trim();
+   : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
   return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
