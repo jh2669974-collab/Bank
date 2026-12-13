@@ -43,7 +43,7 @@ document.addEventListener('click',async e=>{
 });
 
 const money=(v,c)=>{try{return new Intl.NumberFormat(selectedLanguage,{style:'currency',currency:c}).format(Number(v||0))}catch{return c+' '+Number(v||0).toFixed(2)}};
-const maskAccountNumber=value=>{const raw=String(value??'').replace(/\\s+/g,'');return raw.length>10?raw.slice(0,4)+'xxxxx'+raw.slice(-6):(raw||'—')};
+const maskAccountNumber=value=>{const raw=String(value??'').replace(/\s+/g,'');return raw.length>10?raw.slice(0,4)+'xxxxx'+raw.slice(-6):(raw||'—')};
 let debitAlertTimer=null;
 function showDebitAlert(amount,balance,currency){
  const el=$('debitAlertToast');if(!el)return;
@@ -549,7 +549,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><div class="receipt-bank-mark"><img src="'+esc(logo)+'" alt="'+esc(bank)+' regional logo"><span>'+esc(bank)+'</span></div></div><div class="receipt-body"><img class="receipt-watermark" src="'+esc(logo)+'" alt="" aria-hidden="true"><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':'')+'">'+(credited?'CREDITED':'PENDING')+'</span><p class="receipt-disclaimer">FAST</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><div class="receipt-bank-mark"><img src="'+esc(logo)+'" alt="'+esc(bank)+' regional logo"><span>'+esc(bank)+'</span></div></div><div class="receipt-body"><img class="receipt-watermark" src="'+esc(logo)+'" alt="" aria-hidden="true"><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
