@@ -37,7 +37,7 @@ test('customer transfer posts one idempotent FAST ledger transfer and then displ
   assert.match(handler, /newTransferRequestId/);
   assert.match(handler, /FAST transfer successful/);
   assert.match(handler, /await loadCustomer\(\)/);
-  assert.doesNotMatch(handler, /bank_create_transfer_request|bank_messages/);
+  assert.doesNotMatch(handler, /bank_create_transfer_request|bank_messages/);\n  assert.ok(handler.includes('bank_announcements'));\n  assert.ok(handler.includes('setTimeout(resolve,5000)'));
   assert.match(fastTransferSql, /create or replace function public\.bank_internal_transfer/);
   assert.match(fastTransferSql, /bank_transfer_idempotency/);
   assert.match(fastTransferSql, /v_expected_bank := case v_recipient_country/);
