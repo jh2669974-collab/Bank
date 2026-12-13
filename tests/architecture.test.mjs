@@ -170,13 +170,11 @@ test('every region keeps the same BANK dashboard and varies only the approved id
   for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(styles.includes(color), color);
 });
 
-test('FAST customer-facing copy does not claim that a notice request completed a money transfer', () => {
+test('FAST customer-facing copy labels the debit workflow as DEMO', () => {
   assert.doesNotMatch(app, /FAST transfer successful|account-to-account transfer .* was posted/);
   assert.match(app, /FAST transfer sent/);
   assert.match(translations, /FAST transfer successful/);
-  for (const [name, source] of [['index.html', html], ['app.js', app], ['styles.css', styles], ['i18n.js', translations]]) {
-    assert.doesNotMatch(source, /\b(?:practice|demonstration|demo|simulated|simulation)\b|not real|does not send payments|does not send a payment|records requests only/i, name);
-  }
+  assert.match(app,/DEMO/);
 });
 
 
@@ -238,7 +236,7 @@ test('account emails use FAST branding and the correct production website', () =
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /const dashboard='https:\/\/bank-m261\.netlify\.app\/'/);
   assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
-  assert.doesNotMatch(emailBrand, /\b(?:demo|demonstration|trial|practice)\b/i);
+  assert.match(emailBrand, /disclosure:'DEMO'/);
 });
 
 test('administrator and customer remembered logins remain separate on the same device', () => {
@@ -285,7 +283,7 @@ test('administrator shortcut routes to its separate screen after sign-out and su
   assert.match(html, /id="adminAuthMount"/);
 });
 
-test('email notifications use FAST branding and clearly describe internal account activity', () => {
+test('email notifications use FAST branding and the concise DEMO disclosure', () => {
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /FAST Account Services/);
   assert.match(emailBrand, /disclosure:'DEMO'/);
@@ -378,7 +376,7 @@ test('administrator experience uses a black monochrome theme and skips regional 
   assert.match(styles,/body\.admin-mode #brandSplash\{display:none!important/);
   assert.match(styles,/body\.admin-mode \.topbar\{background:#05070a!important/);
 });
-test('credit email uses the requested wording and sender identity with DEMO disclosure and regional branding',()=>{
+test('credit email uses the requested wording and sender identity with DEMO disclosure and regional branding',()=>{\n  assert.match(sendCreditAlert,/receipt\.sender_name/);
   assert.match(sendCreditAlert,/was created to your account/);
   assert.match(sendCreditAlert,/Your available account balance is/);
   assert.match(sendCreditAlert,/Thanks for banking with us/);

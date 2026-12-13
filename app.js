@@ -341,7 +341,14 @@ async function loadCustomer(){
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
  if(te)throw te;
- const activityHtml=(t||[]).filter(x=>!String(x.activity_type||'').toLowerCase().includes('transfer')||String(x.activity_type||'').toLowerCase().endsWith('transfer_sent')||String(x.activity_type||'').toLowerCase().endsWith('transfer_received')).map(x=>{const type=String(x.activity_type||'').toLowerCase();const kind=/deposit/.test(type)?'Deposit':/transfer_sent/.test(type)?'FAST transfer sent':/transfer_received/.test(type)?'FAST transfer received':/credit|refund/.test(type)?'Account credit':'Account activity';const description=/deposit/.test(type)?'Deposit recorded':/transfer_sent/.test(type)?'FAST transfer sent':/transfer_received/.test(type)?'FAST transfer received':/credit|refund/.test(type)?'Account credit recorded':'';const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type),sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';return '<div class="activity-item"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>'}).join('');
+ const activityHtml=(t||[]).filter(x=>!String(x.activity_type||'').toLowerCase().includes('transfer')||String(x.activity_type||'').toLowerCase().endsWith('transfer_sent')||String(x.activity_type||'').toLowerCase().endsWith('transfer_received')).map(x=>{
+  const type=String(x.activity_type||'').toLowerCase();
+  const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
+  const kind=outgoing?'Debited':incoming?'Credited':'Account activity';
+  const description=String(x.description||'');
+  const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+ }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
 async function loadCustomerTransferHistory(customerId){
@@ -544,7 +551,7 @@ $('activity').addEventListener('click',async e=>{
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
    status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
-   accountNumber:transaction.recipient_account,reason:transaction.reason||transaction.description||'DEMO'
+   accountNumber:transaction.recipient_account,reason:transaction.reason||'DEMO'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
    reference,status:credited?'CREDITED':'PENDING',senderName:'—',
