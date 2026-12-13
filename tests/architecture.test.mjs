@@ -34,26 +34,17 @@ test('customer home exposes FAST network limits and only the disabled deposit an
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer posts one idempotent FAST ledger transfer and then displays the workspace notice', () => {
+test('customer transfer form is a notice request and does not execute a money transfer', () => {
   assert.match(html, /name="recipient_bank_name"/);
-  const handler = app.slice(app.indexOf("let transferBusy=false"), app.indexOf("$('creditForm').onsubmit"));
-  assert.match(handler, /bank_internal_transfer/);
-  assert.match(handler, /p_request_id:transferRequestId/);
-  assert.match(handler, /newTransferRequestId/);
-  assert.match(handler, /FAST transfer successful/);
-  assert.match(handler, /await loadCustomer\(\)/);
-  assert.doesNotMatch(handler, /bank_create_transfer_request|bank_messages/);
-  assert.ok(handler.includes('bank_announcements'));
-  assert.doesNotMatch(handler, /setTimeout\(resolve,15000\)/);
-  assert.match(handler, /transferLoading/);
-  assert.match(fastTransferSql, /create or replace function public\.bank_internal_transfer/);
-  assert.match(fastTransferSql, /bank_transfer_idempotency/);
-  assert.match(fastTransferSql, /v_expected_bank := case v_recipient_country/);
-  assert.match(fastTransferSql, /recipient bank name does not match the selected account/);
-  assert.match(fastTransferSql, /transfer_sent/);
-  assert.match(fastTransferSql, /transfer_received/);
-  assert.match(fastTransferSql, /grant execute on function public\.bank_internal_transfer/);
-  assert.match(fastTransferSql, /drop function if exists public\.bank_create_transfer_request/);
+  const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
+  assert.doesNotMatch(handler,/bank_internal_transfer|bank_create_transfer_request|newTransferRequestId/);
+  assert.match(handler,/bank_announcements/);
+  assert.match(handler,/Promise\.allSettled/);
+  assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
+  assert.match(handler,/Internet connection issue/);
+  assert.doesNotMatch(handler,/loadCustomer\(\)|FAST transfer successful/);
+  assert.match(handler,/transferLoading/);
+  assert.match(fastTransferSql,/create or replace function public\.bank_internal_transfer/);
 });
 
 test('each administrator has one FAST note with one save control and one delete control', () => {
@@ -85,14 +76,21 @@ test('FAST email uses the selected region bank mark, region palette and FAST foo
   assert.match(emailBrand, /internal account network/);
 });
 
-test('customer dashboard does not persist the admin note; it appears only after a successful transfer', () => {
-  assert.match(html, /id="customerNotesPanel"[^>]*hidden/);
-  assert.doesNotMatch(app.slice(app.indexOf('async function loadCustomer()'), app.indexOf('async function loadCustomerTransferHistory')), /loadCustomerNotes\(/);
-  const handler = app.slice(app.indexOf("let transferBusy=false"), app.indexOf("$('creditForm').onsubmit"));
-  assert.match(handler, /bank_announcements/);
-  assert.match(handler, /showTransferNotice\(latestAnnouncement/);
-  assert.doesNotMatch(handler, /setTimeout\(resolve,15000\)/);
-  assert.doesNotMatch(app, /bank_messages/);
+test('transfer form accepts arbitrary recipient identifiers, waits 15 seconds, and only displays the assigned administrator note', () => {
+  const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
+  assert.match(form,/name="recipient_account_name" type="text" required/);
+  assert.match(form,/name="recipient_account_number" type="text" required/);
+  assert.match(form,/name="recipient_email" type="text" required/);
+  assert.match(app,/const loadingStarted=Date\.now\(\)/);
+  assert.match(app,/setTimeout\(resolve,Math\.max\(0,15000-/);
+  const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
+  assert.match(handler,/bank_announcements/);
+  assert.match(handler,/showTransferNotice\(latestAnnouncement/);
+  assert.match(handler,/Internet connection issue/);
+  assert.doesNotMatch(handler,/bank_internal_transfer|loadCustomer\(\)|FAST transfer successful/);
+  assert.doesNotMatch(handler,/recipient account number was not found/);
+  assert.doesNotMatch(app,/newTransferRequestId/);
+  assert.doesNotMatch(app,/bank_messages/);
 });
 
 test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
@@ -164,8 +162,8 @@ test('every region keeps the same BANK dashboard and varies only the approved id
   for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(styles.includes(color), color);
 });
 
-test('FAST is the customer-facing transfer label and obsolete explanatory notes are absent', () => {
-  assert.match(app, /FAST transfer successful/);
+test('FAST customer-facing copy does not claim that a notice request completed a money transfer', () => {
+  assert.doesNotMatch(app, /FAST transfer successful|account-to-account transfer .* was posted/);
   assert.match(app, /FAST transfer sent/);
   assert.match(translations, /FAST transfer successful/);
   for (const [name, source] of [['index.html', html], ['app.js', app], ['styles.css', styles], ['i18n.js', translations]]) {
@@ -358,4 +356,14 @@ test('each bank splash remains visible for a full seven seconds after it appears
   assert.ok(splash.indexOf("splash.classList.remove('hidden')") < splash.indexOf('const started=Date.now()'));
   assert.match(splash, /7000-\(Date\.now\(\)-started\)/);
   assert.match(splash, /setTimeout\(resolve,remaining\)/);
+});
+
+test('administrator shortcut is only on the language selector and customer balance is moved ahead of the welcome section',()=>{
+  const header=html.slice(html.indexOf('<header class="topbar'),html.indexOf('</header>'));
+  assert.doesNotMatch(header,/adminHoldButton/);
+  const picker=html.slice(html.indexOf('id="regionPicker"'),html.indexOf('id="authView"'));
+  assert.match(picker,/id="adminHoldButton"/);
+  const customer=html.slice(html.indexOf('id="customerView"'),html.indexOf('id="adminView"'));
+  assert.ok(customer.indexOf('id="balance"')<customer.indexOf('id="hello"'));
+  assert.match(styles,/\.region-picker-heading/);
 });
