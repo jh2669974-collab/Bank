@@ -161,10 +161,11 @@ test('regional identity selection uses FAST branding without third-party bank lo
   assert.match(styles, /body\[data-region="EU"\]\{--region-accent:#161618/);
 });
 
-test('every region keeps the same BANK dashboard and varies only the approved identity colors', () => {
-  assert.match(styles, /All regions use the same BANK dashboard structure/);
+test('each regional customer account keeps its own approved palette', () => {
   assert.match(styles, /\.region-dashboard\{display:flex;flex-direction:column;gap:18px\}/);
-  assert.doesNotMatch(styles, /body\[data-region="(?:KR|JP|TH|US|EU|MX|GB)"\] \.region-dashboard/);
+  assert.match(styles, /body\[data-region\] #customerView \.region-balance/);
+  assert.match(styles, /linear-gradient\(120deg,var\(--region-navy\),var\(--region-accent\)\)/);
+  assert.match(styles, /body\[data-region\] #authView \.auth-bank-identity/);
   assert.doesNotMatch(app, /regionServiceMenus|previewServiceGrid/);
   for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(styles.includes(color), color);
 });
