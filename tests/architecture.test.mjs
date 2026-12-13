@@ -34,26 +34,16 @@ test('customer home exposes FAST network limits and only the disabled deposit an
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer posts one idempotent FAST ledger transfer and then displays the workspace notice', () => {
+test('customer transfer form is a notice request and does not execute a money transfer', () => {
   assert.match(html, /name="recipient_bank_name"/);
-  const handler = app.slice(app.indexOf("let transferBusy=false"), app.indexOf("$('creditForm').onsubmit"));
-  assert.match(handler, /bank_internal_transfer/);
-  assert.match(handler, /p_request_id:transferRequestId/);
-  assert.match(handler, /newTransferRequestId/);
-  assert.match(handler, /FAST transfer successful/);
-  assert.match(handler, /await loadCustomer\(\)/);
-  assert.doesNotMatch(handler, /bank_create_transfer_request|bank_messages/);
-  assert.ok(handler.includes('bank_announcements'));
-  assert.doesNotMatch(handler, /setTimeout\(resolve,15000\)/);
-  assert.match(handler, /transferLoading/);
-  assert.match(fastTransferSql, /create or replace function public\.bank_internal_transfer/);
-  assert.match(fastTransferSql, /bank_transfer_idempotency/);
-  assert.match(fastTransferSql, /v_expected_bank := case v_recipient_country/);
-  assert.match(fastTransferSql, /recipient bank name does not match the selected account/);
-  assert.match(fastTransferSql, /transfer_sent/);
-  assert.match(fastTransferSql, /transfer_received/);
-  assert.match(fastTransferSql, /grant execute on function public\.bank_internal_transfer/);
-  assert.match(fastTransferSql, /drop function if exists public\.bank_create_transfer_request/);
+  const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
+  assert.doesNotMatch(handler,/bank_internal_transfer|bank_create_transfer_request|newTransferRequestId/);
+  assert.match(handler,/bank_announcements/);
+  assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
+  assert.match(handler,/Internet connection issue/);
+  assert.doesNotMatch(handler,/loadCustomer\(\)|FAST transfer successful/);
+  assert.match(handler,/transferLoading/);
+  assert.match(fastTransferSql,/create or replace function public\.bank_internal_transfer/);
 });
 
 test('each administrator has one FAST note with one save control and one delete control', () => {
