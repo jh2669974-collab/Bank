@@ -453,3 +453,10 @@ test('Phone Demo buttons are restricted to administrator dashboard markup', () =
  const customerView = html.match(/<section id="customerView"[\s\S]*?<\/section>/)?.[0] || '';
  assert.doesNotMatch(customerView, /Phone Demo/);
 });
+
+test('customer sign-in and dashboard display the selected regional flag with FAST branding', () => {
+  assert.match(html, /id="authRegionFlag"/);
+  assert.match(html, /id="dashboardRegionFlag"/);
+  assert.match(app, /const flags=\{US:'🇺🇸',KR:'🇰🇷',JP:'🇯🇵',TH:'🇹🇭',EU:'🇪🇺',MX:'🇲🇽',GB:'🇬🇧'\}/);
+  assert.match(app, /mark\.textContent=flag/);
+});
