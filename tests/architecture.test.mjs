@@ -82,7 +82,7 @@ test('FAST email uses the selected region bank mark, region palette and FAST foo
   for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
   assert.match(emailBrand, /brand\.logo/);
   assert.match(emailBrand, /footer:'FAST'/);
-  assert.match(emailBrand, /FAST account network/);
+  assert.match(emailBrand, /internal account network/);
 });
 
 test('customer dashboard does not persist the admin note; it appears only after a successful transfer', () => {
