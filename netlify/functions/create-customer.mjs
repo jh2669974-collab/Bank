@@ -24,7 +24,7 @@ export default async request => {
     const email=String(body.email||'').trim().toLowerCase();
     const country=String(body.country||'US').toUpperCase();
     const region=regions[country];
-    if(!full_name||!email||!/^[-.\\w]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||!region) throw new Error('Enter a valid customer name, email and region.');
+    if(!full_name||!email||!/^[-.\w]+@[^\s@]+\.[^\s@]+$/.test(email)||!region) throw new Error('Enter a valid customer name, email and region.');
 
     const {data:created,error:createError}=await admin.auth.admin.createUser({
       email,email_confirm:true,
