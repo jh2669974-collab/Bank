@@ -492,3 +492,5 @@ body[data-region] #customerView .quick-action.secondary-action{
   border-color:var(--region-border);
   color:var(--region-navy);
 }
+
+.regional-identity-flag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:var(--region-soft,#f7faff);border:1px solid var(--region-border,#dce5ef);font-size:27px;line-height:1}
