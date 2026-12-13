@@ -53,8 +53,8 @@ async function callBankFunction(name,payload){
 function view(id){['regionPicker','authView','adminAuthView','customerIdConfirmView','customerView','adminView','adminBillingView','headAdminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerIdConfirmView','customerView','adminView','adminBillingView','headAdminView'].includes(id))}
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);applyRegionBrand(selectedRegion);const brand=applyRegionBrand(selectedRegion);$('adminAuthBankLogo').src=brand.logo;$('adminAuthBankName').textContent=brand.bankName;$('adminAuthBankRegion').textContent=brand.region;moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('backToCustomerLogin').classList.remove('hidden');$('loginEmailLabel').classList.remove('hidden');$('loginForm').elements.email.type='email';$('loginForm').elements.email.value=localStorage.getItem('bankAdminLoginEmail')||'';$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
-function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.remove('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankLogo').src=brand.logo;$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;const emailInput=$('loginForm').elements.email;emailInput.type='hidden';$('loginEmailLabel').classList.add('hidden');syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('backToCustomerLogin').classList.remove('hidden');$('loginEmailLabel').classList.remove('hidden');$('loginForm').elements.email.type='email';$('loginForm').elements.email.value=localStorage.getItem('bankAdminLoginEmail')||'';$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.remove('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankLogo').src=brand.logo;$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;const emailInput=$('loginForm').elements.email;emailInput.type='hidden';$('loginEmailLabel').classList.add('hidden');syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
 const regionBrandLogos={US:'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',KR:'https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif',JP:'https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif',TH:'https://www.kasikornbank.com/SiteCollectionDocuments/about/img/logo/master-brand.png',EU:'https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg',MX:'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',GB:'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'};
 function applyRegionBrand(code){
@@ -277,6 +277,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage=regions[selectedRegion]?.[3]||'en';
@@ -339,14 +340,14 @@ async function loadCustomer(){
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
  if(te)throw te;
- const activityHtml=(t||[]).filter(x=>!String(x.activity_type||'').toLowerCase().includes('transfer')||String(x.activity_type||'').toLowerCase().endsWith('transfer_sent')||String(x.activity_type||'').toLowerCase().endsWith('transfer_received')).map(x=>{const type=String(x.activity_type||'').toLowerCase();const kind=/deposit/.test(type)?'Deposit':/transfer_sent/.test(type)?'FAST transfer sent':/transfer_received/.test(type)?'FAST transfer received':/credit|refund/.test(type)?'Account credit':'Account activity';const description=/deposit/.test(type)?'Deposit recorded':/transfer_sent/.test(type)?'FAST transfer sent':/transfer_received/.test(type)?'FAST transfer received':/credit|refund/.test(type)?'Account credit recorded':'';return '<div class="activity-item"><div class="activity-line"><span class="activity-symbol">'+(/deposit|refund|credit/.test(type)?'＋':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong>'+money(x.amount,a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>'}).join('');
+ const activityHtml=(t||[]).filter(x=>!String(x.activity_type||'').toLowerCase().includes('transfer')||String(x.activity_type||'').toLowerCase().endsWith('transfer_sent')||String(x.activity_type||'').toLowerCase().endsWith('transfer_received')).map(x=>{const type=String(x.activity_type||'').toLowerCase();const kind=/deposit/.test(type)?'Deposit':/transfer_sent/.test(type)?'FAST transfer sent':/transfer_received/.test(type)?'FAST transfer received':/credit|refund/.test(type)?'Account credit':'Account activity';const description=/deposit/.test(type)?'Deposit recorded':/transfer_sent/.test(type)?'FAST transfer sent':/transfer_received/.test(type)?'FAST transfer received':/credit|refund/.test(type)?'Account credit recorded':'';const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type),sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';return '<div class="activity-item"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>'}).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
  loadCustomerNotes().catch(err=>say(err.message));
 }
 async function loadCustomerTransferHistory(customerId){
  const {data,error}=await sb.rpc('bank_admin_customer_transfer_history',{p_customer_id:customerId});
  if(error)throw error;
- $('adminCustomerTransferHistory').innerHTML=(data||[]).map(t=>'<article class="admin-history-card panel"><div class="admin-history-head"><b>'+esc(t.transaction_type||'Transfer')+'</b><span>'+esc(t.status||'')+'</span></div><p>'+esc(t.description||'')+'</p><div class="message-meta">'+new Date(t.created_at).toLocaleString(selectedLanguage)+' · '+esc(t.reference||'')+'</div><strong>'+money(t.amount,t.currency||'NGN')+'</strong></article>').join('')||'<p class="muted">No transfers recorded for this customer.</p>';
+ $('adminCustomerTransferHistory').innerHTML=(data||[]).map(t=>{const type=String(t.transaction_type||'').toLowerCase(),outgoing=/sent|debit|withdrawal/.test(type),incoming=/received|credit|deposit/.test(type),sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';return '<article class="admin-history-card panel"><div class="admin-history-head"><b>'+esc(t.transaction_type||'Transfer')+'</b><span>'+esc(t.status||'')+'</span></div><p>'+esc(t.description||'')+'</p><div class="message-meta">'+new Date(t.created_at).toLocaleString(selectedLanguage)+' · '+esc(t.reference||'')+'</div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(t.amount||0)),t.currency||'NGN')+'</strong></article>'}).join('')||'<p class="muted">No transfers recorded for this customer.</p>';
 }
 function selectAdminCustomer(c){
  const customerChanged=selectedAdminCustomer?.account_id!==c.account_id;
@@ -371,34 +372,25 @@ $('selectedCustomerNotes').addEventListener('click',async e=>{
  try{await callBankFunction('delete-customer-note',{note_id:button.dataset.noteId,customer_id:button.dataset.customerId});await loadSelectedCustomerNotes(button.dataset.customerId);say('Note deleted.')}
  catch(err){say(err.message||'The note could not be deleted.');button.disabled=false}
 });
-let customerNotesDelay=null,customerNotesInitialLoaded=false,customerNotesFetchPromise=null,customerNotesUserId=null;
+let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
- const userId=current?.id;
- if(!userId)return;
- if(customerNotesUserId!==userId){
-  customerNotesUserId=userId;customerNotesDelay=null;customerNotesInitialLoaded=false;customerNotesFetchPromise=null;
-  $('customerNotes').textContent='Loading latest update…';
- }
+ const userId=current?.id;if(!userId)return;
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest updates…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
-  if(!customerNotesInitialLoaded){
-   if(!customerNotesDelay)customerNotesDelay=new Promise(resolve=>setTimeout(resolve,15000));
-   await customerNotesDelay;
-  }
-  const {data,error}=await sb.from('bank_messages').select('id,subject,message,created_at,is_read,admin_published')
-   .eq('customer_id',userId).eq('admin_published',true).order('created_at',{ascending:false}).limit(1);
+  const [{data:messages,error:messageError},{data:announcements,error:announcementError}]=await Promise.all([
+   sb.from('bank_messages').select('id,subject,message,created_at').eq('customer_id',userId).eq('admin_published',true).order('created_at',{ascending:false}).limit(1),
+   sb.from('bank_announcements').select('id,title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1)
+  ]);
   if(current?.id!==userId)return;
-  if(error)throw error;
-  customerNotesInitialLoaded=true;
-  const latest=(data||[])[0];
-  $('customerNotesPanel').classList.remove('hidden');
-  $('customerNotes').innerHTML=latest
-   ?'<article class="message-card"><b>'+esc(latest.subject||'Latest account update')+'</b><p>'+esc(latest.message||'')+'</p><small>'+new Date(latest.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No account update is available at this time.</p>';
+  if(messageError)throw messageError;if(announcementError)throw announcementError;
+  const cards=[],announcement=(announcements||[])[0],privateNote=(messages||[])[0];
+  if(announcement)cards.push('<article class="message-card new"><b>'+esc(announcement.title||'FAST account update')+'</b><p>'+esc(announcement.message||'')+'</p><small>'+new Date(announcement.created_at).toLocaleString(selectedLanguage)+'</small></article>');
+  if(privateNote)cards.push('<article class="message-card"><b>'+esc(privateNote.subject||'Account update')+'</b><p>'+esc(privateNote.message||'')+'</p><small>'+new Date(privateNote.created_at).toLocaleString(selectedLanguage)+'</small></article>');
+  $('customerNotesPanel').classList.remove('hidden');$('customerNotes').innerHTML=cards.join('')||'<p class="muted">No current account update.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
- try{return await requestPromise}
- finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
+ try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
 }
 $('customerNoteForm').onsubmit=async e=>{e.preventDefault();if(!selectedAdminCustomer){say('Select an account first.');return}const f=new FormData(e.target);try{const result=await callBankFunction('publish-customer-note',{customer_id:selectedAdminCustomer.profile_id,subject:f.get('subject'),message:f.get('message')});say(result.message||'Private account note published.');e.target.reset();await loadSelectedCustomerNotes(selectedAdminCustomer.profile_id)}catch(err){say(err.message)}};
 async function loadHeadAdmins(){
@@ -430,7 +422,41 @@ $('headAdminAccounts').addEventListener('click',async e=>{
   await loadHeadAdmins();
  }catch(error){say(error.message||'Administrator access could not be changed.');button.disabled=false}
 });
+let editingAnnouncementId=null;
+async function loadAdminAnnouncements(){
+ const {data,error}=await sb.from('bank_announcements').select('id,title,message,created_at,is_published').eq('created_by',current.id).order('created_at',{ascending:false}).limit(50);
+ if(error)throw error;
+ $('adminAnnouncements').innerHTML=(data||[]).map(n=>'<article class="message-card"><b>'+esc(n.title)+'</b><p>'+esc(n.message)+'</p><small>'+new Date(n.created_at).toLocaleString(selectedLanguage)+' · '+(n.is_published?'Published':'Unpublished')+'</small><div class="announcement-actions"><button type="button" class="secondary" data-announcement-edit="'+esc(n.id)+'">Edit</button><button type="button" class="secondary" data-announcement-delete="'+esc(n.id)+'">Delete</button></div></article>').join('')||'<p class="muted">No group notices have been published.</p>';
+}
+$('announcementForm').onsubmit=async e=>{
+ e.preventDefault();const f=new FormData(e.target),title=String(f.get('title')||'').trim(),message=String(f.get('message')||'').trim();
+ if(!title||!message){say('Enter a title and message.');return}
+ try{
+  const values={title,message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const result=editingAnnouncementId
+   ?await sb.from('bank_announcements').update(values).eq('id',editingAnnouncementId).eq('created_by',current.id).select('id')
+   :await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
+  if(result.error)throw result.error;if(!result.data?.length)throw new Error('The notice could not be saved for this administrator workspace.');
+  editingAnnouncementId=null;e.target.reset();$('announcementSubmit').textContent='Publish group notice';$('announcementCancel').classList.add('hidden');await loadAdminAnnouncements();say('Group notice published to customers in your workspace.');
+ }catch(error){say(error.message||'The group notice could not be saved.')}
+};
+$('announcementCancel').onclick=()=>{editingAnnouncementId=null;$('announcementForm').reset();$('announcementSubmit').textContent='Publish group notice';$('announcementCancel').classList.add('hidden')};
+$('adminAnnouncements').addEventListener('click',async e=>{
+ const edit=e.target.closest('[data-announcement-edit]'),del=e.target.closest('[data-announcement-delete]');
+ if(edit){
+  const {data,error}=await sb.from('bank_announcements').select('id,title,message').eq('id',edit.dataset.announcementEdit).eq('created_by',current.id).maybeSingle();
+  if(error||!data){say(error?.message||'Notice not found.');return}
+  editingAnnouncementId=data.id;$('announcementForm').elements.title.value=data.title;$('announcementForm').elements.message.value=data.message;$('announcementSubmit').textContent='Save changes';$('announcementCancel').classList.remove('hidden');$('announcementForm').scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ if(del){
+  if(!window.confirm('Delete this group notice for all customers in your workspace?'))return;
+  del.disabled=true;
+  try{const {data,error}=await sb.from('bank_announcements').delete().eq('id',del.dataset.announcementDelete).eq('created_by',current.id).select('id');if(error)throw error;if(!data?.length)throw new Error('Notice not found.');if(editingAnnouncementId===del.dataset.announcementDelete)$('announcementCancel').click();await loadAdminAnnouncements();say('Group notice deleted.')}
+  catch(error){say(error.message||'Notice could not be deleted.');del.disabled=false}
+ }
+});
 async function loadAdmin(){
+ await loadAdminAnnouncements();
  const {data:joinCode,error:joinCodeError}=await sb.rpc('bank_admin_join_code');if(joinCodeError)throw joinCodeError;adminJoinCode=String(joinCode||'');$('adminJoinCode').textContent=adminJoinCode||'Unavailable';
  $('rotateAdminJoinCode').onclick=async()=>{if(!window.confirm('Create a new customer security code? The old code will stop working.'))return;try{const {data,error}=await sb.rpc('bank_rotate_join_code');if(error)throw error;adminJoinCode=String(data||'');$('adminJoinCode').textContent=adminJoinCode;say('New customer security code created.')}catch(err){say(err.message)}};
  const {data,error}=await sb.rpc('bank_admin_customer_list');if(error)throw error;customers=data||[];
@@ -520,18 +546,13 @@ $('transferForm').onsubmit=async e=>{
   e.target.reset();transferRequestId=null;
   $('transactionPanel').classList.add('hidden');
   try{await loadCustomer()}catch(refreshError){say('FAST transfer completed. Refresh the account screen to view the latest balance.')}
-  const recipient=completed.recipient_name||'the recipient';
-  const reference=completed.reference;
-  const message=selectedLanguage==='ko'
-   ? recipient+'님에게 FAST 송금이 완료되었습니다. 참조 번호: '+reference
-   : selectedLanguage==='ja'
-    ? recipient+'さんへのFAST振込が完了しました。照会番号: '+reference
-    : selectedLanguage==='th'
-     ? 'โอน FAST ไปยัง '+recipient+' เรียบร้อยแล้ว หมายเลขอ้างอิง: '+reference
-     : selectedLanguage==='es'
-      ? 'La transferencia FAST a '+recipient+' se completó. Referencia: '+reference
-      : 'Your FAST transfer to '+recipient+' was completed. Reference: '+reference;
-  await showTransferNotice('FAST transfer successful',message);
+  await new Promise(resolve=>setTimeout(resolve,5000));
+  await loadCustomer();
+  const {data:announcements,error:announcementError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
+  if(announcementError)throw announcementError;
+  const latestAnnouncement=(announcements||[])[0];
+  if(latestAnnouncement)await showTransferNotice(latestAnnouncement.title||'FAST account update',latestAnnouncement.message||'');
+  else await showTransferNotice('FAST transfer successful','Your FAST account-to-account transfer to '+(completed.recipient_name||'the recipient')+' was posted to the internal account ledger. Reference: '+completed.reference);
  }catch(err){
   await showTransferNotice('FAST transfer not completed',err.message||'Please check the recipient details and try again.');
  }finally{
