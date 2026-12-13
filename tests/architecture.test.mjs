@@ -364,5 +364,5 @@ test('administrator shortcut is only on the language selector and customer balan
   assert.match(picker,/id="adminHoldButton"/);
   const customer=html.slice(html.indexOf('id="customerView"'),html.indexOf('id="adminView"'));
   assert.ok(customer.indexOf('id="balance"')<customer.indexOf('id="hello"'));
-  assert.match(css,/\.region-picker-heading/);
+  assert.match(styles,/\.region-picker-heading/);
 });
