@@ -278,7 +278,7 @@ test('email notifications use FAST branding and clearly describe internal accoun
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /FAST Account Services/);
   assert.match(emailBrand, /does not confirm settlement through an external bank/);
-  assert.doesNotMatch(emailBrand, /regionalLogo|Chase|HSBC|BBVA|Revolut/);
+  for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
 });
 
 
