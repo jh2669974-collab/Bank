@@ -66,6 +66,17 @@ async function callBankFunction(name,payload){
 }
 
 function view(id){['regionPicker','authView','adminAuthView','customerIdConfirmView','customerView','adminView','adminBillingView','headAdminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerIdConfirmView','customerView','adminView','adminBillingView','headAdminView'].includes(id))}
+function setAdminPhoneDemo(enabled){
+ document.body.classList.toggle('admin-phone-demo-mode',enabled);
+ ['adminPhoneDemoButton','headAdminPhoneDemoButton'].forEach(id=>{
+  const button=$(id);if(!button)return;
+  button.setAttribute('aria-pressed',String(enabled));
+  button.textContent=enabled?'Exit Phone Demo':'Phone Demo';
+ });
+}
+['adminPhoneDemoButton','headAdminPhoneDemoButton'].forEach(id=>{
+ const button=$(id);if(button)button.addEventListener('click',()=>setAdminPhoneDemo(!document.body.classList.contains('admin-phone-demo-mode')));
+});
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
 function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
