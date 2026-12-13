@@ -454,3 +454,41 @@ button.activity-item.activity-receipt-trigger:focus-visible{outline:2px solid va
 body.admin-phone-demo-mode main.wrap{width:min(100% - 20px,430px)!important;max-width:430px!important;margin-left:auto!important;margin-right:auto!important;border-left:1px solid #303947;border-right:1px solid #303947;min-height:100vh;padding-left:10px;padding-right:10px}
 body.admin-phone-demo-mode .topbar{width:min(100% - 20px,430px)!important;max-width:430px!important;margin-left:auto!important;margin-right:auto!important}
 body.admin-phone-demo-mode .welcome-row{align-items:flex-start;gap:12px;flex-wrap:wrap}
+
+/* Regional customer identity: use the selected region palette throughout the account UI. */
+body[data-region] #customerView .region-balance{
+  background:linear-gradient(120deg,var(--region-navy),var(--region-accent));
+  color:#fff;
+}
+body[data-region] #customerView .region-balance .balance-head,
+body[data-region] #customerView .region-balance .balance-card-label,
+body[data-region] #customerView .region-balance .small{
+  color:rgba(255,255,255,.88);
+}
+body[data-region] #customerView .account-brand-strip{
+  border-left-color:var(--region-accent);
+  border-color:var(--region-border);
+}
+body[data-region] #customerView .account-brand-strip strong,
+body[data-region] #customerView .account-brand-strip span{
+  color:var(--region-navy);
+}
+body[data-region] #authView .auth-bank-identity{
+  border-color:var(--region-border);
+  border-left:5px solid var(--region-accent);
+  background:var(--region-soft);
+}
+body[data-region] #authView .auth-bank-identity strong{
+  color:var(--region-navy);
+}
+body[data-region] #authView .auth-bank-identity span{
+  color:var(--region-accent);
+}
+body[data-region] #customerView .quick-action:not(.secondary-action){
+  background:var(--region-accent);
+  color:var(--region-action-text,#fff);
+}
+body[data-region] #customerView .quick-action.secondary-action{
+  border-color:var(--region-border);
+  color:var(--region-navy);
+}
