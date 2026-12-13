@@ -399,3 +399,42 @@ body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;bor
 #customerView .region-dashboard{gap:14px}
 #customerView .region-balance{margin-top:0}
 @media(max-width:520px){#customerView .account-brand-strip{margin-bottom:5px}#customerView .welcome-row.customer-welcome{margin:2px 0 6px}}
+
+/* Professional pending FAST receipt: the regional mark is an identifier, not a bank-issued receipt. */
+.pending-receipt-card{width:min(100%,560px)!important;max-height:min(92vh,850px);overflow:auto;padding:0!important;background:#fff!important;color:#202a38!important;border:1px solid #dce3ec!important;border-radius:18px!important;box-shadow:0 28px 90px rgba(0,0,0,.28)!important}
+.receipt-brand-bar{background:#101820;border-bottom:5px solid var(--receipt-accent);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.receipt-fast-mark{color:#fff;font-size:25px;font-weight:950;letter-spacing:4px}
+.receipt-bank-mark{display:flex;align-items:center;gap:9px;background:#fff;border-radius:8px;padding:8px 10px;color:#283445;font-size:11px;font-weight:700;max-width:58%}
+.receipt-bank-mark img{max-width:110px;max-height:34px;object-fit:contain}
+.receipt-body{padding:26px 28px 28px;text-align:left}
+.receipt-kicker{font-size:10px;letter-spacing:1.3px;font-weight:800;color:#778497;margin:0 0 8px}
+.receipt-body h2{font-size:23px;color:#172333;margin:0 0 12px}
+.receipt-status{display:inline-block;background:#fff4d6;color:#8b5c00;border:1px solid #efd38a;border-radius:20px;padding:6px 12px;font-size:10px;font-weight:900;letter-spacing:1px}
+.receipt-disclaimer{font-size:12px;line-height:1.55;color:#6a7482;background:#f5f7fa;border-radius:9px;padding:11px 13px;margin:16px 0}
+.receipt-details{margin:0 0 20px}
+.receipt-details>div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #edf0f4}
+.receipt-details dt{color:#687486;font-size:12px;font-weight:600;flex:0 0 38%}
+.receipt-details dd{margin:0;color:#1d2938;font-size:13px;font-weight:700;text-align:right;overflow-wrap:anywhere;white-space:pre-wrap}
+.receipt-details>div:last-child{display:block;background:#f8fafc;padding:13px;border-radius:9px;border:0;margin-top:8px}
+.receipt-details>div:last-child dt{margin-bottom:6px}
+.receipt-details>div:last-child dd{text-align:left;font-weight:500;line-height:1.55}
+.pending-receipt-card #transferNoticeOk{width:100%;background:#17212d!important;color:#fff!important;border-radius:9px}
+@media(max-width:520px){.receipt-brand-bar{padding:16px}.receipt-body{padding:21px 18px}.receipt-bank-mark img{max-width:80px}.receipt-details>div{gap:10px}}
+/* Administrator screens use a fixed monochrome FAST identity, never a selected regional bank theme. */
+body.admin-mode{background:#080b10!important;color:#eef2f7!important}
+body.admin-mode .topbar{background:#05070a!important;border-bottom:1px solid #252c36!important;color:#fff!important}
+body.admin-mode .topbar .brand-copy span{color:#fff!important}
+body.admin-mode main{background:#080b10!important;color:#eef2f7!important}
+body.admin-mode #adminAuthView,body.admin-mode #adminView,body.admin-mode #headAdminView,body.admin-mode #adminBillingView{background:#10151d!important;color:#eef2f7!important;border:1px solid #303947!important;box-shadow:0 18px 48px rgba(0,0,0,.32)!important}
+body.admin-mode #adminAuthView .muted,body.admin-mode #adminView .muted,body.admin-mode #headAdminView .muted,body.admin-mode #adminBillingView .muted{color:#aeb8c6!important}
+body.admin-mode #adminAuthView .eyebrow,body.admin-mode #adminView .eyebrow,body.admin-mode #headAdminView .eyebrow,body.admin-mode #adminBillingView .eyebrow{color:#c4ccd6!important}
+body.admin-mode .panel,body.admin-mode .admin-invite-panel,body.admin-mode .admin-announcements-panel,body.admin-mode .admin-create-customer-panel{background:#141b25!important;color:#eef2f7!important;border-color:#303947!important}
+body.admin-mode .panel h1,body.admin-mode .panel h2,body.admin-mode .panel h3,body.admin-mode .panel label,body.admin-mode .panel p{color:inherit}
+body.admin-mode .primary,body.admin-mode .quick-action{background:#e8edf3!important;color:#10151d!important;border:1px solid #c4ccd6!important;box-shadow:none!important}
+body.admin-mode .secondary,body.admin-mode .danger-button{background:#202936!important;color:#eef2f7!important;border-color:#455163!important}
+body.admin-mode .pill{background:#202936!important;color:#eef2f7!important;border:1px solid #455163!important}
+body.admin-mode .tab.active{color:#fff!important;border-color:#aeb8c6!important}
+body.admin-mode input,body.admin-mode select,body.admin-mode textarea{background:#0b1017!important;color:#f3f6fa!important;border-color:#3a4554!important}
+body.admin-mode input::placeholder,body.admin-mode textarea::placeholder{color:#8894a4!important}
+body.admin-mode #topbarBankLogo,body.admin-mode #authBankLogo,body.admin-mode #dashboardBankLogo,body.admin-mode #splashBankLogo,body.admin-mode .auth-bank-logo,body.admin-mode .dashboard-bank-logo,body.admin-mode #brandSplash{display:none!important}
+body.admin-mode .fast-admin-mark{color:#fff!important}

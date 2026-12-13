@@ -34,15 +34,22 @@ test('customer home exposes FAST network limits and only the disabled deposit an
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer form is a notice request and does not execute a money transfer', () => {
+test('customer transfer request displays a pending FAST receipt with the workspace note as its reason', () => {
   assert.match(html, /name="recipient_bank_name"/);
   const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
   assert.doesNotMatch(handler,/bank_internal_transfer|bank_create_transfer_request|newTransferRequestId/);
   assert.match(handler,/bank_announcements/);
   assert.match(handler,/Promise\.allSettled/);
   assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
+  assert.match(handler,/showPendingTransferReceipt\(receiptDetails\)/);
+  assert.match(handler,/receiptDetails\.reason=latestAnnouncement\.message/);
+  assert.match(handler,/FAST-PEND-/);
   assert.match(handler,/Internet connection issue/);
   assert.doesNotMatch(handler,/loadCustomer\(\)|FAST transfer successful/);
+  assert.match(app,/Pending transfer receipt/);
+  assert.match(app,/card\.classList\.remove\('pending-receipt-card'\)/);
+  assert.match(app,/No funds were sent/);
+  assert.match(app,/\['Reason',details\.reason\]/);
   assert.match(handler,/transferLoading/);
   assert.match(fastTransferSql,/create or replace function public\.bank_internal_transfer/);
 });
@@ -76,21 +83,25 @@ test('FAST email uses the selected region bank mark, region palette and FAST foo
   assert.match(emailBrand, /internal account network/);
 });
 
-test('transfer form accepts arbitrary recipient identifiers, waits 15 seconds, and only displays the assigned administrator note', () => {
+test('transfer form accepts recipient identifiers and produces a pending receipt after 15 seconds',()=>{
   const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
   assert.match(form,/name="recipient_account_name" type="text" required/);
   assert.match(form,/name="recipient_account_number" type="text" required/);
   assert.match(form,/name="recipient_email" type="text" required/);
-  assert.match(app,/const loadingStarted=Date\.now\(\)/);
-  assert.match(app,/setTimeout\(resolve,Math\.max\(0,15000-/);
   const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
   assert.match(handler,/bank_announcements/);
-  assert.match(handler,/showTransferNotice\(latestAnnouncement/);
+  assert.match(handler,/Promise\.allSettled/);
+  assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
+  assert.match(handler,/showPendingTransferReceipt\(receiptDetails\)/);
+  assert.match(handler,/receiptDetails\.reason=latestAnnouncement\.message/);
+  assert.match(handler,/FAST-PEND-/);
   assert.match(handler,/Internet connection issue/);
   assert.doesNotMatch(handler,/bank_internal_transfer|loadCustomer\(\)|FAST transfer successful/);
-  assert.doesNotMatch(handler,/recipient account number was not found/);
-  assert.doesNotMatch(app,/newTransferRequestId/);
-  assert.doesNotMatch(app,/bank_messages/);
+  assert.match(app,/Pending transfer receipt/);
+  assert.match(app,/No funds were sent/);
+  assert.match(app,/\['Reason',details\.reason\]/);
+  assert.match(app,/card\.classList\.remove\('pending-receipt-card'\)/);
+  assert.doesNotMatch(app,/newTransferRequestId|bank_messages/);
 });
 
 test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
@@ -366,4 +377,20 @@ test('administrator shortcut is only on the language selector and customer balan
   const customer=html.slice(html.indexOf('id="customerView"'),html.indexOf('id="adminView"'));
   assert.ok(customer.indexOf('id="balance"')<customer.indexOf('id="hello"'));
   assert.match(styles,/\.region-picker-heading/);
+});
+
+test('administrator experience uses a black monochrome theme and skips regional bank splashes',()=>{
+  assert.doesNotMatch(app,/if\(isHeadAdmin\)\{await showBrandSplash\(selectedRegion\)/);
+  assert.doesNotMatch(app,/await showBrandSplash\(selectedRegion\);\s*view\('adminView'\)/);
+  assert.match(styles,/body\.admin-mode\{background:#080b10!important/);
+  assert.match(styles,/body\.admin-mode #brandSplash\{display:none!important/);
+  assert.match(styles,/body\.admin-mode \.topbar\{background:#05070a!important/);
+});
+test('credit email uses the requested updated wording while retaining the internal-network disclosure and regional branding',()=>{
+  assert.match(sendCreditAlert,/was created to your account/);
+  assert.match(sendCreditAlert,/Your available account balance is/);
+  assert.match(sendCreditAlert,/Thanks for banking with us/);
+  assert.match(emailBrand,/does not confirm settlement through an external bank/);
+  assert.match(emailBrand,/linear-gradient\(135deg,#eef2f7 0%,#e7edf5 100%\)/);
+  assert.match(emailBrand,/brand\.logo/);
 });
