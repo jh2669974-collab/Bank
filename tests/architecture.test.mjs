@@ -439,3 +439,16 @@ test('customer and administrator accounts can authenticate from a fresh browser 
   assert.match(app, /localStorage\.setItem\(adminLoginRequested\?'bankAdminLoginEmail':'bankLoginEmail',email\)/);
   assert.match(app, /Enter your administrator email and password on this device/);
 });
+
+
+test('customer activity uses neutral labels and hides internal administration wording', () => {
+ assert.match(app, /const kind=outgoing\?'Debited':incoming\?'Credited':'Activity'/);
+ assert.match(app, /const rawDescription=String\(x\.description\|\|''\)/);
+ assert.match(app, /incoming\?'Credit received':'Activity'/);
+});
+test('Phone Demo buttons are restricted to administrator dashboard markup', () => {
+ assert.match(html, /id="adminPhoneDemoButton"/);
+ assert.match(html, /id="headAdminPhoneDemoButton"/);
+ const customerView = html.match(/<section id="customerView"[\s\S]*?<\/section>/)?.[0] || '';
+ assert.doesNotMatch(customerView, /Phone Demo/);
+});
