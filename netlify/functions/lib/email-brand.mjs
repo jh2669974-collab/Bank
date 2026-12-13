@@ -19,6 +19,8 @@ const copy={
 };
 const dashboard='https://bank-m261.netlify.app/';
 export async function sendBankEmail(env,{to,subject,heading,paragraphs=[],actionUrl,actionLabel,region='US'}){
+  const recipient=String(to??'').trim();
+  if(!recipient)throw new Error('A recipient email address is required.');
   if(!env.EMAIL_USERNAME||!env.EMAIL_PASSWORD)throw new Error('Email is not configured in Netlify. Add EMAIL_USERNAME and EMAIL_PASSWORD to the site environment variables.');
   const imported=await import('nodemailer');
   const nodemailer=imported.default||imported;
@@ -34,7 +36,7 @@ export async function sendBankEmail(env,{to,subject,heading,paragraphs=[],action
   const textBody=[heading,...paragraphs,button+': '+destination,words.disclosure,words.footer].join('\n\n');
   try{
     await transport.verify();
-    const result=await transport.sendMail({from:'FAST Account Services <'+env.EMAIL_USERNAME+'>',to,subject,html,text:textBody});
+    const result=await transport.sendMail({from:'FAST Account Services <'+env.EMAIL_USERNAME+'>',to:recipient,subject,html,text:textBody});
     if(!result.accepted?.length)throw new Error('The email provider did not accept the recipient address.');
     return {messageId:result.messageId,accepted:result.accepted.length,rejected:result.rejected?.length||0};
   }catch(error){
