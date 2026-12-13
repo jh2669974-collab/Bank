@@ -51,13 +51,13 @@ test('customer transfer posts one idempotent FAST ledger transfer and then displ
 test('account history signs outgoing entries negative and incoming entries positive', () => {
   assert.match(app, /amount-negative/);
   assert.match(app, /amount-positive/);
-  assert.match(app, /outgoing\?'−':incoming?'+':'/);
+  assert.ok(app.includes("outgoing?'−':incoming?'+':''"));
 });
 
 test('FAST account updates load from private notes and workspace announcements without an artificial delay', () => {
   assert.match(app, /bank_announcements/);
   assert.match(app, /No current account update/);
-  assert.doesNotMatch(app, /setTimeout\\(resolve,15000\\)/);
+  assert.ok(!app.includes('setTimeout(resolve,15000)'));
 });
 
 test('recipient accounts refresh from realtime updates with a ten-second fallback', () => {
@@ -213,9 +213,9 @@ test('administrator sign-in uses a separate FAST design without a regional bank 
   assert.match(html, /fast-admin-mark/);
   assert.match(html, /id="announcementForm"/);
   assert.match(html, /id="adminAnnouncements"/);
-  assert.match(app, /function showAdminAuthScreen\\(\\)/);
-  assert.match(app, /document.body.classList.add\\('admin-mode'\\)/);
-  assert.match(app, /moveAdminControls\\('adminAuthMount'\\)/);
+  assert.ok(app.includes('function showAdminAuthScreen()'));
+  assert.ok(app.includes("document.body.classList.add('admin-mode')"));
+  assert.ok(app.includes("moveAdminControls('adminAuthMount')"));
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.doesNotMatch(emailBrand, /regionalLogo|Chase|HSBC|BBVA|Revolut/);
 });
