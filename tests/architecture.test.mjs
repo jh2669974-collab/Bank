@@ -73,12 +73,11 @@ test('account history signs outgoing entries negative and incoming entries posit
   assert.ok(app.includes("outgoing?'−':incoming?'+':''"));
 });
 
-test('FAST email uses the selected region bank mark, region palette and FAST footer', () => {
-  assert.match(emailBrand, /regionalBrand/);
-  for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
-  assert.match(emailBrand, /brand\.logo/);
+test('FAST email uses FAST-only branding, region palette and an explicit internal-service disclosure', () => {
+  assert.match(emailBrand, /regionNames/);
+  assert.doesNotMatch(emailBrand, /regionalBrand|brand\.logo|Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC/);
   assert.match(emailBrand, /footer:'FAST'/);
-  assert.match(emailBrand, /disclosure:'FAST'/);
+  assert.match(emailBrand, /not a bank and not affiliated/);
 });
 
 test('transfer form debits once, stores a pending FAST ledger receipt and waits 15 seconds',()=>{
@@ -155,11 +154,10 @@ test('retired customer money RPCs are removed by the cleanup migration', () => {
 });
 
 
-test('KBank and Revolut use official brand-hosted logo assets and Revolut black', () => {
-  assert.ok(app.includes('https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg'));
-  assert.ok(app.includes('https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif'));
-  assert.ok(app.includes('https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif'));
-  assert.match(app, /storage\.googleapis\.com\/revolut-prod-apps_cdn\/Brand\/Retail\/Logos\/Wordmark\/Revolut_Black\.svg/);
+test('regional identity selection uses FAST branding without third-party bank logos', () => {
+  assert.match(app, /bankName:'FAST'/);
+  assert.doesNotMatch(app, /Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|regionBrandLogos/);
+  assert.doesNotMatch(html, /upload\.wikimedia\.org|kbstar\.com|mufg\.jp|kasikornbank|revolut-prod-apps|BBVA_2019|HSBC_logo/);
   assert.match(styles, /body\[data-region="EU"\]\{--region-accent:#161618/);
 });
 
@@ -197,19 +195,11 @@ test('customer and administrator entry points are separated', () => {
   assert.match(app, /Return to login/);
 });
 
-test('customer registration starts with readable language and bank selection, then collects required details in order', () => {
+test('customer registration starts with region and language selection without third-party bank identity', () => {
   assert.match(html, /id="regionPicker"/);
   assert.match(html, /class="region-choice" data-region="KR"/);
-  assert.match(html, /class="region-mark"[^>]*><img src="https:\/\/oimg1\.kbstar\.com\/img\/about\/2020\/img_ci_about_02\.gif"/);
-  for (const logo of [
-    'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',
-    'https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif',
-    'https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif',
-    'https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg',
-    'https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg',
-    'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',
-    'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'
-  ]) assert.ok(html.includes(logo), 'missing bank logo: ' + logo);
+  assert.doesNotMatch(html, /Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|upload\.wikimedia\.org|kbstar\.com/);
+  assert.match(html, /FAST is an independent internal account service/);
   const form = html.slice(html.indexOf('id="signupForm"'), html.indexOf('</form>', html.indexOf('id="signupForm"')));
   const fields = ['name="full_name"', 'name="email"', 'name="phone"', 'name="dob"', 'name="address"', 'name="admin_code"', 'name="avatar"', 'name="password"'];
   const positions = fields.map(field => form.indexOf(field));
@@ -238,7 +228,7 @@ test('account emails use FAST branding and the correct production website', () =
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /const dashboard='https:\/\/bank-m261\.netlify\.app\/'/);
   assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
-  assert.match(emailBrand, /disclosure:'FAST'/);
+  assert.match(emailBrand, /not a bank and not affiliated/);
 });
 
 test('administrator and customer remembered logins remain separate on the same device', () => {
@@ -284,11 +274,11 @@ test('administrator shortcut routes to its separate screen after sign-out and su
   assert.match(html, /id="adminAuthMount"/);
 });
 
-test('email notifications use FAST branding and the concise FAST label', () => {
+test('email notifications use FAST-only branding and explicit non-bank disclosure', () => {
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /FAST Account Services/);
-  assert.match(emailBrand, /disclosure:'FAST'/);
-  for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
+  assert.match(emailBrand, /not a bank and not affiliated/);
+  assert.doesNotMatch(emailBrand, /Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
 });
 
 
@@ -378,14 +368,14 @@ test('administrator experience uses a black monochrome theme and skips regional 
   assert.match(styles,/body\.admin-mode #brandSplash\{display:none!important/);
   assert.match(styles,/body\.admin-mode \.topbar\{background:#05070a!important/);
 });
-test('credit email uses the requested wording and sender identity with FAST label and regional branding',()=>{
+test('credit email uses FAST identity and clear internal-service disclosure',()=>{
   assert.match(sendCreditAlert,/receipt\.sender_name/);
   assert.match(sendCreditAlert,/was created to your account/);
   assert.match(sendCreditAlert,/Your available account balance is/);
   assert.match(sendCreditAlert,/Thanks for banking with us/);
-  assert.match(emailBrand,/disclosure:'FAST'/);
+  assert.match(emailBrand,/not a bank and not affiliated/);
   assert.match(emailBrand,/linear-gradient\(135deg,#eef2f7 0%,#e7edf5 100%\)/);
-  assert.match(emailBrand,/brand\.logo/);
+  assert.match(emailBrand,/not a bank and not affiliated/);
 });
 
 test('FAST transfer and sender-aware credit RPCs use an atomic ledger and store receipt metadata',()=>{
@@ -422,10 +412,11 @@ test('only pending receipts render Reason and debit confirmation remains visible
   assert.ok(html.includes('id="debitAlertToast"'));
   assert.match(styles,/\.debit-alert-toast\{position:fixed;z-index:11000/);
 });
-test('Kasikornbank uses the official current logo asset consistently',()=>{
-  const official='https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg';
-  assert.ok(app.includes(official));assert.ok(html.includes(official));assert.ok(emailBrand.includes(official));
-  assert.doesNotMatch(app,/kasikornbank\.com\/SiteCollectionDocuments\/about\/img\/logo\/master-brand\.png/);
+test('no third-party bank marks or bank impersonation language remain in customer-facing resources',()=>{
+  assert.doesNotMatch(app,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|regionBrandLogos/);
+  assert.doesNotMatch(html,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|upload\.wikimedia\.org|kbstar\.com/);
+  assert.doesNotMatch(emailBrand,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|\.logo/);
+  assert.match(html,/Never enter a bank password, PIN, one-time code/);
 });
 
 
@@ -447,4 +438,17 @@ test('customer and administrator accounts can authenticate from a fresh browser 
   assert.match(app, /signInWithPassword\(\{email,password:f\.get\('password'\)\}\)/);
   assert.match(app, /localStorage\.setItem\(adminLoginRequested\?'bankAdminLoginEmail':'bankLoginEmail',email\)/);
   assert.match(app, /Enter your administrator email and password on this device/);
+});
+
+
+test('customer activity uses neutral labels and hides internal administration wording', () => {
+ assert.match(app, /const kind=outgoing\?'Debited':incoming\?'Credited':'Activity'/);
+ assert.match(app, /const rawDescription=String\(x\.description\|\|''\)/);
+ assert.match(app, /incoming\?'Credit received':'Activity'/);
+});
+test('Phone Demo buttons are restricted to administrator dashboard markup', () => {
+ assert.match(html, /id="adminPhoneDemoButton"/);
+ assert.match(html, /id="headAdminPhoneDemoButton"/);
+ const customerView = html.match(/<section id="customerView"[\s\S]*?<\/section>/)?.[0] || '';
+ assert.doesNotMatch(customerView, /Phone Demo/);
 });
