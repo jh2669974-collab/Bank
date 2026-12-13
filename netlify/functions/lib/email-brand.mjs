@@ -1,10 +1,10 @@
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const palettes={
-  KR:{accent:'#F5A800',deep:'#252B36',soft:'#FFF8E5',glow:'#FFF0C2'},
-  JP:{accent:'#D71920',deep:'#33343A',soft:'#FFF4F5',glow:'#FCE1E5'},
-  TH:{accent:'#00A94F',deep:'#075B49',soft:'#EFFAF6',glow:'#D7F4E9'},
-  US:{accent:'#117ACA',deep:'#0B2D54',soft:'#F2F7FC',glow:'#DCEBFA'},
-  EU:{accent:'#111820',deep:'#111820',soft:'#F1F3FF',glow:'#E1E5FF'},
+  KR:{accent:'#FFBC00',deep:'#252B36',soft:'#FFF8E5',glow:'#FFF0C2'},
+  JP:{accent:'#E60000',deep:'#33343A',soft:'#FFF4F5',glow:'#FCE1E5'},
+  TH:{accent:'#00A950',deep:'#075B49',soft:'#EFFAF6',glow:'#D7F4E9'},
+  US:{accent:'#005EB8',deep:'#0B2D54',soft:'#F2F7FC',glow:'#DCEBFA'},
+  EU:{accent:'#161618',deep:'#161618',soft:'#F1F3FF',glow:'#E1E5FF'},
   MX:{accent:'#001391',deep:'#07105C',soft:'#F0F3FF',glow:'#DDE4FF'},
   GB:{accent:'#DB0011',deep:'#4A1820',soft:'#FFF5F6',glow:'#FADDE1'}
 };
