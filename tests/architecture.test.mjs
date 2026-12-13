@@ -47,6 +47,7 @@ test('customer transfer request displays a pending FAST receipt with the workspa
   assert.match(handler,/Internet connection issue/);
   assert.doesNotMatch(handler,/loadCustomer\(\)|FAST transfer successful/);
   assert.match(app,/Pending transfer receipt/);
+  assert.match(app,/card\.classList\.remove\('pending-receipt-card'\)/);
   assert.match(app,/No funds were sent/);
   assert.match(app,/\['Reason',details\.reason\]/);
   assert.match(handler,/transferLoading/);
