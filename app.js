@@ -313,7 +313,7 @@ async function load(){
   }
   localStorage.setItem('bankLoginEmail',String(user.email||''));
   const x=await ensureAccount();current=x.user;profile=x.p;
-  selectedRegion=profile.country||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();
+  selectedRegion=profile.country||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';applyRegionBrand(selectedRegion);updateFastNetworkNotice();
   localStorage.setItem('bankSelectedRegion',selectedRegion);
   if(languageToggle)languageToggle.hidden=true;
   document.body.dataset.region=selectedRegion;
