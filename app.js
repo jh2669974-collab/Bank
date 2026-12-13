@@ -43,6 +43,21 @@ document.addEventListener('click',async e=>{
 });
 
 const money=(v,c)=>{try{return new Intl.NumberFormat(selectedLanguage,{style:'currency',currency:c}).format(Number(v||0))}catch{return c+' '+Number(v||0).toFixed(2)}};
+const maskAccountNumber=value=>{const raw=String(value??'').replace(/\\s+/g,'');return raw.length>10?raw.slice(0,4)+'xxxxx'+raw.slice(-6):(raw||'—')};
+let debitAlertTimer=null;
+function showDebitAlert(amount,balance,currency){
+ const el=$('debitAlertToast');if(!el)return;
+ const amountText=money(amount,currency),balanceText=money(balance,currency);
+ const messages={
+  en:'Your amount has been debited with '+amountText+'. Your available balance is '+balanceText+'.',
+  ko:'고객님의 계좌에서 '+amountText+'이(가) 출금되었습니다. 사용 가능한 잔액은 '+balanceText+'입니다.',
+  ja:'口座から'+amountText+'が引き落とされました。利用可能残高は'+balanceText+'です。',
+  th:'ยอดเงิน '+amountText+' ถูกหักจากบัญชีของคุณแล้ว ยอดเงินคงเหลือคือ '+balanceText,
+  es:'Se ha debitado '+amountText+' de tu cuenta. Tu saldo disponible es '+balanceText+'.'
+ };
+ clearTimeout(debitAlertTimer);el.textContent=messages[selectedLanguage]||messages.en;el.classList.remove('hidden');
+ debitAlertTimer=setTimeout(()=>el.classList.add('hidden'),7000);
+}
 async function callBankFunction(name,payload){
  const {data:{session}}=await sb.auth.getSession();
  if(!session)throw new Error('Your session has expired. Please sign in again.');
@@ -58,7 +73,7 @@ function moveAdminControls(target){const mount=$(target);if(!mount)return;['logi
 function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('backToCustomerLogin').classList.remove('hidden');$('loginEmailLabel').classList.remove('hidden');$('loginForm').elements.email.type='email';$('loginForm').elements.email.value=localStorage.getItem('bankAdminLoginEmail')||'';$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.remove('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankLogo').src=brand.logo;$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;const emailInput=$('loginForm').elements.email;emailInput.type='hidden';$('loginEmailLabel').classList.add('hidden');syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
-const regionBrandLogos={US:'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',KR:'https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif',JP:'https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif',TH:'https://www.kasikornbank.com/SiteCollectionDocuments/about/img/logo/master-brand.png',EU:'https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg',MX:'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',GB:'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'};
+const regionBrandLogos={US:'https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg',KR:'https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif',JP:'https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif',TH:'https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg',EU:'https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg',MX:'https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg',GB:'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg'};
 function applyRegionBrand(code){
  const bankName=regionBrandNames[code]||'BANK';
  const logo=regionBrandLogos[code]||'';
@@ -528,12 +543,13 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
+ const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
  const fields=credited
-  ?[['Sender',details.senderName],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'FAST']]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'FAST']];
+  ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><div class="receipt-bank-mark"><img src="'+esc(logo)+'" alt="'+esc(bank)+' regional logo"><span>'+esc(bank)+'</span></div></div><div class="receipt-body"><img class="receipt-watermark" src="'+esc(logo)+'" alt="" aria-hidden="true"><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit receipt':'Pending transfer receipt')+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':'')+'">'+(credited?'CREDITED':'PENDING')+'</span><p class="receipt-disclaimer">FAST</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><div class="receipt-bank-mark"><img src="'+esc(logo)+'" alt="'+esc(bank)+' regional logo"><span>'+esc(bank)+'</span></div></div><div class="receipt-body"><img class="receipt-watermark" src="'+esc(logo)+'" alt="" aria-hidden="true"><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':'')+'">'+(credited?'CREDITED':'PENDING')+'</span><p class="receipt-disclaimer">FAST</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -551,11 +567,13 @@ $('activity').addEventListener('click',async e=>{
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
    status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
-   accountNumber:transaction.recipient_account,reason:transaction.reason||'FAST'
+   accountNumber:credited?account.account_number:transaction.recipient_account,
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
    reference,status:credited?'CREDITED':'PENDING',senderName:'—',
-   recipientName:'—',recipientBank:'—',accountNumber:'—',reason:item.dataset.description||'FAST'
+   recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -599,7 +617,9 @@ $('transferForm').onsubmit=async e=>{
    createdAt:new Date(started),reference:posted.reference,reason:String(latestAnnouncement.message).trim(),status:'PENDING'
   };
   $('transferLoading').classList.add('hidden');
-  await showPendingTransferReceipt(receiptDetails);
+  const receiptPromise=showPendingTransferReceipt(receiptDetails);
+  showDebitAlert(amount,posted.balance,posted.currency||account.currency);
+  await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
   await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
