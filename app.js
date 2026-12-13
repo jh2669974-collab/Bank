@@ -555,7 +555,7 @@ $('transferForm').onsubmit=async e=>{
    latestAnnouncement=(announcements||[])[0]||null;
   }catch(noticeError){say('FAST transfer was posted, but the latest account notice could not be loaded.')}
   if(latestAnnouncement)await showTransferNotice(latestAnnouncement.title||'FAST account update',latestAnnouncement.message||'');
-  else await showTransferNotice('FAST transfer successful','Your FAST account-to-account transfer to '+(completed.recipient_name||'the recipient')+' was posted to the internal account ledger. Reference: '+completed.reference);
+  else await showTransferNotice('FAST transfer successful',fastTransferSuccessMessage(completed.recipient_name||'the recipient',completed.reference));
  }catch(err){
   await showTransferNotice('FAST transfer not completed',err.message||'Please check the recipient details and try again.');
  }finally{
@@ -1186,6 +1186,10 @@ else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{i
 const fastNetworkCopy={en:'FAST account network: transfers are recorded only between active accounts on this platform. External bank settlement is not available.',ko:'FAST 계정 네트워크: 이 플랫폼에 등록된 활성 계정 간에만 이체가 기록됩니다. 외부 은행 결제는 지원되지 않습니다.',ja:'FAST口座ネットワーク：このプラットフォームに登録された有効な口座間のみ振込が記録されます。外部銀行への決済には対応していません。',th:'เครือข่ายบัญชี FAST: บันทึกการโอนระหว่างบัญชีที่ใช้งานอยู่บนแพลตฟอร์มนี้เท่านั้น ไม่รองรับการชำระเงินผ่านธนาคารภายนอก',es:'Red de cuentas FAST: las transferencias se registran únicamente entre cuentas activas de esta plataforma. No se realizan liquidaciones bancarias externas.'};
 const fastTransferHintCopy={en:'FAST transfers are available only between active accounts registered on this platform. Enter the recipient’s matching account details.',ko:'FAST 송금은 이 플랫폼에 등록된 활성 계정 간에만 가능합니다. 받는 사람의 일치하는 계정 정보를 입력하세요.',ja:'FAST振込は、このプラットフォームに登録された有効な口座間でのみ利用できます。受取人の一致する口座情報を入力してください。',th:'การโอน FAST ใช้ได้เฉพาะระหว่างบัญชีที่ใช้งานอยู่บนแพลตฟอร์มนี้เท่านั้น โปรดกรอกรายละเอียดบัญชีผู้รับให้ตรงกัน',es:'Las transferencias FAST solo están disponibles entre cuentas activas registradas en esta plataforma. Introduce los datos coincidentes de la cuenta receptora.'};
 function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent=fastNetworkCopy[selectedLanguage]||fastNetworkCopy.en;const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function fastTransferSuccessMessage(recipient,reference){
+ const messages={en:'Your FAST account-to-account transfer to '+recipient+' was posted to the internal account ledger. Reference: '+reference,ko:recipient+'님에게 보낸 FAST 계정 간 송금이 내부 계정 원장에 기록되었습니다. 참조 번호: '+reference,ja:recipient+'さんへのFAST口座間振込が内部口座台帳に記録されました。照会番号: '+reference,th:'บันทึกการโอน FAST ไปยัง '+recipient+' ในบัญชีภายในแล้ว หมายเลขอ้างอิง: '+reference,es:'La transferencia FAST a '+recipient+' se registró en el libro interno de cuentas. Referencia: '+reference};
+ return messages[selectedLanguage]||messages.en;
+}
 
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
