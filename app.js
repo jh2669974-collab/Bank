@@ -192,7 +192,7 @@ $('signupForm').onsubmit=async e=>{
   if(joinError||!joinedAdmin){
     if(createdNewUser){const {data:{session}}=await sb.auth.getSession();if(session){await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});}}
     if(joinError)throw joinError;
-    throw Error('The administrator code is invalid or has reached its attempt limit. Check the code and try again later.');
+    throw Error('The invitation code is invalid or has reached its attempt limit. Check the code and try again later.');
   }
   localStorage.setItem('bankLoginEmail',String(f.get('email')).trim().toLowerCase());localStorage.setItem('bankSelectedRegion',selectedRegion);
   let avatar=null;if(f.get('avatar')?.size)avatar=await uploadAvatar(signupUser.id,f.get('avatar'));
