@@ -83,21 +83,20 @@ function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remo
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.remove('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
- const flags={US:'🇺🇸',KR:'🇰🇷',JP:'🇯🇵',TH:'🇹🇭',EU:'🇪🇺',MX:'🇲🇽',GB:'🇬🇧'};
- const flag=flags[code]||'🌐';
+ const regionBrandNames={US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
+ const regionBrandLogos={"US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
+ const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
-  const img=$(id);if(img){img.removeAttribute('src');img.hidden=true;img.alt='';}
- });
- ['authRegionFlag','dashboardRegionFlag'].forEach(id=>{
-  const mark=$(id);if(mark){mark.textContent=flag;mark.setAttribute('aria-label',region+' flag');}
+  const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
  if($('topbarBankName'))$('topbarBankName').textContent='FAST';
- if($('dashboardBankName'))$('dashboardBankName').textContent='FAST';
- if($('authBankName'))$('authBankName').textContent='FAST';
- if($('authBankRegion'))$('authBankRegion').textContent='FAST · '+region;
- if($('dashboardBankRegion'))$('dashboardBankRegion').textContent='FAST · '+region.toUpperCase();
- return {bankName:'FAST',logo:'',region,flag};
+ if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
+ if($('authBankName'))$('authBankName').textContent=bankName;
+ if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
+ if($('dashboardBankRegion'))$('dashboardBankRegion').textContent=bankName+' · '+region.toUpperCase();
+ return {bankName,logo,region};
 }
+
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
