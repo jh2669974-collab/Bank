@@ -77,6 +77,14 @@ test('account history signs outgoing entries negative and incoming entries posit
   assert.ok(app.includes("outgoing?'−':incoming?'+':''"));
 });
 
+test('FAST email uses the selected region bank mark, region palette and FAST footer', () => {
+  assert.match(emailBrand, /regionalBrand/);
+  for (const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(emailBrand.includes(name));
+  assert.match(emailBrand, /brand\.logo/);
+  assert.match(emailBrand, /footer:'FAST'/);
+  assert.match(emailBrand, /FAST account network/);
+});
+
 test('customer dashboard does not persist the admin note; it appears only after a successful transfer', () => {
   assert.match(html, /id="customerNotesPanel"[^>]*hidden/);
   assert.doesNotMatch(app.slice(app.indexOf('async function loadCustomer()'), app.indexOf('async function loadCustomerTransferHistory')), /loadCustomerNotes\(/);
