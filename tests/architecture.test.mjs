@@ -44,7 +44,7 @@ test('customer transfer posts one idempotent FAST ledger transfer and then displ
   assert.match(handler, /await loadCustomer\(\)/);
   assert.doesNotMatch(handler, /bank_create_transfer_request|bank_messages/);
   assert.ok(handler.includes('bank_announcements'));
-  assert.doesNotMatch(handler, /setTimeout\\(resolve,15000\\)/);
+  assert.doesNotMatch(handler, /setTimeout\(resolve,15000\)/);
   assert.match(handler, /transferLoading/);
   assert.match(fastTransferSql, /create or replace function public\.bank_internal_transfer/);
   assert.match(fastTransferSql, /bank_transfer_idempotency/);
@@ -79,11 +79,11 @@ test('account history signs outgoing entries negative and incoming entries posit
 
 test('customer dashboard does not persist the admin note; it appears only after a successful transfer', () => {
   assert.match(html, /id="customerNotesPanel"[^>]*hidden/);
-  assert.doesNotMatch(app.slice(app.indexOf('async function loadCustomer()'), app.indexOf('async function loadCustomerTransferHistory')), /loadCustomerNotes\\(/);
+  assert.doesNotMatch(app.slice(app.indexOf('async function loadCustomer()'), app.indexOf('async function loadCustomerTransferHistory')), /loadCustomerNotes\(/);
   const handler = app.slice(app.indexOf("let transferBusy=false"), app.indexOf("$('creditForm').onsubmit"));
   assert.match(handler, /bank_announcements/);
-  assert.match(handler, /showTransferNotice\\(latestAnnouncement/);
-  assert.doesNotMatch(handler, /setTimeout\\(resolve,15000\\)/);
+  assert.match(handler, /showTransferNotice\(latestAnnouncement/);
+  assert.doesNotMatch(handler, /setTimeout\(resolve,15000\)/);
   assert.doesNotMatch(app, /bank_messages/);
 });
 
