@@ -547,10 +547,13 @@ $('transferForm').onsubmit=async e=>{
   $('transactionPanel').classList.add('hidden');
   try{await loadCustomer()}catch(refreshError){say('FAST transfer completed. Refresh the account screen to view the latest balance.')}
   await new Promise(resolve=>setTimeout(resolve,5000));
-  await loadCustomer();
-  const {data:announcements,error:announcementError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
-  if(announcementError)throw announcementError;
-  const latestAnnouncement=(announcements||[])[0];
+  try{await loadCustomer()}catch(refreshError){say('FAST transfer was posted. Refresh the account screen to load the latest balance.')}
+  let latestAnnouncement=null;
+  try{
+   const {data:announcements,error:announcementError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
+   if(announcementError)throw announcementError;
+   latestAnnouncement=(announcements||[])[0]||null;
+  }catch(noticeError){say('FAST transfer was posted, but the latest account notice could not be loaded.')}
   if(latestAnnouncement)await showTransferNotice(latestAnnouncement.title||'FAST account update',latestAnnouncement.message||'');
   else await showTransferNotice('FAST transfer successful','Your FAST account-to-account transfer to '+(completed.recipient_name||'the recipient')+' was posted to the internal account ledger. Reference: '+completed.reference);
  }catch(err){
