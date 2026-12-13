@@ -494,3 +494,13 @@ body[data-region] #customerView .quick-action.secondary-action{
 }
 
 .regional-identity-flag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:var(--region-soft,#f7faff);border:1px solid var(--region-border,#dce5ef);font-size:27px;line-height:1}
+
+
+/* Restore original region-specific bank logos across regional customer screens. */
+.region-choice .region-mark{display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:4px;background:#fff;border:1px solid var(--region-border,#dce5ef);border-radius:10px}
+.region-choice .region-mark .bank-logo{display:block;width:100%;height:100%;object-fit:contain}
+.auth-bank-logo,.dashboard-bank-logo{display:block;flex:0 0 58px;width:58px;height:48px;object-fit:contain;padding:4px;background:#fff;border:1px solid var(--region-border,#dce5ef);border-radius:9px}
+.topbar-bank-logo{display:block;flex:0 0 38px;width:38px;height:32px;object-fit:contain;padding:3px;background:#fff;border-radius:7px}
+.brand{display:flex;align-items:center;gap:9px}
+.splash-brand-mark .identity-bank-logo{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:520px){.region-choice .region-mark{width:38px;height:38px}.auth-bank-logo,.dashboard-bank-logo{width:46px;height:40px;flex-basis:46px}.topbar-bank-logo{width:32px;height:28px;flex-basis:32px}}
