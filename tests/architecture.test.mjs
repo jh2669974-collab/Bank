@@ -277,7 +277,7 @@ test('administrator shortcut routes to its separate screen after sign-out and su
 test('email notifications use FAST-only branding and explicit non-bank disclosure', () => {
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
   assert.match(emailBrand, /FAST Account Services/);
-  assert.match(emailBrand, /disclosure:'FAST'/);
+  assert.match(emailBrand, /not a bank and not affiliated/);
   assert.doesNotMatch(emailBrand, /Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
 });
 
@@ -373,7 +373,7 @@ test('credit email uses FAST identity and clear internal-service disclosure',()=
   assert.match(sendCreditAlert,/was created to your account/);
   assert.match(sendCreditAlert,/Your available account balance is/);
   assert.match(sendCreditAlert,/Thanks for banking with us/);
-  assert.match(emailBrand,/disclosure:'FAST'/);
+  assert.match(emailBrand,/not a bank and not affiliated/);
   assert.match(emailBrand,/linear-gradient\(135deg,#eef2f7 0%,#e7edf5 100%\)/);
   assert.match(emailBrand,/not a bank and not affiliated/);
 });
