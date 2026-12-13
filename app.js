@@ -529,8 +529,8 @@ function showPendingTransferReceipt(details){
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
  const fields=credited
-  ?[['Sender',details.senderName],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'DEMO']]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'DEMO']];
+  ?[['Sender',details.senderName],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'FAST']]
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],['Reason',details.reason||'FAST']];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
  card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><div class="receipt-bank-mark"><img src="'+esc(logo)+'" alt="'+esc(bank)+' regional logo"><span>'+esc(bank)+'</span></div></div><div class="receipt-body"><img class="receipt-watermark" src="'+esc(logo)+'" alt="" aria-hidden="true"><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit receipt':'Pending transfer receipt')+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':'')+'">'+(credited?'CREDITED':'PENDING')+'</span><p class="receipt-disclaimer">FAST</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
@@ -627,7 +627,7 @@ $('creditForm').onsubmit=async e=>{
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
     say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('DEMO credit recorded, but the email could not be sent: '+mailError.message)}
+   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
