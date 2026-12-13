@@ -3,13 +3,13 @@ import {sendBankEmail} from './lib/email-brand.mjs';
 
 const locales = {US:'en-US',EU:'en-IE',GB:'en-GB',KR:'ko-KR',JP:'ja-JP',TH:'th-TH',MX:'es-MX'};
 const messages = {
-  US:{subject:'FAST Credit alert',heading:'Credit alert',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'A credit of '+amount+' '+currency+' was created to your account.',balance:(amount,currency)=>'Your available account balance is '+amount+' '+currency+'.'},
-  EU:{subject:'FAST Credit alert',heading:'Credit alert',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'A credit of '+amount+' '+currency+' was created to your account.',balance:(amount,currency)=>'Your available account balance is '+amount+' '+currency+'.'},
-  GB:{subject:'FAST Credit alert',heading:'Credit alert',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'A credit of '+amount+' '+currency+' was created to your account.',balance:(amount,currency)=>'Your available account balance is '+amount+' '+currency+'.'},
-  KR:{subject:'FAST 입금 알림',heading:'입금 알림',greeting:name=>name+'님, 안녕하세요.',credit:(amount,currency)=>amount+' '+currency+'의 크레딧이 계정에 반영되었습니다.',balance:(amount,currency)=>'업데이트된 계정 잔액은 '+amount+' '+currency+'입니다.'},
-  JP:{subject:'FAST 入金通知',heading:'入金通知',greeting:name=>name+'様',credit:(amount,currency)=>amount+' '+currency+'のクレジットがアカウントに反映されました。',balance:(amount,currency)=>'更新後のアカウント残高は'+amount+' '+currency+'です。'},
-  TH:{subject:'การแจ้งเตือนเครดิต FAST',heading:'การแจ้งเตือนเครดิต',greeting:name=>'สวัสดีคุณ'+name,credit:(amount,currency)=>'มีการเพิ่มเครดิตในบัญชีจำนวน '+amount+' '+currency,balance:(amount,currency)=>'ยอดคงเหลือในบัญชีล่าสุดคือ '+amount+' '+currency},
-  MX:{subject:'Alerta de crédito FAST',heading:'Alerta de crédito',greeting:name=>'Hola '+name+',',credit:(amount,currency)=>'Se acreditó '+amount+' '+currency+' en tu cuenta.',balance:(amount,currency)=>'El saldo actualizado de tu cuenta es '+amount+' '+currency+'.'}
+  US:{subject:'FAST Credit alert',heading:'Credit alert',senderLabel:'Sender name',accountLabel:'Account number',phoneLabel:'Phone number',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'A credit of '+amount+' '+currency+' was created to your account.',balance:(amount,currency)=>'Your available account balance is '+amount+' '+currency+'.'},
+  EU:{subject:'FAST Credit alert',heading:'Credit alert',senderLabel:'Sender name',accountLabel:'Account number',phoneLabel:'Phone number',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'A credit of '+amount+' '+currency+' was created to your account.',balance:(amount,currency)=>'Your available account balance is '+amount+' '+currency+'.'},
+  GB:{subject:'FAST Credit alert',heading:'Credit alert',senderLabel:'Sender name',accountLabel:'Account number',phoneLabel:'Phone number',greeting:name=>'Hello '+name+',',credit:(amount,currency)=>'A credit of '+amount+' '+currency+' was created to your account.',balance:(amount,currency)=>'Your available account balance is '+amount+' '+currency+'.'},
+  KR:{subject:'FAST 입금 알림',heading:'입금 알림',senderLabel:'보낸 사람',accountLabel:'계좌번호',phoneLabel:'전화번호',greeting:name=>name+'님, 안녕하세요.',credit:(amount,currency)=>amount+' '+currency+'의 크레딧이 계정에 반영되었습니다.',balance:(amount,currency)=>'업데이트된 계정 잔액은 '+amount+' '+currency+'입니다.'},
+  JP:{subject:'FAST 入金通知',heading:'入金通知',senderLabel:'送金人名',accountLabel:'口座番号',phoneLabel:'電話番号',greeting:name=>name+'様',credit:(amount,currency)=>amount+' '+currency+'のクレジットがアカウントに反映されました。',balance:(amount,currency)=>'更新後のアカウント残高は'+amount+' '+currency+'です。'},
+  TH:{subject:'การแจ้งเตือนเครดิต FAST',heading:'การแจ้งเตือนเครดิต',senderLabel:'ชื่อผู้ส่ง',accountLabel:'หมายเลขบัญชี',phoneLabel:'หมายเลขโทรศัพท์',greeting:name=>'สวัสดีคุณ'+name,credit:(amount,currency)=>'มีการเพิ่มเครดิตในบัญชีจำนวน '+amount+' '+currency,balance:(amount,currency)=>'ยอดคงเหลือในบัญชีล่าสุดคือ '+amount+' '+currency},
+  MX:{subject:'Alerta de crédito FAST',heading:'Alerta de crédito',senderLabel:'Nombre del remitente',accountLabel:'Número de cuenta',phoneLabel:'Número de teléfono',greeting:name=>'Hola '+name+',',credit:(amount,currency)=>'Se acreditó '+amount+' '+currency+' en tu cuenta.',balance:(amount,currency)=>'El saldo actualizado de tu cuenta es '+amount+' '+currency+'.'}
 };
 
 export default async request => {
@@ -46,7 +46,7 @@ export default async request => {
       .maybeSingle();
     if(receiptError||!receipt?.sender_name) throw new Error('The credited sender name could not be verified.');
     const amount=Number(credit.amount),balance=Number(account.balance);
-    const rawAccountNumber=String(account.account_number||'').replace(/\\s+/g,'');
+    const rawAccountNumber=String(account.account_number||'').replace(/\s+/g,'');
     const maskedAccountNumber=rawAccountNumber.length>10?rawAccountNumber.slice(0,4)+'xxxxx'+rawAccountNumber.slice(-6):(rawAccountNumber||'—');
     const customerPhone=String(profile.phone||'Not provided');
     const currency=String(account.currency||account.currency_code||'').toUpperCase();
@@ -62,10 +62,9 @@ export default async request => {
       language.greeting(profile.full_name||'Customer'),
       language.credit(format(amount),currency),
       language.balance(format(balance),currency),
-      'Credit alert',
-      'Sender name: '+receipt.sender_name,
-      'Account number: '+maskedAccountNumber,
-      'Phone number: '+customerPhone,
+      language.senderLabel+': '+receipt.sender_name,
+      language.accountLabel+': '+maskedAccountNumber,
+      language.phoneLabel+': '+customerPhone,
       'Thanks for banking with us.',
       'Reference: '+reference.slice(0,160)
     ];
