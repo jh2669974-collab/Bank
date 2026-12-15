@@ -632,6 +632,52 @@ input:focus,select:focus,textarea:focus{outline:2px solid #d9b86e;outline-offset
 }
 </style>
 
+
+<style id="final-two-aircraft-images-motion-brightness">
+/* In-flight state: use the exact flying aircraft image uploaded to GitHub.
+   Animate the photo forward continuously; retain its center position and full aspect. */
+#flightResult .sky-scene{
+  background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% auto!important;
+  animation:flightPhotoMovesForward 18s linear infinite!important;
+  filter:brightness(1.18) contrast(1.08) saturate(1.12)!important;
+  position:relative!important;
+  overflow:hidden!important;
+}
+@keyframes flightPhotoMovesForward{
+  0%{background-size:100% auto;background-position:50% 50%}
+  100%{background-size:126% auto;background-position:50% 48%}
+}
+/* Keep the exact uploaded aircraft photo; hide the separate generic SVG airplane overlay. */
+#flightResult .sky-scene .plane-flight-motion{display:none!important}
+/* Keep the real cloud layers moving across the scene. */
+#flightResult .sky-scene .sky-cloud{
+ display:block!important;position:absolute!important;z-index:8!important;
+ will-change:transform!important;pointer-events:none!important;
+}
+#flightResult .sky-scene .sky-cloud.one{animation:finalCloudLeft 23s linear infinite!important}
+#flightResult .sky-scene .sky-cloud.two{animation:finalCloudRight 29s linear infinite!important}
+#flightResult .sky-scene .sky-cloud.three{animation:finalCloudLeft 35s linear infinite!important}
+@keyframes finalCloudLeft{from{left:110%}to{left:-280px}}
+@keyframes finalCloudRight{from{left:-280px}to{left:110%}}
+/* Parked/landed aircraft: brighten the full airport picture without changing its placement. */
+#flightResult .airport-scene{
+ filter:brightness(1.42) contrast(1.12) saturate(1.16)!important;
+ background-position:center center!important;
+}
+/* Hide only the sound UI button; do not disable the audio playback code or state. */
+#flightResult .sound-control{display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:700px){
+ #flightResult .sky-scene{background-size:115% auto!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #flightResult .sky-scene{animation:flightPhotoMovesForward 18s linear infinite!important}
+ #flightResult .sky-scene .sky-cloud{animation-play-state:running!important}
+}
+</style>
+
 </head>
 <body><main class="shell">
 <section id="languageScreen">
