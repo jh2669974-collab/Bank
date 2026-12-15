@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "unzip -o flight-ticket-airport-image.zip -d ."
   publish = "."
   functions = "netlify/functions"
 
