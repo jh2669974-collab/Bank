@@ -387,6 +387,22 @@
 @media(max-width:700px){.sky-scene{min-height:280px!important;max-height:520px!important;aspect-ratio:16/9!important}.sky-scene .plane-flight-motion{top:38%!important}.sky-scene .sky-plane{width:88px!important;height:68px!important}}
 @media(prefers-reduced-motion:reduce){.sky-scene,.sky-scene:before,.sky-scene:after,.sky-scene .sky-plane,.sky-scene .sky-cloud{animation:none!important}}
 </style>
+
+<style id="remove-all-synthetic-flight-art">
+/* Real-footage-only monitor: suppress every drawn aircraft, pseudo-3D canvas and illustrated layer. */
+.sky-scene.three-d-active,.airport-scene.three-d-active{background:#18364a!important}
+.sky-scene .flight-3d-canvas,.airport-scene .flight-3d-canvas,
+.sky-scene .flight-3d-badge,.airport-scene .flight-3d-badge,
+.sky-scene .plane-flight-motion,.sky-scene .sky-plane,
+.sky-scene .aerial-ground,.sky-scene .aerial-city,
+.sky-scene .sky-horizon,.sky-scene .sky-cloud,
+.sky-scene .scene-detail,.airport-scene .airport-houses,
+.airport-scene .airport-terminal,.airport-scene .airport-plane{display:none!important}
+.sky-scene:before,.sky-scene:after,.airport-scene:before,.airport-scene:after{display:none!important;content:none!important}
+.sky-scene{position:relative!important;overflow:hidden!important;aspect-ratio:16/9!important;min-height:260px!important;max-height:620px!important;background:#193b52!important;filter:none!important;animation:none!important}
+.sky-scene .sky-label,.sky-scene .sound-control,.sky-scene .sky-ground-label,.sky-scene .region-trail{z-index:8!important}
+@media(max-width:700px){.sky-scene{aspect-ratio:16/9!important;min-height:240px!important;max-height:500px!important}}
+</style>
 </head>
 <body><main class="shell">
 <section id="languageScreen">
