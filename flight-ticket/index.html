@@ -519,4 +519,33 @@ $('refreshFlights').onclick=loadFlights;$('newFlight').onclick=()=>{openFlightFo
 $('flightList').onclick=async e=>{const id=e.target.dataset.edit||e.target.dataset.update||e.target.dataset.delete;if(!id)return;if(e.target.dataset.edit){const d=await admin('list');openFlightForm(d.flights.find(x=>x.id===id))}else if(e.target.dataset.update){$('updateForm').classList.remove('hidden');$('addUpdateForm').elements.flight_id.value=id}else if(e.target.dataset.delete&&confirm('Delete this flight and its update history?')){try{await admin('delete',{id});loadFlights()}catch(err){alert(err.message)}}};
 $('flightForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),flight={};for(const [k,v] of fd.entries()){if(k==='flightId')continue;if(v==='')flight[k]=null;else if(['scheduled_departure','scheduled_arrival','estimated_departure','estimated_arrival'].includes(k))flight[k]=new Date(v).toISOString();else if(k==='is_published')flight[k]=v==='true';else flight[k]=v}if(!flight.current_country)flight.current_country=flight.departure_country||null;$('flightFormMessage').textContent='';try{const file=$('passengerPhotoFile').files[0];if(file){if(file.size>5*1024*1024)throw Error('Passenger photo must be smaller than 5 MB.');if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Use a JPG, PNG, or WebP passenger photo.');const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Could not read passenger photo.'));reader.readAsDataURL(file)});const base64=String(dataUrl).split(',')[1];const uploaded=await admin('upload_passenger_photo',{mime_type:file.type,base64});flight.passenger_photo_url=uploaded.photo_url}$('saveFlight').disabled=true;const id=$('flightId').value;if(id)await admin('update',{id,flight});else await admin('create',{flight});$('flightForm').classList.add('hidden');$('passengerPhotoFile').value='';loadFlights()}catch(err){$('flightFormMessage').textContent=err.message}finally{$('saveFlight').disabled=false}};
 $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);try{await admin('add_update',{update:Object.fromEntries(fd.entries())});$('updateForm').classList.add('hidden');e.target.reset();loadFlights()}catch(err){alert(err.message)}};$('cancelUpdate').onclick=()=>$('updateForm').classList.add('hidden');$('logoutButton').onclick=()=>{token='';sessionStorage.removeItem('flightAdminToken');$('adminPanel').classList.add('hidden');$('adminWorkspace').classList.add('hidden')};
-</script></body></html>
+</script>
+<style id="real-aircraft-photo-scenes">
+/* Use the exact uploaded photo assets; keep the full scene visible on phones and desktops. */
+.sky-scene,.airport-scene{position:relative;width:100%;height:clamp(380px,68vh,700px);min-height:380px;background-position:center center;background-size:cover;background-repeat:no-repeat;border-radius:18px;overflow:hidden;isolation:isolate}
+.sky-scene{background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png");}
+.sky-scene:before,.sky-scene:after,.airport-scene:before,.airport-scene:after{display:none!important;content:none!important}
+.sky-scene>.aerial-ground,.sky-scene>.aerial-city,.sky-scene>.plane-flight-motion,.sky-scene>.sky-horizon,.sky-scene>.sky-cloud,.sky-scene>.sky-ground-label,.airport-scene>.airport-houses,.airport-scene>.airport-terminal,.airport-scene>.airport-plane{display:none!important}
+.sky-scene>.sky-label,.sky-scene>.sound-control,.airport-scene>.airport-label,.airport-scene>.sound-control{z-index:5}
+.airport-scene{background-image:var(--airport-photo,url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png"))}
+@media(max-width:600px){.sky-scene,.airport-scene{height:54vh;min-height:330px;background-position:center center}}
+</style>
+<script id="load-airport-photo-asset">
+(async function(){
+ const zipUrl='https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/flight-ticket-airport-image.zip';
+ try{
+  if(!window.JSZip){
+   await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});
+  }
+  const response=await fetch(zipUrl,{cache:'no-cache'});
+  if(!response.ok)throw new Error('Airport photo archive unavailable: '+response.status);
+  const archive=await JSZip.loadAsync(await response.arrayBuffer());
+  const entry=archive.file('flight-ticket-assets/airport-parked.png');
+  if(!entry)throw new Error('airport-parked.png was not found inside the uploaded ZIP');
+  const blob=await entry.async('blob');
+  const objectUrl=URL.createObjectURL(blob);
+  document.documentElement.style.setProperty('--airport-photo','url("'+objectUrl+'")');
+ }catch(error){console.warn('Airport photo could not be loaded:',error)}
+})();
+</script>
+</body></html>
