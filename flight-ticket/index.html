@@ -678,6 +678,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid #d9b86e;outline-offset
 }
 </style>
 
+
+<style id="use-original-bright-parked-airport-photo">
+/* The second user-uploaded picture is extracted from flight-ticket-airport-image.zip during Netlify's build. */
+#flightResult .airport-scene{
+ background-image:linear-gradient(#ffffff18,#ffffff18),url("/flight-ticket-assets/airport-parked.png")!important;
+ background-repeat:no-repeat!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ filter:brightness(1.32) contrast(1.08) saturate(1.12)!important;
+}
+#flightResult .airport-scene .airport-houses,
+#flightResult .airport-scene .airport-terminal,
+#flightResult .airport-scene .airport-plane{display:none!important}
+
 </head>
 <body><main class="shell">
 <section id="languageScreen">
