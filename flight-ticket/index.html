@@ -522,13 +522,13 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 </script>
 <style id="real-aircraft-photo-scenes">
 /* Use the exact uploaded photo assets; keep the full scene visible on phones and desktops. */
-.sky-scene,.airport-scene{position:relative;width:100%;height:clamp(380px,68vh,700px);min-height:380px;background-position:center center;background-size:cover;background-repeat:no-repeat;border-radius:18px;overflow:hidden;isolation:isolate}
+.sky-scene,.airport-scene{position:relative;width:100%;height:auto;aspect-ratio:16/9;min-height:0;background-position:center center;background-size:cover;background-repeat:no-repeat;border-radius:18px;overflow:hidden;isolation:isolate}
 .sky-scene{background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png");}
 .sky-scene:before,.sky-scene:after,.airport-scene:before,.airport-scene:after{display:none!important;content:none!important}
 .sky-scene>.aerial-ground,.sky-scene>.aerial-city,.sky-scene>.plane-flight-motion,.sky-scene>.sky-horizon,.sky-scene>.sky-cloud,.sky-scene>.sky-ground-label,.airport-scene>.airport-houses,.airport-scene>.airport-terminal,.airport-scene>.airport-plane{display:none!important}
 .sky-scene>.sky-label,.sky-scene>.sound-control,.airport-scene>.airport-label,.airport-scene>.sound-control{z-index:5}
 .airport-scene{background-image:var(--airport-photo,url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png"))}
-@media(max-width:600px){.sky-scene,.airport-scene{height:54vh;min-height:330px;background-position:center center}}
+@media(max-width:600px){.sky-scene,.airport-scene{height:auto;aspect-ratio:16/9;min-height:0;background-position:center center}}
 </style>
 <script id="load-airport-photo-asset">
 (async function(){
