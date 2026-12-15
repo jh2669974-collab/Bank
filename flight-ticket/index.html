@@ -225,6 +225,63 @@
 }
 @media(prefers-reduced-motion:reduce){.sky-scene,.sky-scene:before,.sky-scene:after{animation:none!important}}
 </style>
+
+<style id="flight-monitor-motion-clarity">
+/* Clear, portrait-friendly live-feel aerial monitor; registration fields are untouched. */
+.sky-scene{
+  filter:brightness(1.22) contrast(1.12) saturate(1.18);
+  background-size:cover!important;
+  background-position:48% 52%;
+  animation:flightLandscapeDrift 46s ease-in-out infinite alternate;
+}
+@keyframes flightLandscapeDrift{
+  0%{background-position:43% 48%}
+  50%{background-position:51% 54%}
+  100%{background-position:58% 49%}
+}
+/* Restore the aircraft layer that the photo-only override previously hid. */
+.sky-scene .plane-flight-motion{display:block!important;position:absolute;z-index:6;left:0;top:37%;width:100%;height:70px;overflow:visible;pointer-events:none}
+.sky-scene .sky-plane{
+  display:block!important;position:absolute;left:-18%;top:8px;width:clamp(118px,17vw,176px);height:58px;
+  animation:aircraftAcrossFrame 34s linear infinite!important;
+  filter:drop-shadow(0 5px 5px #06182b99) drop-shadow(0 0 8px #fff9);
+}
+.sky-scene .sky-plane svg{display:block!important;width:100%;height:100%;overflow:visible}
+@keyframes aircraftAcrossFrame{
+  0%{left:-18%;top:10px;opacity:0}
+  7%{opacity:1}
+  28%{top:0}
+  48%{top:14px}
+  70%{top:3px}
+  93%{opacity:1}
+  100%{left:108%;top:10px;opacity:0}
+}
+/* Separate cloud banks pass across the aircraft and landscape at varied speeds. */
+.sky-scene .sky-cloud{display:block!important;position:absolute;z-index:4;pointer-events:none;width:260px;height:78px;border-radius:100px;background:radial-gradient(ellipse at 30% 60%,#fff 0 23%,#f7fcffed 43%,#ffffff00 74%);filter:blur(2px);opacity:.88;left:-300px}
+.sky-scene .sky-cloud:before,.sky-scene .sky-cloud:after{content:"";position:absolute;border-radius:50%;background:#f8fcffed}
+.sky-scene .sky-cloud:before{width:125px;height:100px;left:48px;top:-42px}
+.sky-scene .sky-cloud:after{width:145px;height:95px;left:118px;top:-28px}
+.sky-scene .sky-cloud.one{top:25%;animation:cloudPassOne 27s linear infinite!important}
+.sky-scene .sky-cloud.two{top:53%;width:330px;opacity:.72;animation:cloudPassTwo 36s linear infinite!important}
+.sky-scene .sky-cloud.three{top:9%;width:190px;opacity:.58;animation:cloudPassThree 43s linear infinite!important}
+@keyframes cloudPassOne{from{left:-320px;transform:translateY(0)}to{left:110%;transform:translateY(28px)}}
+@keyframes cloudPassTwo{from{left:110%;transform:translateY(0)}to{left:-380px;transform:translateY(-22px)}}
+@keyframes cloudPassThree{from{left:-240px;transform:translateY(0)}to{left:110%;transform:translateY(18px)}}
+/* Keep every country flag legible in the monitor labels. */
+.sky-label,.sky-ground-label,.airport-label{font-size:clamp(12px,1.2vw,15px)!important;line-height:1.4}
+.sky-label{max-width:82%;letter-spacing:.04em!important}
+.sky-ground-label{font-size:13px!important}
+@media(max-width:700px){
+ .sky-scene{height:min(78svh,760px)!important;min-height:520px!important;aspect-ratio:9/16}
+ .sky-scene .plane-flight-motion{top:39%}
+ .sky-scene .sky-plane{width:clamp(118px,34vw,150px)}
+ .sky-label{max-width:86%;font-size:12px!important}
+ .sky-ground-label{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .sky-scene,.sky-scene .sky-plane,.sky-scene .sky-cloud{animation:none!important}
+}
+</style>
 </head>
 <body><main class="shell">
 <section id="languageScreen">
