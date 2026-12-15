@@ -582,6 +582,56 @@ input:focus,select:focus,textarea:focus{outline:2px solid #d9b86e;outline-offset
 }
 </style>
 
+
+<style id="final-flight-scene-and-parked-photo-fix">
+/* Remove only the visible sound toggle. The existing audio engine and sound state stay enabled. */
+#flightResult .sound-control{display:none!important;visibility:hidden!important;pointer-events:none!important}
+/* Brighter parked aircraft photograph: brighten the image layer without changing its framing or layout. */
+#flightResult .airport-scene{
+  filter:brightness(1.32) contrast(1.12) saturate(1.12)!important;
+  background-position:center 54%!important;
+}
+/* Restore the aircraft animation layer that older photo-only CSS rules hid. */
+#flightResult .sky-scene{position:relative!important;overflow:hidden!important}
+#flightResult .sky-scene .plane-flight-motion{
+  display:block!important;position:absolute!important;z-index:6!important;
+  left:0!important;right:0!important;top:39%!important;width:100%!important;
+  height:120px!important;pointer-events:none!important;transform:none!important;
+  animation:none!important;
+}
+#flightResult .sky-scene .sky-plane{
+  display:block!important;position:absolute!important;left:50%!important;top:50%!important;
+  width:clamp(170px,42vw,300px)!important;height:auto!important;
+  opacity:1!important;transform:translate(-50%,-50%)!important;
+  transform-origin:50% 50%!important;
+  animation:continuousHeadOnFlight 7s linear infinite!important;
+  will-change:transform!important;
+  filter:drop-shadow(0 10px 12px #071b35aa)!important;
+}
+#flightResult .sky-scene .sky-plane svg{
+  display:block!important;width:100%!important;height:auto!important;overflow:visible!important;
+}
+#flightResult .sky-scene .sky-cloud{
+  display:block!important;position:absolute!important;z-index:7!important;
+  pointer-events:none!important;will-change:transform!important;
+}
+#flightResult .sky-scene .sky-cloud.one{animation:continuousCloudOne 24s linear infinite!important}
+#flightResult .sky-scene .sky-cloud.two{animation:continuousCloudTwo 31s linear infinite!important}
+#flightResult .sky-scene .sky-cloud.three{animation:continuousCloudThree 38s linear infinite!important}
+@keyframes continuousHeadOnFlight{
+  0%{transform:translate(-50%,-50%) scale(.76)}
+  100%{transform:translate(-50%,-38%) scale(1.28)}
+}
+@keyframes continuousCloudOne{from{left:110%;transform:translateX(0)}to{left:-300px;transform:translateX(0)}}
+@keyframes continuousCloudTwo{from{left:-300px}to{left:110%}}
+@keyframes continuousCloudThree{from{left:110%}to{left:-300px}}
+/* Keep all scene motion running even when the device requests reduced motion. */
+@media(prefers-reduced-motion:reduce){
+ #flightResult .sky-scene .sky-plane,
+ #flightResult .sky-scene .sky-cloud{animation-play-state:running!important}
+}
+</style>
+
 </head>
 <body><main class="shell">
 <section id="languageScreen">
