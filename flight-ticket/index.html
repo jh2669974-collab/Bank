@@ -321,6 +321,72 @@
 .sky-scene .sky-label,.sky-scene .sound-control,.sky-scene .region-trail{z-index:8!important}
 @media(max-width:560px){.sky-scene{aspect-ratio:9/16!important;width:100%!important}}
 </style>
+
+<style id="flight-monitor-black-screen-fix">
+/* Final monitor override: restore the aircraft and scenery layers hidden by older photo-only rules. */
+.sky-scene{
+  position:relative!important;display:block!important;overflow:hidden!important;
+  width:100%!important;height:auto!important;min-height:300px!important;max-height:620px!important;
+  aspect-ratio:16/9!important;
+  background:linear-gradient(180deg,#6c9fbd 0%,#b7d1db 38%,#e6d3a6 57%,#c7a16a 100%)!important;
+  filter:none!important;animation:desertSkyDrift 52s linear infinite!important;
+}
+.sky-scene:before{
+  display:block!important;content:""!important;position:absolute!important;z-index:1!important;
+  inset:7% -35% 45%!important;pointer-events:none!important;border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 18% 62%,#ffffffd9 0 5%,#ffffff70 10%,transparent 22%),
+    radial-gradient(ellipse at 52% 42%,#ffffffd9 0 6%,#ffffff70 12%,transparent 25%),
+    radial-gradient(ellipse at 83% 58%,#ffffffd9 0 5%,#ffffff70 10%,transparent 22%)!important;
+  filter:blur(10px)!important;animation:monitorCloudBank 38s linear infinite!important;
+}
+.sky-scene:after{
+  display:block!important;content:""!important;position:absolute!important;z-index:2!important;
+  left:-35%!important;right:-35%!important;bottom:-3%!important;height:53%!important;top:auto!important;
+  border-radius:0!important;pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 18% 20%,#ead4a6 0 17%,transparent 18%),
+    radial-gradient(ellipse at 48% 15%,#d6b47a 0 22%,transparent 23%),
+    radial-gradient(ellipse at 82% 18%,#efd9aa 0 19%,transparent 20%),
+    linear-gradient(180deg,#cba66e,#a77d49)!important;
+  filter:none!important;animation:monitorDunes 44s linear infinite!important;
+}
+.sky-scene .aerial-ground,.sky-scene .aerial-city,.sky-scene .scene-detail{display:none!important}
+.sky-scene .plane-flight-motion{
+  display:block!important;position:absolute!important;z-index:6!important;left:0!important;right:0!important;
+  top:39%!important;width:100%!important;height:90px!important;pointer-events:none!important;
+  transform:none!important;animation:none!important;
+}
+.sky-scene .sky-plane{
+  display:block!important;position:absolute!important;left:50%!important;top:50%!important;
+  width:104px!important;height:78px!important;transform:translate(-50%,-50%)!important;
+  opacity:1!important;animation:frontAircraftBob 3.8s ease-in-out infinite!important;
+  filter:drop-shadow(0 8px 7px #142b3b99)!important;
+}
+.sky-scene .sky-plane svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
+.sky-scene .sky-cloud{
+  display:block!important;position:absolute!important;z-index:4!important;pointer-events:none!important;
+  width:220px!important;height:62px!important;left:-260px!important;border-radius:100px!important;
+  background:radial-gradient(ellipse at 30% 60%,#fff 0 22%,#f7fcffed 44%,#ffffff00 74%)!important;
+  filter:blur(2px)!important;opacity:.76!important;
+}
+.sky-scene .sky-cloud:before,.sky-scene .sky-cloud:after{content:""!important;position:absolute!important;border-radius:50%!important;background:#f8fcffed!important}
+.sky-scene .sky-cloud:before{width:105px!important;height:82px!important;left:42px!important;top:-34px!important}
+.sky-scene .sky-cloud:after{width:120px!important;height:78px!important;left:100px!important;top:-23px!important}
+.sky-scene .sky-cloud.one{top:22%!important;animation:monitorCloudOne 29s linear infinite!important}
+.sky-scene .sky-cloud.two{top:58%!important;opacity:.58!important;animation:monitorCloudTwo 41s linear infinite!important}
+.sky-scene .sky-cloud.three{top:10%!important;opacity:.5!important;animation:monitorCloudThree 47s linear infinite!important}
+.sky-scene .sky-label,.sky-scene .sound-control,.sky-scene .sky-ground-label,.sky-scene .region-trail{z-index:9!important}
+@keyframes frontAircraftBob{0%,100%{margin-top:0}50%{margin-top:-7px}}
+@keyframes monitorCloudBank{from{transform:translateX(-4%)}to{transform:translateX(8%)}}
+@keyframes monitorDunes{from{transform:translateX(0)}to{transform:translateX(16%)}}
+@keyframes monitorCloudOne{from{left:-260px}to{left:110%}}
+@keyframes monitorCloudTwo{from{left:110%}to{left:-300px}}
+@keyframes monitorCloudThree{from{left:-240px}to{left:110%}}
+@keyframes desertSkyDrift{0%{background-position:0 0}100%{background-position:100% 0}}
+@media(max-width:700px){.sky-scene{min-height:280px!important;max-height:520px!important;aspect-ratio:16/9!important}.sky-scene .plane-flight-motion{top:38%!important}.sky-scene .sky-plane{width:88px!important;height:68px!important}}
+@media(prefers-reduced-motion:reduce){.sky-scene,.sky-scene:before,.sky-scene:after,.sky-scene .sky-plane,.sky-scene .sky-cloud{animation:none!important}}
+</style>
 </head>
 <body><main class="shell">
 <section id="languageScreen">
