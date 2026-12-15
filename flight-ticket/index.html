@@ -899,4 +899,18 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
  }catch(error){console.warn('Airport photo could not be loaded:',error)}
 })();
 </script>
+
+<style id="uploaded-aircraft-motion-fix">
+/* Keep the exact uploaded aircraft photograph, but pan it so the aircraft visibly travels across the monitor. */
+#flightResult .sky-scene{
+  background-size:138% auto!important;
+  background-repeat:no-repeat!important;
+  animation:uploadedAircraftCrossesSky 18s ease-in-out infinite alternate!important;
+  will-change:background-position;
+}
+@keyframes uploadedAircraftCrossesSky{
+  from{background-position:70% 50%}
+  to{background-position:30% 50%}
+}
+</style>
 </body></html>
