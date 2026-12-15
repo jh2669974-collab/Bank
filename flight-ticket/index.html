@@ -390,6 +390,33 @@
 
 <!-- Removed the CSS override that hid the complete flight scene and caused the black monitor. -->
 
+
+<style id="premium-flight-ticket-decoration">
+:root{color-scheme:dark;--gold:#d9b86e;--ice:#eaf5ff;--line:#31516a}
+body{background:radial-gradient(ellipse at 50% -18%,#315d7b 0,#102b45 37%,#061525 78%) fixed}
+.shell{position:relative;isolation:isolate;padding-top:28px}
+.shell:before{content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;background:radial-gradient(circle at 8% 35%,#3a769522,transparent 28%),radial-gradient(circle at 92% 72%,#c69c4a12,transparent 26%)}
+.brand{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid #52718a;border-radius:999px;background:#0a2035cc;box-shadow:0 8px 28px #0003}
+.brand:before{content:"✦";color:var(--gold);font-size:17px}
+.hero{margin-top:38px;margin-bottom:30px}
+.hero h1{letter-spacing:-.045em;text-shadow:0 8px 28px #0005}
+.hero p{max-width:620px;margin:12px auto 0;line-height:1.75}
+.panel{position:relative;overflow:hidden;border-radius:20px;box-shadow:0 22px 60px #0005,inset 0 1px #ffffff0b;backdrop-filter:blur(12px)}
+.panel:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#d9b86eaa,#9bc9e655,transparent);pointer-events:none}
+.country{min-height:82px;border-radius:15px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.country:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0004}
+.btn{box-shadow:0 7px 20px #c49b4b22;transition:transform .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+input:focus,select:focus,textarea:focus{outline:2px solid #d9b86e;outline-offset:2px;border-color:#d9b86e}
+.flight-art,.sky-scene,.airport-scene{border-radius:19px;box-shadow:0 18px 42px #0005}
+.route-strip{border-radius:16px;box-shadow:inset 0 1px #ffffff08}
+.datum{border-radius:13px}
+.list-item{background:#0b2238;border-color:#2b4b65;border-radius:15px}
+.foot{color:#8ca5b9}
+@media(max-width:600px){.shell{padding-top:16px}.hero{margin-top:25px}.hero h1{font-size:clamp(27px,8vw,38px)}.panel{border-radius:16px}.country{min-height:72px}}
+@media(prefers-reduced-motion:reduce){.country,.btn{transition:none}}
+</style>
+
 </head>
 <body><main class="shell">
 <section id="languageScreen">
