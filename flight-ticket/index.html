@@ -695,109 +695,49 @@ input:focus,select:focus,textarea:focus{outline:2px solid #d9b86e;outline-offset
 </style>
 
 <style id="final-continuous-aircraft-weather-fix">
-/* FINAL MONITOR FIX: restore the flight layer hidden by the earlier photo-only override. */
+/* Keep ONLY the user's original uploaded aircraft photo. Never render a second aircraft graphic. */
 #flightResult .sky-scene{
   width:100%!important;max-width:1400px!important;aspect-ratio:16/9!important;
-  min-height:300px!important;height:auto!important;max-height:none!important;
-  overflow:hidden!important;isolation:isolate!important;position:relative!important;
-  background-size:100% auto!important;background-repeat:no-repeat!important;
+  min-height:260px!important;height:auto!important;max-height:none!important;
+  position:relative!important;overflow:hidden!important;isolation:isolate!important;
+  background-repeat:no-repeat!important;background-size:112% auto!important;
   background-position:50% 50%!important;
-  animation:flightWorldContinuous 34s ease-in-out infinite alternate!important;
+  animation:originalPhotoFlight 30s ease-in-out infinite alternate!important;
 }
-#flightResult .sky-scene>.plane-flight-motion{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  position:absolute!important;z-index:7!important;left:0!important;right:0!important;
-  top:36%!important;width:100%!important;height:34%!important;
-  overflow:visible!important;pointer-events:none!important;
+/* The SVG aircraft overlay was the unwanted duplicate: keep it hidden. */
+#flightResult .sky-scene>.plane-flight-motion{display:none!important;visibility:hidden!important}
+/* Move the original photo as one continuous forward-flight view. */
+@keyframes originalPhotoFlight{
+  0%{background-position:48% 48%;background-size:108% auto}
+  25%{background-position:53% 51%;background-size:112% auto}
+  50%{background-position:58% 47%;background-size:116% auto}
+  75%{background-position:54% 43%;background-size:120% auto}
+  100%{background-position:62% 50%;background-size:124% auto}
 }
-#flightResult .sky-scene .sky-plane.front-facing-aircraft{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  position:absolute!important;left:50%!important;top:50%!important;
-  width:clamp(270px,49vw,560px)!important;height:auto!important;
-  transform:translate(-50%,-50%)!important;transform-origin:50% 50%!important;
-  animation:aircraftForwardContinuous 12s ease-in-out infinite!important;
-  will-change:transform!important;z-index:7!important;
-  filter:drop-shadow(0 15px 15px #06182bcc) drop-shadow(0 0 12px #eaf7ff66)!important;
-}
-#flightResult .sky-scene .sky-plane.front-facing-aircraft svg{
-  display:block!important;width:100%!important;height:auto!important;overflow:visible!important;
-  animation:aircraftTurbulence 3.1s ease-in-out infinite!important;
-}
+/* Soft cloud layers drift over the original photo; no second aircraft is added. */
 #flightResult .sky-scene>.sky-cloud{
-  display:block!important;visibility:visible!important;opacity:.78!important;
-  position:absolute!important;z-index:5!important;pointer-events:none!important;
-  width:clamp(190px,28vw,360px)!important;height:90px!important;
-  left:-35%!important;will-change:transform!important;
-  background:radial-gradient(ellipse at 30% 62%,#fff 0 22%,#f7fcfff0 46%,#ffffff00 76%)!important;
-  filter:blur(2px)!important;
+  display:block!important;visibility:visible!important;position:absolute!important;
+  z-index:3!important;pointer-events:none!important;border-radius:999px!important;
+  background:radial-gradient(ellipse at 35% 55%,#ffffffd9 0 24%,#ffffff9c 48%,#ffffff00 74%)!important;
+  filter:blur(5px)!important;opacity:.62!important;
 }
-#flightResult .sky-scene>.sky-cloud.one{top:18%!important;animation:cloudsAcrossA 24s linear infinite!important}
-#flightResult .sky-scene>.sky-cloud.two{top:57%!important;opacity:.62!important;animation:cloudsAcrossB 32s linear infinite!important}
-#flightResult .sky-scene>.sky-cloud.three{top:7%!important;opacity:.52!important;animation:cloudsAcrossA 39s linear infinite!important}
-#flightResult .sky-scene>.sky-cloud:before,
-#flightResult .sky-scene>.sky-cloud:after{content:""!important;display:block!important;position:absolute!important;border-radius:50%!important;background:#f8fcffed!important}
-#flightResult .sky-scene>.sky-cloud:before{width:48%;height:130%;left:18%;top:-48%}
-#flightResult .sky-scene>.sky-cloud:after{width:54%;height:116%;left:48%;top:-30%}
-@keyframes aircraftForwardContinuous{
-  0%,100%{transform:translate(-50%,-50%) translate3d(0,4px,0) scale(.94)}
-  25%{transform:translate(-50%,-50%) translate3d(5px,-3px,0) scale(1.02)}
-  50%{transform:translate(-50%,-50%) translate3d(0,-9px,0) scale(1.10)}
-  75%{transform:translate(-50%,-50%) translate3d(-5px,-3px,0) scale(1.02)}
-}
-@keyframes aircraftTurbulence{
-  0%,100%{transform:translateY(0) rotate(0deg)}
-  18%{transform:translateY(-3px) rotate(.35deg)}
-  37%{transform:translateY(2px) rotate(-.45deg)}
-  58%{transform:translateY(-4px) rotate(.55deg)}
-  78%{transform:translateY(2px) rotate(-.25deg)}
-}
-@keyframes cloudsAcrossA{from{transform:translateX(0)}to{transform:translateX(490%)}}
-@keyframes cloudsAcrossB{from{transform:translateX(490%)}to{transform:translateX(0)}}
-@keyframes flightWorldContinuous{
-  0%{background-position:46% 50%;background-size:100% auto}
-  100%{background-position:54% 48%;background-size:108% auto}
-}
-/* Location-specific sky tone changes with the selected current country. */
-#flightResult .sky-scene[data-country="thailand"]::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(180deg,#f6c66b26,#fff0 52%,#f1a84b20)!important}
-#flightResult .sky-scene[data-country="japan"]::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(180deg,#83c8f32b,#eaf8ff08 55%,#8fb8d52b)!important}
-#flightResult .sky-scene[data-country="south-korea"]::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(180deg,#b8d9ed35,#dce9ef12 55%,#91b4c92b)!important}
-#flightResult .sky-scene[data-country="hong-kong"]::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(180deg,#a7b9c83d,#e0e8ec14 55%,#6d879b30)!important}
-#flightResult .sky-scene[data-country="united-kingdom"]::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(180deg,#91aabe42,#d6e0e918 55%,#60788c35)!important}
-#flightResult .sky-scene[data-country="united-states"]::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(180deg,#72b9e72b,#fff0 55%,#d7a76c20)!important}
-/* Keep the user's existing parked-aircraft photo large, bright and sharp. */
+#flightResult .sky-scene>.sky-cloud.one{width:28%;height:17%;left:-30%;top:20%;animation:originalCloudDrift 34s linear infinite!important}
+#flightResult .sky-scene>.sky-cloud.two{width:34%;height:20%;left:-38%;top:56%;opacity:.42!important;animation:originalCloudDrift 46s linear infinite reverse!important}
+#flightResult .sky-scene>.sky-cloud.three{width:22%;height:14%;left:-25%;top:39%;opacity:.34!important;animation:originalCloudDrift 39s linear infinite!important}
+@keyframes originalCloudDrift{from{transform:translateX(0)}to{transform:translateX(470%)}}
+#flightResult .sky-scene>.sky-label,#flightResult .sky-scene>.sound-control{z-index:8!important}
+#flightResult .sky-scene .sound-control{display:block!important;visibility:visible!important}
 #flightResult .airport-scene{
   width:100%!important;max-width:1400px!important;aspect-ratio:16/9!important;
-  min-height:300px!important;height:auto!important;background-size:cover!important;
-  background-position:center center!important;
-  filter:brightness(1.38) contrast(1.16) saturate(1.16)!important;
+  min-height:250px!important;height:auto!important;background-size:cover!important;
+  background-position:center center!important;filter:brightness(1.2) contrast(1.06) saturate(1.08)!important;
 }
-/* Restore the existing sound toggle and its full animated equalizer bars. */
-#flightResult .sound-control{
-  display:flex!important;visibility:visible!important;pointer-events:auto!important;
-  position:absolute!important;z-index:15!important;top:14px!important;right:14px!important;
-  align-items:center!important;gap:10px!important;padding:10px 14px!important;
-  border:1px solid #ffffff88!important;border-radius:999px!important;
-  background:#09243cdd!important;color:#fff!important;
-}
-#flightResult .sound-bars{display:inline-flex!important;align-items:center!important;gap:3px!important;height:26px!important;min-width:78px!important}
-#flightResult .sound-bars i{display:block!important;width:4px!important;height:6px!important;border-radius:4px!important;background:currentColor!important}
-#flightResult .sound-active .sound-bars i{animation:engineEqualizer .58s ease-in-out infinite alternate!important}
-#flightResult .sound-active .sound-bars i:nth-child(3n){animation-delay:-.19s!important}
-#flightResult .sound-active .sound-bars i:nth-child(3n + 1){animation-delay:-.38s!important}
-@keyframes engineEqualizer{from{height:5px;opacity:.72}to{height:23px;opacity:1}}
-@media(max-width:700px){
-  #flightResult .sky-scene{min-height:260px!important;aspect-ratio:16/9!important}
-  #flightResult .sky-scene>.plane-flight-motion{top:34%!important;height:40%!important}
-  #flightResult .sky-scene .sky-plane.front-facing-aircraft{width:clamp(250px,76vw,390px)!important}
-  #flightResult .sky-scene>.sky-cloud{width:220px!important;height:70px!important}
-  #flightResult .airport-scene{min-height:260px!important;aspect-ratio:16/9!important}
-  #flightResult .sound-control{top:8px!important;right:8px!important;padding:8px 10px!important}
+@media(max-width:600px){
+ #flightResult .sky-scene,#flightResult .airport-scene{aspect-ratio:16/9!important;min-height:210px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  #flightResult .sky-scene .sky-plane.front-facing-aircraft,
-  #flightResult .sky-scene .sky-plane.front-facing-aircraft svg,
-  #flightResult .sky-scene>.sky-cloud,
-  #flightResult .sky-scene{animation-play-state:running!important}
+ #flightResult .sky-scene{animation:none!important}
+ #flightResult .sky-scene>.sky-cloud{animation:none!important}
 }
 </style>
 
