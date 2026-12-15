@@ -533,6 +533,55 @@ input:focus,select:focus,textarea:focus{outline:2px solid #d9b86e;outline-offset
 }
 </style>
 
+
+<style id="final-smooth-forward-aircraft">
+/* Preserve the existing aircraft centerline and scene position. Enlarge the aircraft and keep its forward approach continuously animated. */
+#flightResult .sky-scene .plane-flight-motion{
+  top:39% !important;
+  left:0 !important; right:0 !important; width:100% !important;
+  height:120px !important; z-index:6 !important;
+  display:block !important; animation:none !important;
+}
+#flightResult .sky-scene .sky-plane.front-facing-aircraft{
+  display:block !important;
+  position:absolute !important;
+  left:50% !important; top:0 !important;
+  width:clamp(250px,52vw,460px) !important;
+  height:auto !important;
+  transform-origin:50% 50% !important;
+  animation:steadyHeadOn 8s ease-in-out infinite alternate !important;
+  will-change:transform !important;
+  opacity:1 !important;
+  filter:drop-shadow(0 12px 14px #06182bbb) !important;
+}
+#flightResult .sky-scene .sky-plane.front-facing-aircraft svg{
+  display:block !important; width:100% !important; height:auto !important;
+}
+#flightResult .sky-scene .sky-cloud{
+  display:block !important; z-index:8 !important;
+  animation:cloudsFlowPast 22s linear infinite !important;
+  will-change:transform !important;
+}
+#flightResult .sky-scene .sky-cloud.one{left:105% !important;top:18% !important;animation-duration:19s !important}
+#flightResult .sky-scene .sky-cloud.two{left:115% !important;top:52% !important;animation-duration:25s !important}
+#flightResult .sky-scene .sky-cloud.three{left:108% !important;top:7% !important;animation-duration:16s !important}
+@keyframes steadyHeadOn{
+  from{transform:translateX(-50%) scale(.94)}
+  to{transform:translateX(-50%) scale(1.12)}
+}
+@keyframes cloudsFlowPast{
+  from{transform:translateX(0) scale(var(--cloud-scale,1))}
+  to{transform:translateX(calc(-100vw - 520px)) scale(var(--cloud-scale,1))}
+}
+@media(max-width:700px){
+ #flightResult .sky-scene .sky-plane.front-facing-aircraft{width:clamp(240px,62vw,360px) !important}
+}
+@media(prefers-reduced-motion:reduce){
+ #flightResult .sky-scene .sky-plane.front-facing-aircraft,
+ #flightResult .sky-scene .sky-cloud{animation-play-state:running !important}
+}
+</style>
+
 </head>
 <body><main class="shell">
 <section id="languageScreen">
