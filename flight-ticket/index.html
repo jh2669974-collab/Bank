@@ -164,20 +164,14 @@
 .sky-scene .sky-ground-label{z-index:7}
 @media(max-width:600px){.sky-scene.three-d-active{height:clamp(330px,68vw,430px)}}
 
-/* Real, clearly recognizable aircraft in motion; keep flight metadata clear of the plane. */
-.sky-scene{background-image:linear-gradient(180deg,#06172d55 0%,#174b7050 38%,#d9e8e855 100%),url('./assets/flight-in-air.webp');background-size:cover;background-position:center 56%;}
-.sky-scene:before,.sky-scene:after{pointer-events:none}
-.sky-plane{width:clamp(220px,34vw,390px);height:auto;left:8%;top:34%;z-index:7;animation:skyCruise 28s linear infinite;filter:drop-shadow(0 12px 12px #06182b99)}
+/* Keep the actual passenger-aircraft illustration prominent and unobstructed while it travels across the sky. */
+.sky-plane{width:clamp(220px,34vw,390px);height:auto;left:5%;top:34%;z-index:7;animation:skyCruise 28s linear infinite;filter:drop-shadow(0 12px 12px #06182b99)}
 .sky-plane svg{display:block;width:100%;height:auto}
 .sky-label,.sky-ground-label,.region-trail,.sound-control{z-index:9}
 .sky-label{max-width:68%;background:#061a2dcc;color:#fff;padding:8px 12px;border-radius:9px;line-height:1.5}
 .sky-ground-label{background:#061a2dcc;color:#fff;padding:8px 12px;border-radius:9px}
-.region-trail{position:relative;z-index:8}
 @keyframes skyCruise{0%{left:5%;top:37%;transform:scale(.86) rotate(-2deg);opacity:1}48%{left:43%;top:28%;transform:scale(1) rotate(0deg);opacity:1}100%{left:78%;top:34%;transform:scale(.9) rotate(2deg);opacity:1}}
-.airport-scene{background-image:linear-gradient(180deg,#06172d22,#06172d55),url('./assets/flight-landed.webp');background-size:cover;background-position:center 56%}
-.airport-scene:before,.airport-scene:after,.airport-terminal,.airport-houses,.airport-plane{display:none!important}
-.airport-label{background:#061a2dcc;color:#fff;position:absolute;z-index:9;top:14px;left:14px;right:auto;max-width:75%}
-@media(max-width:600px){.sky-plane{width:clamp(190px,58vw,290px);top:36%}.sky-label{max-width:78%;font-size:10px}.airport-scene{height:clamp(260px,62vw,380px)}}
+@media(max-width:600px){.sky-plane{width:clamp(190px,58vw,290px);top:36%}.sky-label{max-width:78%;font-size:10px}}
 </style></head>
 <body><main class="shell">
 <section id="languageScreen">
