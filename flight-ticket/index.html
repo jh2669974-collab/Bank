@@ -417,6 +417,34 @@ input:focus,select:focus,textarea:focus{outline:2px solid #d9b86e;outline-offset
 @media(prefers-reduced-motion:reduce){.country,.btn{transition:none}}
 </style>
 
+
+<style id="verified-aircraft-photo-fix">
+/* Use the full aircraft photo already stored in this GitHub project.
+   Keep the entire aircraft visible on phones and desktops; never crop it. */
+#flightResult .sky-scene {
+  background-color: #071a2d !important;
+  background-image: url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: contain !important;
+  aspect-ratio: 16 / 9 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+#flightResult .sky-scene:before,
+#flightResult .sky-scene:after { display: none !important; content: none !important; }
+@media (max-width: 700px) {
+  #flightResult .sky-scene {
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    min-height: 0 !important;
+    background-size: contain !important;
+  }
+}
+</style>
+
 </head>
 <body><main class="shell">
 <section id="languageScreen">
