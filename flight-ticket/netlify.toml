@@ -1,7 +1,3 @@
 [build]
-  command = "unzip -o flight-ticket/flight-ticket-airport-image.zip -d flight-ticket/"
-  publish = "flight-ticket"
-
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
+  command = "unzip -o flight-ticket-airport-image.zip -d ."
+  publish = "."
