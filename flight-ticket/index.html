@@ -881,25 +881,6 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 .airport-scene{background-image:var(--airport-photo,url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png"))}
 @media(max-width:600px){.sky-scene,.airport-scene{height:auto;aspect-ratio:16/9;min-height:0;background-position:center center}}
 </style>
-<script id="load-airport-photo-asset">
-(async function(){
- const zipUrl='https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/flight-ticket-airport-image.zip';
- try{
-  if(!window.JSZip){
-   await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});
-  }
-  const response=await fetch(zipUrl,{cache:'no-cache'});
-  if(!response.ok)throw new Error('Airport photo archive unavailable: '+response.status);
-  const archive=await JSZip.loadAsync(await response.arrayBuffer());
-  const entry=archive.file('flight-ticket-assets/airport-parked.png');
-  if(!entry)throw new Error('airport-parked.png was not found inside the uploaded ZIP');
-  const blob=await entry.async('blob');
-  const objectUrl=URL.createObjectURL(blob);
-  document.documentElement.style.setProperty('--airport-photo','url("'+objectUrl+'")');
- }catch(error){console.warn('Airport photo could not be loaded:',error)}
-})();
-</script>
-
 <style id="uploaded-aircraft-motion-fix">
 /* Keep the exact uploaded aircraft photograph, but pan it so the aircraft visibly travels across the monitor. */
 #flightResult .sky-scene{
@@ -996,6 +977,58 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 }
 @media(prefers-reduced-motion:reduce){
   #flightResult .sky-scene::before{animation:none!important;transform:none!important}
+}
+</style>
+
+
+<style id="original-uploaded-aircraft-photo-final-lock">
+/* Final display lock: use only the two original GitHub-uploaded aircraft photographs. */
+#flightResult .sky-scene{
+  display:block!important;position:relative!important;width:100%!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9!important;
+  overflow:hidden!important;border-radius:18px!important;isolation:isolate!important;
+  background-color:#10283b!important;
+  background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png")!important;
+  background-repeat:no-repeat!important;background-size:125% auto!important;
+  background-position:68% 50%!important;
+  animation:originalUploadedAircraftPhotoMoves 16s ease-in-out infinite alternate!important;
+  will-change:background-position!important;
+}
+@keyframes originalUploadedAircraftPhotoMoves{
+  0%{background-position:68% 50%}
+  100%{background-position:32% 50%}
+}
+#flightResult .sky-scene::before,#flightResult .sky-scene::after{
+  display:none!important;content:none!important;background:none!important;animation:none!important
+}
+#flightResult .sky-scene svg,
+#flightResult .sky-scene canvas,
+#flightResult .sky-scene .plane-flight-motion,
+#flightResult .sky-scene .flight-3d-canvas,
+#flightResult .sky-scene .flight-3d-badge,
+#flightResult .sky-scene .aerial-ground,
+#flightResult .sky-scene .aerial-city,
+#flightResult .sky-scene .sky-horizon,
+#flightResult .sky-scene .sky-cloud{display:none!important}
+#flightResult .sky-scene.three-d-active{background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png")!important}
+#flightResult .airport-scene{
+  display:block!important;position:relative!important;width:100%!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9!important;
+  overflow:hidden!important;border-radius:18px!important;
+  background-color:#10283b!important;
+  background-image:url("/flight-ticket-assets/airport-parked.png")!important;
+  background-repeat:no-repeat!important;background-position:center center!important;
+  background-size:contain!important;filter:brightness(1.22) contrast(1.06) saturate(1.08)!important
+}
+#flightResult .airport-scene::before,#flightResult .airport-scene::after{
+  display:none!important;content:none!important;background:none!important
+}
+#flightResult .airport-scene svg,#flightResult .airport-scene canvas,
+#flightResult .airport-scene .flight-3d-canvas,#flightResult .airport-scene .flight-3d-badge,
+#flightResult .airport-scene .airport-houses,#flightResult .airport-scene .airport-terminal,
+#flightResult .airport-scene .airport-plane{display:none!important}
+@media(max-width:700px){
+  #flightResult .sky-scene,#flightResult .airport-scene{width:100%!important;aspect-ratio:16/9!important;height:auto!important;min-height:0!important}
 }
 </style>
 
