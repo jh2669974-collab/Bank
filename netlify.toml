@@ -1,11 +1,11 @@
 [build]
-  command = "unzip -o flight-ticket-airport-image.zip -d ."
-  publish = "."
+  command = "unzip -o flight-ticket/flight-ticket-airport-image.zip -d flight-ticket/"
+  publish = "flight-ticket"
   functions = "netlify/functions"
 
 [build.environment]
-  # Supabase project URL is public browser configuration, not a credential.
-  # Keep private keys/passwords out of this omission list.
+  # Supabase URL is public browser configuration, not a credential.
+  # Keep private keys and passwords out of this omission list.
   SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL"
 
 [functions]
