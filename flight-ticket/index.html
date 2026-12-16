@@ -1150,25 +1150,26 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 
 
 <style id="verified-original-photo-monitor-override">
-/* One final source of truth for the original GitHub photos and the large monitor. */
+/* Preserve the exact uploaded aircraft photograph; animate the photo as one forward-flight view. */
 #flightResult .sky-scene{
   display:block!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  width:100%!important;max-width:none!important;
-  height:clamp(430px,76svh,900px)!important;min-height:430px!important;max-height:900px!important;
-  aspect-ratio:auto!important;border-radius:18px!important;background:#071a2d!important;
+  width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:16/9!important;border-radius:18px!important;background:#071a2d!important;
   background-image:none!important;animation:none!important;
 }
 #flightResult .sky-scene::before{
-  content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+  content:""!important;display:block!important;position:absolute!important;inset:-6%!important;z-index:0!important;
   background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png")!important;
-  background-repeat:no-repeat!important;background-position:50% 56%!important;background-size:cover!important;
+  background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;
   filter:brightness(1.2) contrast(1.08) saturate(1.12)!important;
-  animation:verifiedOriginalAircraftApproach 18s ease-in-out infinite alternate!important;
-  will-change:background-size,background-position!important;pointer-events:none!important;
+  transform:scale(1.06)!important;transform-origin:center center!important;
+  animation:verifiedOriginalAircraftApproach 22s ease-in-out infinite alternate!important;
+  will-change:transform!important;pointer-events:none!important;
 }
 @keyframes verifiedOriginalAircraftApproach{
-  0%{background-size:112% auto;background-position:50% 58%}
-  100%{background-size:128% auto;background-position:50% 42%}
+  0%{transform:scale(1.06) translate3d(-.4%,.3%,0)}
+  50%{transform:scale(1.15) translate3d(.4%,-.3%,0)}
+  100%{transform:scale(1.23) translate3d(0,-.7%,0)}
 }
 #flightResult .sky-scene::after{display:none!important;content:none!important}
 #flightResult .sky-scene>*{display:none!important}
@@ -1180,7 +1181,7 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 #flightResult .sky-scene .sky-horizon,#flightResult .sky-scene .scene-detail{display:none!important}
 #flightResult .airport-scene{
   display:block!important;position:relative!important;width:100%!important;max-width:none!important;
-  height:clamp(380px,68svh,820px)!important;min-height:380px!important;max-height:820px!important;
+  height:clamp(300px,52svh,720px)!important;min-height:300px!important;max-height:720px!important;
   aspect-ratio:auto!important;overflow:hidden!important;border-radius:18px!important;
   background-color:#10283b!important;background-image:url("/flight-ticket-assets/airport-parked.png")!important;
   background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
@@ -1189,12 +1190,8 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 #flightResult .airport-scene::before,#flightResult .airport-scene::after{display:none!important;content:none!important}
 #flightResult .airport-scene>*{display:none!important}
 #flightResult .scene-note,#flightResult .monitor-note{display:none!important}
-@media(max-width:700px){
-  #flightResult .sky-scene{height:clamp(430px,72svh,720px)!important;min-height:430px!important}
-  #flightResult .airport-scene{height:clamp(380px,65svh,620px)!important;min-height:380px!important}
-}
 @media(prefers-reduced-motion:reduce){
-  #flightResult .sky-scene::before{animation:none!important;background-size:120% auto!important;background-position:center!important}
+  #flightResult .sky-scene::before{animation:verifiedOriginalAircraftApproach 22s ease-in-out infinite alternate!important}
 }
 </style>
 
