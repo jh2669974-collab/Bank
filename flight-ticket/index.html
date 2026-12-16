@@ -741,6 +741,57 @@ input:focus,select:focus,textarea:focus{outline:2px solid #d9b86e;outline-offset
 }
 </style>
 
+<style id="final-original-photo-forward-monitor">
+/* The original uploaded image itself is the moving flight view. */
+#flightResult .sky-scene,#flightResult .sky-scene.three-d-active{
+ display:block!important;position:relative!important;width:100%!important;max-width:none!important;
+ height:clamp(430px,62vw,700px)!important;min-height:430px!important;max-height:none!important;
+ aspect-ratio:auto!important;overflow:hidden!important;isolation:isolate!important;border-radius:20px!important;
+ background:#10283b!important;background-image:none!important;animation:none!important
+}
+#flightResult .sky-scene::before{
+ content:""!important;display:block!important;position:absolute!important;inset:-5%!important;
+ z-index:1!important;width:110%!important;height:110%!important;
+ background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png")!important;
+ background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;
+ filter:brightness(1.24) contrast(1.08) saturate(1.14)!important;
+ transform-origin:center center!important;pointer-events:none!important;
+ animation:originalPhotoForwardCruise 26s ease-in-out infinite alternate!important;
+ will-change:transform!important
+}
+@keyframes originalPhotoForwardCruise{
+ 0%{transform:translate3d(1.5%,2%,0) scale(1.02)}
+ 50%{transform:translate3d(-1%,0,0) scale(1.14)}
+ 100%{transform:translate3d(-3%,-2%,0) scale(1.27)}
+}
+#flightResult .sky-scene::after{content:none!important;display:none!important}
+#flightResult .sky-scene svg,#flightResult .sky-scene canvas,#flightResult .sky-scene video,
+#flightResult .sky-scene iframe,#flightResult .sky-scene .plane-flight-motion,
+#flightResult .sky-scene .sky-plane,#flightResult .sky-scene .flight-3d-canvas,
+#flightResult .sky-scene .flight-3d-badge,#flightResult .sky-scene .sky-cloud{
+ display:none!important;visibility:hidden!important
+}
+#flightResult .sky-scene>.sky-label,#flightResult .sky-scene>.region-trail,
+#flightResult .sky-scene>.sky-ground-label{display:block!important;visibility:visible!important;z-index:12!important}
+#flightResult .sky-scene .sound-control,#flightResult .airport-scene .sound-control{
+ display:none!important;visibility:hidden!important;pointer-events:none!important
+}
+#flightResult .airport-scene{
+ display:block!important;width:100%!important;max-width:none!important;
+ height:clamp(360px,54vw,620px)!important;min-height:360px!important;aspect-ratio:auto!important;
+ overflow:hidden!important;background-image:url("/flight-ticket-assets/airport-parked.png")!important;
+ background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;
+ filter:brightness(1.22) contrast(1.08) saturate(1.12)!important
+}
+@media(max-width:700px){
+ #flightResult .sky-scene{height:clamp(430px,118vw,560px)!important;min-height:430px!important}
+ #flightResult .airport-scene{height:clamp(360px,100vw,480px)!important;min-height:360px!important}
+ #flightResult .sky-scene>.sky-label{max-width:80%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #flightResult .sky-scene::before{animation:originalPhotoForwardCruise 26s ease-in-out infinite alternate!important}
+}
+</style>
 </head>
 <body><main class="shell">
 <section id="languageScreen">
@@ -1101,56 +1152,6 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 </style>
 
 
-<style id="final-original-photo-forward-monitor">
-/* The original uploaded image itself is the moving flight view. */
-#flightResult .sky-scene,#flightResult .sky-scene.three-d-active{
- display:block!important;position:relative!important;width:100%!important;max-width:none!important;
- height:clamp(430px,62vw,700px)!important;min-height:430px!important;max-height:none!important;
- aspect-ratio:auto!important;overflow:hidden!important;isolation:isolate!important;border-radius:20px!important;
- background:#10283b!important;background-image:none!important;animation:none!important
-}
-#flightResult .sky-scene::before{
- content:""!important;display:block!important;position:absolute!important;inset:-5%!important;
- z-index:1!important;width:110%!important;height:110%!important;
- background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png")!important;
- background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;
- filter:brightness(1.24) contrast(1.08) saturate(1.14)!important;
- transform-origin:center center!important;pointer-events:none!important;
- animation:originalPhotoForwardCruise 26s ease-in-out infinite alternate!important;
- will-change:transform!important
-}
-@keyframes originalPhotoForwardCruise{
- 0%{transform:translate3d(1.5%,2%,0) scale(1.02)}
- 50%{transform:translate3d(-1%,0,0) scale(1.14)}
- 100%{transform:translate3d(-3%,-2%,0) scale(1.27)}
-}
-#flightResult .sky-scene::after{content:none!important;display:none!important}
-#flightResult .sky-scene svg,#flightResult .sky-scene canvas,#flightResult .sky-scene video,
-#flightResult .sky-scene iframe,#flightResult .sky-scene .plane-flight-motion,
-#flightResult .sky-scene .sky-plane,#flightResult .sky-scene .flight-3d-canvas,
-#flightResult .sky-scene .flight-3d-badge,#flightResult .sky-scene .sky-cloud{
- display:none!important;visibility:hidden!important
-}
-#flightResult .sky-scene>.sky-label,#flightResult .sky-scene>.region-trail,
-#flightResult .sky-scene>.sky-ground-label{display:block!important;visibility:visible!important;z-index:12!important}
-#flightResult .sky-scene .sound-control,#flightResult .airport-scene .sound-control{
- display:none!important;visibility:hidden!important;pointer-events:none!important
-}
-#flightResult .airport-scene{
- display:block!important;width:100%!important;max-width:none!important;
- height:clamp(360px,54vw,620px)!important;min-height:360px!important;aspect-ratio:auto!important;
- overflow:hidden!important;background-image:url("/flight-ticket-assets/airport-parked.png")!important;
- background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;
- filter:brightness(1.22) contrast(1.08) saturate(1.12)!important
-}
-@media(max-width:700px){
- #flightResult .sky-scene{height:clamp(430px,118vw,560px)!important;min-height:430px!important}
- #flightResult .airport-scene{height:clamp(360px,100vw,480px)!important;min-height:360px!important}
- #flightResult .sky-scene>.sky-label{max-width:80%!important}
-}
-@media(prefers-reduced-motion:reduce){
- #flightResult .sky-scene::before{animation:originalPhotoForwardCruise 26s ease-in-out infinite alternate!important}
-}
-</style>
+
 
 </body></html>
