@@ -1,3 +1,4 @@
 [build]
-  command = "unzip -o flight-ticket-airport-image.zip -d ."
+  # Preserve the current source-controlled flight page; extract bundled assets only.
+  command = "unzip -o flight-ticket-airport-image.zip -d . -x 'index.html' '*/index.html'"
   publish = "."
