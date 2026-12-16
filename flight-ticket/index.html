@@ -1224,10 +1224,16 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 </body></html>
 
 <style id="aircraft-motion-final-override">
-/* Ensure the existing uploaded aircraft photo loads from its repository path and visibly advances. */
+/* Preserve the exact GitHub aircraft photograph and animate that same image toward the viewer. */
 #flightResult .sky-scene .flight-photo{
  background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png")!important;
  background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
- animation:none!important;
+ animation:originalAircraftForward 5s ease-in-out infinite alternate!important;
+ transform-origin:50% 56%!important;
+ will-change:transform!important;
+}
+@keyframes originalAircraftForward{
+ 0%{transform:scale(1.02)}
+ 100%{transform:scale(1.28)}
 }
 </style>
