@@ -1102,24 +1102,29 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 
 
 <style id="final-original-photo-forward-monitor">
-/* One authoritative final monitor rule: preserve the exact uploaded flying photo. */
+/* The original uploaded image itself is the moving flight view. */
 #flightResult .sky-scene,#flightResult .sky-scene.three-d-active{
  display:block!important;position:relative!important;width:100%!important;max-width:none!important;
  height:clamp(430px,62vw,700px)!important;min-height:430px!important;max-height:none!important;
  aspect-ratio:auto!important;overflow:hidden!important;isolation:isolate!important;border-radius:20px!important;
- background-color:#10283b!important;
+ background:#10283b!important;background-image:none!important;animation:none!important
+}
+#flightResult .sky-scene::before{
+ content:""!important;display:block!important;position:absolute!important;inset:-5%!important;
+ z-index:1!important;width:110%!important;height:110%!important;
  background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png")!important;
- background-repeat:no-repeat!important;background-size:118% auto!important;background-position:50% 52%!important;
- animation:originalPhotoForwardCruise 34s linear infinite!important;
- will-change:background-position,background-size!important;
- filter:brightness(1.18) contrast(1.08) saturate(1.12)!important
+ background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;
+ filter:brightness(1.24) contrast(1.08) saturate(1.14)!important;
+ transform-origin:center center!important;pointer-events:none!important;
+ animation:originalPhotoForwardCruise 26s ease-in-out infinite alternate!important;
+ will-change:transform!important
 }
 @keyframes originalPhotoForwardCruise{
- 0%{background-position:50% 52%;background-size:112% auto}
- 50%{background-position:53% 47%;background-size:121% auto}
- 100%{background-position:56% 42%;background-size:130% auto}
+ 0%{transform:translate3d(1.5%,2%,0) scale(1.02)}
+ 50%{transform:translate3d(-1%,0,0) scale(1.14)}
+ 100%{transform:translate3d(-3%,-2%,0) scale(1.27)}
 }
-#flightResult .sky-scene::before,#flightResult .sky-scene::after{content:none!important;display:none!important}
+#flightResult .sky-scene::after{content:none!important;display:none!important}
 #flightResult .sky-scene svg,#flightResult .sky-scene canvas,#flightResult .sky-scene video,
 #flightResult .sky-scene iframe,#flightResult .sky-scene .plane-flight-motion,
 #flightResult .sky-scene .sky-plane,#flightResult .sky-scene .flight-3d-canvas,
@@ -1144,7 +1149,7 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
  #flightResult .sky-scene>.sky-label{max-width:80%!important}
 }
 @media(prefers-reduced-motion:reduce){
- #flightResult .sky-scene,#flightResult .sky-scene.three-d-active{animation:originalPhotoForwardCruise 34s linear infinite!important}
+ #flightResult .sky-scene::before{animation:originalPhotoForwardCruise 26s ease-in-out infinite alternate!important}
 }
 </style>
 
