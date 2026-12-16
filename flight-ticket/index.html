@@ -1150,33 +1150,35 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 
 
 <style id="verified-original-photo-visible-flight-motion">
-/* Keep the exact uploaded photo; make its existing flight pan clearly visible. */
+/* Animate the real uploaded-photo element, not a substitute pseudo-element. */
 #flightResult .sky-scene{
  position:relative!important;display:block!important;width:100%!important;max-width:none!important;
- height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9!important;
- overflow:hidden!important;isolation:isolate!important;background:#071a2d!important;background-image:none!important;animation:none!important
+ height:clamp(440px,66vw,720px)!important;min-height:440px!important;max-height:none!important;
+ overflow:hidden!important;isolation:isolate!important;background:#10283b!important;
 }
-#flightResult .sky-scene::before{
- content:""!important;display:block!important;position:absolute!important;z-index:0!important;
- inset:-12% -16%!important;
- background-image:url("https://raw.githubusercontent.com/jh2669974-collab/Bank/main/flight-ticket/Winged%20Horizon%20Over%20Winding%20River.png")!important;
+#flightResult .sky-scene::before,#flightResult .sky-scene::after{
+ content:none!important;display:none!important
+}
+#flightResult .sky-scene .flight-photo{
+ display:block!important;position:absolute!important;inset:-4%!important;
+ width:108%!important;height:108%!important;
+ background-image:url("/Winged%20Horizon%20Over%20Winding%20River.png")!important;
  background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;
- filter:brightness(1.12) contrast(1.06) saturate(1.06)!important;
- transform:translate3d(-7%,0,0) scale(1.04)!important;
- animation:verifiedOriginalPhotoFlight 12s ease-in-out infinite alternate!important;
- will-change:transform!important;pointer-events:none!important
+ filter:brightness(1.2) contrast(1.08) saturate(1.12)!important;
+ transform-origin:50% 50%!important;
+ animation:verifiedOriginalPhotoFlight 9s ease-in-out infinite alternate!important;
+ will-change:transform!important
 }
-#flightResult .sky-scene::after{display:none!important;content:none!important}
-#flightResult .sky-scene>*{display:none!important}
+#flightResult .sky-scene>*:not(.flight-photo){display:none!important}
 @keyframes verifiedOriginalPhotoFlight{
- 0%{transform:translate3d(-7%,0,0) scale(1.04)}
- 100%{transform:translate3d(7%,0,0) scale(1.04)}
+ 0%{transform:translate3d(-7%,1%,0) scale(1.08)}
+ 100%{transform:translate3d(7%,-2%,0) scale(1.25)}
 }
 @media(max-width:700px){
- #flightResult .sky-scene{width:100%!important;aspect-ratio:16/9!important;height:auto!important;min-height:0!important}
+ #flightResult .sky-scene{width:100%!important;height:clamp(440px,125vw,590px)!important;min-height:440px!important}
 }
 @media(prefers-reduced-motion:reduce){
- #flightResult .sky-scene::before{animation:verifiedOriginalPhotoFlight 12s ease-in-out infinite alternate!important}
+ #flightResult .sky-scene .flight-photo{animation:verifiedOriginalPhotoFlight 9s ease-in-out infinite alternate!important}
 }
 </style>
 </body></html>
