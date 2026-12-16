@@ -1,6 +1,6 @@
 [build]
-  command = "unzip -o flight-ticket/flight-ticket-airport-image.zip -d flight-ticket/"
-  publish = "flight-ticket"
+  command = "unzip -o flight-ticket-airport-image.zip -d ."
+  publish = "."
   functions = "netlify/functions"
 
 [build.environment]
