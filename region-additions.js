@@ -30,3 +30,8 @@ regions.AR=["Argentina","ARS","$","en"]; regionBrandNames.AR="Banco de la Nació
 
 regions.CL=["Chile","CLP","$","en"]; regionBrandNames.CL="Banco de Chile"; regionBrandLogos.CL="https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20de%20Chile%20Logotipo.svg";
 regions.CO=["Colombia","COP","$","en"]; regionBrandNames.CO="Bancolombia"; regionBrandLogos.CO="https://commons.wikimedia.org/wiki/Special:FilePath/Bancolombia%20logo.svg";
+
+regions.EC=["Ecuador","USD","$","en"]; regionBrandNames.EC="Banco Pichincha"; regionBrandLogos.EC="https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Pichincha%20logo.svg";
+regions.AL=["Shqipëria","ALL","L","en"]; regionBrandNames.AL="Credit Bank of Albania"; regionBrandLogos.AL="https://commons.wikimedia.org/wiki/Special:FilePath/Credit%20Bank%20of%20Albania.svg";
+regions.HR=["Hrvatska","EUR","€","en"]; regionBrandNames.HR="Hrvatska poštanska banka (HPB)"; regionBrandLogos.HR="https://commons.wikimedia.org/wiki/Special:FilePath/Hpb-logo.svg";
+regions.SV=["El Salvador","USD","$","en"]; regionBrandNames.SV="Banco Agrícola"; regionBrandLogos.SV="https://commons.wikimedia.org/wiki/Special:FilePath/Banco-agricola-sv-logo.jpg";
