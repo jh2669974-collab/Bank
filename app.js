@@ -618,7 +618,7 @@ function showPendingTransferReceipt(details){
  const transactionType=String(details.transactionType||'').toLowerCase();
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
- const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -1372,7 +1372,7 @@ function showPendingTransferReceipt(details){
  const transactionType=String(details.transactionType||'').toLowerCase();
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
- const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -2126,7 +2126,7 @@ function showPendingTransferReceipt(details){
  const transactionType=String(details.transactionType||'').toLowerCase();
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
- const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -2880,7 +2880,7 @@ function showPendingTransferReceipt(details){
  const transactionType=String(details.transactionType||'').toLowerCase();
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
- const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -3634,7 +3634,7 @@ function showPendingTransferReceipt(details){
  const transactionType=String(details.transactionType||'').toLowerCase();
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
- const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -4388,7 +4388,7 @@ function showPendingTransferReceipt(details){
  const transactionType=String(details.transactionType||'').toLowerCase();
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
- const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -5142,7 +5142,7 @@ function showPendingTransferReceipt(details){
  const transactionType=String(details.transactionType||'').toLowerCase();
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
- const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -5896,7 +5896,7 @@ function showPendingTransferReceipt(details){
  const transactionType=String(details.transactionType||'').toLowerCase();
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
- const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -6650,7 +6650,7 @@ function showPendingTransferReceipt(details){
  const transactionType=String(details.transactionType||'').toLowerCase();
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
- const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -7404,7 +7404,7 @@ function showPendingTransferReceipt(details){
  const transactionType=String(details.transactionType||'').toLowerCase();
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
- const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
