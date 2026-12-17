@@ -972,6 +972,42 @@ window.BANK_REGION_ADDITIONS = {
       "EUR",
       "€",
       "it"
+    ],
+    "RU": [
+      "Russia",
+      "RUB",
+      "₽",
+      "ru"
+    ],
+    "BY": [
+      "Belarus",
+      "BYN",
+      "Br",
+      "be"
+    ],
+    "MT": [
+      "Malta",
+      "EUR",
+      "€",
+      "mt"
+    ],
+    "TW": [
+      "Taiwan",
+      "TWD",
+      "NT$",
+      "zh"
+    ],
+    "KP": [
+      "North Korea",
+      "KPW",
+      "₩",
+      "ko"
+    ],
+    "VA": [
+      "Vatican City",
+      "EUR",
+      "€",
+      "it"
     ]
   },
   "names": {
@@ -1136,7 +1172,13 @@ window.BANK_REGION_ADDITIONS = {
     "AD": "Andbank",
     "MC": "CMB Monaco",
     "LI": "Liechtensteinische Landesbank",
-    "SM": "Cassa di Risparmio della Repubblica di San Marino"
+    "SM": "Cassa di Risparmio della Repubblica di San Marino",
+    "RU": "Bank of Russia",
+    "BY": "National Bank of the Republic of Belarus",
+    "MT": "Central Bank of Malta",
+    "TW": "Central Bank of the Republic of China (Taiwan)",
+    "KP": "Central Bank of the Democratic People’s Republic of Korea",
+    "VA": "Institute for the Works of Religion (IOR)"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -1300,7 +1342,13 @@ window.BANK_REGION_ADDITIONS = {
     "AD": "https://www.google.com/s2/favicons?domain=andbank.com&sz=128",
     "MC": "https://www.google.com/s2/favicons?domain=cmb.mc&sz=128",
     "LI": "https://www.google.com/s2/favicons?domain=llb.li&sz=128",
-    "SM": "https://www.google.com/s2/favicons?domain=bsm.sm&sz=128"
+    "SM": "https://www.google.com/s2/favicons?domain=bsm.sm&sz=128",
+    "RU": "https://www.google.com/s2/favicons?domain=cbr.ru&sz=128",
+    "BY": "https://www.google.com/s2/favicons?domain=nbrb.by&sz=128",
+    "MT": "https://www.google.com/s2/favicons?domain=centralbankmalta.org&sz=128",
+    "TW": "https://www.google.com/s2/favicons?domain=cbc.gov.tw&sz=128",
+    "KP": "https://www.google.com/s2/favicons?domain=naenara.com.kp&sz=128",
+    "VA": "https://www.google.com/s2/favicons?domain=ior.va&sz=128"
   },
   "themes": {
     "HK": {
@@ -2247,6 +2295,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#256b4c",
       "accent": "#d5ae39",
       "soft": "#eef6ef"
+    },
+    "RU": {
+      "primary": "#245b91",
+      "accent": "#d5a83b",
+      "soft": "#edf3f9"
+    },
+    "BY": {
+      "primary": "#2b754e",
+      "accent": "#c83d45",
+      "soft": "#eef6ef"
+    },
+    "MT": {
+      "primary": "#b72b3a",
+      "accent": "#d4b04a",
+      "soft": "#f9eff0"
+    },
+    "TW": {
+      "primary": "#b52d3b",
+      "accent": "#d5b13e",
+      "soft": "#faeff0"
+    },
+    "KP": {
+      "primary": "#b32636",
+      "accent": "#245a91",
+      "soft": "#f9edef"
+    },
+    "VA": {
+      "primary": "#b59a45",
+      "accent": "#285b91",
+      "soft": "#f7f4e9"
     }
   }
 };
