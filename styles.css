@@ -520,3 +520,14 @@ body[data-region] #customerView .quick-action.secondary-action{
 /* Nigeria regional palette; original Access Bank logo artwork is served unchanged. */
 body[data-region="NG"]{--region-accent:#087443;--region-action-text:#fff;--region-navy:#064b30;--region-soft:#eef8f1;--region-border:#cce5d5}
 .region-choice[data-region="NG"]{--choice-accent:#087443;--choice-soft:#eef8f1}
+
+
+/* Three-column country picker: each card keeps its flag and original bank logo visible. */
+#regionPicker .region-choices{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;max-height:min(68vh,760px)!important;overflow-y:auto!important;}
+#regionPicker .region-choice{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:42px auto auto auto!important;justify-items:center!important;align-content:start!important;gap:3px!important;min-width:0!important;min-height:124px!important;padding:9px 5px 8px!important;text-align:center!important;}
+#regionPicker .region-choice .region-mark{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;height:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:2px!important;background:#fff!important;border:0!important;}
+#regionPicker .region-choice .region-mark img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:40px!important;object-fit:contain!important;}
+#regionPicker .region-choice .country-flag{right:5px!important;top:5px!important;font-size:15px!important;line-height:1!important;}
+#regionPicker .region-choice b{display:block!important;width:100%!important;font-size:clamp(9px,2.4vw,12px)!important;line-height:1.2!important;overflow-wrap:anywhere!important;}
+#regionPicker .region-choice small,#regionPicker .region-choice em{display:block!important;width:100%!important;font-size:clamp(8px,2vw,10px)!important;line-height:1.2!important;overflow-wrap:anywhere!important;}
+@media(min-width:760px){#regionPicker .region-choices{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
