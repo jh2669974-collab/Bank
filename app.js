@@ -1139,7 +1139,7 @@ async function loadCustomer(){
  $('accountHolder').textContent=profile.full_name||'—';
  $('customerEmail2').textContent=current.email||'—';
  $('customerRegion').textContent=r[0];
- $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
+ $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
@@ -1893,7 +1893,7 @@ async function loadCustomer(){
  $('accountHolder').textContent=profile.full_name||'—';
  $('customerEmail2').textContent=current.email||'—';
  $('customerRegion').textContent=r[0];
- $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
+ $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
@@ -2647,7 +2647,7 @@ async function loadCustomer(){
  $('accountHolder').textContent=profile.full_name||'—';
  $('customerEmail2').textContent=current.email||'—';
  $('customerRegion').textContent=r[0];
- $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
+ $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
@@ -3401,7 +3401,7 @@ async function loadCustomer(){
  $('accountHolder').textContent=profile.full_name||'—';
  $('customerEmail2').textContent=current.email||'—';
  $('customerRegion').textContent=r[0];
- $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
+ $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
@@ -4155,7 +4155,7 @@ async function loadCustomer(){
  $('accountHolder').textContent=profile.full_name||'—';
  $('customerEmail2').textContent=current.email||'—';
  $('customerRegion').textContent=r[0];
- $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
+ $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
@@ -4909,7 +4909,7 @@ async function loadCustomer(){
  $('accountHolder').textContent=profile.full_name||'—';
  $('customerEmail2').textContent=current.email||'—';
  $('customerRegion').textContent=r[0];
- $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
+ $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
@@ -5663,7 +5663,7 @@ async function loadCustomer(){
  $('accountHolder').textContent=profile.full_name||'—';
  $('customerEmail2').textContent=current.email||'—';
  $('customerRegion').textContent=r[0];
- $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
+ $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
@@ -6417,7 +6417,7 @@ async function loadCustomer(){
  $('accountHolder').textContent=profile.full_name||'—';
  $('customerEmail2').textContent=current.email||'—';
  $('customerRegion').textContent=r[0];
- $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
+ $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
@@ -7171,7 +7171,7 @@ async function loadCustomer(){
  $('accountHolder').textContent=profile.full_name||'—';
  $('customerEmail2').textContent=current.email||'—';
  $('customerRegion').textContent=r[0];
- $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
+ $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
