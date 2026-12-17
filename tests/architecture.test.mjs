@@ -533,7 +533,7 @@ test('TRUST billing note, simplified account note, visible back arrow, and custo
  assert.match(html,/id="authLoading"/);
  assert.match(app,/showAuthLoading\('Loading your TRUST account…'\)/);
  assert.match(app,/hideAuthLoadingAfterMinimum\(3000\)/);
- assert.match(css,/\.customer-language-back\{[^}]*background:#0b3d91[^}]*color:#fff/);
+ assert.match(styles,/\.customer-language-back\{[^}]*background:#0b3d91[^}]*color:#fff/);
 });
 
 test('TRUST transfer waits at least five seconds and hides unpublished-note details from customers',()=>{
@@ -545,6 +545,6 @@ test('TRUST transfer waits at least five seconds and hides unpublished-note deta
 
 test('TRUST receipt status is centered and prominent for successful and pending transactions',()=>{
  assert.match(app,/◷ PENDING/);
- assert.match(css,/\.receipt-status\{display:block;width:max-content;max-width:100%;margin:4px auto 22px;text-align:center/);
- assert.match(css,/font-size:22px;font-weight:950/);
+ assert.match(styles,/\.receipt-status\{display:block;width:max-content;max-width:100%;margin:4px auto 22px;text-align:center/);
+ assert.match(styles,/font-size:22px;font-weight:950/);
 });
