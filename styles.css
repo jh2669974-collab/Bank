@@ -547,3 +547,15 @@ body[data-region="NG"]{--region-accent:#087443;--region-action-text:#fff;--regio
 .tab.active{color:var(--bank-primary)!important;border-bottom-color:var(--bank-accent)!important;}
 .pill{background:var(--bank-soft)!important;color:var(--bank-primary)!important;}
 .eyebrow{color:var(--bank-accent)!important;}
+
+/* Country selector: original bank identity colors and larger individual logos. */
+.region-choice .region-mark{height:82px;min-height:82px}
+.region-choice .bank-logo{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.region-choice .country-flag{font-size:20px}
+.region-choice[data-region="HK"]{--bank-primary:#db0011;--bank-accent:#db0011;--bank-soft:#fff3f3}
+.region-choice[data-region="US"]{--bank-primary:#117aca;--bank-accent:#117aca;--bank-soft:#eff7fc}
+.region-choice[data-region="KR"]{--bank-primary:#b88700;--bank-accent:#ffbc00;--bank-soft:#fff9e8}
+.region-choice[data-region="JP"]{--bank-primary:#c90000;--bank-accent:#e60000;--bank-soft:#fff1f1}
+.region-choice[data-region="DE"]{--bank-primary:#001f6b;--bank-accent:#001f6b;--bank-soft:#f0f3fa}
+.region-choice[data-region="AU"]{--bank-primary:#e2a900;--bank-accent:#e2a900;--bank-soft:#fff9e6}
+.region-choice[data-region="GB"]{--bank-primary:#db0011;--bank-accent:#db0011;--bank-soft:#fff3f3}
