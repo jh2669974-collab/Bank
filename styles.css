@@ -525,7 +525,7 @@ body[data-region] #customerView .quick-action.secondary-action{
 .brand-small-logo{display:block;width:28px;height:28px;object-fit:contain;margin-top:3px}
 
 /* Nigeria regional palette; original Access Bank logo artwork is served unchanged. */
-body[data-region="NG"]{--region-accent:#087443;--region-action-text:#fff;--region-navy:#064b30;--region-soft:#eef8f1;--region-border:#cce5d5}
+body[data-region="NG"]{--region-accent:#007A53;--region-action-text:#fff;--region-navy:#F36F21;--region-soft:#FFF4EC;--region-border:#F36F2155}
 .region-choice[data-region="NG"]{--choice-accent:#087443;--choice-soft:#eef8f1}
 
 
@@ -705,10 +705,10 @@ body[data-region="GB"] #customerView #activity{border-top:3px solid #db0011;padd
 }
 #customerView .section-heading h2,
 #customerView .welcome-row h1{color:var(--region-navy,var(--bank-primary))}
-body[data-region="NG"] #customerView .account-brand-strip{border-left-color:#087443;background:#f1faf4;border-radius:10px}
-body[data-region="NG"] #customerView .region-balance{background:linear-gradient(125deg,#064b30,#0b8f55)!important;border-radius:10px}
-body[data-region="NG"] #customerView .customer-quick-actions .quick-action{border-radius:8px;border-color:#cce5d5;color:#064b30}
-body[data-region="NG"] #customerView #activity{border-top:3px solid #087443;background:#fbfefc}
+body[data-region="NG"] #customerView .account-brand-strip{border-left:5px solid #F36F21;background:linear-gradient(100deg,#FFF4EC,#fff 72%);border-radius:6px;padding:18px 20px}
+body[data-region="NG"] #customerView .region-balance{background:linear-gradient(120deg,#F36F21 0%,#D95D16 58%,#007A53 100%)!important;border-radius:8px;padding:30px}
+body[data-region="NG"] #customerView .customer-quick-actions .quick-action{border-radius:6px;border:1px solid #F36F2155;border-bottom:3px solid #007A53;color:#174332;background:#fff}
+body[data-region="NG"] #customerView #activity{border-top:4px solid #F36F21;border-left:1px solid #F36F2133;background:#FFFCF9;border-radius:6px;padding:14px}
 
 
 /* More regional TRUST dashboard treatments. These are TRUST layouts using
