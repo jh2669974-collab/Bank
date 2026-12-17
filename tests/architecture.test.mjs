@@ -192,7 +192,7 @@ test('customer and administrator entry points are separated', () => {
   assert.match(html, /id="createAdminAccountBtn" class="text-button hidden"/);
   assert.match(html, /id="adminSignupForm" class="hidden"/);
   assert.match(app, /if\(isAdmin&&!adminLoginRequested\)/);
-  assert.match(app, /if\(!adminLoginRequested\)return/);
+  assert.match(app, /if\(!adminLoginRequested\)\{/);
   assert.match(app, /Return to login/);
 });
 
@@ -239,7 +239,7 @@ test('administrator and customer remembered logins remain separate on the same d
   assert.match(app, /localStorage\.setItem\('bankLoginEmail'/);
   assert.match(app, /localStorage\.getItem\('bankAdminMode'\)==='true'/);
   assert.match(app, /localStorage\.removeItem\('bankAdminMode'\)/);
-  assert.match(app, /resetPasswordForEmail\(email,\{redirectTo:'https:\/\/bank-m261\.netlify\.app\/'\}\)/);
+  assert.match(app, /resetPasswordForEmail\(email,\{redirectTo:'https:\/\/bank-l49a\.netlify\.app\/'\}\)/);
 });
 
 
