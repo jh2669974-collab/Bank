@@ -640,13 +640,13 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:transaction.status|| (credited?'CREDITED':'PENDING'),transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status||'PENDING',transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:String(transaction.reason||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:item.dataset.status|| (credited?'CREDITED':'PENDING'),transactionType:item.dataset.type||'',senderName:'—',
+   reference,status:item.dataset.status||'PENDING',transactionType:item.dataset.type||'',senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:String(item.dataset.description||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()
   };
@@ -1394,13 +1394,13 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:transaction.status|| (credited?'CREDITED':'PENDING'),transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status||'PENDING',transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:item.dataset.status|| (credited?'CREDITED':'PENDING'),transactionType:item.dataset.type||'',senderName:'—',
+   reference,status:item.dataset.status||'PENDING',transactionType:item.dataset.type||'',senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
@@ -2148,13 +2148,13 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:transaction.status|| (credited?'CREDITED':'PENDING'),transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status||'PENDING',transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:item.dataset.status|| (credited?'CREDITED':'PENDING'),transactionType:item.dataset.type||'',senderName:'—',
+   reference,status:item.dataset.status||'PENDING',transactionType:item.dataset.type||'',senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
@@ -2902,13 +2902,13 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:transaction.status|| (credited?'CREDITED':'PENDING'),transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status||'PENDING',transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:item.dataset.status|| (credited?'CREDITED':'PENDING'),transactionType:item.dataset.type||'',senderName:'—',
+   reference,status:item.dataset.status||'PENDING',transactionType:item.dataset.type||'',senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
@@ -3656,13 +3656,13 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:transaction.status|| (credited?'CREDITED':'PENDING'),transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status||'PENDING',transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:item.dataset.status|| (credited?'CREDITED':'PENDING'),transactionType:item.dataset.type||'',senderName:'—',
+   reference,status:item.dataset.status||'PENDING',transactionType:item.dataset.type||'',senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
@@ -4410,13 +4410,13 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:transaction.status|| (credited?'CREDITED':'PENDING'),transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status||'PENDING',transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:item.dataset.status|| (credited?'CREDITED':'PENDING'),transactionType:item.dataset.type||'',senderName:'—',
+   reference,status:item.dataset.status||'PENDING',transactionType:item.dataset.type||'',senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
@@ -5164,13 +5164,13 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:transaction.status|| (credited?'CREDITED':'PENDING'),transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status||'PENDING',transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:item.dataset.status|| (credited?'CREDITED':'PENDING'),transactionType:item.dataset.type||'',senderName:'—',
+   reference,status:item.dataset.status||'PENDING',transactionType:item.dataset.type||'',senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
@@ -5918,13 +5918,13 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:transaction.status|| (credited?'CREDITED':'PENDING'),transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status||'PENDING',transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:item.dataset.status|| (credited?'CREDITED':'PENDING'),transactionType:item.dataset.type||'',senderName:'—',
+   reference,status:item.dataset.status||'PENDING',transactionType:item.dataset.type||'',senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
@@ -6672,13 +6672,13 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:transaction.status|| (credited?'CREDITED':'PENDING'),transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status||'PENDING',transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:item.dataset.status|| (credited?'CREDITED':'PENDING'),transactionType:item.dataset.type||'',senderName:'—',
+   reference,status:item.dataset.status||'PENDING',transactionType:item.dataset.type||'',senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
@@ -7426,13 +7426,13 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:transaction.status|| (credited?'CREDITED':'PENDING'),transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status||'PENDING',transactionType:transaction.transaction_type,senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:item.dataset.status|| (credited?'CREDITED':'PENDING'),transactionType:item.dataset.type||'',senderName:'—',
+   reference,status:item.dataset.status||'PENDING',transactionType:item.dataset.type||'',senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
    phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
