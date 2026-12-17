@@ -606,7 +606,7 @@ function showTransferNotice(subject,message){
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
 }
 function showPendingTransferReceipt(details){
- const code=selectedRegion||'US';
+ const code=profile?.country||selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
  const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
@@ -616,9 +616,9 @@ function showPendingTransferReceipt(details){
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
  const transactionType=String(details.transactionType||'').toLowerCase();
- const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
- const isPending=normalizedStatus==='PENDING';
- const isSuccessful=normalizedStatus==='CREDITED'||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
+ const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -1348,7 +1348,7 @@ function showTransferNotice(subject,message){
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
 }
 function showPendingTransferReceipt(details){
- const code=selectedRegion||'US';
+ const code=profile?.country||selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
  const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
@@ -1357,9 +1357,10 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
- const credited=normalizedStatus==='CREDITED'||(String(details.transactionType||'').toLowerCase()==='credit_received'&&['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus));
- const isPending=normalizedStatus==='PENDING';
- const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const transactionType=String(details.transactionType||'').toLowerCase();
+ const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
+ const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -2089,7 +2090,7 @@ function showTransferNotice(subject,message){
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
 }
 function showPendingTransferReceipt(details){
- const code=selectedRegion||'US';
+ const code=profile?.country||selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
  const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
@@ -2098,9 +2099,10 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
- const credited=normalizedStatus==='CREDITED'||(String(details.transactionType||'').toLowerCase()==='credit_received'&&['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus));
- const isPending=normalizedStatus==='PENDING';
- const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const transactionType=String(details.transactionType||'').toLowerCase();
+ const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
+ const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -2830,7 +2832,7 @@ function showTransferNotice(subject,message){
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
 }
 function showPendingTransferReceipt(details){
- const code=selectedRegion||'US';
+ const code=profile?.country||selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
  const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
@@ -2839,9 +2841,10 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
- const credited=normalizedStatus==='CREDITED'||(String(details.transactionType||'').toLowerCase()==='credit_received'&&['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus));
- const isPending=normalizedStatus==='PENDING';
- const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const transactionType=String(details.transactionType||'').toLowerCase();
+ const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
+ const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -3571,7 +3574,7 @@ function showTransferNotice(subject,message){
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
 }
 function showPendingTransferReceipt(details){
- const code=selectedRegion||'US';
+ const code=profile?.country||selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
  const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
@@ -3580,9 +3583,10 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
- const credited=normalizedStatus==='CREDITED'||(String(details.transactionType||'').toLowerCase()==='credit_received'&&['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus));
- const isPending=normalizedStatus==='PENDING';
- const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const transactionType=String(details.transactionType||'').toLowerCase();
+ const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
+ const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -4312,7 +4316,7 @@ function showTransferNotice(subject,message){
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
 }
 function showPendingTransferReceipt(details){
- const code=selectedRegion||'US';
+ const code=profile?.country||selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
  const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
@@ -4321,9 +4325,10 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
- const credited=normalizedStatus==='CREDITED'||(String(details.transactionType||'').toLowerCase()==='credit_received'&&['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus));
- const isPending=normalizedStatus==='PENDING';
- const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const transactionType=String(details.transactionType||'').toLowerCase();
+ const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
+ const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -5053,7 +5058,7 @@ function showTransferNotice(subject,message){
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
 }
 function showPendingTransferReceipt(details){
- const code=selectedRegion||'US';
+ const code=profile?.country||selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
  const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
@@ -5062,9 +5067,10 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
- const credited=normalizedStatus==='CREDITED'||(String(details.transactionType||'').toLowerCase()==='credit_received'&&['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus));
- const isPending=normalizedStatus==='PENDING';
- const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const transactionType=String(details.transactionType||'').toLowerCase();
+ const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
+ const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -5794,7 +5800,7 @@ function showTransferNotice(subject,message){
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
 }
 function showPendingTransferReceipt(details){
- const code=selectedRegion||'US';
+ const code=profile?.country||selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
  const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
@@ -5803,9 +5809,10 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
- const credited=normalizedStatus==='CREDITED'||(String(details.transactionType||'').toLowerCase()==='credit_received'&&['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus));
- const isPending=normalizedStatus==='PENDING';
- const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const transactionType=String(details.transactionType||'').toLowerCase();
+ const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
+ const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -6535,7 +6542,7 @@ function showTransferNotice(subject,message){
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
 }
 function showPendingTransferReceipt(details){
- const code=selectedRegion||'US';
+ const code=profile?.country||selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
  const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
@@ -6544,9 +6551,10 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
- const credited=normalizedStatus==='CREDITED'||(String(details.transactionType||'').toLowerCase()==='credit_received'&&['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus));
- const isPending=normalizedStatus==='PENDING';
- const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const transactionType=String(details.transactionType||'').toLowerCase();
+ const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
+ const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
@@ -7276,7 +7284,7 @@ function showTransferNotice(subject,message){
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');resolve(true)}});
 }
 function showPendingTransferReceipt(details){
- const code=selectedRegion||'US';
+ const code=profile?.country||selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
  const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
@@ -7285,9 +7293,10 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
- const credited=normalizedStatus==='CREDITED'||(String(details.transactionType||'').toLowerCase()==='credit_received'&&['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus));
- const isPending=normalizedStatus==='PENDING';
- const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const transactionType=String(details.transactionType||'').toLowerCase();
+ const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
+ const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const credited=!isPending&&(normalizedStatus==='CREDITED'||(transactionType==='credit_received'&&isSuccessful));
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
