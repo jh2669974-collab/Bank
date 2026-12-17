@@ -322,7 +322,7 @@ async function load(){
    if(window.BANK_I18N)window.BANK_I18N.apply('en');
    adminLoginRequested=false;
    $('logoutBtn').textContent='Return to login';
-   if(isHeadAdmin){view('headAdminView');await loadHeadAdmins();setupRealtime();return;}
+   if(isHeadAdmin){view('headAdminView');await loadHeadAdmins();await loadHeadAdminCustomers();setupRealtime();return;}
    if(!adminStatus?.is_active){
     view('adminBillingView');
     const expiry=adminStatus?.expires_at?new Date(adminStatus.expires_at):null;
@@ -419,6 +419,23 @@ async function loadCustomerNotes(){
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
+}
+async function loadHeadAdminCustomers(){
+ const area=$('headAdminCustomerArea');
+ const listPanel=$('customers')?.parentElement;
+ const detailPanel=$('customerAdminPanel');
+ if(!area||!listPanel||!detailPanel)throw new Error('Customer management panel is unavailable.');
+ if(listPanel.parentElement!==area)area.appendChild(listPanel);
+ if(detailPanel.parentElement!==area)area.appendChild(detailPanel);
+ const {data,error}=await sb.rpc('bank_admin_customer_list');
+ if(error)throw error;
+ customers=data||[];
+ $('customers').innerHTML=customers.map(c=>'<button type="button" class="customer-admin-card" data-account-id="'+esc(c.account_id)+'"><span class="customer-admin-card-top"><b>'+esc(c.full_name)+'</b><span>'+esc(c.country)+'</span></span><span class="customer-admin-email">'+esc(c.email)+'</span><span class="customer-admin-card-bottom"><b>'+money(c.balance,c.currency)+'</b><span>'+esc(c.currency)+' · Open account ›</span></span></button>').join('')||'<p>No customer accounts yet.</p>';
+ if(selectedAdminCustomer){
+  const fresh=customers.find(c=>c.account_id===selectedAdminCustomer.account_id);
+  if(fresh)selectAdminCustomer(fresh);
+  else{detailPanel.classList.add('hidden');selectedAdminCustomer=null}
+ }
 }
 async function loadHeadAdmins(){
  const {data:{session}}=await sb.auth.getSession();
@@ -528,7 +545,7 @@ async function refreshCurrentView(){
         :'Your administrator access has expired. Renew to reopen your workspace.';
     return;
    }
-   if(isHeadAdmin){view('headAdminView');await loadHeadAdmins();return;}
+   if(isHeadAdmin){view('headAdminView');await loadHeadAdmins();await loadHeadAdminCustomers();return;}
    view('adminView');await loadAdmin();
   }else await loadCustomer();
  }catch(error){say(error.message||'Could not refresh account information.')}
