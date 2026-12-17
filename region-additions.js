@@ -35,3 +35,8 @@ regions.EC=["Ecuador","USD","$","en"]; regionBrandNames.EC="Banco Pichincha"; re
 regions.AL=["Shqipëria","ALL","L","en"]; regionBrandNames.AL="Credit Bank of Albania"; regionBrandLogos.AL="https://commons.wikimedia.org/wiki/Special:FilePath/Credit%20Bank%20of%20Albania.svg";
 regions.HR=["Hrvatska","EUR","€","en"]; regionBrandNames.HR="Hrvatska poštanska banka (HPB)"; regionBrandLogos.HR="https://commons.wikimedia.org/wiki/Special:FilePath/Hpb-logo.svg";
 regions.SV=["El Salvador","USD","$","en"]; regionBrandNames.SV="Banco Agrícola"; regionBrandLogos.SV="https://commons.wikimedia.org/wiki/Special:FilePath/Banco-agricola-sv-logo.jpg";
+
+regions.AE=["الإمارات العربية المتحدة","AED","د.إ","en"]; regionBrandNames.AE="Emirates NBD"; regionBrandLogos.AE="https://commons.wikimedia.org/wiki/Special:FilePath/Emirates%20NBD%20logo.svg";
+regions.MA=["المغرب","MAD","د.م.","en"]; regionBrandNames.MA="Attijariwafa bank"; regionBrandLogos.MA="https://commons.wikimedia.org/wiki/Special:FilePath/Attijariwafa%20Bank%20Logo.svg";
+regions.LK=["ශ්‍රී ලංකාව","LKR","රු","en"]; regionBrandNames.LK="Commercial Bank of Ceylon"; regionBrandLogos.LK="https://commons.wikimedia.org/wiki/Special:FilePath/Commercial%20Bank%20of%20Ceylon%20logo.svg";
+regions.NP=["नेपाल","NPR","रु","en"]; regionBrandNames.NP="Nabil Bank"; regionBrandLogos.NP="https://commons.wikimedia.org/wiki/Special:FilePath/Nabil%20Bank%20Logo.svg";
