@@ -256,7 +256,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-m261.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -268,7 +268,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -276,7 +276,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
@@ -1010,7 +1010,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-m261.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -1022,7 +1022,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -1030,7 +1030,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
@@ -1764,7 +1764,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-m261.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -1776,7 +1776,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -1784,7 +1784,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
@@ -2518,7 +2518,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-m261.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -2530,7 +2530,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -2538,7 +2538,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
@@ -3272,7 +3272,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-m261.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -3284,7 +3284,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -3292,7 +3292,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
@@ -4026,7 +4026,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-m261.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -4038,7 +4038,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -4046,7 +4046,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
@@ -4780,7 +4780,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-m261.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -4792,7 +4792,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -4800,7 +4800,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
@@ -5534,7 +5534,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-m261.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -5546,7 +5546,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -5554,7 +5554,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
@@ -6288,7 +6288,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-m261.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -6300,7 +6300,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -6308,7 +6308,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
@@ -7042,7 +7042,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-m261.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -7054,7 +7054,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -7062,7 +7062,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-m261.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
