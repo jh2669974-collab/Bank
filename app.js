@@ -432,12 +432,23 @@ async function loadHeadAdmins(){
   const expiry=a.expires_at?new Date(a.expires_at).toLocaleString():'—';
   const action=a.access_locked?'unlock':'lock';
   const label=a.access_locked?'Unlock with free access':'Lock administrator';
-  return '<article class="customer-admin-card" style="margin:10px 0;padding:14px"><b>'+esc(a.email||'Administrator')+'</b><p class="small">'+esc(status)+' · Customers: '+Number(a.customer_count||0)+' · Expires: '+esc(expiry)+'</p><button type="button" class="'+(action==='lock'?'danger-button':'secondary')+'" data-head-admin-action="'+action+'" data-admin-id="'+esc(a.admin_id)+'">'+label+'</button></article>';
+  return '<article class="customer-admin-card" style="margin:10px 0;padding:14px"><b>'+esc(a.email||'Administrator')+'</b><p class="small">'+esc(status)+' · Customers: '+Number(a.customer_count||0)+' · Expires: '+esc(expiry)+'</p><button type="button" class="'+(action==='lock'?'danger-button':'secondary')+'" data-head-admin-action="'+action+'" data-admin-id="'+esc(a.admin_id)+'">'+label+'</button> <button type="button" class="danger-button" data-head-admin-action="delete" data-admin-id="'+esc(a.admin_id)+'">Delete administrator</button></article>';
  }).join('')||'<p class="muted">No administrator accounts found.</p>';
 }
 $('headAdminAccounts').addEventListener('click',async e=>{
  const button=e.target.closest('[data-head-admin-action]');if(!button)return;
  const action=button.dataset.headAdminAction,adminId=button.dataset.adminId;
+ if(action==='delete'){
+  if(!window.confirm('Permanently delete this administrator account? The protected Head Admin account cannot be deleted.'))return;
+  button.disabled=true;
+  try{
+   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your session has expired. Please sign in again.');
+   const response=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-admin-delete-user',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:adminId})});
+   const result=await response.json().catch(()=>({}));if(!response.ok)throw Error(result.error||'Administrator account could not be deleted.');
+   say('Administrator account deleted.');await loadHeadAdmins();
+  }catch(error){say(error.message||'Administrator account could not be deleted.');button.disabled=false}
+  return;
+ }
  if(!window.confirm(action==='lock'?'Lock this administrator? They will need to pay to regain access. Unlocking later will grant free access.':'Unlock this administrator and grant free access?'))return;
  button.disabled=true;
  try{
