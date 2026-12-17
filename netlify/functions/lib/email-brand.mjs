@@ -3,11 +3,11 @@ import { bankLogos } from './bank-logos.mjs';
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const palettes={
   KR:{accent:'#FFBC00',deep:'#252B36',soft:'#F5F7FA',glow:'#FFF0C2'},
-  JP:{accent:'#C8102E',deep:'#292D35',soft:'#F6F7F9',glow:'#FBE7EB'},
-  TH:{accent:'#009B5A',deep:'#075B49',soft:'#F2F8F5',glow:'#DDF3E8'},
+  JP:{accent:'#E60000',deep:'#292D35',soft:'#F6F7F9',glow:'#FBE7EB'},
+  TH:{accent:'#00A950',deep:'#075B49',soft:'#F2F8F5',glow:'#DDF3E8'},
   US:{accent:'#005EB8',deep:'#0B2D54',soft:'#F2F5F9',glow:'#DCEBFA'},
-  EU:{accent:'#303F9F',deep:'#202A52',soft:'#F3F4FA',glow:'#E5E8FA'},
-  MX:{accent:'#006341',deep:'#123D32',soft:'#F3F7F4',glow:'#E0F0E7'},
+  EU:{accent:'#161618',deep:'#202A52',soft:'#F3F4FA',glow:'#E5E8FA'},
+  MX:{accent:'#001391',deep:'#123D32',soft:'#F3F7F4',glow:'#E0F0E7'},
   GB:{accent:'#DB0011',deep:'#4A1820',soft:'#F8F3F4',glow:'#FADDE1'}
 };
 const regionNames={US:'United States',KR:'South Korea',JP:'Japan',TH:'Thailand',EU:'European Union',MX:'Mexico',GB:'United Kingdom'};
