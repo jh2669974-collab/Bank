@@ -691,7 +691,7 @@ $('creditForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
-  e.target.reset();await loadAdmin();
+  e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
   say('FAST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
