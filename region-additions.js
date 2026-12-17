@@ -864,6 +864,42 @@ window.BANK_REGION_ADDITIONS = {
       "XOF",
       "CFA",
       "fr"
+    ],
+    "ML": [
+      "Mali",
+      "XOF",
+      "CFA",
+      "fr"
+    ],
+    "CM": [
+      "Cameroon",
+      "XAF",
+      "FCFA",
+      "fr"
+    ],
+    "GW": [
+      "Guinea-Bissau",
+      "XOF",
+      "CFA",
+      "pt"
+    ],
+    "LS": [
+      "Lesotho",
+      "LSL",
+      "L",
+      "en"
+    ],
+    "SZ": [
+      "Eswatini",
+      "SZL",
+      "L",
+      "en"
+    ],
+    "ZW": [
+      "Zimbabwe",
+      "ZWL",
+      "Z$",
+      "en"
     ]
   },
   "names": {
@@ -1010,7 +1046,13 @@ window.BANK_REGION_ADDITIONS = {
     "PE": "Banco Central de Reserva del Perú",
     "VE": "Banco Central de Venezuela",
     "TN": "Banque Centrale de Tunisie",
-    "CI": "Banque Centrale des États de l’Afrique de l’Ouest (BCEAO)"
+    "CI": "Banque Centrale des États de l’Afrique de l’Ouest (BCEAO)",
+    "ML": "Banque Centrale des États de l’Afrique de l’Ouest (BCEAO)",
+    "CM": "Banque des États de l’Afrique Centrale (BEAC)",
+    "GW": "Banco Central dos Estados da África Ocidental (BCEAO)",
+    "LS": "Central Bank of Lesotho",
+    "SZ": "Central Bank of Eswatini",
+    "ZW": "Reserve Bank of Zimbabwe"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -1156,7 +1198,13 @@ window.BANK_REGION_ADDITIONS = {
     "PE": "https://www.google.com/s2/favicons?domain=bcrp.gob.pe&sz=128",
     "VE": "https://www.google.com/s2/favicons?domain=bcv.org.ve&sz=128",
     "TN": "https://www.google.com/s2/favicons?domain=bct.gov.tn&sz=128",
-    "CI": "https://www.google.com/s2/favicons?domain=bceao.int&sz=128"
+    "CI": "https://www.google.com/s2/favicons?domain=bceao.int&sz=128",
+    "ML": "https://www.google.com/s2/favicons?domain=bceao.int&sz=128",
+    "CM": "https://www.google.com/s2/favicons?domain=beac.int&sz=128",
+    "GW": "https://www.google.com/s2/favicons?domain=bceao.int&sz=128",
+    "LS": "https://www.google.com/s2/favicons?domain=centralbank.org.ls&sz=128",
+    "SZ": "https://www.google.com/s2/favicons?domain=centralbank.org.sz&sz=128",
+    "ZW": "https://www.google.com/s2/favicons?domain=rbz.co.zw&sz=128"
   },
   "themes": {
     "HK": {
@@ -2013,6 +2061,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#e87924",
       "accent": "#26834a",
       "soft": "#fff2e7"
+    },
+    "ML": {
+      "primary": "#176b45",
+      "accent": "#f0c419",
+      "soft": "#edf6ed"
+    },
+    "CM": {
+      "primary": "#28734b",
+      "accent": "#d8b33d",
+      "soft": "#eef6ef"
+    },
+    "GW": {
+      "primary": "#b3212d",
+      "accent": "#d5b12f",
+      "soft": "#faeff0"
+    },
+    "LS": {
+      "primary": "#315b9a",
+      "accent": "#2d8b60",
+      "soft": "#eef2f9"
+    },
+    "SZ": {
+      "primary": "#246b4b",
+      "accent": "#d5a52b",
+      "soft": "#eef5ef"
+    },
+    "ZW": {
+      "primary": "#2c6b45",
+      "accent": "#e0b62d",
+      "soft": "#eff6ef"
     }
   }
 };
