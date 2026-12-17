@@ -424,7 +424,19 @@ function selectAdminCustomer(c){
 }
 $('customers').addEventListener('click',e=>{const card=e.target.closest('[data-account-id]');if(!card)return;const c=customers.find(x=>x.account_id===card.dataset.accountId);if(c)selectAdminCustomer(c)});
 $('closeCustomerAdmin').onclick=()=>{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null};
-$('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(!window.confirm('Permanently delete this customer's account and sign-in access? Their account records will be removed; transaction history will be retained without the customer link.'))return;const button=$('deleteCustomerButton');button.disabled=true;try{const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your session has expired. Please sign in again.');const response=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-admin-delete-user',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:selectedAdminCustomer.profile_id})});const result=await response.json().catch(()=>({}));if(!response.ok)throw Error(result.error||'The account could not be deleted.');selectedAdminCustomer=null;$('customerAdminPanel').classList.add('hidden');say('Customer account and related records deleted.');await loadAdmin()}catch(err){say(err.message||'Customer account could not be deleted.')}finally{button.disabled=false}};
+$('deleteCustomerButton').onclick=async()=>{
+ if(!selectedAdminCustomer)return;
+ if(!window.confirm("Permanently delete this customer's account and sign-in access? Their account records will be removed; transaction history will be retained without the customer link."))return;
+ const button=$('deleteCustomerButton');button.disabled=true;
+ try{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)throw Error('Your session has expired. Please sign in again.');
+  const response=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-admin-delete-user',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:selectedAdminCustomer.profile_id})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(result.error||'The account could not be deleted.');
+  selectedAdminCustomer=null;$('customerAdminPanel').classList.add('hidden');say('Customer account and related records deleted.');await loadAdmin();
+ }catch(err){say(err.message||'Customer account could not be deleted.')}finally{button.disabled=false}
+};
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
