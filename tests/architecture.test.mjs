@@ -76,7 +76,7 @@ test('account history signs outgoing entries negative and incoming entries posit
 test('TRUST email uses selected-bank logos and regional palette without internal-service claims', () => {
   assert.match(emailBrand, /regionNames/);
   assert.match(emailBrand, /bankLogos/); assert.match(emailBrand, /emailLogo/);
-  assert.match(emailBrand, /footer:'TRUST'/);
+  assert.match(emailBrand, /TRUST Account Services/);
   assert.doesNotMatch(emailBrand, /not a bank and not affiliated|not settled through external bank networks/);
 });
 
@@ -199,7 +199,7 @@ test('customer and administrator entry points are separated', () => {
 test('customer registration starts with region and language selection and its corresponding approved bank logo', () => {
   assert.match(html, /id="regionPicker"/);
   assert.match(html, /class="region-choice" data-region="KR"/);
-  assert.match(html, /KB Kookmin Bank/);
+  assert.match(app, /KR:'KB Kookmin Bank'/);
   assert.match(html, /Chase_logo_2007\.svg/);
   assert.match(html, /class="service-disclosure" role="note">→ TRUST<\/p>/);
   const form = html.slice(html.indexOf('id="signupForm"'), html.indexOf('</form>', html.indexOf('id="signupForm"')));
