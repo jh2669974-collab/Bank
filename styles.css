@@ -125,12 +125,12 @@ body[data-region] .tab.active{color:var(--region-accent);border-color:var(--regi
 @media(max-width:520px){.customer-quick-actions{gap:9px}.quick-action{font-size:13px;padding:12px 8px;min-height:60px}.region-balance .balance{font-size:29px}.banner-avatar{width:34px;height:34px;right:14px;bottom:12px}.transaction-panel,.settings-panel{padding:16px}}
 
 /* Three compact customer actions; deposits are intentionally unavailable to customers. */
-.customer-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.customer-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .quick-action:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.45);box-shadow:none}
 .admin-hold-button{background:#f2c94c;border:0;border-radius:8px;width:34px;height:34px;padding:0;box-shadow:none}
 @media(max-width:420px){.customer-quick-actions{gap:7px}.quick-action{font-size:12px;padding:10px 5px;gap:6px}}
 
-/* Region selection: seven original BANK identity marks and palettes. */
+.service-info-panel{border-top:3px solid var(--region-accent,var(--bank-accent));background:linear-gradient(145deg,var(--region-soft,var(--bank-soft)),#fff 68%)}.service-info-panel p{line-height:1.6;color:var(--region-navy,var(--bank-primary))}.service-info-panel .service-disclosure{padding:12px;border-left:3px solid var(--region-accent,var(--bank-accent));background:#fff;border-radius:8px;font-size:12px}\n\n/* Region selection: seven original BANK identity marks and palettes. */
 .region-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .region-choice{position:relative;min-height:104px;padding:15px 14px 13px 72px;grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:3px;border-radius:14px;overflow:hidden;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .region-choice:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(24,48,78,.09)}
