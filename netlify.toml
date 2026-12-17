@@ -1,5 +1,7 @@
 [build]
-  command = "unzip -o flight-ticket-airport-image.zip -d ."
+  # The banking portal is static; this runs its tests and JavaScript syntax checks.
+  # The flight-ticket page has its own netlify.toml inside flight-ticket/.
+  command = "npm run build"
   publish = "."
   functions = "netlify/functions"
 
