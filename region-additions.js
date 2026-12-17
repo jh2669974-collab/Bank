@@ -828,6 +828,42 @@ window.BANK_REGION_ADDITIONS = {
       "XCD",
       "EC$",
       "en"
+    ],
+    "PY": [
+      "Paraguay",
+      "PYG",
+      "₲",
+      "es"
+    ],
+    "UY": [
+      "Uruguay",
+      "UYU",
+      "$",
+      "es"
+    ],
+    "PE": [
+      "Peru",
+      "PEN",
+      "S/",
+      "es"
+    ],
+    "VE": [
+      "Venezuela",
+      "VES",
+      "Bs.",
+      "es"
+    ],
+    "TN": [
+      "Tunisia",
+      "TND",
+      "د.ت",
+      "ar"
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "XOF",
+      "CFA",
+      "fr"
     ]
   },
   "names": {
@@ -968,7 +1004,13 @@ window.BANK_REGION_ADDITIONS = {
     "GD": "Republic Bank Grenada",
     "LC": "Bank of Saint Lucia",
     "KN": "St. Kitts-Nevis-Anguilla National Bank",
-    "VC": "Bank of Saint Vincent and the Grenadines"
+    "VC": "Bank of Saint Vincent and the Grenadines",
+    "PY": "Banco Central del Paraguay",
+    "UY": "Banco Central del Uruguay",
+    "PE": "Banco Central de Reserva del Perú",
+    "VE": "Banco Central de Venezuela",
+    "TN": "Banque Centrale de Tunisie",
+    "CI": "Banque Centrale des États de l’Afrique de l’Ouest (BCEAO)"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -1108,7 +1150,13 @@ window.BANK_REGION_ADDITIONS = {
     "GD": "https://commons.wikimedia.org/wiki/Special:FilePath/Republic_Bank_logo.svg",
     "LC": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Saint_Lucia_logo.png",
     "KN": "https://commons.wikimedia.org/wiki/Special:FilePath/St_Kitts-Nevis-Anguilla_National_Bank_logo.png",
-    "VC": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Saint_Vincent_and_the_Grenadines_logo.png"
+    "VC": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Saint_Vincent_and_the_Grenadines_logo.png",
+    "PY": "https://www.google.com/s2/favicons?domain=bcp.gov.py&sz=128",
+    "UY": "https://www.google.com/s2/favicons?domain=bcu.gub.uy&sz=128",
+    "PE": "https://www.google.com/s2/favicons?domain=bcrp.gob.pe&sz=128",
+    "VE": "https://www.google.com/s2/favicons?domain=bcv.org.ve&sz=128",
+    "TN": "https://www.google.com/s2/favicons?domain=bct.gov.tn&sz=128",
+    "CI": "https://www.google.com/s2/favicons?domain=bceao.int&sz=128"
   },
   "themes": {
     "HK": {
@@ -1935,6 +1983,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#176B45",
       "accent": "#E0B84C",
       "soft": "#176B4518"
+    },
+    "PY": {
+      "primary": "#176b45",
+      "accent": "#e33b4b",
+      "soft": "#e9f5ee"
+    },
+    "UY": {
+      "primary": "#2874a6",
+      "accent": "#f1c40f",
+      "soft": "#eaf3f8"
+    },
+    "PE": {
+      "primary": "#b51f2b",
+      "accent": "#d6a23a",
+      "soft": "#faeeee"
+    },
+    "VE": {
+      "primary": "#d4a017",
+      "accent": "#2457a6",
+      "soft": "#fbf5e5"
+    },
+    "TN": {
+      "primary": "#c62836",
+      "accent": "#263b63",
+      "soft": "#faecee"
+    },
+    "CI": {
+      "primary": "#e87924",
+      "accent": "#26834a",
+      "soft": "#fff2e7"
     }
   }
 };
