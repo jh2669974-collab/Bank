@@ -817,3 +817,19 @@ body[data-region="PH"] #customerView .account-brand-strip{border-top:4px solid v
 body[data-region="PH"] #customerView .region-balance{border-radius:12px 24px 12px 24px;padding:30px;background:linear-gradient(135deg,var(--region-navy),var(--region-accent))!important}
 body[data-region="PH"] #customerView .customer-quick-actions .quick-action{border-radius:12px 24px 12px 24px}
 body[data-region="PH"] #customerView #activity{border-top:4px solid var(--region-accent);border-radius:12px;padding:14px}
+
+
+/* Dedicated full-screen transfer entry with a simple return arrow. */
+#customerView .transaction-panel{
+ position:fixed;inset:0;z-index:1200;width:100%;max-width:none;min-height:100vh;min-height:100dvh;
+ margin:0;padding:clamp(16px,3vw,30px);overflow-y:auto;overscroll-behavior:contain;
+ border:0;border-radius:0;background:var(--region-soft,#fff);box-shadow:none;
+}
+#customerView .transaction-panel .transaction-columns{width:100%;max-width:720px;margin:0 auto}
+#customerView .transaction-panel .transfer-screen-heading{max-width:720px;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#customerView .transaction-panel .transfer-screen-heading h2{margin:4px 0 0;color:var(--region-navy,var(--bank-primary))}
+#customerView .transfer-back-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 14px;border:1px solid var(--region-border,var(--bank-soft));border-radius:10px;background:#fff;color:var(--region-navy,var(--bank-primary));font:inherit;font-weight:700;cursor:pointer}
+#customerView .transfer-back-button span:first-child{font-size:24px;line-height:1}
+#customerView .transaction-panel .transaction-form{width:100%;max-width:720px;margin:0 auto;background:#fff}
+#customerView .transaction-panel .transaction-form label{display:block;margin:0 0 14px}
+#customerView .transaction-panel .transaction-form input,#customerView .transaction-panel .transaction-form select{width:100%;min-height:46px}
