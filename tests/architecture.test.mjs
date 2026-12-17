@@ -480,7 +480,7 @@ test('restores all seven original regional bank logo brands and logo image targe
 
 
 test('administration access exposes account creation, paid activation, back navigation, and Head Admin controls', () => {
-  assert.match(html, /id="createAdminAccountBtn"[^>]*>Create administrator account<\/button>/i);
+  assert.match(html, /id="createAdminAccountBtn"[^>]*>Create Administration Account<\/button>/);
   assert.match(html, /id="adminAuthBackBtn"[^>]*>← Back<\/button>/);
   assert.match(html, /id="adminSignupForm"[^>]*>[\s\S]*?Create Administration Account[\s\S]*?Pay ₦7,500[\s\S]*?← Back to sign in/);
   assert.match(html, /id="headAdminView"[^>]*>[\s\S]*?data-admin-signout-back/);
@@ -490,7 +490,8 @@ test('administration access exposes account creation, paid activation, back navi
   assert.match(app, /createAdminAccountBtn'\)\.classList\.remove\('hidden'\)/);
   assert.match(app, /create-admin-payment/);
   assert.match(app, /verify-admin-payment/);
-  assert.match(app, /data-head-admin-action=.*unlock/);
-  assert.match(app, /data-head-admin-action=.*delete/);
+  assert.match(app, /const action=a\.access_locked\?'unlock':'lock'/);
+  assert.match(app, /data-head-admin-action=.*action/);
+  assert.match(app, /data-head-admin-action="delete"/);
   assert.match(app, /head-admin-set-access/);
 });
