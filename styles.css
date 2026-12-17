@@ -416,7 +416,7 @@ body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;bor
 .receipt-body{padding:26px 28px 28px;text-align:left}
 .receipt-kicker{font-size:10px;letter-spacing:1.3px;font-weight:800;color:#778497;margin:0 0 8px}
 .receipt-body h2{font-size:23px;color:#172333;margin:0 0 12px}
-.receipt-status{display:inline-block;background:#fff4d6;color:#8b5c00;border:1px solid #efd38a;border-radius:20px;padding:6px 12px;font-size:10px;font-weight:900;letter-spacing:1px}
+.receipt-status{display:block;width:max-content;max-width:100%;margin:4px auto 22px;text-align:center;background:#fff4d6;color:#8b5c00;border:2px solid #efd38a;border-radius:18px;padding:14px 24px;font-size:22px;font-weight:950;letter-spacing:1.2px;line-height:1.2;box-shadow:0 5px 18px rgba(139,92,0,.12)}
 .receipt-disclaimer{font-size:12px;line-height:1.55;color:#6a7482;background:#f5f7fa;border-radius:9px;padding:11px 13px;margin:16px 0}
 .receipt-details{margin:0 0 20px}
 .receipt-details>div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #edf0f4}
@@ -1105,5 +1105,9 @@ body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;bor
 
 
 /* Always-visible arrow back to language selection on customer sign-in/create-account screen */
-.customer-language-back{position:sticky;top:8px;z-index:30;display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin:0 0 12px;border:1px solid #cbd5e1;border-radius:50%;background:#fff;color:#102b55;font-size:25px;font-weight:800;line-height:1;box-shadow:0 2px 8px rgba(15,35,65,.12);cursor:pointer}
+.customer-language-back{position:sticky;top:8px;z-index:30;display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 0 12px;border:2px solid #0b3d91;border-radius:50%;background:#0b3d91;color:#fff;font-size:27px;font-weight:900;line-height:1;box-shadow:0 3px 12px rgba(11,61,145,.38);cursor:pointer}
 .customer-language-back:hover,.customer-language-back:focus-visible{background:#edf4fb;border-color:#7b9abb;outline:2px solid currentColor;outline-offset:2px}
+
+#regionIntro{font-size:15px;line-height:1.55}
+#authLoading{z-index:12000}
+#authLoading .transfer-loading-card{min-height:150px}
