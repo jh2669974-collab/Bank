@@ -520,6 +520,9 @@ $('announcementDelete').onclick=async()=>{
  }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
+ const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
+ if(listPanel&&listPanel.parentElement!==adminView)adminView.appendChild(listPanel);
+ if(detailPanel&&detailPanel.parentElement!==adminView)adminView.appendChild(detailPanel);
  await loadAdminAnnouncements();
  const {data:joinCode,error:joinCodeError}=await sb.rpc('bank_admin_join_code');if(joinCodeError)throw joinCodeError;adminJoinCode=String(joinCode||'');$('adminJoinCode').textContent=adminJoinCode||'Unavailable';
  $('rotateAdminJoinCode').onclick=async()=>{if(!window.confirm('Create a new customer security code? The old code will stop working.'))return;try{const {data,error}=await sb.rpc('bank_rotate_join_code');if(error)throw error;adminJoinCode=String(data||'');$('adminJoinCode').textContent=adminJoinCode;say('New customer security code created.')}catch(err){say(err.message)}};
