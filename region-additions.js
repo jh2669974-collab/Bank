@@ -540,6 +540,42 @@ window.BANK_REGION_ADDITIONS = {
       "AOA",
       "Kz",
       "en"
+    ],
+    "NE": [
+      "Niger",
+      "XOF",
+      "CFA",
+      "en"
+    ],
+    "TD": [
+      "Tchad",
+      "XAF",
+      "FCFA",
+      "en"
+    ],
+    "MR": [
+      "Mauritanie",
+      "MRU",
+      "UM",
+      "en"
+    ],
+    "BF": [
+      "Burkina Faso",
+      "XOF",
+      "CFA",
+      "en"
+    ],
+    "GN": [
+      "Guinée",
+      "GNF",
+      "FG",
+      "en"
+    ],
+    "CD": [
+      "République démocratique du Congo",
+      "CDF",
+      "FC",
+      "en"
     ]
   },
   "names": {
@@ -632,7 +668,13 @@ window.BANK_REGION_ADDITIONS = {
     "BJ": "BCEAO — Central Bank of West African States",
     "GA": "Bank of Central African States (BEAC)",
     "CG": "Bank of Central African States (BEAC)",
-    "AO": "Banco Nacional de Angola"
+    "AO": "Banco Nacional de Angola",
+    "NE": "BCEAO — Central Bank of West African States",
+    "TD": "Bank of Central African States (BEAC)",
+    "MR": "Central Bank of Mauritania",
+    "BF": "BCEAO — Central Bank of West African States",
+    "GN": "Central Bank of the Republic of Guinea",
+    "CD": "Central Bank of the Congo"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -724,7 +766,13 @@ window.BANK_REGION_ADDITIONS = {
     "BJ": "https://commons.wikimedia.org/wiki/Special:FilePath/BCEAO_logo.svg",
     "GA": "https://commons.wikimedia.org/wiki/Special:FilePath/BEAC_logo.svg",
     "CG": "https://commons.wikimedia.org/wiki/Special:FilePath/BEAC_logo.svg",
-    "AO": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_Nacional_de_Angola_logo.svg"
+    "AO": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_Nacional_de_Angola_logo.svg",
+    "NE": "https://commons.wikimedia.org/wiki/Special:FilePath/BCEAO_logo.svg",
+    "TD": "https://commons.wikimedia.org/wiki/Special:FilePath/BEAC_logo.svg",
+    "MR": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_de_Mauritanie_logo.png",
+    "BF": "https://commons.wikimedia.org/wiki/Special:FilePath/BCEAO_logo.svg",
+    "GN": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_de_la_R%C3%A9publique_de_Guin%C3%A9e_logo.png",
+    "CD": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_du_Congo_logo.png"
   },
   "themes": {
     "HK": {
@@ -1311,6 +1359,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#9E2028",
       "accent": "#D6B13B",
       "soft": "#9E202818"
+    },
+    "NE": {
+      "primary": "#176B48",
+      "accent": "#D4A72C",
+      "soft": "#176B4818"
+    },
+    "TD": {
+      "primary": "#176B48",
+      "accent": "#D4A72C",
+      "soft": "#176B4818"
+    },
+    "MR": {
+      "primary": "#006B54",
+      "accent": "#D5B23C",
+      "soft": "#006B5418"
+    },
+    "BF": {
+      "primary": "#176B48",
+      "accent": "#D4A72C",
+      "soft": "#176B4818"
+    },
+    "GN": {
+      "primary": "#174A7B",
+      "accent": "#D6A52A",
+      "soft": "#174A7B18"
+    },
+    "CD": {
+      "primary": "#176B9A",
+      "accent": "#F2C230",
+      "soft": "#176B9A18"
     }
   }
 };
