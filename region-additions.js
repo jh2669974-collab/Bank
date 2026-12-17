@@ -576,6 +576,42 @@ window.BANK_REGION_ADDITIONS = {
       "CDF",
       "FC",
       "en"
+    ],
+    "MZ": [
+      "Moçambique",
+      "MZN",
+      "MT",
+      "en"
+    ],
+    "MG": [
+      "Madagasikara",
+      "MGA",
+      "Ar",
+      "en"
+    ],
+    "CV": [
+      "Cabo Verde",
+      "CVE",
+      "$",
+      "en"
+    ],
+    "ST": [
+      "São Tomé e Príncipe",
+      "STN",
+      "Db",
+      "en"
+    ],
+    "KM": [
+      "Comores",
+      "KMF",
+      "CF",
+      "en"
+    ],
+    "DJ": [
+      "Djibouti",
+      "DJF",
+      "Fdj",
+      "en"
     ]
   },
   "names": {
@@ -674,7 +710,13 @@ window.BANK_REGION_ADDITIONS = {
     "MR": "Central Bank of Mauritania",
     "BF": "BCEAO — Central Bank of West African States",
     "GN": "Central Bank of the Republic of Guinea",
-    "CD": "Central Bank of the Congo"
+    "CD": "Central Bank of the Congo",
+    "MZ": "Banco de Moçambique",
+    "MG": "Banky Foiben'i Madagasikara",
+    "CV": "Banco de Cabo Verde",
+    "ST": "Banco Central de São Tomé e Príncipe",
+    "KM": "Banque Centrale des Comores",
+    "DJ": "Banque Centrale de Djibouti"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -772,7 +814,13 @@ window.BANK_REGION_ADDITIONS = {
     "MR": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_de_Mauritanie_logo.png",
     "BF": "https://commons.wikimedia.org/wiki/Special:FilePath/BCEAO_logo.svg",
     "GN": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_de_la_R%C3%A9publique_de_Guin%C3%A9e_logo.png",
-    "CD": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_du_Congo_logo.png"
+    "CD": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_du_Congo_logo.png",
+    "MZ": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_de_Mo%C3%A7ambique_logo.svg",
+    "MG": "https://commons.wikimedia.org/wiki/Special:FilePath/Banky_Foiben%27i_Madagasikara_logo.png",
+    "CV": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_de_Cabo_Verde_logo.svg",
+    "ST": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_Central_de_S%C3%A3o_Tom%C3%A9_e_Pr%C3%ADncipe_logo.png",
+    "KM": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_des_Comores_logo.png",
+    "DJ": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_de_Djibouti_logo.png"
   },
   "themes": {
     "HK": {
@@ -1388,6 +1436,36 @@ window.BANK_REGION_ADDITIONS = {
     "CD": {
       "primary": "#176B9A",
       "accent": "#F2C230",
+      "soft": "#176B9A18"
+    },
+    "MZ": {
+      "primary": "#176B48",
+      "accent": "#D5B23C",
+      "soft": "#176B4818"
+    },
+    "MG": {
+      "primary": "#B52B36",
+      "accent": "#277A4B",
+      "soft": "#B52B3618"
+    },
+    "CV": {
+      "primary": "#173F7A",
+      "accent": "#D5A52A",
+      "soft": "#173F7A18"
+    },
+    "ST": {
+      "primary": "#1A6B4A",
+      "accent": "#D6B13B",
+      "soft": "#1A6B4A18"
+    },
+    "KM": {
+      "primary": "#176B48",
+      "accent": "#D5B23C",
+      "soft": "#176B4818"
+    },
+    "DJ": {
+      "primary": "#176B9A",
+      "accent": "#D5B23C",
       "soft": "#176B9A18"
     }
   }
