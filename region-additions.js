@@ -288,6 +288,24 @@ window.BANK_REGION_ADDITIONS = {
       "AMD",
       "֏",
       "en"
+    ],
+    "MK": [
+      "Северна Македонија",
+      "MKD",
+      "ден",
+      "en"
+    ],
+    "BA": [
+      "Bosna i Hercegovina",
+      "BAM",
+      "KM",
+      "en"
+    ],
+    "MD": [
+      "Moldova",
+      "MDL",
+      "L",
+      "en"
     ]
   },
   "names": {
@@ -338,7 +356,10 @@ window.BANK_REGION_ADDITIONS = {
     "LV": "Luminor Bank",
     "SI": "Banka Slovenije",
     "SK": "Tatra banka",
-    "AM": "Central Bank of Armenia"
+    "AM": "Central Bank of Armenia",
+    "MK": "Stopanska Banka",
+    "BA": "UniCredit Bank",
+    "MD": "maib"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -388,7 +409,10 @@ window.BANK_REGION_ADDITIONS = {
     "LV": "https://commons.wikimedia.org/wiki/Special:FilePath/Luminor%20Bank%20Logo.jpg",
     "SI": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Banka%20Slovenije%202020.svg",
     "SK": "https://commons.wikimedia.org/wiki/Special:FilePath/Tatra%20banka%20logo.svg",
-    "AM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Armenia_logo.svg"
+    "AM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Armenia_logo.svg",
+    "MK": "https://commons.wikimedia.org/wiki/Special:FilePath/StopanskaBanka%20new%20logo.png",
+    "BA": "https://commons.wikimedia.org/wiki/Special:FilePath/UniCredit%20Bank%20-%20LOGO.jpg",
+    "MD": "https://commons.wikimedia.org/wiki/Special:FilePath/Maib%20logo.svg"
   },
   "themes": {
     "HK": {
@@ -765,6 +789,21 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#D0972A",
       "accent": "#231F20",
       "soft": "#D0972A18"
+    },
+    "MK": {
+      "primary": "#C21875",
+      "accent": "#777777",
+      "soft": "#C2187518"
+    },
+    "BA": {
+      "primary": "#E30613",
+      "accent": "#222222",
+      "soft": "#E3061318"
+    },
+    "MD": {
+      "primary": "#00A99D",
+      "accent": "#123B5D",
+      "soft": "#00A99D18"
     }
   }
 };
