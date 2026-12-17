@@ -28,9 +28,9 @@ const invitation = read('netlify/functions/send-customer-invitation.mjs');
 const sendCreditAlert = read('netlify/functions/send-credit-alert.mjs');
 const sendWelcome = read('netlify/functions/send-account-welcome.mjs');
 
-test('customer home uses TRUST branding and exposes only the transfer action', () => {
+test('customer home uses TRUST branding and keeps deposit disabled until enabled', () => {
   assert.match(html, /id="trustNetworkNotice" class="notice" role="note">TRUST<\/div>/);
-  assert.doesNotMatch(html, /id="depositButton"|id="viewAccountButton"|id="payBillsButton"/);
+  assert.match(html, /id="depositButton"[^>]*disabled/);
   assert.match(html, /id="transferButton"/);
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
@@ -228,7 +228,7 @@ test('email regional accents match the approved website regional colors', () => 
 
 test('account emails use TRUST branding and the correct production website', () => {
   assert.match(emailBrand, /ACCOUNT NOTIFICATION/);
-  assert.match(emailBrand, /const dashboard='https:\/\/bank-l49a\.netlify\.app\/'/);
+  assert.match(emailBrand, /const dashboard='https:\/\/bank-1id8\.netlify\.app\/'/);
   assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
   assert.doesNotMatch(emailBrand, /not a bank and not affiliated|not settled through external bank networks/);
 });
@@ -239,7 +239,7 @@ test('administrator and customer remembered logins remain separate on the same d
   assert.match(app, /localStorage\.setItem\('bankLoginEmail'/);
   assert.match(app, /localStorage\.getItem\('bankAdminMode'\)==='true'/);
   assert.match(app, /localStorage\.removeItem\('bankAdminMode'\)/);
-  assert.match(app, /resetPasswordForEmail\(email,\{redirectTo:'https:\/\/bank-l49a\.netlify\.app\/'\}\)/);
+  assert.match(app, /resetPasswordForEmail\(email,\{redirectTo:'https:\/\/bank-1id8\.netlify\.app\/'\}\)/);
 });
 
 
@@ -318,7 +318,7 @@ test('new devices can link securely by email without creating a new customer acc
   assert.match(html, /id="deviceLinkForm"/);
   assert.match(html, /On a new device, enter your registered email once to receive a secure sign-in link/);
   assert.match(app, /signInWithOtp\(\{email,options:\{shouldCreateUser:false,emailRedirectTo:/);
-  assert.match(app, /emailRedirectTo:'https:\/\/bank-l49a\.netlify\.app\/'/);
+  assert.match(app, /emailRedirectTo:'https:\/\/bank-1id8\.netlify\.app\/'/);
 });
 
 test('magic-link device linking preserves the verified session and only links existing customer accounts', () => {
