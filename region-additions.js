@@ -900,6 +900,42 @@ window.BANK_REGION_ADDITIONS = {
       "ZWL",
       "Z$",
       "en"
+    ],
+    "VU": [
+      "Vanuatu",
+      "VUV",
+      "Vt",
+      "bi"
+    ],
+    "SB": [
+      "Solomon Islands",
+      "SBD",
+      "$",
+      "en"
+    ],
+    "KI": [
+      "Kiribati",
+      "AUD",
+      "A$",
+      "en"
+    ],
+    "TV": [
+      "Tuvalu",
+      "AUD",
+      "A$",
+      "en"
+    ],
+    "MH": [
+      "Marshall Islands",
+      "USD",
+      "$",
+      "en"
+    ],
+    "FM": [
+      "Micronesia",
+      "USD",
+      "$",
+      "en"
     ]
   },
   "names": {
@@ -1052,7 +1088,13 @@ window.BANK_REGION_ADDITIONS = {
     "GW": "Banco Central dos Estados da África Ocidental (BCEAO)",
     "LS": "Central Bank of Lesotho",
     "SZ": "Central Bank of Eswatini",
-    "ZW": "Reserve Bank of Zimbabwe"
+    "ZW": "Reserve Bank of Zimbabwe",
+    "VU": "Reserve Bank of Vanuatu",
+    "SB": "Central Bank of Solomon Islands",
+    "KI": "Development Bank of Kiribati",
+    "TV": "National Bank of Tuvalu",
+    "MH": "Bank of the Marshall Islands",
+    "FM": "Federated States of Micronesia Development Bank"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -1204,7 +1246,13 @@ window.BANK_REGION_ADDITIONS = {
     "GW": "https://www.google.com/s2/favicons?domain=bceao.int&sz=128",
     "LS": "https://www.google.com/s2/favicons?domain=centralbank.org.ls&sz=128",
     "SZ": "https://www.google.com/s2/favicons?domain=centralbank.org.sz&sz=128",
-    "ZW": "https://www.google.com/s2/favicons?domain=rbz.co.zw&sz=128"
+    "ZW": "https://www.google.com/s2/favicons?domain=rbz.co.zw&sz=128",
+    "VU": "https://www.google.com/s2/favicons?domain=rbv.gov.vu&sz=128",
+    "SB": "https://www.google.com/s2/favicons?domain=cbsi.com.sb&sz=128",
+    "KI": "https://www.google.com/s2/favicons?domain=dbk.com.ki&sz=128",
+    "TV": "https://www.google.com/s2/favicons?domain=Tuvalu&sz=128",
+    "MH": "https://www.google.com/s2/favicons?domain=bankofmarshallislands.com&sz=128",
+    "FM": "https://www.google.com/s2/favicons?domain=fsmdb.fm&sz=128"
   },
   "themes": {
     "HK": {
@@ -2091,6 +2139,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#2c6b45",
       "accent": "#e0b62d",
       "soft": "#eff6ef"
+    },
+    "VU": {
+      "primary": "#216a48",
+      "accent": "#d6a72d",
+      "soft": "#eef5ef"
+    },
+    "SB": {
+      "primary": "#245c91",
+      "accent": "#d6b23b",
+      "soft": "#edf3f9"
+    },
+    "KI": {
+      "primary": "#236c91",
+      "accent": "#e2b63c",
+      "soft": "#edf5f9"
+    },
+    "TV": {
+      "primary": "#246b9a",
+      "accent": "#d8b23b",
+      "soft": "#eef5fa"
+    },
+    "MH": {
+      "primary": "#245c91",
+      "accent": "#d7a93a",
+      "soft": "#edf3f9"
+    },
+    "FM": {
+      "primary": "#28719a",
+      "accent": "#d9b13b",
+      "soft": "#eef6fa"
     }
   }
 };
