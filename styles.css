@@ -358,7 +358,7 @@ body[data-region="GB"]{--region-accent:#DB0011;--region-action-text:#fff;--regio
 .region-choice[data-region="JP"] .region-mark img,
 .region-choice[data-region="TH"] .region-mark img{width:100%;height:100%}
 
-/* FAST identity, group notices and signed account activity. */
+/* TRUST identity, group notices and signed account activity. */
 #fastNetworkNotice{margin:14px auto 0;max-width:1100px;border:1px solid #e2d7ad;border-radius:10px;background:#fff9e8;color:#624d14;font-weight:650;line-height:1.55}
 body.admin-mode #fastNetworkNotice{display:none}
 body.admin-mode #topbarBankLogo{display:none!important}
@@ -377,7 +377,7 @@ body.admin-mode .topbar{background:#102b55!important}
 #adminAnnouncements .message-card{margin:10px 0}
 @media(max-width:520px){.announcement-actions button{flex:1}}
 
-/* Keep every administrator screen on one fixed FAST palette. */
+/* Keep every administrator screen on one fixed TRUST palette. */
 body.admin-mode .primary{background:#145da0!important;color:#fff!important}
 body.admin-mode .eyebrow{color:#4675a9!important}
 body.admin-mode .pill{background:#e8f2fc;color:#205b91}
@@ -407,7 +407,7 @@ body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;bor
 #customerView .region-balance{margin-top:0}
 @media(max-width:520px){#customerView .account-brand-strip{margin-bottom:5px}#customerView .welcome-row.customer-welcome{margin:2px 0 6px}}
 
-/* Professional pending FAST receipt: the regional mark is an identifier, not a bank-issued receipt. */
+/* Professional pending TRUST receipt: the regional mark is an identifier, not a bank-issued receipt. */
 .pending-receipt-card{width:min(100%,560px)!important;max-height:min(92vh,850px);overflow:auto;padding:0!important;background:#fff!important;color:#202a38!important;border:1px solid #dce3ec!important;border-radius:18px!important;box-shadow:0 28px 90px rgba(0,0,0,.28)!important}
 .receipt-brand-bar{background:#101820;border-bottom:5px solid var(--receipt-accent);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .receipt-fast-mark{color:#fff;font-size:25px;font-weight:950;letter-spacing:4px}
@@ -427,7 +427,7 @@ body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;bor
 .receipt-details>.receipt-reason dd{text-align:left;font-weight:500;line-height:1.55}
 .pending-receipt-card #transferNoticeOk{width:100%;background:#17212d!important;color:#fff!important;border-radius:9px}
 @media(max-width:520px){.receipt-brand-bar{padding:16px}.receipt-body{padding:21px 18px}.receipt-bank-mark img{max-width:80px}.receipt-details>div{gap:10px}}
-/* Administrator screens use a fixed monochrome FAST identity, never a selected regional bank theme. */
+/* Administrator screens use a fixed monochrome TRUST identity, never a selected regional bank theme. */
 body.admin-mode{background:#080b10!important;color:#eef2f7!important}
 body.admin-mode .topbar{background:#05070a!important;border-bottom:1px solid #252c36!important;color:#fff!important}
 body.admin-mode .topbar .brand-copy span{color:#fff!important}
@@ -448,7 +448,7 @@ body.admin-mode .fast-admin-mark{color:#fff!important}
 
 /* Seven-second debit confirmation shown above the pending receipt. */
 .debit-alert-toast{position:fixed;z-index:11000;top:14px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),560px);padding:15px 18px;border-radius:12px;background:#102b55;color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.24);font-size:14px;font-weight:750;line-height:1.55;text-align:center}
-/* FAST receipt watermark and tappable account history rows. */
+/* TRUST receipt watermark and tappable account history rows. */
 .pending-receipt-card .receipt-body{position:relative;isolation:isolate;overflow:hidden}
 .receipt-watermark{position:absolute;z-index:-1;right:22px;top:80px;width:210px;height:210px;object-fit:contain;opacity:.055;pointer-events:none}
 .receipt-status-credited{background:#e7f7ed;color:#176b3b;border-color:#b9e4c8}.receipt-status-debited{background:#eaf2fb;color:#174a83;border:1px solid #c9dbee}
@@ -539,7 +539,7 @@ body[data-region="NG"]{--region-accent:#087443;--region-action-text:#fff;--regio
 #regionPicker .region-choice small,#regionPicker .region-choice em{display:block!important;width:100%!important;font-size:clamp(8px,2vw,10px)!important;line-height:1.2!important;overflow-wrap:anywhere!important;}
 @media(min-width:760px){#regionPicker .region-choices{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
 
-/* FAST dashboard brand accents: each selected bank supplies its own palette. */
+/* TRUST dashboard brand accents: each selected bank supplies its own palette. */
 :root{--bank-primary:#102b55;--bank-accent:#2765ff;--bank-soft:#e8f2fc;}
 .topbar{background:var(--bank-primary)!important;}
 .balance-card{background:linear-gradient(120deg,var(--bank-primary),var(--bank-accent))!important;}
@@ -629,3 +629,24 @@ body[data-region="NG"]{--region-accent:#087443;--region-action-text:#fff;--regio
   grid-column:1 / -1!important;
   justify-self:stretch!important;
 }
+
+
+/* TRUST regional dashboard identities: distinct layouts using each region's public brand cues. */
+body[data-region="US"] #customerView .account-brand-strip{border-left:5px solid #117aca;background:#f2f7fc;border-radius:8px;padding:16px 18px}
+body[data-region="US"] #customerView .region-balance{border-radius:10px;background:linear-gradient(125deg,#00345f,#117aca);box-shadow:0 12px 28px #00345f22;padding:30px}
+body[data-region="US"] #customerView .customer-quick-actions .quick-action{border-radius:9px;font-weight:750;letter-spacing:.01em}
+body[data-region="US"] #customerView #activity{border-top:3px solid #117aca;padding-top:8px}
+body[data-region="KR"] #customerView .account-brand-strip{border-left:5px solid #f4c542;background:#fbf8ff;border-radius:18px;padding:18px 20px}
+body[data-region="KR"] #customerView .region-balance{border:1px solid #eadcae;border-radius:24px;background:linear-gradient(145deg,#382052,#76518f);box-shadow:0 14px 30px #38205224;padding:30px}
+body[data-region="KR"] #customerView .region-balance .balance{font-size:clamp(30px,5vw,42px);letter-spacing:-.035em}
+body[data-region="KR"] #customerView .customer-quick-actions .quick-action{border-radius:18px;border:1px solid #eadcae;background:#fffaf0;color:#49305f;font-weight:750}
+body[data-region="KR"] #customerView #activity{background:#fbf8ff;border:1px solid #eee5f4;border-radius:18px;padding:14px}
+body[data-region="TH"] #customerView .account-brand-strip{border-left:5px solid #138a36;background:#f1faf3;border-radius:14px;padding:17px 19px}
+body[data-region="TH"] #customerView .region-balance{border-radius:22px;background:linear-gradient(135deg,#00552b,#138a36);box-shadow:0 13px 28px #00552b26;padding:28px}
+body[data-region="TH"] #customerView .customer-quick-actions .quick-action{border-radius:14px;border:1px solid #cfe8d5;background:#f5fbf6;color:#075c2d;font-weight:750}
+body[data-region="TH"] #customerView #activity{border:1px solid #d8ecdd;border-radius:14px;padding:14px;background:#fbfefb}
+.activity-status{display:inline-flex;align-items:center;width:max-content;margin:4px 0 2px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.06em}
+.activity-status-pending{background:#fff0f0;color:#b42318;border:1px solid #f2b8b5}
+.activity-status-successful{background:#e8f7ed;color:#16713c;border:1px solid #b7e3c5}
+.receipt-status-pending{background:#fff0f0!important;color:#b42318!important;border:1px solid #f2b8b5!important}
+.receipt-status-credited{background:#e8f7ed!important;color:#16713c!important;border:1px solid #b7e3c5!important}
