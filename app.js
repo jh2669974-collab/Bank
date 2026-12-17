@@ -97,6 +97,8 @@ function applyRegionBrand(code){
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
  if($('dashboardBankRegion'))$('dashboardBankRegion').textContent=bankName+' · '+region.toUpperCase();
+ const dashboardLayouts={NG:'access',US:'chase',GB:'hsbc',HK:'hsbc',DE:'deutsche',FR:'bnp',BR:'itau',CA:'rbc',AU:'commbank',IN:'sbi',JP:'mufg',KR:'kb',TH:'kasikorn',SG:'dbs',MY:'maybank',ID:'mandiri',PH:'bdo',CN:'icbc',SA:'rajhi',QA:'qnb',ZA:'capitec',ES:'santander',IT:'unicredit',NL:'ing',CH:'ubs'};
+ document.body.dataset.bankLayout=dashboardLayouts[code]||'regional';
  const bankTheme=window.BANK_REGION_ADDITIONS?.themes?.[code];
  if(bankTheme){const root=document.documentElement;root.style.setProperty('--bank-primary',bankTheme.primary);root.style.setProperty('--bank-accent',bankTheme.accent);root.style.setProperty('--bank-soft',bankTheme.soft||bankTheme.primary+'18');}
  return {bankName,logo,region};
@@ -105,8 +107,8 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='TRUST';
- $('splashBrandRegion').textContent='BANK · '+brand.region;
+ $('splashBrandName').textContent=brand.bankName;
+ $('splashBrandRegion').textContent='TRUST · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
  const started=Date.now();
