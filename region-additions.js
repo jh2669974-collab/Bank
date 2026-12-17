@@ -468,6 +468,42 @@ window.BANK_REGION_ADDITIONS = {
       "MUR",
       "₨",
       "en"
+    ],
+    "ZM": [
+      "Zambia",
+      "ZMW",
+      "ZK",
+      "en"
+    ],
+    "MW": [
+      "Malawi",
+      "MWK",
+      "MK",
+      "en"
+    ],
+    "UG": [
+      "Uganda",
+      "UGX",
+      "USh",
+      "en"
+    ],
+    "GM": [
+      "The Gambia",
+      "GMD",
+      "D",
+      "en"
+    ],
+    "SL": [
+      "Sierra Leone",
+      "SLE",
+      "Le",
+      "en"
+    ],
+    "SN": [
+      "Sénégal",
+      "XOF",
+      "CFA",
+      "en"
     ]
   },
   "names": {
@@ -548,7 +584,13 @@ window.BANK_REGION_ADDITIONS = {
     "RW": "National Bank of Rwanda",
     "LA": "Bank of the Lao P.D.R.",
     "BW": "Bank Gaborone",
-    "MU": "State Bank of Mauritius"
+    "MU": "State Bank of Mauritius",
+    "ZM": "Bank of Zambia",
+    "MW": "Reserve Bank of Malawi",
+    "UG": "Bank of Uganda",
+    "GM": "Central Bank of The Gambia",
+    "SL": "Bank of Sierra Leone",
+    "SN": "BCEAO — Central Bank of West African States"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -628,7 +670,13 @@ window.BANK_REGION_ADDITIONS = {
     "RW": "https://commons.wikimedia.org/wiki/Special:FilePath/Bnr_logo.jpg",
     "LA": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-bank-of-laos.jpg",
     "BW": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_Gaborone_logo.svg",
-    "MU": "https://commons.wikimedia.org/wiki/Special:FilePath/State_Bank_of_Mauritius_Logo.svg"
+    "MU": "https://commons.wikimedia.org/wiki/Special:FilePath/State_Bank_of_Mauritius_Logo.svg",
+    "ZM": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Zambia_logo.svg",
+    "MW": "https://commons.wikimedia.org/wiki/Special:FilePath/Reserve_Bank_of_Malawi_logo.png",
+    "UG": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Uganda_logo.svg",
+    "GM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_The_Gambia_logo.png",
+    "SL": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Sierra_Leone_logo.png",
+    "SN": "https://commons.wikimedia.org/wiki/Special:FilePath/BCEAO_logo.svg"
   },
   "themes": {
     "HK": {
@@ -1155,6 +1203,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#007A8A",
       "accent": "#E5A72F",
       "soft": "#007A8A18"
+    },
+    "ZM": {
+      "primary": "#8B6B24",
+      "accent": "#1B5E20",
+      "soft": "#8B6B2418"
+    },
+    "MW": {
+      "primary": "#164A7B",
+      "accent": "#D7A83B",
+      "soft": "#164A7B18"
+    },
+    "UG": {
+      "primary": "#1C4E80",
+      "accent": "#D6A52A",
+      "soft": "#1C4E8018"
+    },
+    "GM": {
+      "primary": "#1C4D83",
+      "accent": "#C83A3A",
+      "soft": "#1C4D8318"
+    },
+    "SL": {
+      "primary": "#1A6B45",
+      "accent": "#D7B13B",
+      "soft": "#1A6B4518"
+    },
+    "SN": {
+      "primary": "#176B48",
+      "accent": "#D4A72C",
+      "soft": "#176B4818"
     }
   }
 };
