@@ -877,3 +877,31 @@ body[data-bank-layout="access"] #customerView .customer-quick-actions{max-width:
  #customerView .region-dashboard,
  body[data-bank-layout] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"welcome" "balance" "actions" "history" "transfer" "settings"}
 }
+
+/* Additional bank-specific dashboard compositions. */
+body[data-bank-layout="bnp"] #customerView .region-dashboard,
+body[data-bank-layout="itau"] #customerView .region-dashboard,
+body[data-bank-layout="sbi"] #customerView .region-dashboard{
+ grid-template-columns:minmax(0,1fr) minmax(220px,.72fr);
+ grid-template-areas:"welcome welcome" "balance balance" "history actions" "transfer transfer" "settings settings";align-items:start
+}
+body[data-bank-layout="mufg"] #customerView .region-dashboard,
+body[data-bank-layout="kb"] #customerView .region-dashboard,
+body[data-bank-layout="kasikorn"] #customerView .region-dashboard{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ grid-template-areas:"balance balance" "welcome actions" "history history" "transfer transfer" "settings settings";align-items:stretch
+}
+body[data-bank-layout="dbs"] #customerView .region-dashboard,
+body[data-bank-layout="maybank"] #customerView .region-dashboard,
+body[data-bank-layout="mandiri"] #customerView .region-dashboard{
+ grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);
+ grid-template-areas:"welcome balance" "actions balance" "history history" "transfer transfer" "settings settings";align-items:start
+}
+body[data-bank-layout="icbc"] #customerView .region-dashboard,
+body[data-bank-layout="rajhi"] #customerView .region-dashboard,
+body[data-bank-layout="qnb"] #customerView .region-dashboard,
+body[data-bank-layout="capitec"] #customerView .region-dashboard,
+body[data-bank-layout="ing"] #customerView .region-dashboard{
+ grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);
+ grid-template-areas:"balance history" "welcome history" "actions actions" "transfer transfer" "settings settings";align-items:start
+}
