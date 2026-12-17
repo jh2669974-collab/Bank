@@ -648,6 +648,42 @@ window.BANK_REGION_ADDITIONS = {
       "PGK",
       "K",
       "en"
+    ],
+    "BN": [
+      "Brunei Darussalam",
+      "BND",
+      "$",
+      "en"
+    ],
+    "MV": [
+      "ދިވެހިރާއްޖެ",
+      "MVR",
+      "ރ.",
+      "dv"
+    ],
+    "BT": [
+      "འབྲུག",
+      "BTN",
+      "Nu.",
+      "dz"
+    ],
+    "IQ": [
+      "العراق",
+      "IQD",
+      "ع.د",
+      "ar"
+    ],
+    "JM": [
+      "Jamaica",
+      "JMD",
+      "J$",
+      "en"
+    ],
+    "TT": [
+      "Trinidad and Tobago",
+      "TTD",
+      "TT$",
+      "en"
     ]
   },
   "names": {
@@ -758,7 +794,13 @@ window.BANK_REGION_ADDITIONS = {
     "SS": "Bank of South Sudan",
     "SD": "Central Bank of Sudan",
     "FJ": "Reserve Bank of Fiji",
-    "PG": "Bank of Papua New Guinea"
+    "PG": "Bank of Papua New Guinea",
+    "BN": "Brunei Darussalam Central Bank",
+    "MV": "Maldives Monetary Authority",
+    "BT": "Royal Monetary Authority of Bhutan",
+    "IQ": "Central Bank of Iraq",
+    "JM": "Bank of Jamaica",
+    "TT": "Central Bank of Trinidad and Tobago"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -868,7 +910,13 @@ window.BANK_REGION_ADDITIONS = {
     "SS": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_South_Sudan_logo.png",
     "SD": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Sudan_logo.png",
     "FJ": "https://commons.wikimedia.org/wiki/Special:FilePath/Reserve_Bank_of_Fiji_logo.png",
-    "PG": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Papua_New_Guinea_logo.png"
+    "PG": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Papua_New_Guinea_logo.png",
+    "BN": "https://commons.wikimedia.org/wiki/Special:FilePath/Brunei_Darussalam_Central_Bank_logo.png",
+    "MV": "https://commons.wikimedia.org/wiki/Special:FilePath/Maldives_Monetary_Authority_logo.png",
+    "BT": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Monetary_Authority_of_Bhutan_logo.png",
+    "IQ": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Iraq_logo.png",
+    "JM": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Jamaica_logo.svg",
+    "TT": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Trinidad_and_Tobago_logo.png"
   },
   "themes": {
     "HK": {
@@ -1545,6 +1593,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#8B1E2D",
       "accent": "#D9A441",
       "soft": "#8B1E2D18"
+    },
+    "BN": {
+      "primary": "#176B45",
+      "accent": "#D6B43C",
+      "soft": "#176B4518"
+    },
+    "MV": {
+      "primary": "#147B8B",
+      "accent": "#E2B64B",
+      "soft": "#147B8B18"
+    },
+    "BT": {
+      "primary": "#C58A18",
+      "accent": "#D94A36",
+      "soft": "#C58A1818"
+    },
+    "IQ": {
+      "primary": "#16734A",
+      "accent": "#D8B13A",
+      "soft": "#16734A18"
+    },
+    "JM": {
+      "primary": "#167343",
+      "accent": "#D5B12F",
+      "soft": "#16734318"
+    },
+    "TT": {
+      "primary": "#9B1C31",
+      "accent": "#D6A93A",
+      "soft": "#9B1C3118"
     }
   }
 };
