@@ -12,3 +12,8 @@ regions.BE=["België","EUR","€","en"]; regionBrandNames.BE="KBC"; regionBrandL
 regions.GR=["Ελλάδα","EUR","€","en"]; regionBrandNames.GR="Alpha Bank"; regionBrandLogos.GR="https://commons.wikimedia.org/wiki/Special:FilePath/Alpha_Bank_logo.svg";
 regions.AT=["Österreich","EUR","€","en"]; regionBrandNames.AT="Erste Bank"; regionBrandLogos.AT="https://commons.wikimedia.org/wiki/Special:FilePath/Erste_Bank_logo.svg";
 regions.PL=["Polska","PLN","zł","en"]; regionBrandNames.PL="PKO Bank Polski"; regionBrandLogos.PL="https://commons.wikimedia.org/wiki/Special:FilePath/PKO_Bank_Polski_logo.svg";
+
+regions.FI=["Suomi","EUR","€","en"]; regionBrandNames.FI="Nordea"; regionBrandLogos.FI="https://commons.wikimedia.org/wiki/Special:FilePath/Nordea.svg";
+regions.PT=["Portugal","EUR","€","en"]; regionBrandNames.PT="Millennium bcp"; regionBrandLogos.PT="https://commons.wikimedia.org/wiki/Special:FilePath/Millennium_bcp_2024_logo.svg";
+regions.CZ=["Česko","CZK","Kč","en"]; regionBrandNames.CZ="Česká spořitelna"; regionBrandLogos.CZ="https://commons.wikimedia.org/wiki/Special:FilePath/Ceska_Sporitelna.svg";
+regions.RO=["România","RON","lei","en"]; regionBrandNames.RO="Banca Transilvania"; regionBrandLogos.RO="https://commons.wikimedia.org/wiki/Special:FilePath/Banca_Transilvania_logo.svg";
