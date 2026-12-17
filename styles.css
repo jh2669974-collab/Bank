@@ -678,3 +678,34 @@ body[data-region="GB"] #customerView .account-brand-strip{border-left:5px solid 
 body[data-region="GB"] #customerView .region-balance{border-radius:15px;background:linear-gradient(120deg,#65000b,#b40016);padding:29px}
 body[data-region="GB"] #customerView .customer-quick-actions .quick-action{border-radius:10px;border:1px solid #efd9dc;background:#fff;color:#85000d;font-weight:750}
 body[data-region="GB"] #customerView #activity{border-top:3px solid #db0011;padding-top:10px}
+
+
+/* TRUST country-aware dashboard foundation: applies the selected region's
+   configured palette to every supported country, while the named bank
+   profiles above retain their more specific layout treatments. */
+#customerView .account-brand-strip{
+  border:1px solid var(--region-border,var(--bank-soft));
+  border-left:5px solid var(--region-accent,var(--bank-accent));
+  background:var(--region-soft,var(--bank-soft));
+  border-radius:12px;
+  padding:16px 18px;
+}
+#customerView .account-brand-strip img{object-fit:contain;max-width:72px;max-height:46px}
+#customerView .region-balance{
+  border:1px solid color-mix(in srgb,var(--region-accent,var(--bank-accent)) 22%,transparent);
+  background:linear-gradient(125deg,var(--region-navy,var(--bank-primary)),var(--region-accent,var(--bank-accent)))!important;
+  border-radius:16px;
+}
+#customerView .customer-quick-actions .quick-action{
+  border:1px solid var(--region-border,var(--bank-soft));
+  border-radius:12px;
+}
+#customerView #activity{
+  border-color:var(--region-border,var(--bank-soft));
+}
+#customerView .section-heading h2,
+#customerView .welcome-row h1{color:var(--region-navy,var(--bank-primary))}
+body[data-region="NG"] #customerView .account-brand-strip{border-left-color:#087443;background:#f1faf4;border-radius:10px}
+body[data-region="NG"] #customerView .region-balance{background:linear-gradient(125deg,#064b30,#0b8f55)!important;border-radius:10px}
+body[data-region="NG"] #customerView .customer-quick-actions .quick-action{border-radius:8px;border-color:#cce5d5;color:#064b30}
+body[data-region="NG"] #customerView #activity{border-top:3px solid #087443;background:#fbfefc}
