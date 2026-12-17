@@ -6,9 +6,9 @@
   functions = "netlify/functions"
 
 [build.environment]
-  # Supabase URL is public browser configuration, not a credential.
-  # Keep private keys and passwords out of this omission list.
-  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL"
+  # These are public browser configuration values, not private credentials.
+  # Never add service-role keys, email passwords, or other private secrets here.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY"
 
 [functions]
   node_bundler = "esbuild"
