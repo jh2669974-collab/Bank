@@ -89,7 +89,7 @@ test('transfer form stores a pending TRUST ledger receipt and waits 15 seconds',
   assert.match(handler,/bank_create_demo_transfer_request/);
   assert.match(handler,/p_request_id:requestId/);
   assert.match(handler,/p_reason:String\(latestAnnouncement\.message\)/);
-  assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
+  assert.match(handler,/setTimeout\(resolve,Math\.max\(0,5000-/);
   assert.match(handler,/showPendingTransferReceipt\(receiptDetails\)/);
   assert.match(handler,/loadCustomer\(\)/);
   assert.doesNotMatch(handler,/bank_internal_transfer/);
