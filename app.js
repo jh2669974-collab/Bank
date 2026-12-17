@@ -475,8 +475,8 @@ async function loadHeadAdmins(){
   const status=a.access_locked?'Locked':a.free_access?'Free access':a.access_active?'Paid access active':'Payment required';
   const expiry=a.expires_at?new Date(a.expires_at).toLocaleString():'—';
   const action=a.access_locked?'unlock':'lock';
-  const label=a.access_locked?'Unlock with free access':'Lock administrator';
-  return '<article class="customer-admin-card" style="margin:10px 0;padding:14px"><b>'+esc(a.email||'Administrator')+'</b><p class="small">'+esc(status)+' · Customers: '+Number(a.customer_count||0)+' · Expires: '+esc(expiry)+'</p><button type="button" class="'+(action==='lock'?'danger-button':'secondary')+'" data-head-admin-action="'+action+'" data-admin-id="'+esc(a.admin_id)+'">'+label+'</button> <button type="button" class="danger-button" data-head-admin-action="delete" data-admin-id="'+esc(a.admin_id)+'">Delete administrator</button></article>';
+  const label=a.access_locked?'Unlock':'Lock';
+  return '<article class="customer-admin-card" style="margin:10px 0;padding:14px"><b>'+esc(a.email||'Administrator')+'</b><p class="small">'+esc(status)+' · Customers: '+Number(a.customer_count||0)+' · Expires: '+esc(expiry)+'</p><button type="button" class="'+(action==='lock'?'danger-button':'secondary')+'" data-head-admin-action="'+action+'" data-admin-id="'+esc(a.admin_id)+'">'+label+'</button> <button type="button" class="danger-button" data-head-admin-action="delete" data-admin-id="'+esc(a.admin_id)+'">Delete</button></article>';
  }).join('')||'<p class="muted">No administrator accounts found.</p>';
 }
 $('headAdminAccounts').addEventListener('click',async e=>{
