@@ -223,7 +223,7 @@ test('email regional accents match the approved website regional colors', () => 
 });
 
 test('account emails use TRUST branding and the correct production website', () => {
-  assert.match(emailBrand, /TRUST ACCOUNT UPDATE/);
+  assert.match(emailBrand, /ACCOUNT NOTIFICATION/);
   assert.match(emailBrand, /const dashboard='https:\/\/bank-l49a\.netlify\.app\/'/);
   assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
   assert.doesNotMatch(emailBrand, /not a bank and not affiliated|not settled through external bank networks/);
@@ -248,7 +248,7 @@ test('administrator sign-in uses a separate TRUST design without a regional bank
   assert.ok(app.includes('function showAdminAuthScreen()'));
   assert.ok(app.includes("document.body.classList.add('admin-mode')"));
   assert.ok(app.includes("moveAdminControls('adminAuthMount')"));
-  assert.match(emailBrand, /TRUST ACCOUNT UPDATE/);
+  assert.match(emailBrand, /ACCOUNT NOTIFICATION/);
   const adminView = html.slice(html.indexOf('id="adminAuthView"'), html.indexOf('id="adminAuthView"') + 1800);
   assert.doesNotMatch(adminView, /Chase|HSBC|BBVA|Revolut|KB Kookmin|MUFG|Kasikornbank/);
 });
@@ -273,10 +273,10 @@ test('administrator shortcut routes to its separate screen after sign-out and su
 });
 
 test('email notifications use TRUST branding and selected bank logos', () => {
-  assert.match(emailBrand, /TRUST ACCOUNT UPDATE/);
+  assert.match(emailBrand, /ACCOUNT NOTIFICATION/);
   assert.match(emailBrand, /TRUST Account Services/);
   assert.doesNotMatch(emailBrand, /not a bank and not affiliated|not settled through external bank networks/);
-  assert.doesNotMatch(emailBrand, /Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
+  assert.match(emailBrand, /Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
 });
 
 
