@@ -19,7 +19,7 @@ const copy={
 };
 const regionNames={US:'UNITED STATES',KR:'SOUTH KOREA',JP:'JAPAN',TH:'THAILAND',EU:'EUROPEAN UNION',MX:'MEXICO',GB:'UNITED KINGDOM'};
 const disclosure='FAST is an independent internal account service, not a bank and not affiliated with or endorsed by any external bank. Transfers are recorded within FAST only and are not settled through external bank networks. Never enter external bank passwords, PINs, one-time codes, or card security codes.';
-const dashboard='https://bank-m261.netlify.app/';
+const dashboard='https://bank-l49a.netlify.app/';
 export async function sendBankEmail(env,{to,subject,heading,paragraphs=[],actionUrl,actionLabel,region='US'}){
   const recipient=String(to??'').trim();
   if(!recipient)throw new Error('A recipient email address is required.');
