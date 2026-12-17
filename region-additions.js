@@ -324,6 +324,24 @@ window.BANK_REGION_ADDITIONS = {
       "KWD",
       "د.ك",
       "en"
+    ],
+    "KZ": [
+      "Қазақстан",
+      "KZT",
+      "₸",
+      "en"
+    ],
+    "MN": [
+      "Монгол Улс",
+      "MNT",
+      "₮",
+      "en"
+    ],
+    "IR": [
+      "ایران",
+      "IRR",
+      "﷼",
+      "en"
     ]
   },
   "names": {
@@ -380,7 +398,10 @@ window.BANK_REGION_ADDITIONS = {
     "MD": "maib",
     "AF": "Da Afghanistan Bank",
     "BH": "Bank of Bahrain and Kuwait",
-    "KW": "Gulf Bank"
+    "KW": "Gulf Bank",
+    "KZ": "National Bank of Kazakhstan",
+    "MN": "Bank of Mongolia",
+    "IR": "Central Bank of Iran"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -436,7 +457,10 @@ window.BANK_REGION_ADDITIONS = {
     "MD": "https://commons.wikimedia.org/wiki/Special:FilePath/Maib%20logo.svg",
     "AF": "https://commons.wikimedia.org/wiki/Special:FilePath/Da%20Afghanistan%20Bank%20Logo.svg",
     "BH": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank%20of%20Bahrain%20and%20Kuwait.svg",
-    "KW": "https://commons.wikimedia.org/wiki/Special:FilePath/Gulf%20Bank%20Logo.svg"
+    "KW": "https://commons.wikimedia.org/wiki/Special:FilePath/Gulf%20Bank%20Logo.svg",
+    "KZ": "https://commons.wikimedia.org/wiki/Special:FilePath/National%20Bank%20of%20Kazakhstan%20logo.svg",
+    "MN": "https://commons.wikimedia.org/wiki/Special:FilePath/Mongolbank%20logo%20eng.png",
+    "IR": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Iran%20logo.svg"
   },
   "themes": {
     "HK": {
@@ -843,6 +867,21 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#007A5E",
       "accent": "#D4A62A",
       "soft": "#007A5E18"
+    },
+    "KZ": {
+      "primary": "#007A5E",
+      "accent": "#F2C300",
+      "soft": "#007A5E18"
+    },
+    "MN": {
+      "primary": "#1B4B8A",
+      "accent": "#C62828",
+      "soft": "#1B4B8A18"
+    },
+    "IR": {
+      "primary": "#16865B",
+      "accent": "#D5B23C",
+      "soft": "#16865B18"
     }
   }
 };
