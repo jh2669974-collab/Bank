@@ -612,6 +612,42 @@ window.BANK_REGION_ADDITIONS = {
       "DJF",
       "Fdj",
       "en"
+    ],
+    "ER": [
+      "ኤርትራ",
+      "ERN",
+      "Nfk",
+      "en"
+    ],
+    "SO": [
+      "Soomaaliya",
+      "SOS",
+      "Sh",
+      "en"
+    ],
+    "SS": [
+      "South Sudan",
+      "SSP",
+      "£",
+      "en"
+    ],
+    "SD": [
+      "السودان",
+      "SDG",
+      "ج.س",
+      "ar"
+    ],
+    "FJ": [
+      "Fiji",
+      "FJD",
+      "$",
+      "en"
+    ],
+    "PG": [
+      "Papua New Guinea",
+      "PGK",
+      "K",
+      "en"
     ]
   },
   "names": {
@@ -716,7 +752,13 @@ window.BANK_REGION_ADDITIONS = {
     "CV": "Banco de Cabo Verde",
     "ST": "Banco Central de São Tomé e Príncipe",
     "KM": "Banque Centrale des Comores",
-    "DJ": "Banque Centrale de Djibouti"
+    "DJ": "Banque Centrale de Djibouti",
+    "ER": "Bank of Eritrea",
+    "SO": "Central Bank of Somalia",
+    "SS": "Bank of South Sudan",
+    "SD": "Central Bank of Sudan",
+    "FJ": "Reserve Bank of Fiji",
+    "PG": "Bank of Papua New Guinea"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -820,7 +862,13 @@ window.BANK_REGION_ADDITIONS = {
     "CV": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_de_Cabo_Verde_logo.svg",
     "ST": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_Central_de_S%C3%A3o_Tom%C3%A9_e_Pr%C3%ADncipe_logo.png",
     "KM": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_des_Comores_logo.png",
-    "DJ": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_de_Djibouti_logo.png"
+    "DJ": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Centrale_de_Djibouti_logo.png",
+    "ER": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Eritrea_logo.png",
+    "SO": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Somalia_logo.png",
+    "SS": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_South_Sudan_logo.png",
+    "SD": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Sudan_logo.png",
+    "FJ": "https://commons.wikimedia.org/wiki/Special:FilePath/Reserve_Bank_of_Fiji_logo.png",
+    "PG": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Papua_New_Guinea_logo.png"
   },
   "themes": {
     "HK": {
@@ -1467,6 +1515,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#176B9A",
       "accent": "#D5B23C",
       "soft": "#176B9A18"
+    },
+    "ER": {
+      "primary": "#1B6B45",
+      "accent": "#D7A62A",
+      "soft": "#1B6B4518"
+    },
+    "SO": {
+      "primary": "#168ACB",
+      "accent": "#F5D547",
+      "soft": "#168ACB18"
+    },
+    "SS": {
+      "primary": "#176B45",
+      "accent": "#D5B13C",
+      "soft": "#176B4518"
+    },
+    "SD": {
+      "primary": "#176B3A",
+      "accent": "#D6B33F",
+      "soft": "#176B3A18"
+    },
+    "FJ": {
+      "primary": "#176B8A",
+      "accent": "#E0B33B",
+      "soft": "#176B8A18"
+    },
+    "PG": {
+      "primary": "#8B1E2D",
+      "accent": "#D9A441",
+      "soft": "#8B1E2D18"
     }
   }
 };
