@@ -29,7 +29,7 @@ const copy={
   TH:{preheader:'บัญชี TRUST ของคุณมีการอัปเดต',label:'การแจ้งเตือนบัญชี',button:'ดูบัญชี'},
   MX:{preheader:'Tu cuenta TRUST tiene una actualización.',label:'AVISO DE CUENTA',button:'Ver cuenta'}
 };
-const dashboard='https://bank-l49a.netlify.app/';
+const dashboard='https://bank-1id8.netlify.app/';
 
 async function inlineBankLogo(code,url){
   if(!url)return null;

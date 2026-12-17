@@ -84,7 +84,7 @@ function setAdminPhoneDemo(enabled){
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
 function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
-function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateTrustNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
+function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.remove('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateTrustNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.remove('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function bankLogoFallback(img){
  if(!img||img.dataset.logoFallback==='1')return;
  img.dataset.logoFallback='1';
@@ -301,7 +301,7 @@ $('deviceLinkForm').onsubmit=async e=>{
  e.preventDefault();const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();
  $('deviceLinkMessage').textContent='Sending a secure sign-in link…';
  try{
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-l49a.netlify.app/'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://bank-1id8.netlify.app/'}});
   if(error)throw error;
   $('deviceLinkMessage').textContent='If this email belongs to a BANK customer account, a one-time sign-in link has been sent. Open it on this device.';
   e.target.reset();
@@ -313,7 +313,7 @@ $('resetPasswordFromDeviceBtn').onclick=async()=>{
  const email=String($('deviceLinkForm').elements.email.value||'').trim().toLowerCase();
  if(!email){$('deviceLinkMessage').textContent='Enter your registered email first.';return}
  $('deviceLinkMessage').textContent='Sending a password reset link…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-1id8.netlify.app/'});
  $('deviceLinkMessage').textContent=error?'The password reset link could not be sent. Please try again later.':'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 $('forgotPasswordBtn').onclick=async()=>{
@@ -321,7 +321,7 @@ $('forgotPasswordBtn').onclick=async()=>{
  const email=$('loginForm').elements.email.value.trim()||rememberedEmail||'';
  if(!email){$('linkThisDeviceBtn').click();$('deviceLinkMessage').textContent='Enter your registered email to receive a secure password reset link.';return}
  $('authMessage').textContent='Sending password reset email…';
- const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-l49a.netlify.app/'});
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://bank-1id8.netlify.app/'});
  $('authMessage').textContent=error?'Password reset could not be sent: '+error.message:'If this email belongs to a BANK account, a password reset link has been sent.';
 };
 
@@ -429,11 +429,11 @@ async function loadCustomer(){
  $('currencyLabel').textContent=a.currency;
  $('balance').textContent=money(a.balance,a.currency);
  $('accountHolder').textContent=profile.full_name||'—';
- $('customerEmail2').textContent=current.email||'—';
+ $('customerEmail2').textContent=current.email||'—';$('customerEmailForm').elements.email.value=current.email||'';
  $('customerRegion').textContent=r[0];
  $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
- $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
+ $('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
  if(te)throw te;
  const activityHtml=(t||[]).filter(x=>!String(x.activity_type||'').toLowerCase().includes('transfer')||String(x.activity_type||'').toLowerCase().endsWith('transfer_sent')||String(x.activity_type||'').toLowerCase().endsWith('transfer_received')).map(x=>{
@@ -637,11 +637,21 @@ function setupRealtime(){
 }
 
 
-$('transferButton').onclick=()=>{$('transactionPanel').classList.remove('hidden');$('settingsPanel').classList.add('hidden');$('transactionPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+function openTransferScreen(){$('settingsPanel').classList.add('hidden');$('transactionPanel').classList.remove('hidden');$('transactionPanel').scrollTop=0;}
+$('transferButton').onclick=openTransferScreen;
+$('plusNavButton').onclick=openTransferScreen;
+$('closeTransactionPanel').onclick=()=>{$('transactionPanel').classList.add('hidden');window.scrollTo({top:0,behavior:'auto'})};
+$('homeNavButton').onclick=()=>{$('transactionPanel').classList.add('hidden');$('settingsPanel').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})};
+$('historyNavButton').onclick=()=>{$('transactionPanel').classList.add('hidden');$('settingsPanel').classList.add('hidden');$('activityPanel').scrollIntoView({behavior:'smooth',block:'start'})};
 $('closeServiceNotice').onclick=()=> $('serviceNoticeModal').classList.add('hidden');
 $('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hidden');
-$('settingsButton')?.addEventListener('click',()=>{$('settingsPanel')?.classList.remove('hidden');$('transactionPanel').classList.add('hidden');$('settingsPanel')?.scrollIntoView({behavior:'smooth',block:'start'})});
-$('closeSettingsPanel').onclick=()=> $('settingsPanel').classList.add('hidden');
+$('settingsButton')?.addEventListener('click',()=>{$('transactionPanel').classList.add('hidden');$('settingsPanel').classList.remove('hidden');$('settingsPanel').scrollTop=0});
+$('closeSettingsPanel').onclick=()=>{$('settingsPanel').classList.add('hidden');window.scrollTo({top:0,behavior:'auto'})};
+$('customerEmailForm').onsubmit=async e=>{e.preventDefault();const message=$('customerEmailMessage');const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();if(!email){message.textContent='Enter a valid email address.';return}message.textContent='Requesting email change…';try{const {error}=await sb.auth.updateUser({email});if(error)throw error;message.textContent='A confirmation link has been sent to the new email address. The change takes effect after confirmation.'}catch(error){message.textContent=error.message||'Email could not be updated.'}};
+$('customerPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),message=$('customerPasswordMessage'),password=String(f.get('password')||''),confirm=String(f.get('confirm_password')||'');if(password.length<8){message.textContent='Use at least 8 characters.';return}if(password!==confirm){message.textContent='Passwords do not match.';return}message.textContent='Saving password…';try{const {error}=await sb.auth.updateUser({password});if(error)throw error;message.textContent='Your TRUST password has been updated.';e.target.reset()}catch(error){message.textContent=error.message||'Password could not be updated.'}};
+$('customerLanguageSelect').value=selectedLanguage;
+$('customerLanguageSelect').addEventListener('change',e=>{selectedLanguage=e.target.value;document.documentElement.lang=selectedLanguage;window.BANK_I18N?.apply(selectedLanguage)});
+document.querySelectorAll('[data-history-filter]').forEach(button=>button.addEventListener('click',()=>{const filter=button.dataset.historyFilter;document.querySelectorAll('[data-history-filter]').forEach(x=>x.classList.toggle('active',x===button));document.querySelectorAll('#activity .activity-receipt-trigger').forEach(item=>{const status=String(item.dataset.status||'').toUpperCase();const pending=status==='PENDING';const successful=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(status);item.classList.toggle('hidden',filter==='pending'?!pending:filter==='successful'?!successful:false)})}));
 function showTransferNotice(subject,message){
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.remove('pending-receipt-card');
@@ -670,7 +680,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · → TRUST</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'◷ PENDING':'DEBITED'))+'</span><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · → TRUST</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'◷ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST internal account record only. This is not confirmation of a transfer through an external bank network or proof of external payment.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -708,7 +718,7 @@ $('transferForm').onsubmit=async e=>{
  const formData=new FormData(e.target),started=Date.now();
  const amount=Number(formData.get('amount'));
  $('transactionPanel').classList.add('hidden');
- $('transferLoading').classList.remove('hidden');
+ $('transferLoading').classList.remove('hidden');$('transferLoading').querySelector('p').textContent='Processing your TRUST internal demo transfer…';
  try{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;

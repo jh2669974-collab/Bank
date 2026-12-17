@@ -548,3 +548,34 @@ test('TRUST receipt status is centered and prominent for successful and pending 
  assert.match(styles,/\.receipt-status\{display:block;width:max-content;max-width:100%;margin:4px auto 22px;text-align:center/);
  assert.match(styles,/font-size:22px;font-weight:950/);
 });
+
+
+test('TRUST customer dashboard has nonfunctional deposit, bottom navigation, and a dedicated transfer screen',()=>{
+ const customerView=html.slice(html.indexOf('<section id="customerView"'),html.indexOf('<section id="headAdminView"'));
+ assert.match(customerView,/id="depositButton"[^>]*disabled/);
+ assert.match(customerView,/id="homeNavButton"/);
+ assert.match(customerView,/id="historyNavButton"/);
+ assert.match(customerView,/id="plusNavButton"/);
+ assert.match(customerView,/id="settingsButton"/);
+ assert.match(customerView,/id="transactionPanel"[^>]*class="panel transaction-panel hidden"/);
+ assert.match(customerView,/id="closeTransactionPanel"[^>]*>←<\/button>/);
+ assert.match(customerView,/name="recipient_account_name"/);
+ assert.match(customerView,/name="recipient_account_number"/);
+ assert.match(customerView,/name="recipient_bank_name"/);
+ assert.match(customerView,/id="customerEmailForm"/);
+ assert.match(customerView,/id="customerPasswordForm"/);
+ assert.match(app,/plusNavButton'\)\.onclick=openTransferScreen/);
+ assert.match(app,/updateUser\(\{email\}\)/);
+ assert.match(app,/updateUser\(\{password\}\)/);
+});
+
+test('TRUST customer transfer receipts are clearly identified as internal records, not external payment proof',()=>{
+ assert.match(app,/TRUST internal account record only/);
+ assert.match(styles,/\.transaction-panel,\.settings-panel\{position:fixed!important;inset:0!important/);
+});
+
+test('Customer forgot-password control is visible on password-only login',()=>{
+ const login=html.slice(html.indexOf('<form id="loginForm"'),html.indexOf('</form>',html.indexOf('<form id="loginForm"')));
+ assert.match(login,/id="forgotPasswordBtn"/);
+ assert.match(app,/forgotPasswordBtn'\)\.classList\.remove\('hidden'\)/);
+});
