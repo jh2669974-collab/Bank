@@ -1,4 +1,4 @@
-/* Country and bank metadata loaded by app.js after the main bundle. */
+/* Country and bank metadata loaded by app.js before initialization. */
 window.BANK_REGION_ADDITIONS = {
   "regions": {
     "IE": [
@@ -198,6 +198,24 @@ window.BANK_REGION_ADDITIONS = {
       "NPR",
       "रु",
       "en"
+    ],
+    "PA": [
+      "Panamá",
+      "PAB",
+      "B/.",
+      "en"
+    ],
+    "CR": [
+      "Costa Rica",
+      "CRC",
+      "₡",
+      "en"
+    ],
+    "DO": [
+      "República Dominicana",
+      "DOP",
+      "RD$",
+      "en"
     ]
   },
   "names": {
@@ -233,7 +251,10 @@ window.BANK_REGION_ADDITIONS = {
     "AE": "Emirates NBD",
     "MA": "Attijariwafa bank",
     "LK": "Commercial Bank of Ceylon",
-    "NP": "Nabil Bank"
+    "NP": "Nabil Bank",
+    "PA": "Banco Nacional de Panamá",
+    "CR": "Banco Nacional de Costa Rica",
+    "DO": "Banreservas"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -268,7 +289,10 @@ window.BANK_REGION_ADDITIONS = {
     "AE": "https://commons.wikimedia.org/wiki/Special:FilePath/Emirates%20NBD%20logo.svg",
     "MA": "https://commons.wikimedia.org/wiki/Special:FilePath/Attijariwafa%20Bank%20Logo.svg",
     "LK": "https://commons.wikimedia.org/wiki/Special:FilePath/Commercial%20Bank%20of%20Ceylon%20logo.svg",
-    "NP": "https://commons.wikimedia.org/wiki/Special:FilePath/Nabil%20Bank%20Logo.svg"
+    "NP": "https://commons.wikimedia.org/wiki/Special:FilePath/Nabil%20Bank%20Logo.svg",
+    "PA": "https://commons.wikimedia.org/wiki/Special:FilePath/National%20Bank%20of%20Panama%20logo.svg",
+    "CR": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Nacional%20de%20Costa%20Rica.png",
+    "DO": "https://commons.wikimedia.org/wiki/Special:FilePath/Banreservas-logo.png"
   },
   "themes": {
     "HK": {
@@ -570,6 +594,21 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#006B3F",
       "accent": "#DC143C",
       "soft": "#006B3F18"
+    },
+    "PA": {
+      "primary": "#00529B",
+      "accent": "#D71920",
+      "soft": "#00529B18"
+    },
+    "CR": {
+      "primary": "#00529B",
+      "accent": "#D71920",
+      "soft": "#00529B18"
+    },
+    "DO": {
+      "primary": "#003A70",
+      "accent": "#F58220",
+      "soft": "#003A7018"
     }
   }
 };
