@@ -166,6 +166,7 @@ $('createAdminAccountBtn').onclick=()=>{$('loginForm').classList.add('hidden');$
 $('backFromAdminSignup').onclick=()=>{$('adminSignupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAdminAccountBtn').classList.remove('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('authMessage').textContent=''};
 $('backToLoginBtn').onclick=()=>{$('signupForm').classList.add('hidden');$('deviceLinkPanel').classList.add('hidden');$('loginForm').classList.remove('hidden');$('createAccountBtn').classList.remove('hidden');$('linkThisDeviceBtn').classList.remove('hidden');syncLoginIdentity();$('authMessage').textContent=''}; 
 $('backRegionToLogin')?.addEventListener('click',()=>showLoginScreen());
+$('backToLanguageBtn')?.addEventListener('click',()=>{showRegionPicker('login');window.scrollTo({top:0,behavior:'auto'});});
 $('signupForm').elements.avatar.addEventListener('change',e=>{$('signupPhotoName').textContent=e.target.files[0]?'Photo selected: '+e.target.files[0].name:''});
 $('continueCustomerId').onclick=async()=>{
  if(!current||!account)return;
