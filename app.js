@@ -249,7 +249,8 @@ $('adminSignupForm').onsubmit=async e=>{
   if(!payment.authorization_url)throw Error('Paystack did not return a bank-transfer payment page.');
   window.location.assign(payment.authorization_url);
  }catch(err){
-  $('authMessage').textContent=err.message||'Administrator registration failed.';
+  if(isAdmin)$('adminBillingMessage').textContent=err.message||'Payment setup failed. Use the payment button below to continue.';
+  else $('authMessage').textContent=err.message||'Administrator registration failed.';
  }finally{
   adminSignupInProgress=false;
  }
@@ -363,7 +364,6 @@ async function load(){
    document.body.dataset.region=selectedRegion;
    document.documentElement.lang='en';
    if(window.BANK_I18N)window.BANK_I18N.apply('en');
-   adminLoginRequested=false;
    $('logoutBtn').textContent='Return to login';
    if(isHeadAdmin){view('headAdminView');await loadHeadAdmins();await loadHeadAdminCustomers();setupRealtime();return;}
    if(!adminStatus?.is_active){
