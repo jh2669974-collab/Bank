@@ -1,42 +1,575 @@
-/* Additional country mappings; loaded after app.js so the existing maps stay intact. */
-regions.IE=["Éire","EUR","€","en"]; regionBrandNames.IE="Bank of Ireland"; regionBrandLogos.IE="https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg";
-regions.SE=["Sverige","SEK","kr","en"]; regionBrandNames.SE="SEB"; regionBrandLogos.SE="https://commons.wikimedia.org/wiki/Special:FilePath/SEB_Logo.svg";
-regions.DK=["Danmark","DKK","kr","en"]; regionBrandNames.DK="Danske Bank"; regionBrandLogos.DK="https://commons.wikimedia.org/wiki/Special:FilePath/Danske_Bank_Logo.svg";
-regions.NO=["Norge","NOK","kr","en"]; regionBrandNames.NO="DNB"; regionBrandLogos.NO="https://commons.wikimedia.org/wiki/Special:FilePath/DNB_Logo.svg";
-
-regions.PK=["پاکستان","PKR","₨","en"]; regionBrandNames.PK="Habib Bank Limited (HBL)"; regionBrandLogos.PK="https://commons.wikimedia.org/wiki/Special:FilePath/Habib_Bank_Limited_logo_%282026%29.png";
-regions.TR=["Türkiye","TRY","₺","en"]; regionBrandNames.TR="Ziraat Bankası"; regionBrandLogos.TR="https://commons.wikimedia.org/wiki/Special:FilePath/Ziraat_Bankas%C4%B1_2025_Logo.svg";
-regions.NZ=["New Zealand","NZD","$","en"]; regionBrandNames.NZ="ANZ New Zealand"; regionBrandLogos.NZ="https://commons.wikimedia.org/wiki/Special:FilePath/ANZ_Logo.svg";
-
-regions.BE=["België","EUR","€","en"]; regionBrandNames.BE="KBC"; regionBrandLogos.BE="https://commons.wikimedia.org/wiki/Special:FilePath/KBC_logo.svg";
-regions.GR=["Ελλάδα","EUR","€","en"]; regionBrandNames.GR="Alpha Bank"; regionBrandLogos.GR="https://commons.wikimedia.org/wiki/Special:FilePath/Alpha_Bank_logo.svg";
-regions.AT=["Österreich","EUR","€","en"]; regionBrandNames.AT="Erste Bank"; regionBrandLogos.AT="https://commons.wikimedia.org/wiki/Special:FilePath/Erste_Bank_logo.svg";
-regions.PL=["Polska","PLN","zł","en"]; regionBrandNames.PL="PKO Bank Polski"; regionBrandLogos.PL="https://commons.wikimedia.org/wiki/Special:FilePath/PKO_Bank_Polski_logo.svg";
-
-regions.FI=["Suomi","EUR","€","en"]; regionBrandNames.FI="Nordea"; regionBrandLogos.FI="https://commons.wikimedia.org/wiki/Special:FilePath/Nordea.svg";
-regions.PT=["Portugal","EUR","€","en"]; regionBrandNames.PT="Millennium bcp"; regionBrandLogos.PT="https://commons.wikimedia.org/wiki/Special:FilePath/Millennium_bcp_2024_logo.svg";
-regions.CZ=["Česko","CZK","Kč","en"]; regionBrandNames.CZ="Česká spořitelna"; regionBrandLogos.CZ="https://commons.wikimedia.org/wiki/Special:FilePath/Ceska_Sporitelna.svg";
-regions.RO=["România","RON","lei","en"]; regionBrandNames.RO="Banca Transilvania"; regionBrandLogos.RO="https://commons.wikimedia.org/wiki/Special:FilePath/Banca_Transilvania_logo.svg";
-
-regions.HU=["Magyarország","HUF","Ft","en"]; regionBrandNames.HU="OTP Bank"; regionBrandLogos.HU="https://commons.wikimedia.org/wiki/Special:FilePath/OTP%20Bank%20logo.svg";
-regions.BG=["България","BGN","лв","en"]; regionBrandNames.BG="Postbank Bulgaria"; regionBrandLogos.BG="https://commons.wikimedia.org/wiki/Special:FilePath/Postbank%20Bulgaria%20logo.svg";
-regions.EG=["مصر","EGP","£","en"]; regionBrandNames.EG="Commercial International Bank (CIB)"; regionBrandLogos.EG="https://commons.wikimedia.org/wiki/Special:FilePath/ECIB%20Logo%202020-2048x468.svg";
-regions.BD=["বাংলাদেশ","BDT","৳","en"]; regionBrandNames.BD="Dutch-Bangla Bank"; regionBrandLogos.BD="https://commons.wikimedia.org/wiki/Special:FilePath/Dutch-bangla%20bank%20limited.svg";
-
-regions.KE=["Kenya","KES","KSh","en"]; regionBrandNames.KE="Equity Bank"; regionBrandLogos.KE="https://commons.wikimedia.org/wiki/Special:FilePath/Equity%20Group%20Logo.png";
-regions.GH=["Ghana","GHS","GH₵","en"]; regionBrandNames.GH="Agricultural Development Bank"; regionBrandLogos.GH="https://commons.wikimedia.org/wiki/Special:FilePath/Agricultural%20Development%20Bank%20of%20Ghana%20(ADB)%20logo.jpg";
-regions.VN=["Việt Nam","VND","₫","en"]; regionBrandNames.VN="BIDV"; regionBrandLogos.VN="https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20BIDV.svg";
-regions.AR=["Argentina","ARS","$","en"]; regionBrandNames.AR="Banco de la Nación Argentina"; regionBrandLogos.AR="https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Naci%C3%B3n.svg";
-
-regions.CL=["Chile","CLP","$","en"]; regionBrandNames.CL="Banco de Chile"; regionBrandLogos.CL="https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20de%20Chile%20Logotipo.svg";
-regions.CO=["Colombia","COP","$","en"]; regionBrandNames.CO="Bancolombia"; regionBrandLogos.CO="https://commons.wikimedia.org/wiki/Special:FilePath/Bancolombia%20logo.svg";
-
-regions.EC=["Ecuador","USD","$","en"]; regionBrandNames.EC="Banco Pichincha"; regionBrandLogos.EC="https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Pichincha%20logo.svg";
-regions.AL=["Shqipëria","ALL","L","en"]; regionBrandNames.AL="Credit Bank of Albania"; regionBrandLogos.AL="https://commons.wikimedia.org/wiki/Special:FilePath/Credit%20Bank%20of%20Albania.svg";
-regions.HR=["Hrvatska","EUR","€","en"]; regionBrandNames.HR="Hrvatska poštanska banka (HPB)"; regionBrandLogos.HR="https://commons.wikimedia.org/wiki/Special:FilePath/Hpb-logo.svg";
-regions.SV=["El Salvador","USD","$","en"]; regionBrandNames.SV="Banco Agrícola"; regionBrandLogos.SV="https://commons.wikimedia.org/wiki/Special:FilePath/Banco-agricola-sv-logo.jpg";
-
-regions.AE=["الإمارات العربية المتحدة","AED","د.إ","en"]; regionBrandNames.AE="Emirates NBD"; regionBrandLogos.AE="https://commons.wikimedia.org/wiki/Special:FilePath/Emirates%20NBD%20logo.svg";
-regions.MA=["المغرب","MAD","د.م.","en"]; regionBrandNames.MA="Attijariwafa bank"; regionBrandLogos.MA="https://commons.wikimedia.org/wiki/Special:FilePath/Attijariwafa%20Bank%20Logo.svg";
-regions.LK=["ශ්‍රී ලංකාව","LKR","රු","en"]; regionBrandNames.LK="Commercial Bank of Ceylon"; regionBrandLogos.LK="https://commons.wikimedia.org/wiki/Special:FilePath/Commercial%20Bank%20of%20Ceylon%20logo.svg";
-regions.NP=["नेपाल","NPR","रु","en"]; regionBrandNames.NP="Nabil Bank"; regionBrandLogos.NP="https://commons.wikimedia.org/wiki/Special:FilePath/Nabil%20Bank%20Logo.svg";
+/* Country and bank metadata loaded by app.js after the main bundle. */
+window.BANK_REGION_ADDITIONS = {
+  "regions": {
+    "IE": [
+      "Éire",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "SE": [
+      "Sverige",
+      "SEK",
+      "kr",
+      "en"
+    ],
+    "DK": [
+      "Danmark",
+      "DKK",
+      "kr",
+      "en"
+    ],
+    "NO": [
+      "Norge",
+      "NOK",
+      "kr",
+      "en"
+    ],
+    "PK": [
+      "پاکستان",
+      "PKR",
+      "₨",
+      "en"
+    ],
+    "TR": [
+      "Türkiye",
+      "TRY",
+      "₺",
+      "en"
+    ],
+    "NZ": [
+      "New Zealand",
+      "NZD",
+      "$",
+      "en"
+    ],
+    "BE": [
+      "België",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "GR": [
+      "Ελλάδα",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "AT": [
+      "Österreich",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "PL": [
+      "Polska",
+      "PLN",
+      "zł",
+      "en"
+    ],
+    "FI": [
+      "Suomi",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "PT": [
+      "Portugal",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "CZ": [
+      "Česko",
+      "CZK",
+      "Kč",
+      "en"
+    ],
+    "RO": [
+      "România",
+      "RON",
+      "lei",
+      "en"
+    ],
+    "HU": [
+      "Magyarország",
+      "HUF",
+      "Ft",
+      "en"
+    ],
+    "BG": [
+      "България",
+      "BGN",
+      "лв",
+      "en"
+    ],
+    "EG": [
+      "مصر",
+      "EGP",
+      "£",
+      "en"
+    ],
+    "BD": [
+      "বাংলাদেশ",
+      "BDT",
+      "৳",
+      "en"
+    ],
+    "KE": [
+      "Kenya",
+      "KES",
+      "KSh",
+      "en"
+    ],
+    "GH": [
+      "Ghana",
+      "GHS",
+      "GH₵",
+      "en"
+    ],
+    "VN": [
+      "Việt Nam",
+      "VND",
+      "₫",
+      "en"
+    ],
+    "AR": [
+      "Argentina",
+      "ARS",
+      "$",
+      "en"
+    ],
+    "CL": [
+      "Chile",
+      "CLP",
+      "$",
+      "en"
+    ],
+    "CO": [
+      "Colombia",
+      "COP",
+      "$",
+      "en"
+    ],
+    "EC": [
+      "Ecuador",
+      "USD",
+      "$",
+      "en"
+    ],
+    "AL": [
+      "Shqipëria",
+      "ALL",
+      "L",
+      "en"
+    ],
+    "HR": [
+      "Hrvatska",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "SV": [
+      "El Salvador",
+      "USD",
+      "$",
+      "en"
+    ],
+    "AE": [
+      "الإمارات العربية المتحدة",
+      "AED",
+      "د.إ",
+      "en"
+    ],
+    "MA": [
+      "المغرب",
+      "MAD",
+      "د.م.",
+      "en"
+    ],
+    "LK": [
+      "ශ්‍රී ලංකාව",
+      "LKR",
+      "රු",
+      "en"
+    ],
+    "NP": [
+      "नेपाल",
+      "NPR",
+      "रु",
+      "en"
+    ]
+  },
+  "names": {
+    "IE": "Bank of Ireland",
+    "SE": "SEB",
+    "DK": "Danske Bank",
+    "NO": "DNB",
+    "PK": "Habib Bank Limited (HBL)",
+    "TR": "Ziraat Bankası",
+    "NZ": "ANZ New Zealand",
+    "BE": "KBC",
+    "GR": "Alpha Bank",
+    "AT": "Erste Bank",
+    "PL": "PKO Bank Polski",
+    "FI": "Nordea",
+    "PT": "Millennium bcp",
+    "CZ": "Česká spořitelna",
+    "RO": "Banca Transilvania",
+    "HU": "OTP Bank",
+    "BG": "Postbank Bulgaria",
+    "EG": "Commercial International Bank (CIB)",
+    "BD": "Dutch-Bangla Bank",
+    "KE": "Equity Bank",
+    "GH": "Agricultural Development Bank",
+    "VN": "BIDV",
+    "AR": "Banco de la Nación Argentina",
+    "CL": "Banco de Chile",
+    "CO": "Bancolombia",
+    "EC": "Banco Pichincha",
+    "AL": "Credit Bank of Albania",
+    "HR": "Hrvatska poštanska banka (HPB)",
+    "SV": "Banco Agrícola",
+    "AE": "Emirates NBD",
+    "MA": "Attijariwafa bank",
+    "LK": "Commercial Bank of Ceylon",
+    "NP": "Nabil Bank"
+  },
+  "logos": {
+    "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
+    "SE": "https://commons.wikimedia.org/wiki/Special:FilePath/SEB_Logo.svg",
+    "DK": "https://commons.wikimedia.org/wiki/Special:FilePath/Danske_Bank_Logo.svg",
+    "NO": "https://commons.wikimedia.org/wiki/Special:FilePath/DNB_Logo.svg",
+    "PK": "https://commons.wikimedia.org/wiki/Special:FilePath/Habib_Bank_Limited_logo_%282026%29.png",
+    "TR": "https://commons.wikimedia.org/wiki/Special:FilePath/Ziraat_Bankas%C4%B1_2025_Logo.svg",
+    "NZ": "https://commons.wikimedia.org/wiki/Special:FilePath/ANZ_Logo.svg",
+    "BE": "https://commons.wikimedia.org/wiki/Special:FilePath/KBC_logo.svg",
+    "GR": "https://commons.wikimedia.org/wiki/Special:FilePath/Alpha_Bank_logo.svg",
+    "AT": "https://commons.wikimedia.org/wiki/Special:FilePath/Erste_Bank_logo.svg",
+    "PL": "https://commons.wikimedia.org/wiki/Special:FilePath/PKO_Bank_Polski_logo.svg",
+    "FI": "https://commons.wikimedia.org/wiki/Special:FilePath/Nordea.svg",
+    "PT": "https://commons.wikimedia.org/wiki/Special:FilePath/Millennium_bcp_2024_logo.svg",
+    "CZ": "https://commons.wikimedia.org/wiki/Special:FilePath/Ceska_Sporitelna.svg",
+    "RO": "https://commons.wikimedia.org/wiki/Special:FilePath/Banca_Transilvania_logo.svg",
+    "HU": "https://commons.wikimedia.org/wiki/Special:FilePath/OTP%20Bank%20logo.svg",
+    "BG": "https://commons.wikimedia.org/wiki/Special:FilePath/Postbank%20Bulgaria%20logo.svg",
+    "EG": "https://commons.wikimedia.org/wiki/Special:FilePath/ECIB%20Logo%202020-2048x468.svg",
+    "BD": "https://commons.wikimedia.org/wiki/Special:FilePath/Dutch-bangla%20bank%20limited.svg",
+    "KE": "https://commons.wikimedia.org/wiki/Special:FilePath/Equity%20Group%20Logo.png",
+    "GH": "https://commons.wikimedia.org/wiki/Special:FilePath/Agricultural%20Development%20Bank%20of%20Ghana%20(ADB)%20logo.jpg",
+    "VN": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20BIDV.svg",
+    "AR": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Naci%C3%B3n.svg",
+    "CL": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20de%20Chile%20Logotipo.svg",
+    "CO": "https://commons.wikimedia.org/wiki/Special:FilePath/Bancolombia%20logo.svg",
+    "EC": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Pichincha%20logo.svg",
+    "AL": "https://commons.wikimedia.org/wiki/Special:FilePath/Credit%20Bank%20of%20Albania.svg",
+    "HR": "https://commons.wikimedia.org/wiki/Special:FilePath/Hpb-logo.svg",
+    "SV": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco-agricola-sv-logo.jpg",
+    "AE": "https://commons.wikimedia.org/wiki/Special:FilePath/Emirates%20NBD%20logo.svg",
+    "MA": "https://commons.wikimedia.org/wiki/Special:FilePath/Attijariwafa%20Bank%20Logo.svg",
+    "LK": "https://commons.wikimedia.org/wiki/Special:FilePath/Commercial%20Bank%20of%20Ceylon%20logo.svg",
+    "NP": "https://commons.wikimedia.org/wiki/Special:FilePath/Nabil%20Bank%20Logo.svg"
+  },
+  "themes": {
+    "HK": {
+      "primary": "#DB0011",
+      "accent": "#F04B55",
+      "soft": "#DB001118"
+    },
+    "SG": {
+      "primary": "#E31837",
+      "accent": "#F05A67",
+      "soft": "#E3183718"
+    },
+    "MY": {
+      "primary": "#FFC72C",
+      "accent": "#E6A800",
+      "soft": "#FFC72C18"
+    },
+    "ID": {
+      "primary": "#003D79",
+      "accent": "#00A3E0",
+      "soft": "#003D7918"
+    },
+    "PH": {
+      "primary": "#007A53",
+      "accent": "#00A77B",
+      "soft": "#007A5318"
+    },
+    "ES": {
+      "primary": "#EC0000",
+      "accent": "#F45B5B",
+      "soft": "#EC000018"
+    },
+    "IT": {
+      "primary": "#E60000",
+      "accent": "#F36F21",
+      "soft": "#E6000018"
+    },
+    "NL": {
+      "primary": "#FF6200",
+      "accent": "#F28C28",
+      "soft": "#FF620018"
+    },
+    "CH": {
+      "primary": "#E60000",
+      "accent": "#333333",
+      "soft": "#E6000018"
+    },
+    "SA": {
+      "primary": "#006C35",
+      "accent": "#80B918",
+      "soft": "#006C3518"
+    },
+    "QA": {
+      "primary": "#6C1D45",
+      "accent": "#A33A68",
+      "soft": "#6C1D4518"
+    },
+    "ZA": {
+      "primary": "#00A6A6",
+      "accent": "#54C6C6",
+      "soft": "#00A6A618"
+    },
+    "BR": {
+      "primary": "#003DA5",
+      "accent": "#F58220",
+      "soft": "#003DA518"
+    },
+    "CA": {
+      "primary": "#0051A5",
+      "accent": "#E31837",
+      "soft": "#0051A518"
+    },
+    "CN": {
+      "primary": "#C8102E",
+      "accent": "#E64A5D",
+      "soft": "#C8102E18"
+    },
+    "FR": {
+      "primary": "#00965E",
+      "accent": "#43B581",
+      "soft": "#00965E18"
+    },
+    "DE": {
+      "primary": "#0018A8",
+      "accent": "#4B6BE8",
+      "soft": "#0018A818"
+    },
+    "US": {
+      "primary": "#117ACA",
+      "accent": "#00A3E0",
+      "soft": "#117ACA18"
+    },
+    "GB": {
+      "primary": "#DB0011",
+      "accent": "#F04B55",
+      "soft": "#DB001118"
+    },
+    "AU": {
+      "primary": "#FFD500",
+      "accent": "#0072AC",
+      "soft": "#FFD50018"
+    },
+    "KR": {
+      "primary": "#5A2D82",
+      "accent": "#F4C542",
+      "soft": "#5A2D8218"
+    },
+    "JP": {
+      "primary": "#D71920",
+      "accent": "#555555",
+      "soft": "#D7192018"
+    },
+    "IN": {
+      "primary": "#00A0E3",
+      "accent": "#F58220",
+      "soft": "#00A0E318"
+    },
+    "NG": {
+      "primary": "#F36F21",
+      "accent": "#007A53",
+      "soft": "#F36F2118"
+    },
+    "TH": {
+      "primary": "#138A36",
+      "accent": "#65B96E",
+      "soft": "#138A3618"
+    },
+    "EU": {
+      "primary": "#111827",
+      "accent": "#4B5563",
+      "soft": "#11182718"
+    },
+    "MX": {
+      "primary": "#004481",
+      "accent": "#00AEEF",
+      "soft": "#00448118"
+    },
+    "IE": {
+      "primary": "#007A4D",
+      "accent": "#43A978",
+      "soft": "#007A4D18"
+    },
+    "SE": {
+      "primary": "#003781",
+      "accent": "#4A78C2",
+      "soft": "#00378118"
+    },
+    "DK": {
+      "primary": "#00529B",
+      "accent": "#70A6D8",
+      "soft": "#00529B18"
+    },
+    "NO": {
+      "primary": "#E31837",
+      "accent": "#F05A67",
+      "soft": "#E3183718"
+    },
+    "PK": {
+      "primary": "#006B3F",
+      "accent": "#3AA66B",
+      "soft": "#006B3F18"
+    },
+    "TR": {
+      "primary": "#E30613",
+      "accent": "#F45B5B",
+      "soft": "#E3061318"
+    },
+    "NZ": {
+      "primary": "#0072AC",
+      "accent": "#00A3E0",
+      "soft": "#0072AC18"
+    },
+    "BE": {
+      "primary": "#0055A4",
+      "accent": "#F2B500",
+      "soft": "#0055A418"
+    },
+    "GR": {
+      "primary": "#00529B",
+      "accent": "#70A6D8",
+      "soft": "#00529B18"
+    },
+    "AT": {
+      "primary": "#E30613",
+      "accent": "#F45B5B",
+      "soft": "#E3061318"
+    },
+    "PL": {
+      "primary": "#003A70",
+      "accent": "#D71920",
+      "soft": "#003A7018"
+    },
+    "FI": {
+      "primary": "#00005E",
+      "accent": "#00A3E0",
+      "soft": "#00005E18"
+    },
+    "PT": {
+      "primary": "#7A1FA2",
+      "accent": "#D5007F",
+      "soft": "#7A1FA218"
+    },
+    "CZ": {
+      "primary": "#00529B",
+      "accent": "#D71920",
+      "soft": "#00529B18"
+    },
+    "RO": {
+      "primary": "#00A3AD",
+      "accent": "#007A87",
+      "soft": "#00A3AD18"
+    },
+    "HU": {
+      "primary": "#00529B",
+      "accent": "#E31837",
+      "soft": "#00529B18"
+    },
+    "BG": {
+      "primary": "#004B87",
+      "accent": "#54A6D8",
+      "soft": "#004B8718"
+    },
+    "EG": {
+      "primary": "#C8102E",
+      "accent": "#E65A68",
+      "soft": "#C8102E18"
+    },
+    "BD": {
+      "primary": "#00843D",
+      "accent": "#E31837",
+      "soft": "#00843D18"
+    },
+    "KE": {
+      "primary": "#E31837",
+      "accent": "#007A53",
+      "soft": "#E3183718"
+    },
+    "GH": {
+      "primary": "#007A3D",
+      "accent": "#F2B500",
+      "soft": "#007A3D18"
+    },
+    "VN": {
+      "primary": "#0066B3",
+      "accent": "#E31837",
+      "soft": "#0066B318"
+    },
+    "AR": {
+      "primary": "#00529B",
+      "accent": "#75AADB",
+      "soft": "#00529B18"
+    },
+    "CL": {
+      "primary": "#D71920",
+      "accent": "#00529B",
+      "soft": "#D7192018"
+    },
+    "CO": {
+      "primary": "#FFCD00",
+      "accent": "#003DA5",
+      "soft": "#FFCD0018"
+    },
+    "EC": {
+      "primary": "#FDC300",
+      "accent": "#003DA5",
+      "soft": "#FDC30018"
+    },
+    "AL": {
+      "primary": "#D71920",
+      "accent": "#333333",
+      "soft": "#D7192018"
+    },
+    "HR": {
+      "primary": "#D71920",
+      "accent": "#00529B",
+      "soft": "#D7192018"
+    },
+    "SV": {
+      "primary": "#00843D",
+      "accent": "#65B96E",
+      "soft": "#00843D18"
+    },
+    "AE": {
+      "primary": "#072447",
+      "accent": "#2765FF",
+      "soft": "#07244718"
+    },
+    "MA": {
+      "primary": "#C8102E",
+      "accent": "#006B3F",
+      "soft": "#C8102E18"
+    },
+    "LK": {
+      "primary": "#00529B",
+      "accent": "#E3A008",
+      "soft": "#00529B18"
+    },
+    "NP": {
+      "primary": "#006B3F",
+      "accent": "#DC143C",
+      "soft": "#006B3F18"
+    }
+  }
+};
