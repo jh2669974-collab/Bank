@@ -23,8 +23,8 @@
 <section id="authView" class="panel auth hidden">
 <div class="auth-bank-identity"><img id="authBankLogo" class="auth-bank-logo" alt="Selected bank logo"><div><strong id="authBankName">FAST</strong><span id="authBankRegion">FAST · United States</span></div></div><p class="small service-disclosure">Never enter a bank password, PIN, one-time code, or card security code here.</p>
 <p class="eyebrow">FAST ACCOUNT ACCESS</p><h1>FAST account sign in</h1><p class="muted">Sign in to your FAST account or create a new FAST account. Do not use credentials from another bank.</p><p id="authRegionLabel" class="small auth-region-label">Selected language and region: United States · USD</p>
-<form id="loginForm"><label id="loginEmailLabel">Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" placeholder="FAST password" required autocomplete="current-password"></label><button class="primary">Log in</button><button id="forgotPasswordBtn" class="text-button" type="button">Forgot password?</button></form>
-<button id="linkThisDeviceBtn" class="text-button" type="button">Link this device securely</button>
+<form id="loginForm"><label id="loginEmailLabel" class="hidden">Email<input name="email" type="email" autocomplete="username"></label><label>Password<input name="password" type="password" placeholder="FAST password" required autocomplete="current-password"></label><button class="primary">Continue</button><button id="forgotPasswordBtn" class="text-button" type="button">Forgot password?</button></form>
+<button id="linkThisDeviceBtn" class="text-button hidden" type="button">Link this device securely</button>
 <section id="deviceLinkPanel" class="panel hidden">
 <h2 id="deviceLinkTitle">Secure account access</h2>
 <p id="deviceLinkIntro" class="muted">On a new device, enter your registered email once to receive a secure sign-in link. After linking, normal sign-in on this device uses only your FAST password.</p>
@@ -51,7 +51,7 @@
 <section id="customerIdConfirmView" class="panel auth hidden">
 <p class="eyebrow">CUSTOMER ACCESS</p>
 <h1 id="customerIdHeading">Choose your customer ID</h1>
-<p id="customerIdInstruction" class="muted">Tap your customer ID to select it, then continue to your account.</p>
+<p id="customerIdInstruction" class="muted">Your customer ID has been identified. Continue to open your account.</p>
 <button id="customerIdOption" class="customer-id-option" type="button" aria-pressed="false"><span id="customerIdOptionLabel">Customer ID</span><strong id="customerIdValue">—</strong></button>
 <button id="continueCustomerId" class="primary" type="button" disabled>Continue</button>
 <p id="customerIdMessage" class="message" role="status"></p>
