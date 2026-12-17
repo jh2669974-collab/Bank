@@ -1,4 +1,4 @@
-/* Country and bank metadata loaded by app.js before initialization. */
+/* Country, bank metadata and per-bank dashboard themes. */
 window.BANK_REGION_ADDITIONS = {
   "regions": {
     "IE": [
@@ -216,6 +216,30 @@ window.BANK_REGION_ADDITIONS = {
       "DOP",
       "RD$",
       "en"
+    ],
+    "IS": [
+      "Ísland",
+      "ISK",
+      "kr",
+      "en"
+    ],
+    "BO": [
+      "Bolivia",
+      "BOB",
+      "Bs.",
+      "es"
+    ],
+    "UA": [
+      "Україна",
+      "UAH",
+      "₴",
+      "en"
+    ],
+    "EE": [
+      "Eesti",
+      "EUR",
+      "€",
+      "en"
     ]
   },
   "names": {
@@ -254,7 +278,11 @@ window.BANK_REGION_ADDITIONS = {
     "NP": "Nabil Bank",
     "PA": "Banco Nacional de Panamá",
     "CR": "Banco Nacional de Costa Rica",
-    "DO": "Banreservas"
+    "DO": "Banreservas",
+    "IS": "Arion Bank",
+    "BO": "Banco Nacional de Bolivia",
+    "UA": "PrivatBank",
+    "EE": "Coop Pank"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -292,7 +320,11 @@ window.BANK_REGION_ADDITIONS = {
     "NP": "https://commons.wikimedia.org/wiki/Special:FilePath/Nabil%20Bank%20Logo.svg",
     "PA": "https://commons.wikimedia.org/wiki/Special:FilePath/National%20Bank%20of%20Panama%20logo.svg",
     "CR": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Nacional%20de%20Costa%20Rica.png",
-    "DO": "https://commons.wikimedia.org/wiki/Special:FilePath/Banreservas-logo.png"
+    "DO": "https://commons.wikimedia.org/wiki/Special:FilePath/Banreservas-logo.png",
+    "IS": "https://commons.wikimedia.org/wiki/Special:FilePath/Arion%20Bank%20Logo.svg",
+    "BO": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Nacional%20de%20Bolivia%20logo.svg",
+    "UA": "https://commons.wikimedia.org/wiki/Special:FilePath/PryvatBank%20beremo%20i%20robymo%20logo.svg",
+    "EE": "https://commons.wikimedia.org/wiki/Special:FilePath/Coop%20Pank%20logo.svg"
   },
   "themes": {
     "HK": {
@@ -609,6 +641,26 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#003A70",
       "accent": "#F58220",
       "soft": "#003A7018"
+    },
+    "IS": {
+      "primary": "#008B72",
+      "accent": "#004F71",
+      "soft": "#008B7218"
+    },
+    "BO": {
+      "primary": "#007A53",
+      "accent": "#00529B",
+      "soft": "#007A5318"
+    },
+    "UA": {
+      "primary": "#00843D",
+      "accent": "#F2B500",
+      "soft": "#00843D18"
+    },
+    "EE": {
+      "primary": "#003781",
+      "accent": "#A5C900",
+      "soft": "#00378118"
     }
   }
 };
