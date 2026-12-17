@@ -1092,3 +1092,13 @@ body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;bor
 /* Customer sign-up action directly below the TRUST sign-in button. */
 .create-account-button{display:block;width:100%;margin-top:10px;background:#fff;color:var(--region-accent,var(--bank-primary,#145da0));border:1px solid currentColor;border-radius:9px;padding:12px 16px;font-weight:750;}
 .create-account-button:hover,.create-account-button:focus-visible{background:var(--region-soft,#edf4fb);outline:2px solid currentColor;outline-offset:2px;}
+
+
+/* Administration navigation and account controls */
+.admin-back-button{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 14px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#102b55;font-weight:800;cursor:pointer}
+.admin-back-button:hover,.admin-back-button:focus-visible{background:#edf4fb;border-color:#7b9abb;outline-offset:2px}
+.admin-auth-view .admin-back-button{margin-bottom:18px}
+#adminAuthMount #createAdminAccountBtn{display:block;width:100%;margin:12px 0;padding:13px 16px;border:1px solid #d4a900;border-radius:9px;background:#f2c94c;color:#2b260d;font-weight:850;text-align:center;cursor:pointer}
+#adminSignupForm h2{margin-top:0}
+#headAdminAccounts .customer-admin-card{border-left:4px solid #d4a900}
+#headAdminAccounts [data-head-admin-action]{min-height:40px;margin:4px 6px 4px 0;padding:9px 13px;font-weight:800}
