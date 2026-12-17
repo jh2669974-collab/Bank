@@ -1087,3 +1087,8 @@ body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;bor
   color:#171717!important;
   border:1px solid #ffe07a!important;
 }
+
+
+/* Customer sign-up action directly below the TRUST sign-in button. */
+.create-account-button{display:block;width:100%;margin-top:10px;background:#fff;color:var(--region-accent,var(--bank-primary,#145da0));border:1px solid currentColor;border-radius:9px;padding:12px 16px;font-weight:750;}
+.create-account-button:hover,.create-account-button:focus-visible{background:var(--region-soft,#edf4fb);outline:2px solid currentColor;outline-offset:2px;}
