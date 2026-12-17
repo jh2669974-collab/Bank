@@ -342,6 +342,36 @@ window.BANK_REGION_ADDITIONS = {
       "IRR",
       "﷼",
       "en"
+    ],
+    "UZ": [
+      "Oʻzbekiston",
+      "UZS",
+      "soʻm",
+      "en"
+    ],
+    "KG": [
+      "Кыргызстан",
+      "KGS",
+      "с",
+      "en"
+    ],
+    "XK": [
+      "Kosova",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "ME": [
+      "Crna Gora",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "OM": [
+      "عُمان",
+      "OMR",
+      "ر.ع",
+      "en"
     ]
   },
   "names": {
@@ -401,7 +431,12 @@ window.BANK_REGION_ADDITIONS = {
     "KW": "Gulf Bank",
     "KZ": "National Bank of Kazakhstan",
     "MN": "Bank of Mongolia",
-    "IR": "Central Bank of Iran"
+    "IR": "Central Bank of Iran",
+    "UZ": "Central Bank of Uzbekistan",
+    "KG": "National Bank of the Kyrgyz Republic",
+    "XK": "Central Bank of Kosovo",
+    "ME": "Central Bank of Montenegro",
+    "OM": "Central Bank of Oman"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -460,7 +495,12 @@ window.BANK_REGION_ADDITIONS = {
     "KW": "https://commons.wikimedia.org/wiki/Special:FilePath/Gulf%20Bank%20Logo.svg",
     "KZ": "https://commons.wikimedia.org/wiki/Special:FilePath/National%20Bank%20of%20Kazakhstan%20logo.svg",
     "MN": "https://commons.wikimedia.org/wiki/Special:FilePath/Mongolbank%20logo%20eng.png",
-    "IR": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Iran%20logo.svg"
+    "IR": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Iran%20logo.svg",
+    "UZ": "https://commons.wikimedia.org/wiki/Special:FilePath/CBU%20Logo.svg",
+    "KG": "https://commons.wikimedia.org/wiki/Special:FilePath/National%20Bank%20of%20the%20Kyrgyz%20Republic%20logo.svg",
+    "XK": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Kosovo.png",
+    "ME": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Montenegro%20logo.svg",
+    "OM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Oman%20logo.png"
   },
   "themes": {
     "HK": {
@@ -882,6 +922,31 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#16865B",
       "accent": "#D5B23C",
       "soft": "#16865B18"
+    },
+    "UZ": {
+      "primary": "#B89A3C",
+      "accent": "#1D4D3A",
+      "soft": "#B89A3C18"
+    },
+    "KG": {
+      "primary": "#B89A3C",
+      "accent": "#777777",
+      "soft": "#B89A3C18"
+    },
+    "XK": {
+      "primary": "#174A8B",
+      "accent": "#D9B23B",
+      "soft": "#174A8B18"
+    },
+    "ME": {
+      "primary": "#163D72",
+      "accent": "#C69B32",
+      "soft": "#163D7218"
+    },
+    "OM": {
+      "primary": "#B51F2B",
+      "accent": "#D8B45A",
+      "soft": "#B51F2B18"
     }
   }
 };
