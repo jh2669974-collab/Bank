@@ -67,6 +67,9 @@ async function callBankFunction(name,payload){
 }
 
 function view(id){['regionPicker','authView','adminAuthView','customerIdConfirmView','activationView','customerView','adminView','adminBillingView','headAdminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerIdConfirmView','customerView','adminView','adminBillingView','headAdminView'].includes(id))}
+let authLoadingStarted=0;
+function showAuthLoading(message){authLoadingStarted=Date.now();$('authLoadingMessage').textContent=message||'Loading your TRUST account…';$('authLoading').classList.remove('hidden')}
+async function hideAuthLoadingAfterMinimum(minimum=3000){const remaining=Math.max(0,minimum-(Date.now()-authLoadingStarted));if(remaining)await new Promise(resolve=>setTimeout(resolve,remaining));$('authLoading')?.classList.add('hidden')}
 function setAdminPhoneDemo(enabled){
  document.body.classList.toggle('admin-phone-demo-mode',enabled);
  ['adminPhoneDemoButton','headAdminPhoneDemoButton'].forEach(id=>{
@@ -200,7 +203,8 @@ $('signupForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target);
  if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Your  passwords do not match.';
  if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';
- $('authMessage').textContent='Creating your  account…';
+ showAuthLoading('Creating your TRUST account…');
+ $('authMessage').textContent='Creating your TRUST account…';
  try{
   const {data:{user:existingUser}}=await sb.auth.getUser();let signupUser=existingUser;let createdNewUser=false;
   if(!signupUser){const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob'),address:f.get('address'),country:selectedRegion}}});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');signupUser=data.user;createdNewUser=true;}
@@ -219,8 +223,8 @@ $('signupForm').onsubmit=async e=>{
   const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
-  await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
- }catch(err){$('authMessage').textContent=err.message||'Account setup failed.'}
+  await load();await hideAuthLoadingAfterMinimum(3000);if(welcomeEmailNotice)say(welcomeEmailNotice);
+ }catch(err){$('authMessage').textContent=err.message||'Account setup failed.';await hideAuthLoadingAfterMinimum(3000)}
 };
 $('adminSignupForm').onsubmit=async e=>{
  e.preventDefault();
@@ -258,6 +262,7 @@ $('adminSignupForm').onsubmit=async e=>{
 };
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
+ showAuthLoading('Loading your TRUST account…');
  $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
@@ -271,14 +276,16 @@ $('loginForm').onsubmit=async e=>{
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
+   await load();await hideAuthLoadingAfterMinimum(3000);
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.';await hideAuthLoadingAfterMinimum(3000)}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
  if(!email){$('authMessage').textContent='Enter your email and password.';return}
  const {error}=await sb.auth.signInWithPassword({email,password});
- if(error){$('authMessage').textContent=error.message;return}
+ if(error){$('authMessage').textContent=error.message;await hideAuthLoadingAfterMinimum(3000);return}
  localStorage.setItem('bankAdminLoginEmail',email);localStorage.setItem('bankAdminMode','true');
+ await load();await hideAuthLoadingAfterMinimum(3000);
 };
 $('linkThisDeviceBtn').onclick=()=>{
  $('loginForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');
@@ -663,7 +670,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · → TRUST</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · → TRUST</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'◷ PENDING':'DEBITED'))+'</span><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -706,7 +713,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('TRUST_NETWORK_RETRY');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -724,7 +731,7 @@ $('transferForm').onsubmit=async e=>{
    account.balance=Number(posted.balance);
    $('balance').textContent=money(account.balance,posted.currency||account.currency);
   });
-  await new Promise(resolve=>setTimeout(resolve,Math.max(0,15000-(Date.now()-started))));
+  await new Promise(resolve=>setTimeout(resolve,Math.max(0,5000-(Date.now()-started))));
   const receiptDetails={
    amount,currency:posted.currency||account.currency,recipientName:String(formData.get('recipient_account_name')||''),
    recipientBank:String(formData.get('recipient_bank_name')||''),accountNumber:String(formData.get('recipient_account_number')||''),
@@ -735,8 +742,10 @@ $('transferForm').onsubmit=async e=>{
   showDebitAlert(amount,posted.balance,posted.currency||account.currency);
   await receiptPromise;
  }catch(err){
+  await new Promise(resolve=>setTimeout(resolve,Math.max(0,5000-(Date.now()-started))));
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
+  const message=err.message==='TRUST_NETWORK_RETRY'?'Network error, please try again.':(err.message||'Network error, please try again.');
+  await showTransferNotice('TRUST request not completed',message);
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
