@@ -35,14 +35,14 @@ test('customer home uses TRUST branding and exposes only the transfer action', (
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer creates a pending TRUST receipt after 15 seconds',()=>{
+test('customer transfer creates a pending TRUST receipt after five seconds',()=>{
   const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
   assert.match(form,/name="recipient_account_name" type="text" required/);
   const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
   assert.match(handler,/bank_create_demo_transfer_request/);
   assert.match(handler,/p_request_id:requestId/);
   assert.match(handler,/p_reason:String\(latestAnnouncement\.message\)/);
-  assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
+  assert.match(handler,/setTimeout\(resolve,Math\.max\(0,5000-/);
   assert.match(handler,/showPendingTransferReceipt\(receiptDetails\)/);
   assert.match(app,/receipt-trust-mark/);
   assert.match(app,/TRUST/);
