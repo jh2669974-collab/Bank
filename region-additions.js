@@ -684,6 +684,42 @@ window.BANK_REGION_ADDITIONS = {
       "TTD",
       "TT$",
       "en"
+    ],
+    "SR": [
+      "Suriname",
+      "SRD",
+      "$",
+      "nl"
+    ],
+    "GY": [
+      "Guyana",
+      "GYD",
+      "$",
+      "en"
+    ],
+    "BZ": [
+      "Belize",
+      "BZD",
+      "$",
+      "en"
+    ],
+    "BB": [
+      "Barbados",
+      "BBD",
+      "$",
+      "en"
+    ],
+    "BS": [
+      "The Bahamas",
+      "BSD",
+      "$",
+      "en"
+    ],
+    "HT": [
+      "Haïti",
+      "HTG",
+      "G",
+      "fr"
     ]
   },
   "names": {
@@ -800,7 +836,13 @@ window.BANK_REGION_ADDITIONS = {
     "BT": "Royal Monetary Authority of Bhutan",
     "IQ": "Central Bank of Iraq",
     "JM": "Bank of Jamaica",
-    "TT": "Central Bank of Trinidad and Tobago"
+    "TT": "Central Bank of Trinidad and Tobago",
+    "SR": "Centrale Bank van Suriname",
+    "GY": "Bank of Guyana",
+    "BZ": "Central Bank of Belize",
+    "BB": "Central Bank of Barbados",
+    "BS": "Central Bank of The Bahamas",
+    "HT": "Banque de la République d'Haïti"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -916,7 +958,13 @@ window.BANK_REGION_ADDITIONS = {
     "BT": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Monetary_Authority_of_Bhutan_logo.png",
     "IQ": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Iraq_logo.png",
     "JM": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Jamaica_logo.svg",
-    "TT": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Trinidad_and_Tobago_logo.png"
+    "TT": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Trinidad_and_Tobago_logo.png",
+    "SR": "https://commons.wikimedia.org/wiki/Special:FilePath/Centrale_Bank_van_Suriname_logo.png",
+    "GY": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Guyana_logo.png",
+    "BZ": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Belize_logo.png",
+    "BB": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Barbados_logo.png",
+    "BS": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_the_Bahamas_logo.png",
+    "HT": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_de_la_R%C3%A9publique_d%27Ha%C3%AFti_logo.png"
   },
   "themes": {
     "HK": {
@@ -1623,6 +1671,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#9B1C31",
       "accent": "#D6A93A",
       "soft": "#9B1C3118"
+    },
+    "SR": {
+      "primary": "#176B45",
+      "accent": "#D4A83A",
+      "soft": "#176B4518"
+    },
+    "GY": {
+      "primary": "#176B45",
+      "accent": "#D5B23C",
+      "soft": "#176B4518"
+    },
+    "BZ": {
+      "primary": "#1A4F91",
+      "accent": "#CDAA3D",
+      "soft": "#1A4F9118"
+    },
+    "BB": {
+      "primary": "#174C83",
+      "accent": "#D8B23C",
+      "soft": "#174C8318"
+    },
+    "BS": {
+      "primary": "#16849A",
+      "accent": "#E0B43C",
+      "soft": "#16849A18"
+    },
+    "HT": {
+      "primary": "#164B87",
+      "accent": "#D33A43",
+      "soft": "#164B8718"
     }
   }
 };
