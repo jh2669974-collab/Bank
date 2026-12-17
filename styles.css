@@ -559,3 +559,41 @@ body[data-region="NG"]{--region-accent:#087443;--region-action-text:#fff;--regio
 .region-choice[data-region="DE"]{--bank-primary:#001f6b;--bank-accent:#001f6b;--bank-soft:#f0f3fa}
 .region-choice[data-region="AU"]{--bank-primary:#e2a900;--bank-accent:#e2a900;--bank-soft:#fff9e6}
 .region-choice[data-region="GB"]{--bank-primary:#db0011;--bank-accent:#db0011;--bank-soft:#fff3f3}
+
+
+/* Final country-picker logo sizing: show the actual bank artwork, not a text tile. */
+#regionPicker .region-choice .region-mark{
+  grid-column:1!important;
+  grid-row:1!important;
+  position:relative!important;
+  left:auto!important;
+  top:auto!important;
+  transform:none!important;
+  width:100%!important;
+  height:76px!important;
+  min-height:76px!important;
+  max-height:76px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+#regionPicker .region-choice .region-mark img,
+#regionPicker .region-choice .region-mark .bank-logo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:76px!important;
+  object-fit:contain!important;
+}
+#regionPicker .region-choice .country-flag{
+  grid-column:2!important;
+  grid-row:1!important;
+  font-size:22px!important;
+  line-height:1!important;
+}
