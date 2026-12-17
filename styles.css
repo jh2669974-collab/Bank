@@ -650,3 +650,31 @@ body[data-region="TH"] #customerView #activity{border:1px solid #d8ecdd;border-r
 .activity-status-successful{background:#e8f7ed;color:#16713c;border:1px solid #b7e3c5}
 .receipt-status-pending{background:#fff0f0!important;color:#b42318!important;border:1px solid #f2b8b5!important}
 .receipt-status-credited{background:#e8f7ed!important;color:#16713c!important;border:1px solid #b7e3c5!important}
+
+
+/* Additional country-specific TRUST dashboard systems for the approved first-screen banks. */
+body[data-region="HK"]{--region-accent:#db0011;--region-navy:#7d0010;--region-border:#f0d5d8;--region-soft:#fff7f7}
+body[data-region="HK"] #customerView .account-brand-strip{border-left:5px solid #db0011;background:#fff7f7;border-radius:6px;padding:17px 19px}
+body[data-region="HK"] #customerView .region-balance{border-radius:7px;background:linear-gradient(120deg,#65000d,#db0011);padding:30px}
+body[data-region="HK"] #customerView .customer-quick-actions .quick-action{border-radius:7px;border-color:#f0c7cb;background:#fff;color:#8b0010}
+body[data-region="HK"] #customerView #activity{border-top:4px solid #db0011;padding-top:10px}
+body[data-region="JP"]{--region-accent:#d71920;--region-navy:#790d16;--region-border:#ead6d7;--region-soft:#fff8f8}
+body[data-region="JP"] #customerView .account-brand-strip{border-left:5px solid #d71920;background:#fff8f8;border-radius:4px;padding:16px 18px}
+body[data-region="JP"] #customerView .region-balance{border-radius:5px;background:linear-gradient(130deg,#790d16,#d71920);padding:27px}
+body[data-region="JP"] #customerView .customer-quick-actions .quick-action{border-radius:5px;background:#fff;border:1px solid #ead6d7;color:#790d16;font-weight:750}
+body[data-region="JP"] #customerView #activity{border:1px solid #ead6d7;padding:12px;background:#fffdfd}
+body[data-region="DE"]{--region-accent:#0018a8;--region-navy:#071b54;--region-border:#d7dff3;--region-soft:#f4f7ff}
+body[data-region="DE"] #customerView .account-brand-strip{border-left:5px solid #0018a8;background:#f4f7ff;border-radius:3px;padding:18px 20px}
+body[data-region="DE"] #customerView .region-balance{border-radius:12px;background:linear-gradient(115deg,#071b54,#2447b8);padding:30px}
+body[data-region="DE"] #customerView .customer-quick-actions .quick-action{border-radius:8px;border-bottom:3px solid #0018a8;background:#fff;color:#071b54;font-weight:750}
+body[data-region="DE"] #customerView #activity{border-left:4px solid #0018a8;padding:12px 16px;background:#f8faff}
+body[data-region="AU"]{--region-accent:#0072ac;--region-navy:#003d62;--region-border:#e5dfbd;--region-soft:#fffdf2}
+body[data-region="AU"] #customerView .account-brand-strip{border-left:5px solid #ffd500;background:#fffdf2;border-radius:16px;padding:17px 20px}
+body[data-region="AU"] #customerView .region-balance{border-radius:20px;background:linear-gradient(135deg,#003d62,#0072ac);border-top:5px solid #ffd500;padding:29px}
+body[data-region="AU"] #customerView .customer-quick-actions .quick-action{border-radius:13px;border:1px solid #e5dfbd;background:#fffdf2;color:#003d62;font-weight:750}
+body[data-region="AU"] #customerView #activity{border:1px solid #e5dfbd;border-radius:16px;padding:14px;background:#fffefa}
+body[data-region="GB"]{--region-accent:#db0011;--region-navy:#65000b;--region-border:#efd9dc;--region-soft:#fff7f8}
+body[data-region="GB"] #customerView .account-brand-strip{border-left:5px solid #db0011;background:#fff7f8;border-radius:10px;padding:17px 19px}
+body[data-region="GB"] #customerView .region-balance{border-radius:15px;background:linear-gradient(120deg,#65000b,#b40016);padding:29px}
+body[data-region="GB"] #customerView .customer-quick-actions .quick-action{border-radius:10px;border:1px solid #efd9dc;background:#fff;color:#85000d;font-weight:750}
+body[data-region="GB"] #customerView #activity{border-top:3px solid #db0011;padding-top:10px}
