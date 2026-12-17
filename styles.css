@@ -531,3 +531,12 @@ body[data-region="NG"]{--region-accent:#087443;--region-action-text:#fff;--regio
 #regionPicker .region-choice b{display:block!important;width:100%!important;font-size:clamp(9px,2.4vw,12px)!important;line-height:1.2!important;overflow-wrap:anywhere!important;}
 #regionPicker .region-choice small,#regionPicker .region-choice em{display:block!important;width:100%!important;font-size:clamp(8px,2vw,10px)!important;line-height:1.2!important;overflow-wrap:anywhere!important;}
 @media(min-width:760px){#regionPicker .region-choices{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
+
+/* FAST dashboard brand accents: each selected bank supplies its own palette. */
+:root{--bank-primary:#102b55;--bank-accent:#2765ff;--bank-soft:#e8f2fc;}
+.topbar{background:var(--bank-primary)!important;}
+.balance-card{background:linear-gradient(120deg,var(--bank-primary),var(--bank-accent))!important;}
+.primary{background:var(--bank-primary)!important;}
+.tab.active{color:var(--bank-primary)!important;border-bottom-color:var(--bank-accent)!important;}
+.pill{background:var(--bank-soft)!important;color:var(--bank-primary)!important;}
+.eyebrow{color:var(--bank-accent)!important;}
