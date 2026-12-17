@@ -402,6 +402,42 @@ window.BANK_REGION_ADDITIONS = {
       "MMK",
       "K",
       "en"
+    ],
+    "NA": [
+      "Namibia",
+      "NAD",
+      "N$",
+      "en"
+    ],
+    "BI": [
+      "Uburundi",
+      "BIF",
+      "FBu",
+      "en"
+    ],
+    "SC": [
+      "Seychelles",
+      "SCR",
+      "₨",
+      "en"
+    ],
+    "KH": [
+      "កម្ពុជា",
+      "KHR",
+      "៛",
+      "en"
+    ],
+    "DZ": [
+      "الجزائر",
+      "DZD",
+      "دج",
+      "en"
+    ],
+    "TL": [
+      "Timor-Leste",
+      "USD",
+      "$",
+      "en"
     ]
   },
   "names": {
@@ -471,7 +507,13 @@ window.BANK_REGION_ADDITIONS = {
     "AZ": "Central Bank of Azerbaijan",
     "JO": "Central Bank of Jordan",
     "LB": "Bank of Beirut",
-    "MM": "Central Bank of Myanmar"
+    "MM": "Central Bank of Myanmar",
+    "NA": "Bank of Namibia",
+    "BI": "Bank of the Republic of Burundi",
+    "SC": "Central Bank of Seychelles",
+    "KH": "National Bank of Cambodia",
+    "DZ": "Bank of Algeria",
+    "TL": "Banco Central de Timor-Leste"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -540,7 +582,13 @@ window.BANK_REGION_ADDITIONS = {
     "AZ": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Azerbaijan%20logo.svg",
     "JO": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Jordan%20logo.svg",
     "LB": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank%20of%20Beirut%20logo.svg",
-    "MM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Myanmar%20logo.svg"
+    "MM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Myanmar%20logo.svg",
+    "NA": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20der%20Bank%20von%20Namibia.svg",
+    "BI": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank%20of%20the%20Republic%20of%20Burundi%20logo.svg",
+    "SC": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Seychelles%20logo.png",
+    "KH": "https://commons.wikimedia.org/wiki/Special:FilePath/National%20bank%20of%20Cambodia%20logo.svg",
+    "DZ": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20of%20the%20Bank%20of%20Algeria.png",
+    "TL": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Banco%20Central%20de%20Timor-Leste.png"
   },
   "themes": {
     "HK": {
@@ -1012,6 +1060,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#007A5E",
       "accent": "#D4B13B",
       "soft": "#007A5E18"
+    },
+    "NA": {
+      "primary": "#912017",
+      "accent": "#A58D39",
+      "soft": "#91201718"
+    },
+    "BI": {
+      "primary": "#1D5A43",
+      "accent": "#D2A33A",
+      "soft": "#1D5A4318"
+    },
+    "SC": {
+      "primary": "#006B8F",
+      "accent": "#E2B43B",
+      "soft": "#006B8F18"
+    },
+    "KH": {
+      "primary": "#174A8B",
+      "accent": "#C62828",
+      "soft": "#174A8B18"
+    },
+    "DZ": {
+      "primary": "#006B54",
+      "accent": "#D2B13B",
+      "soft": "#006B5418"
+    },
+    "TL": {
+      "primary": "#D5A000",
+      "accent": "#B82025",
+      "soft": "#D5A00018"
     }
   }
 };
