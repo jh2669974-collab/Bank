@@ -173,7 +173,7 @@ export const bankLogos = {
   "TM": "https://www.google.com/s2/favicons?domain=centralbank.gov.tm&sz=128",
   "TZ": "https://www.google.com/s2/favicons?domain=bot.go.tz&sz=128",
   "AW": "https://www.google.com/s2/favicons?domain=cbaruba.org&sz=128",
-  "GL": "https://www.google.com/s2/favicons?domain=bankofgreenland.gl&sz=128",
+  "GL": "https://ml-eu.globenewswire.com/Resource/Download/11813fcd-fdaa-47e0-8f22-695781bfcfa9?size=2",
   "HK": "https://commons.wikimedia.org/wiki/Special:FilePath/HSBC_%E6%BB%99%E8%B1%90.svg",
   "US": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg",
   "KR": "https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif",
