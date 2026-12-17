@@ -372,6 +372,36 @@ window.BANK_REGION_ADDITIONS = {
       "OMR",
       "ر.ع",
       "en"
+    ],
+    "GE": [
+      "საქართველო",
+      "GEL",
+      "₾",
+      "en"
+    ],
+    "AZ": [
+      "Azərbaycan",
+      "AZN",
+      "₼",
+      "en"
+    ],
+    "JO": [
+      "الأردن",
+      "JOD",
+      "د.ا",
+      "en"
+    ],
+    "LB": [
+      "لبنان",
+      "LBP",
+      "ل.ل",
+      "en"
+    ],
+    "MM": [
+      "မြန်မာ",
+      "MMK",
+      "K",
+      "en"
     ]
   },
   "names": {
@@ -436,7 +466,12 @@ window.BANK_REGION_ADDITIONS = {
     "KG": "National Bank of the Kyrgyz Republic",
     "XK": "Central Bank of Kosovo",
     "ME": "Central Bank of Montenegro",
-    "OM": "Central Bank of Oman"
+    "OM": "Central Bank of Oman",
+    "GE": "National Bank of Georgia",
+    "AZ": "Central Bank of Azerbaijan",
+    "JO": "Central Bank of Jordan",
+    "LB": "Bank of Beirut",
+    "MM": "Central Bank of Myanmar"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -500,7 +535,12 @@ window.BANK_REGION_ADDITIONS = {
     "KG": "https://commons.wikimedia.org/wiki/Special:FilePath/National%20Bank%20of%20the%20Kyrgyz%20Republic%20logo.svg",
     "XK": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Kosovo.png",
     "ME": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Montenegro%20logo.svg",
-    "OM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Oman%20logo.png"
+    "OM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Oman%20logo.png",
+    "GE": "https://commons.wikimedia.org/wiki/Special:FilePath/National%20Bank%20of%20Georgia%20logo.svg",
+    "AZ": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Azerbaijan%20logo.svg",
+    "JO": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Jordan%20logo.svg",
+    "LB": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank%20of%20Beirut%20logo.svg",
+    "MM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Myanmar%20logo.svg"
   },
   "themes": {
     "HK": {
@@ -947,6 +987,31 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#B51F2B",
       "accent": "#D8B45A",
       "soft": "#B51F2B18"
+    },
+    "GE": {
+      "primary": "#1B4D3E",
+      "accent": "#D6A84B",
+      "soft": "#1B4D3E18"
+    },
+    "AZ": {
+      "primary": "#0072BC",
+      "accent": "#E32636",
+      "soft": "#0072BC18"
+    },
+    "JO": {
+      "primary": "#006B54",
+      "accent": "#D5B23C",
+      "soft": "#006B5418"
+    },
+    "LB": {
+      "primary": "#E30613",
+      "accent": "#1B365D",
+      "soft": "#E3061318"
+    },
+    "MM": {
+      "primary": "#007A5E",
+      "accent": "#D4B13B",
+      "soft": "#007A5E18"
     }
   }
 };
