@@ -1102,3 +1102,8 @@ body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;bor
 #adminSignupForm h2{margin-top:0}
 #headAdminAccounts .customer-admin-card{border-left:4px solid #d4a900}
 #headAdminAccounts [data-head-admin-action]{min-height:40px;margin:4px 6px 4px 0;padding:9px 13px;font-weight:800}
+
+
+/* Always-visible arrow back to language selection on customer sign-in/create-account screen */
+.customer-language-back{position:sticky;top:8px;z-index:30;display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin:0 0 12px;border:1px solid #cbd5e1;border-radius:50%;background:#fff;color:#102b55;font-size:25px;font-weight:800;line-height:1;box-shadow:0 2px 8px rgba(15,35,65,.12);cursor:pointer}
+.customer-language-back:hover,.customer-language-back:focus-visible{background:#edf4fb;border-color:#7b9abb;outline:2px solid currentColor;outline-offset:2px}
