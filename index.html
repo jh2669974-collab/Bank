@@ -50,11 +50,15 @@
 </section>
 <section id="customerIdConfirmView" class="panel auth hidden">
 <p class="eyebrow">CUSTOMER ACCESS</p>
-<h1 id="customerIdHeading">Choose your customer ID</h1>
-<p id="customerIdInstruction" class="muted">Your customer ID has been identified. Continue to open your account.</p>
-<button id="customerIdOption" class="customer-id-option" type="button" aria-pressed="false"><span id="customerIdOptionLabel">Customer ID</span><strong id="customerIdValue">—</strong></button>
+<h1 id="customerIdHeading">Your customer ID</h1>
+<p id="customerIdInstruction" class="muted">Your customer ID has been identified automatically.</p>
+<div id="customerIdOption" class="customer-id-option selected" role="status" aria-live="polite"><span id="customerIdOptionLabel">Customer ID</span><strong id="customerIdValue">—</strong></div>
 <button id="continueCustomerId" class="primary" type="button" disabled>Continue</button>
 <p id="customerIdMessage" class="message" role="status"></p>
+</section>
+<section id="activationView" class="panel auth activation-view hidden" role="status" aria-live="polite">
+<div class="activation-mark" aria-hidden="true">FAST</div>
+<h1 id="activationStatus">Activating…</h1>
 </section>
 <section id="customerView" class="hidden">
 <div class="account-brand-strip"><img id="dashboardBankLogo" class="dashboard-bank-logo" alt="Selected bank logo"><div><strong id="dashboardBankName">FAST</strong><span id="dashboardBankRegion">FAST · UNITED STATES</span></div></div>
