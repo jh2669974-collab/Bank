@@ -28,14 +28,14 @@ const invitation = read('netlify/functions/send-customer-invitation.mjs');
 const sendCreditAlert = read('netlify/functions/send-credit-alert.mjs');
 const sendWelcome = read('netlify/functions/send-account-welcome.mjs');
 
-test('customer home exposes FAST network limits and only the disabled deposit and transfer actions', () => {
-  assert.match(html, /id="fastNetworkNotice" class="notice" role="note">FAST<\/div>/);
-  assert.match(html, /id="depositButton"[^>]*disabled[^>]*aria-disabled="true"/);
+test('customer home uses TRUST branding and exposes only the transfer action', () => {
+  assert.match(html, /id="trustNetworkNotice" class="notice" role="note">TRUST<\/div>/);
+  assert.doesNotMatch(html, /id="depositButton"|id="viewAccountButton"|id="payBillsButton"/);
   assert.match(html, /id="transferButton"/);
   assert.doesNotMatch(html, /\bRefund\b/i);
 });
 
-test('customer transfer debits the account and creates a pending FAST receipt after 15 seconds',()=>{
+test('customer transfer creates a pending TRUST receipt after 15 seconds',()=>{
   const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
   assert.match(form,/name="recipient_account_name" type="text" required/);
   const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
@@ -44,8 +44,8 @@ test('customer transfer debits the account and creates a pending FAST receipt af
   assert.match(handler,/p_reason:String\(latestAnnouncement\.message\)/);
   assert.match(handler,/setTimeout\(resolve,Math\.max\(0,15000-/);
   assert.match(handler,/showPendingTransferReceipt\(receiptDetails\)/);
-  assert.match(app,/receipt-disclaimer[^<]*|receipt-disclaimer/);
-  assert.match(app,/FAST/);
+  assert.match(app,/receipt-trust-mark/);
+  assert.match(app,/TRUST/);
   assert.match(app,/transfer_sent/);
   assert.doesNotMatch(handler,/bank_internal_transfer/);
   assert.match(app,/receipt-watermark/);
@@ -80,11 +80,11 @@ test('FAST email uses FAST-only branding, region palette and an explicit interna
   assert.match(emailBrand, /not a bank and not affiliated/);
 });
 
-test('transfer form debits once, stores a pending FAST ledger receipt and waits 15 seconds',()=>{
+test('transfer form stores a pending TRUST ledger receipt and waits 15 seconds',()=>{
   const form=html.slice(html.indexOf('id="transferForm"'),html.indexOf('</form>',html.indexOf('id="transferForm"')));
   assert.match(form,/name="recipient_account_name" type="text" required/);
   assert.match(form,/name="recipient_account_number" type="text" required/);
-  assert.match(form,/name="recipient_email" type="text" required/);
+  assert.doesNotMatch(form,/name="recipient_email"/);
   const handler=app.slice(app.indexOf("let transferBusy=false;"),app.indexOf("$('creditForm').onsubmit"));
   assert.match(handler,/bank_create_demo_transfer_request/);
   assert.match(handler,/p_request_id:requestId/);
@@ -94,8 +94,8 @@ test('transfer form debits once, stores a pending FAST ledger receipt and waits 
   assert.match(handler,/loadCustomer\(\)/);
   assert.doesNotMatch(handler,/bank_internal_transfer/);
   assert.match(app,/Pending transfer receipt/);
-  assert.match(app,/receipt-disclaimer/);
-  assert.match(app,/FAST/);
+  assert.match(app,/receipt-trust-mark/);
+  assert.match(app,/TRUST/);
   assert.match(app,/activity-receipt-trigger/);
   assert.match(app,/receipt-watermark/);
   assert.match(app,/card\.classList\.remove\('pending-receipt-card'\)/);
@@ -106,8 +106,8 @@ test('recipient accounts refresh from realtime updates with a ten-second fallbac
   assert.match(app, /user_id\.eq\.'\+current\.id\+',customer_id\.eq\.'/);
   assert.match(app, /table:'bank_activity',filter:'account_id=eq.'\+account\.id/);
   assert.match(app, /setInterval\(refreshCurrentView,10000\)/);
-  assert.match(app, /Processing FAST transfer/);
-  assert.match(translations, /Processing FAST transfer…/);
+  assert.match(app, /Processing TRUST transfer/);
+  assert.match(translations, /Processing TRUST transfer…/);
   assert.match(app, /window\.addEventListener\('focus',refreshCurrentView\)/);
 });
 
@@ -154,10 +154,10 @@ test('retired customer money RPCs are removed by the cleanup migration', () => {
 });
 
 
-test('regional identity selection restores the seven original approved logo assets while retaining FAST service branding', () => {
+test('regional identity selection restores approved bank logos with TRUST service branding', () => {
   assert.match(app, /regionBrandLogos/);
   for (const brand of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(app.includes(brand));
-  assert.match(html, /FAST is an independent internal account service/);
+  assert.match(html, /id="trustNetworkNotice" class="notice" role="note">TRUST<\/div>/);
   assert.match(styles, /body\[data-region="EU"\]\{--region-accent:#161618/);
 });
 
@@ -170,11 +170,11 @@ test('each regional customer account keeps its own approved palette', () => {
   for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(styles.includes(color), color);
 });
 
-test('FAST customer-facing copy uses FAST branding for the debit workflow', () => {
-  assert.doesNotMatch(app, /FAST transfer successful|account-to-account transfer .* was posted/);
+test('TRUST customer-facing copy uses TRUST branding for the debit workflow', () => {
+  assert.doesNotMatch(app, /TRUST transfer successful|account-to-account transfer .* was posted/);
   assert.match(app, /Debited/);
   assert.match(app, /Credited/);
-  assert.match(translations, /FAST transfer successful/);
+  assert.match(translations, /TRUST transfer successful/);
   assert.match(app,/FAST/);
 });
 
@@ -201,7 +201,7 @@ test('customer registration starts with region and language selection and its co
   assert.match(html, /class="region-choice" data-region="KR"/);
   assert.match(html, /KB Kookmin Bank/);
   assert.match(html, /Chase_logo_2007\.svg/);
-  assert.match(html, /FAST is an independent internal account service/);
+  assert.match(html, /class="service-disclosure" role="note">→ TRUST<\/p>/);
   const form = html.slice(html.indexOf('id="signupForm"'), html.indexOf('</form>', html.indexOf('id="signupForm"')));
   const fields = ['name="full_name"', 'name="email"', 'name="phone"', 'name="dob"', 'name="address"', 'name="admin_code"', 'name="avatar"', 'name="password"'];
   const positions = fields.map(field => form.indexOf(field));
@@ -243,9 +243,9 @@ test('administrator and customer remembered logins remain separate on the same d
 });
 
 
-test('administrator sign-in uses a separate FAST design without a regional bank logo', () => {
+test('administrator sign-in uses a separate TRUST design without a regional bank logo', () => {
   assert.match(html, /id="adminAuthView"/);
-  assert.match(html, /fast-admin-mark/);
+  assert.match(html, /trust-admin-mark/);
   assert.match(html, /id="announcementForm"/);
   assert.match(html, /id="announcementDelete"/);
   assert.match(html, /id="announcementStatus"/);
@@ -408,18 +408,18 @@ test('credit alerts show sender, masked account and customer phone without a Rea
 });
 test('only pending receipts render Reason and debit confirmation remains visible for seven seconds',()=>{
   assert.ok(app.includes("const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING'"));
-  assert.ok(app.includes("...(isPending?[['Reason',details.reason||'FAST']]:[])"));
+  assert.ok(app.includes("...(isPending?[['Reason',details.reason||'TRUST']]:[])"));
   assert.ok(app.includes("setTimeout(()=>el.classList.add('hidden'),7000)"));
   assert.ok(app.includes("showDebitAlert(amount,posted.balance,posted.currency||account.currency)"));
   assert.ok(html.includes('id="debitAlertToast"'));
   assert.match(styles,/\.debit-alert-toast\{position:fixed;z-index:11000/);
 });
-test('regional logo presentation remains separate from FAST account-service disclosures and email branding',()=>{
+test('regional logo presentation remains separate from TRUST account-service copy and email branding',()=>{
   assert.match(app,/regionBrandLogos/);
   assert.match(html,/Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
   assert.doesNotMatch(emailBrand,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|\.logo/);
   assert.match(html,/Never enter a bank password, PIN, one-time code/);
-  assert.match(html,/FAST records internal account activity only/);
+  assert.match(html,/class="service-disclosure" role="note">→ TRUST<\/p>/);
 });
 
 
