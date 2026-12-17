@@ -27,3 +27,6 @@ regions.KE=["Kenya","KES","KSh","en"]; regionBrandNames.KE="Equity Bank"; region
 regions.GH=["Ghana","GHS","GH₵","en"]; regionBrandNames.GH="Agricultural Development Bank"; regionBrandLogos.GH="https://commons.wikimedia.org/wiki/Special:FilePath/Agricultural%20Development%20Bank%20of%20Ghana%20(ADB)%20logo.jpg";
 regions.VN=["Việt Nam","VND","₫","en"]; regionBrandNames.VN="BIDV"; regionBrandLogos.VN="https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20BIDV.svg";
 regions.AR=["Argentina","ARS","$","en"]; regionBrandNames.AR="Banco de la Nación Argentina"; regionBrandLogos.AR="https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Naci%C3%B3n.svg";
+
+regions.CL=["Chile","CLP","$","en"]; regionBrandNames.CL="Banco de Chile"; regionBrandLogos.CL="https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20de%20Chile%20Logotipo.svg";
+regions.CO=["Colombia","COP","$","en"]; regionBrandNames.CO="Bancolombia"; regionBrandLogos.CO="https://commons.wikimedia.org/wiki/Special:FilePath/Bancolombia%20logo.svg";
