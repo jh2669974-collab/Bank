@@ -365,7 +365,19 @@ async function load(){
 }
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
- const a=await loadAccount(),r=regions[profile.country]||regions.US;
+ const regionCode=profile.country||selectedRegion||'US';
+ selectedRegion=regionCode;
+ document.body.dataset.region=regionCode;
+ const regionTheme=window.BANK_REGION_ADDITIONS?.themes?.[regionCode]||{};
+ const regionPrimary=regionTheme.primary||'#145da0';
+ const regionAccent=regionTheme.accent||regionPrimary;
+ const regionSoft=regionTheme.soft||regionPrimary+'18';
+ document.documentElement.style.setProperty('--region-accent',regionAccent);
+ document.documentElement.style.setProperty('--region-navy',regionPrimary);
+ document.documentElement.style.setProperty('--region-border',regionPrimary+'35');
+ document.documentElement.style.setProperty('--region-soft',regionSoft);
+ const brand=applyRegionBrand(regionCode);
+ const a=await loadAccount(),r=regions[regionCode]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
  $('regionLabel').textContent=r[0];
  $('currencyLabel').textContent=a.currency;
@@ -596,6 +608,7 @@ function showTransferNotice(subject,message){
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
@@ -610,7 +623,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -1336,6 +1349,7 @@ function showTransferNotice(subject,message){
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
@@ -1350,7 +1364,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -2076,6 +2090,7 @@ function showTransferNotice(subject,message){
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
@@ -2090,7 +2105,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -2816,6 +2831,7 @@ function showTransferNotice(subject,message){
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
@@ -2830,7 +2846,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -3556,6 +3572,7 @@ function showTransferNotice(subject,message){
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
@@ -3570,7 +3587,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -4296,6 +4313,7 @@ function showTransferNotice(subject,message){
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
@@ -4310,7 +4328,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -5036,6 +5054,7 @@ function showTransferNotice(subject,message){
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
@@ -5050,7 +5069,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -5776,6 +5795,7 @@ function showTransferNotice(subject,message){
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
@@ -5790,7 +5810,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -6516,6 +6536,7 @@ function showTransferNotice(subject,message){
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
@@ -6530,7 +6551,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -7256,6 +7277,7 @@ function showTransferNotice(subject,message){
 function showPendingTransferReceipt(details){
  const code=selectedRegion||'US';
  const accents={US:'#005EB8',KR:'#FFBC00',JP:'#E60000',TH:'#00A950',EU:'#252525',MX:'#001391',GB:'#DB0011'};
+ const receiptAccent=window.BANK_REGION_ADDITIONS?.themes?.[code]?.primary||accents[code]||'#145da0';
  const region=regions[code]?.[0]||'Selected region';
  const locale=regions[code]?.[3]||'en';
  const currency=details.currency||'USD';
@@ -7270,7 +7292,7 @@ function showPendingTransferReceipt(details){
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
