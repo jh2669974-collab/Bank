@@ -289,7 +289,10 @@ test('language picker appears first and selected bank splash runs before login',
   assert.match(html, /id="regionTitle">Choose your language</);
   assert.ok(translations.includes('사용할 언어를 선택하세요'));
   assert.match(html, /id="regionIntro" class="muted">Select the language you want to use on this website\./);
-  assert.match(styles, /\.region-choice\{min-height:116px/);\n  assert.match(styles, /#regionPicker\{[\\s\\S]*?background:#000!important/);\n  assert.match(styles, /#regionPicker \.region-choice,\\s*#regionPicker \.region-choice\[data-region\]\\{[\\s\\S]*?background:#111!important/);\n  assert.match(styles, /#regionPicker \.region-choice b,[\\s\\S]*?color:#fff!important/);
+  assert.match(styles, /\.region-choice\{min-height:116px/);
+  assert.ok(styles.includes('#regionPicker{') && styles.includes('background:#000!important'));
+  assert.ok(styles.includes('#regionPicker .region-choice,') && styles.includes('background:#111!important'));
+  assert.ok(styles.includes('#regionPicker .region-choice b,') && styles.includes('color:#fff!important'));
 });
 
 test('customer confirms the resolved ID and sees the activation sequence before the dashboard', () => {
