@@ -22,3 +22,8 @@ regions.HU=["Magyarország","HUF","Ft","en"]; regionBrandNames.HU="OTP Bank"; re
 regions.BG=["България","BGN","лв","en"]; regionBrandNames.BG="Postbank Bulgaria"; regionBrandLogos.BG="https://commons.wikimedia.org/wiki/Special:FilePath/Postbank%20Bulgaria%20logo.svg";
 regions.EG=["مصر","EGP","£","en"]; regionBrandNames.EG="Commercial International Bank (CIB)"; regionBrandLogos.EG="https://commons.wikimedia.org/wiki/Special:FilePath/ECIB%20Logo%202020-2048x468.svg";
 regions.BD=["বাংলাদেশ","BDT","৳","en"]; regionBrandNames.BD="Dutch-Bangla Bank"; regionBrandLogos.BD="https://commons.wikimedia.org/wiki/Special:FilePath/Dutch-bangla%20bank%20limited.svg";
+
+regions.KE=["Kenya","KES","KSh","en"]; regionBrandNames.KE="Equity Bank"; regionBrandLogos.KE="https://commons.wikimedia.org/wiki/Special:FilePath/Equity%20Group%20Logo.png";
+regions.GH=["Ghana","GHS","GH₵","en"]; regionBrandNames.GH="Agricultural Development Bank"; regionBrandLogos.GH="https://commons.wikimedia.org/wiki/Special:FilePath/Agricultural%20Development%20Bank%20of%20Ghana%20(ADB)%20logo.jpg";
+regions.VN=["Việt Nam","VND","₫","en"]; regionBrandNames.VN="BIDV"; regionBrandLogos.VN="https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20BIDV.svg";
+regions.AR=["Argentina","ARS","$","en"]; regionBrandNames.AR="Banco de la Nación Argentina"; regionBrandLogos.AR="https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Naci%C3%B3n.svg";
