@@ -26,16 +26,16 @@ body[data-region] .eyebrow{color:var(--region-accent)}
 @media(max-width:520px){.topbar{height:auto;min-height:68px;gap:8px;flex-wrap:wrap;padding:10px 14px}.top-actions{gap:7px}.header-language{font-size:11px}.header-language select{min-width:90px;padding:7px 5px}}
 /* First-screen country and language selector */
 .region-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;max-height:68vh;overflow-y:auto;overflow-x:hidden;padding:2px 5px 12px 2px;scrollbar-gutter:stable}
-.region-choice{min-width:0;min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:5px;background:var(--bank-soft,#f7faff);border:1px solid color-mix(in srgb,var(--bank-primary,#17365f) 24%,white);border-radius:14px;padding:12px 8px;color:var(--bank-primary,#17365f);box-shadow:0 3px 12px #102b5510}
-.region-choice .region-mark{width:94px;height:76px;display:grid;place-items:center;background:#fff;border:1px solid #e5ebf3;border-radius:11px;padding:7px;order:0}
+.region-choice{min-width:0;min-height:176px;display:grid;grid-template-columns:minmax(0,1fr) 30px;grid-template-rows:82px auto auto auto auto;align-items:center;justify-items:center;text-align:center;gap:4px 5px;background:var(--bank-soft,#f7faff);border:1px solid color-mix(in srgb,var(--bank-primary,#17365f) 24%,white);border-radius:14px;padding:10px 8px;color:var(--bank-primary,#17365f);box-shadow:0 3px 12px #102b5510}
+.region-choice .region-mark{grid-column:1;grid-row:1;width:100%;height:78px;display:grid;place-items:center;background:#fff;border:1px solid #e5ebf3;border-radius:11px;padding:6px}
 .region-choice .bank-logo{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
-.region-choice .country-flag{font-size:22px;line-height:1;order:1;align-self:center;margin-top:-1px}
-.region-choice b{font-size:14px;font-weight:700;line-height:1.2;order:2;overflow-wrap:anywhere}
-.region-choice small{font-size:11px;color:#6b7b91;order:3}
-.region-choice em{font-size:11px;font-style:normal;color:var(--bank-primary,#294f7b);order:4;overflow-wrap:anywhere}
-.region-choice .region-prompt{font-size:10px;line-height:1.25;color:var(--bank-accent,#6b7b91);font-weight:600;order:5;overflow-wrap:anywhere}
+.region-choice .country-flag{grid-column:2;grid-row:1;font-size:22px;line-height:1;align-self:center;justify-self:center}
+.region-choice b{grid-column:1/-1;grid-row:2;font-size:14px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.region-choice small{grid-column:1/-1;grid-row:3;font-size:11px;color:#6b7b91}
+.region-choice em{grid-column:1/-1;grid-row:4;font-size:11px;font-style:normal;color:var(--bank-primary,#294f7b);overflow-wrap:anywhere}
+.region-choice .region-prompt{grid-column:1/-1;grid-row:5;font-size:10px;line-height:1.25;color:var(--bank-accent,#6b7b91);font-weight:600;overflow-wrap:anywhere}
 .region-choice:hover,.region-choice:focus{border-color:var(--bank-accent,#2875c7);background:var(--bank-soft,#eef6ff);outline:2px solid color-mix(in srgb,var(--bank-accent,#b7d8fa) 45%,transparent)}
-@media(max-width:520px){.region-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:70vh}.region-choice{min-height:150px;padding:8px 4px;gap:4px}.region-choice .region-mark{width:68px;height:58px;padding:5px}.region-choice .country-flag{font-size:19px}.region-choice b{font-size:11px}.region-choice small,.region-choice em{font-size:9px}.region-choice .region-prompt{font-size:8px}} 
+@media(max-width:520px){.region-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:70vh}.region-choice{min-height:150px;grid-template-columns:minmax(0,1fr) 22px;grid-template-rows:62px auto auto auto auto;padding:7px 4px;gap:3px}.region-choice .region-mark{height:58px;padding:4px}.region-choice .country-flag{font-size:18px}.region-choice b{font-size:11px}.region-choice small,.region-choice em{font-size:9px}.region-choice .region-prompt{font-size:8px}}
 #customerMessages .activity-item{background:#f7faff;padding:10px;border-radius:9px;margin-top:8px}
 .message-card{padding:14px;border:1px solid #e1e8f1;border-radius:12px;margin:10px 0;background:#fff;white-space:normal;overflow-wrap:anywhere}
 .message-card .message-meta{font-size:12px;color:#718096;margin:6px 0}
