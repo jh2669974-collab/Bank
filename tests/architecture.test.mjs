@@ -373,7 +373,9 @@ test('credit email uses TRUST identity and selected-bank email branding',()=>{
   assert.match(sendCreditAlert,/Your available account balance is/);
   assert.match(sendCreditAlert,/Thanks for banking with us/);
   assert.doesNotMatch(emailBrand,/not a bank and not affiliated|not settled through external bank networks/);
-  assert.match(emailBrand,/attachments:inlineLogo\?\[inlineLogo\]:\[\]/);\n  assert.match(emailBrand,/cid:\+cid/);\n  assert.match(emailBrand,/TRUST Account Services/);
+  assert.ok(emailBrand.includes('attachments:inlineLogo?[inlineLogo]:[]'));
+  assert.ok(emailBrand.includes('cid:'+ 'cid'));
+  assert.match(emailBrand,/TRUST Account Services/);
   assert.doesNotMatch(emailBrand,/not a bank and not affiliated|not settled through external bank networks/);
 });
 
