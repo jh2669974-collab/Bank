@@ -109,7 +109,7 @@ async function showBrandSplash(code){
  if(remaining)await new Promise(resolve=>setTimeout(resolve,remaining));
  splash.classList.add('hidden');splash.setAttribute('aria-hidden','true');
 }
-function syncLoginIdentity(){const saved=localStorage.getItem('bankLoginEmail')||'';const email=$('loginForm').elements.email;email.type=saved?'hidden':'email';email.required=!saved;email.value=saved;$('loginEmailLabel').classList.toggle('hidden',Boolean(saved))}
+function syncLoginIdentity(){const email=$('loginForm').elements.email;email.type='hidden';email.required=false;email.value='';$('loginEmailLabel').classList.add('hidden')}
 function syncAdminLoginIdentity(){const saved=localStorage.getItem('bankAdminLoginEmail')||'';const email=$('loginForm').elements.email;email.type='email';email.required=true;email.autocomplete='username';email.value=saved;$('loginEmailLabel').classList.remove('hidden')}
 async function chooseRegion(code){
  selectedRegion=code;selectedLanguage=regions[code][3];updateFastNetworkNotice();localStorage.setItem('bankSelectedRegion',code);
@@ -201,14 +201,39 @@ $('signupForm').onsubmit=async e=>{
   localStorage.setItem('bankLoginEmail',String(f.get('email')).trim().toLowerCase());localStorage.setItem('bankSelectedRegion',selectedRegion);
   let avatar=null;if(f.get('avatar')?.size)avatar=await uploadAvatar(signupUser.id,f.get('avatar'));
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
-  let welcomeEmailNotice='';const {data:{session}}=await sb.auth.getSession();
+  const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
+  const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
  }catch(err){$('authMessage').textContent=err.message||'Account setup failed.'}
 };
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
-$('loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const rememberedEmail=adminLoginRequested?localStorage.getItem('bankAdminLoginEmail'):localStorage.getItem('bankLoginEmail');const email=String(f.get('email')||rememberedEmail||'').trim().toLowerCase();if(!email){$('authMessage').textContent=adminLoginRequested?'Enter your administrator email and password on this device.':'Enter your registered customer email and password on a new device. After the first successful sign-in, this device can remember your email for password-only return login.';return}$('authMessage').textContent='Signing in…';if(!adminLoginRequested)sessionStorage.removeItem('bankCustomerIdConfirmed');
-const {error}=await sb.auth.signInWithPassword({email,password:f.get('password')});if(error){$('authMessage').textContent=error.message;return}localStorage.setItem(adminLoginRequested?'bankAdminLoginEmail':'bankLoginEmail',email);if(adminLoginRequested)localStorage.setItem('bankAdminMode','true');else localStorage.removeItem('bankAdminMode');};
+$('loginForm').onsubmit=async e=>{
+ e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
+ $('authMessage').textContent='Checking your FAST password…';
+ if(!adminLoginRequested){
+  sessionStorage.removeItem('bankCustomerIdConfirmed');
+  try{
+   const response=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{
+    method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY},
+    body:JSON.stringify({action:'login',password})
+   });
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
+   if(error)throw error;
+   localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  return;
+ }
+ const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
+ if(!email){$('authMessage').textContent='Enter your email and password.';return}
+ const {error}=await sb.auth.signInWithPassword({email,password});
+ if(error){$('authMessage').textContent=error.message;return}
+ localStorage.setItem('bankAdminLoginEmail',email);localStorage.setItem('bankAdminMode','true');
+};
 $('linkThisDeviceBtn').onclick=()=>{
  $('loginForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');
  $('linkThisDeviceBtn').classList.add('hidden');$('deviceLinkPanel').classList.remove('hidden');
@@ -322,9 +347,9 @@ async function load(){
   await loadAccount();
   const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
-  $('customerIdOption').classList.remove('selected');
-  $('customerIdOption').setAttribute('aria-pressed','false');
-  $('continueCustomerId').disabled=true;
+  $('customerIdOption').classList.add('selected');
+  $('customerIdOption').setAttribute('aria-pressed','true');
+  $('continueCustomerId').disabled=false;
   $('customerIdMessage').textContent='';
   if(sessionStorage.getItem('bankCustomerIdConfirmed')===current.id){
     view('customerView');await loadCustomer();setupRealtime();
