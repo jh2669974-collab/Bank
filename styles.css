@@ -833,3 +833,47 @@ body[data-region="PH"] #customerView #activity{border-top:4px solid var(--region
 #customerView .transaction-panel .transaction-form{width:100%;max-width:720px;margin:0 auto;background:#fff}
 #customerView .transaction-panel .transaction-form label{display:block;margin:0 0 14px}
 #customerView .transaction-panel .transaction-form input,#customerView .transaction-panel .transaction-form select{width:100%;min-height:46px}
+
+
+/* Distinct bank dashboard compositions: selected bank identity drives the layout family. */
+#customerView .region-dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#customerView .region-dashboard>.region-balance{grid-area:balance}
+#customerView .region-dashboard>.customer-welcome{grid-area:welcome}
+#customerView .region-dashboard>.customer-quick-actions{grid-area:actions}
+#customerView .region-dashboard>.transaction-panel{grid-area:transfer}
+#customerView .region-dashboard>.settings-panel{grid-area:settings}
+#customerView .region-dashboard>.region-details{grid-area:history}
+body[data-bank-layout="chase"] #customerView .region-dashboard,
+body[data-bank-layout="rbc"] #customerView .region-dashboard,
+body[data-bank-layout="commbank"] #customerView .region-dashboard{
+ grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);
+ grid-template-areas:"balance welcome" "balance actions" "history history" "transfer transfer" "settings settings";
+ align-items:start
+}
+body[data-bank-layout="chase"] #customerView .region-balance,
+body[data-bank-layout="rbc"] #customerView .region-balance,
+body[data-bank-layout="commbank"] #customerView .region-balance{min-height:220px}
+body[data-bank-layout="hsbc"] #customerView .region-dashboard,
+body[data-bank-layout="santander"] #customerView .region-dashboard,
+body[data-bank-layout="bdo"] #customerView .region-dashboard{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ grid-template-areas:"welcome welcome" "balance balance" "actions actions" "history history" "transfer transfer" "settings settings"
+}
+body[data-bank-layout="deutsche"] #customerView .region-dashboard,
+body[data-bank-layout="ubs"] #customerView .region-dashboard,
+body[data-bank-layout="unicredit"] #customerView .region-dashboard{
+ grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);
+ grid-template-areas:"welcome welcome" "balance history" "actions history" "transfer transfer" "settings settings";
+ align-items:stretch
+}
+body[data-bank-layout="access"] #customerView .region-dashboard{
+ grid-template-columns:minmax(0,1fr);
+ grid-template-areas:"welcome" "balance" "actions" "history" "transfer" "settings"
+}
+body[data-bank-layout="access"] #customerView .region-balance{border-top:5px solid #F36F21}
+body[data-bank-layout="access"] #customerView .customer-welcome{padding:6px 2px}
+body[data-bank-layout="access"] #customerView .customer-quick-actions{max-width:420px}
+@media(max-width:700px){
+ #customerView .region-dashboard,
+ body[data-bank-layout] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"welcome" "balance" "actions" "history" "transfer" "settings"}
+}
