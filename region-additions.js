@@ -720,6 +720,42 @@ window.BANK_REGION_ADDITIONS = {
       "HTG",
       "G",
       "fr"
+    ],
+    "HN": [
+      "Honduras",
+      "HNL",
+      "L",
+      "es"
+    ],
+    "GT": [
+      "Guatemala",
+      "GTQ",
+      "Q",
+      "es"
+    ],
+    "NI": [
+      "Nicaragua",
+      "NIO",
+      "C$",
+      "es"
+    ],
+    "GQ": [
+      "Guinea Ecuatorial",
+      "XAF",
+      "FCFA",
+      "es"
+    ],
+    "CF": [
+      "République centrafricaine",
+      "XAF",
+      "FCFA",
+      "fr"
+    ],
+    "LY": [
+      "ليبيا",
+      "LYD",
+      "ل.د",
+      "ar"
     ]
   },
   "names": {
@@ -842,7 +878,13 @@ window.BANK_REGION_ADDITIONS = {
     "BZ": "Central Bank of Belize",
     "BB": "Central Bank of Barbados",
     "BS": "Central Bank of The Bahamas",
-    "HT": "Banque de la République d'Haïti"
+    "HT": "Banque de la République d'Haïti",
+    "HN": "Central Bank of Honduras",
+    "GT": "Banco de Guatemala",
+    "NI": "Banco Central de Nicaragua",
+    "GQ": "Bank of Central African States (BEAC)",
+    "CF": "Bank of Central African States (BEAC)",
+    "LY": "Central Bank of Libya"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -964,7 +1006,13 @@ window.BANK_REGION_ADDITIONS = {
     "BZ": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Belize_logo.png",
     "BB": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Barbados_logo.png",
     "BS": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_the_Bahamas_logo.png",
-    "HT": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_de_la_R%C3%A9publique_d%27Ha%C3%AFti_logo.png"
+    "HT": "https://commons.wikimedia.org/wiki/Special:FilePath/Banque_de_la_R%C3%A9publique_d%27Ha%C3%AFti_logo.png",
+    "HN": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_Central_de_Honduras_logo.png",
+    "GT": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_de_Guatemala_logo.svg",
+    "NI": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_Central_de_Nicaragua_logo.png",
+    "GQ": "https://commons.wikimedia.org/wiki/Special:FilePath/BEAC_logo.svg",
+    "CF": "https://commons.wikimedia.org/wiki/Special:FilePath/BEAC_logo.svg",
+    "LY": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Libya_logo.png"
   },
   "themes": {
     "HK": {
@@ -1701,6 +1749,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#164B87",
       "accent": "#D33A43",
       "soft": "#164B8718"
+    },
+    "HN": {
+      "primary": "#0056A6",
+      "accent": "#00A6D6",
+      "soft": "#E6F4FA"
+    },
+    "GT": {
+      "primary": "#4997D0",
+      "accent": "#1B75BB",
+      "soft": "#EAF5FC"
+    },
+    "NI": {
+      "primary": "#0067A5",
+      "accent": "#00A3C7",
+      "soft": "#E8F5FA"
+    },
+    "GQ": {
+      "primary": "#16734A",
+      "accent": "#D7A62A",
+      "soft": "#EAF5EE"
+    },
+    "CF": {
+      "primary": "#2455A4",
+      "accent": "#E0B23C",
+      "soft": "#EEF2FA"
+    },
+    "LY": {
+      "primary": "#C62828",
+      "accent": "#159B62",
+      "soft": "#FCEEEF"
     }
   }
 };
