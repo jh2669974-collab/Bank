@@ -1,6 +1,6 @@
 (async () => {
 const $=id=>document.getElementById(id),cfg=window.BANK_CONFIG||{};
-const regions={US:['United States','USD','
+const regions={US:['United States','USD','$','en'],KR:['대한민국','KRW','₩','ko'],JP:['日本','JPY','¥','ja'],TH:['ประเทศไทย','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['México','MXN','$','es'],GB:['United Kingdom','GBP','£','en'],NG:['Nigeria','NGN','₦','en'],AU:['Australia','AUD','$','en'],IN:['भारत','INR','₹','en'],HK:['香港','HKD','HK$','en']};
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
 function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
