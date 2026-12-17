@@ -101,7 +101,7 @@ async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
  $('splashBrandName').textContent='FAST';
- $('splashBrandRegion').textContent='Independent account services · '+brand.region;
+ $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
  const started=Date.now();
