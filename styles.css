@@ -1034,3 +1034,56 @@ body[data-bank-layout="ubs"] #customerView .account-brand-strip{border:0 0 0 1px
 body[data-bank-layout="ubs"] #customerView .region-balance{border-radius:8px;box-shadow:0 7px 20px rgba(0,0,0,.07);outline:inset 0 0 0 1px var(--region-soft)}
 body[data-bank-layout="ubs"] #customerView .customer-quick-actions .quick-action{border-radius:8px;box-shadow:0 7px 20px rgba(0,0,0,.07);border:1px solid var(--region-border,var(--bank-soft))}
 body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;border:1px solid var(--region-border,var(--bank-soft));box-shadow:0 7px 20px rgba(0,0,0,.07)}
+
+
+/* High-contrast language and country selection screen. */
+#regionPicker{
+  background:#000!important;
+  color:#fff!important;
+  border:1px solid #343434!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.42)!important;
+}
+#regionPicker #regionTitle,
+#regionPicker #regionIntro,
+#regionPicker .region-picker-heading,
+#regionPicker .muted{
+  color:#fff!important;
+}
+#regionPicker .region-choices{
+  background:#000!important;
+  scrollbar-color:#777 #171717;
+}
+#regionPicker .region-choice,
+#regionPicker .region-choice[data-region]{
+  background:#111!important;
+  color:#fff!important;
+  border:1px solid #555!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.55)!important;
+}
+#regionPicker .region-choice b,
+#regionPicker .region-choice small,
+#regionPicker .region-choice em,
+#regionPicker .region-choice .region-prompt{
+  color:#fff!important;
+}
+#regionPicker .region-choice .region-mark{
+  background:#fff!important;
+  border:1px solid #777!important;
+  border-radius:9px!important;
+  padding:4px!important;
+}
+#regionPicker .region-choice:hover,
+#regionPicker .region-choice:focus-visible{
+  background:#202020!important;
+  border-color:#fff!important;
+  outline:2px solid #fff!important;
+  outline-offset:2px!important;
+}
+#regionPicker .region-choice:active{
+  background:#292929!important;
+}
+#regionPicker .admin-hold-button{
+  background:#f2c94c!important;
+  color:#171717!important;
+  border:1px solid #ffe07a!important;
+}
