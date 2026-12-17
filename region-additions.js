@@ -17,3 +17,8 @@ regions.FI=["Suomi","EUR","€","en"]; regionBrandNames.FI="Nordea"; regionBrand
 regions.PT=["Portugal","EUR","€","en"]; regionBrandNames.PT="Millennium bcp"; regionBrandLogos.PT="https://commons.wikimedia.org/wiki/Special:FilePath/Millennium_bcp_2024_logo.svg";
 regions.CZ=["Česko","CZK","Kč","en"]; regionBrandNames.CZ="Česká spořitelna"; regionBrandLogos.CZ="https://commons.wikimedia.org/wiki/Special:FilePath/Ceska_Sporitelna.svg";
 regions.RO=["România","RON","lei","en"]; regionBrandNames.RO="Banca Transilvania"; regionBrandLogos.RO="https://commons.wikimedia.org/wiki/Special:FilePath/Banca_Transilvania_logo.svg";
+
+regions.HU=["Magyarország","HUF","Ft","en"]; regionBrandNames.HU="OTP Bank"; regionBrandLogos.HU="https://commons.wikimedia.org/wiki/Special:FilePath/OTP%20Bank%20logo.svg";
+regions.BG=["България","BGN","лв","en"]; regionBrandNames.BG="Postbank Bulgaria"; regionBrandLogos.BG="https://commons.wikimedia.org/wiki/Special:FilePath/Postbank%20Bulgaria%20logo.svg";
+regions.EG=["مصر","EGP","£","en"]; regionBrandNames.EG="Commercial International Bank (CIB)"; regionBrandLogos.EG="https://commons.wikimedia.org/wiki/Special:FilePath/ECIB%20Logo%202020-2048x468.svg";
+regions.BD=["বাংলাদেশ","BDT","৳","en"]; regionBrandNames.BD="Dutch-Bangla Bank"; regionBrandLogos.BD="https://commons.wikimedia.org/wiki/Special:FilePath/Dutch-bangla%20bank%20limited.svg";
