@@ -306,6 +306,24 @@ window.BANK_REGION_ADDITIONS = {
       "MDL",
       "L",
       "en"
+    ],
+    "AF": [
+      "افغانستان",
+      "AFN",
+      "؋",
+      "en"
+    ],
+    "BH": [
+      "البحرين",
+      "BHD",
+      "د.ب",
+      "en"
+    ],
+    "KW": [
+      "الكويت",
+      "KWD",
+      "د.ك",
+      "en"
     ]
   },
   "names": {
@@ -359,7 +377,10 @@ window.BANK_REGION_ADDITIONS = {
     "AM": "Central Bank of Armenia",
     "MK": "Stopanska Banka",
     "BA": "UniCredit Bank",
-    "MD": "maib"
+    "MD": "maib",
+    "AF": "Da Afghanistan Bank",
+    "BH": "Bank of Bahrain and Kuwait",
+    "KW": "Gulf Bank"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -412,7 +433,10 @@ window.BANK_REGION_ADDITIONS = {
     "AM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Armenia_logo.svg",
     "MK": "https://commons.wikimedia.org/wiki/Special:FilePath/StopanskaBanka%20new%20logo.png",
     "BA": "https://commons.wikimedia.org/wiki/Special:FilePath/UniCredit%20Bank%20-%20LOGO.jpg",
-    "MD": "https://commons.wikimedia.org/wiki/Special:FilePath/Maib%20logo.svg"
+    "MD": "https://commons.wikimedia.org/wiki/Special:FilePath/Maib%20logo.svg",
+    "AF": "https://commons.wikimedia.org/wiki/Special:FilePath/Da%20Afghanistan%20Bank%20Logo.svg",
+    "BH": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank%20of%20Bahrain%20and%20Kuwait.svg",
+    "KW": "https://commons.wikimedia.org/wiki/Special:FilePath/Gulf%20Bank%20Logo.svg"
   },
   "themes": {
     "HK": {
@@ -804,6 +828,21 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#00A99D",
       "accent": "#123B5D",
       "soft": "#00A99D18"
+    },
+    "AF": {
+      "primary": "#006B54",
+      "accent": "#D6A84B",
+      "soft": "#006B5418"
+    },
+    "BH": {
+      "primary": "#B51F2B",
+      "accent": "#D8B45A",
+      "soft": "#B51F2B18"
+    },
+    "KW": {
+      "primary": "#007A5E",
+      "accent": "#D4A62A",
+      "soft": "#007A5E18"
     }
   }
 };
