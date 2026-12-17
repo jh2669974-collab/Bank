@@ -1396,7 +1396,7 @@ window.BANK_REGION_ADDITIONS = {
     "TM": "https://www.google.com/s2/favicons?domain=centralbank.gov.tm&sz=128",
     "TZ": "https://www.google.com/s2/favicons?domain=bot.go.tz&sz=128",
     "AW": "https://www.google.com/s2/favicons?domain=cbaruba.org&sz=128",
-    "GL": "https://www.google.com/s2/favicons?domain=bankofgreenland.gl&sz=128"
+    "GL": "https://ml-eu.globenewswire.com/Resource/Download/11813fcd-fdaa-47e0-8f22-695781bfcfa9?size=2"
   },
   "themes": {
     "HK": {
