@@ -1008,6 +1008,42 @@ window.BANK_REGION_ADDITIONS = {
       "EUR",
       "€",
       "it"
+    ],
+    "IL": [
+      "Israel",
+      "ILS",
+      "₪",
+      "he"
+    ],
+    "TJ": [
+      "Tajikistan",
+      "TJS",
+      "ЅМ",
+      "tg"
+    ],
+    "TM": [
+      "Turkmenistan",
+      "TMT",
+      "m",
+      "tk"
+    ],
+    "TZ": [
+      "Tanzania",
+      "TZS",
+      "TSh",
+      "sw"
+    ],
+    "AW": [
+      "Aruba (territory)",
+      "AWG",
+      "ƒ",
+      "nl"
+    ],
+    "GL": [
+      "Greenland (autonomous territory)",
+      "DKK",
+      "kr",
+      "kl"
     ]
   },
   "names": {
@@ -1178,7 +1214,13 @@ window.BANK_REGION_ADDITIONS = {
     "MT": "Central Bank of Malta",
     "TW": "Central Bank of the Republic of China (Taiwan)",
     "KP": "Central Bank of the Democratic People’s Republic of Korea",
-    "VA": "Institute for the Works of Religion (IOR)"
+    "VA": "Institute for the Works of Religion (IOR)",
+    "IL": "Bank of Israel",
+    "TJ": "National Bank of Tajikistan",
+    "TM": "Central Bank of Turkmenistan",
+    "TZ": "Bank of Tanzania",
+    "AW": "Centrale Bank van Aruba",
+    "GL": "Bank of Greenland"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -1348,7 +1390,13 @@ window.BANK_REGION_ADDITIONS = {
     "MT": "https://www.google.com/s2/favicons?domain=centralbankmalta.org&sz=128",
     "TW": "https://www.google.com/s2/favicons?domain=cbc.gov.tw&sz=128",
     "KP": "https://www.google.com/s2/favicons?domain=naenara.com.kp&sz=128",
-    "VA": "https://www.google.com/s2/favicons?domain=ior.va&sz=128"
+    "VA": "https://www.google.com/s2/favicons?domain=ior.va&sz=128",
+    "IL": "https://www.google.com/s2/favicons?domain=boi.org.il&sz=128",
+    "TJ": "https://www.google.com/s2/favicons?domain=nbt.tj&sz=128",
+    "TM": "https://www.google.com/s2/favicons?domain=centralbank.gov.tm&sz=128",
+    "TZ": "https://www.google.com/s2/favicons?domain=bot.go.tz&sz=128",
+    "AW": "https://www.google.com/s2/favicons?domain=cbaruba.org&sz=128",
+    "GL": "https://www.google.com/s2/favicons?domain=bankofgreenland.gl&sz=128"
   },
   "themes": {
     "HK": {
@@ -2325,6 +2373,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#b59a45",
       "accent": "#285b91",
       "soft": "#f7f4e9"
+    },
+    "IL": {
+      "primary": "#245b91",
+      "accent": "#d5b13d",
+      "soft": "#edf3f9"
+    },
+    "TJ": {
+      "primary": "#27724d",
+      "accent": "#d6b13a",
+      "soft": "#eef6ef"
+    },
+    "TM": {
+      "primary": "#26734d",
+      "accent": "#d8b23b",
+      "soft": "#eef6ef"
+    },
+    "TZ": {
+      "primary": "#24734d",
+      "accent": "#d4b13c",
+      "soft": "#edf6ef"
+    },
+    "AW": {
+      "primary": "#2874a6",
+      "accent": "#e1b73b",
+      "soft": "#edf5fa"
+    },
+    "GL": {
+      "primary": "#24639a",
+      "accent": "#d6ad3b",
+      "soft": "#edf3fa"
     }
   }
 };
