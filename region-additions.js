@@ -756,6 +756,42 @@ window.BANK_REGION_ADDITIONS = {
       "LYD",
       "ل.د",
       "ar"
+    ],
+    "CU": [
+      "Cuba",
+      "CUP",
+      "$",
+      "es"
+    ],
+    "YE": [
+      "اليَمَن",
+      "YER",
+      "﷼",
+      "ar"
+    ],
+    "SY": [
+      "سوريا",
+      "SYP",
+      "£",
+      "ar"
+    ],
+    "PS": [
+      "فلسطين",
+      "ILS",
+      "₪",
+      "ar"
+    ],
+    "TO": [
+      "Tonga",
+      "TOP",
+      "T$",
+      "en"
+    ],
+    "WS": [
+      "Sāmoa",
+      "WST",
+      "T",
+      "sm"
     ]
   },
   "names": {
@@ -884,7 +920,13 @@ window.BANK_REGION_ADDITIONS = {
     "NI": "Banco Central de Nicaragua",
     "GQ": "Bank of Central African States (BEAC)",
     "CF": "Bank of Central African States (BEAC)",
-    "LY": "Central Bank of Libya"
+    "LY": "Central Bank of Libya",
+    "CU": "Banco Metropolitano",
+    "YE": "CAC Bank",
+    "SY": "Commercial Bank of Syria",
+    "PS": "Bank of Palestine",
+    "TO": "Tonga Development Bank",
+    "WS": "Samoa Commercial Bank"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -1012,7 +1054,13 @@ window.BANK_REGION_ADDITIONS = {
     "NI": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_Central_de_Nicaragua_logo.png",
     "GQ": "https://commons.wikimedia.org/wiki/Special:FilePath/BEAC_logo.svg",
     "CF": "https://commons.wikimedia.org/wiki/Special:FilePath/BEAC_logo.svg",
-    "LY": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Libya_logo.png"
+    "LY": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Libya_logo.png",
+    "CU": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_icon.svg",
+    "YE": "https://commons.wikimedia.org/wiki/Special:FilePath/CAC_Bank_logo.png",
+    "SY": "https://commons.wikimedia.org/wiki/Special:FilePath/Commercial_Bank_of_Syria_logo.png",
+    "PS": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Palestine_logo.svg",
+    "TO": "https://commons.wikimedia.org/wiki/Special:FilePath/Tonga_Development_Bank_logo.png",
+    "WS": "https://commons.wikimedia.org/wiki/Special:FilePath/Samoa_Commercial_Bank_logo.png"
   },
   "themes": {
     "HK": {
@@ -1779,6 +1827,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#C62828",
       "accent": "#159B62",
       "soft": "#FCEEEF"
+    },
+    "CU": {
+      "primary": "#0B3D91",
+      "accent": "#D62828",
+      "soft": "#0B3D9118"
+    },
+    "YE": {
+      "primary": "#176B45",
+      "accent": "#D9A441",
+      "soft": "#176B4518"
+    },
+    "SY": {
+      "primary": "#176B45",
+      "accent": "#D9A441",
+      "soft": "#176B4518"
+    },
+    "PS": {
+      "primary": "#087E70",
+      "accent": "#E0B84C",
+      "soft": "#087E7018"
+    },
+    "TO": {
+      "primary": "#9B1C31",
+      "accent": "#D9B36C",
+      "soft": "#9B1C3118"
+    },
+    "WS": {
+      "primary": "#1C4D8C",
+      "accent": "#D94A4A",
+      "soft": "#1C4D8C18"
     }
   }
 };
