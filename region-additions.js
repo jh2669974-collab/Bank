@@ -240,6 +240,30 @@ window.BANK_REGION_ADDITIONS = {
       "EUR",
       "€",
       "en"
+    ],
+    "RS": [
+      "Србија",
+      "RSD",
+      "дин.",
+      "en"
+    ],
+    "CY": [
+      "Κύπρος",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "LU": [
+      "Lëtzebuerg",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "LT": [
+      "Lietuva",
+      "EUR",
+      "€",
+      "en"
     ]
   },
   "names": {
@@ -282,7 +306,11 @@ window.BANK_REGION_ADDITIONS = {
     "IS": "Arion Bank",
     "BO": "Banco Nacional de Bolivia",
     "UA": "PrivatBank",
-    "EE": "Coop Pank"
+    "EE": "Coop Pank",
+    "RS": "3 Bank",
+    "CY": "Bank of Cyprus",
+    "LU": "Spuerkeess",
+    "LT": "Artea Bank"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -324,7 +352,11 @@ window.BANK_REGION_ADDITIONS = {
     "IS": "https://commons.wikimedia.org/wiki/Special:FilePath/Arion%20Bank%20Logo.svg",
     "BO": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco%20Nacional%20de%20Bolivia%20logo.svg",
     "UA": "https://commons.wikimedia.org/wiki/Special:FilePath/PryvatBank%20beremo%20i%20robymo%20logo.svg",
-    "EE": "https://commons.wikimedia.org/wiki/Special:FilePath/Coop%20Pank%20logo.svg"
+    "EE": "https://commons.wikimedia.org/wiki/Special:FilePath/Coop%20Pank%20logo.svg",
+    "RS": "https://commons.wikimedia.org/wiki/Special:FilePath/3%20Bank%20logo.svg",
+    "CY": "https://commons.wikimedia.org/wiki/Special:FilePath/BOC%20logo%20EN.svg",
+    "LU": "https://commons.wikimedia.org/wiki/Special:FilePath/Spuerkeess%20logo.svg",
+    "LT": "https://commons.wikimedia.org/wiki/Special:FilePath/Artea%20Bank%20Logo%202025.svg"
   },
   "themes": {
     "HK": {
@@ -660,6 +692,26 @@ window.BANK_REGION_ADDITIONS = {
     "EE": {
       "primary": "#003781",
       "accent": "#A5C900",
+      "soft": "#00378118"
+    },
+    "RS": {
+      "primary": "#0066A1",
+      "accent": "#E31837",
+      "soft": "#0066A118"
+    },
+    "CY": {
+      "primary": "#007A53",
+      "accent": "#E31837",
+      "soft": "#007A5318"
+    },
+    "LU": {
+      "primary": "#E30613",
+      "accent": "#F2B500",
+      "soft": "#E3061318"
+    },
+    "LT": {
+      "primary": "#003781",
+      "accent": "#00A3E0",
       "soft": "#00378118"
     }
   }
