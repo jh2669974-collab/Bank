@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">BANK</title><desc id="desc">Black and white bank building symbol and BANK wordmark.</desc>
+<rect width="1200" height="630" fill="#fff"/>
+<g fill="#000" transform="translate(600 65)">
+<path d="M-270 150 0 0 270 150v22h-540z"/>
+<rect x="-250" y="190" width="500" height="28"/>
+<g>
+<rect x="-205" y="238" width="65" height="185"/><rect x="-232" y="226" width="119" height="18"/><rect x="-232" y="416" width="119" height="18"/>
+<rect x="-32" y="238" width="65" height="185"/><rect x="-59" y="226" width="119" height="18"/><rect x="-59" y="416" width="119" height="18"/>
+<rect x="140" y="238" width="65" height="185"/><rect x="113" y="226" width="119" height="18"/><rect x="113" y="416" width="119" height="18"/>
+</g>
+<rect x="-265" y="448" width="530" height="26"/><rect x="-300" y="486" width="600" height="28"/>
+</g>
+<text x="600" y="570" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="900" letter-spacing="8" fill="#000">BANK</text>
+</svg>
