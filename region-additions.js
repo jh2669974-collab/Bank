@@ -264,6 +264,30 @@ window.BANK_REGION_ADDITIONS = {
       "EUR",
       "€",
       "en"
+    ],
+    "LV": [
+      "Latvija",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "SI": [
+      "Slovenija",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "SK": [
+      "Slovensko",
+      "EUR",
+      "€",
+      "en"
+    ],
+    "AM": [
+      "Հայաստան",
+      "AMD",
+      "֏",
+      "en"
     ]
   },
   "names": {
@@ -310,7 +334,11 @@ window.BANK_REGION_ADDITIONS = {
     "RS": "3 Bank",
     "CY": "Bank of Cyprus",
     "LU": "Spuerkeess",
-    "LT": "Artea Bank"
+    "LT": "Artea Bank",
+    "LV": "Luminor Bank",
+    "SI": "Banka Slovenije",
+    "SK": "Tatra banka",
+    "AM": "Central Bank of Armenia"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -356,7 +384,11 @@ window.BANK_REGION_ADDITIONS = {
     "RS": "https://commons.wikimedia.org/wiki/Special:FilePath/3%20Bank%20logo.svg",
     "CY": "https://commons.wikimedia.org/wiki/Special:FilePath/BOC%20logo%20EN.svg",
     "LU": "https://commons.wikimedia.org/wiki/Special:FilePath/Spuerkeess%20logo.svg",
-    "LT": "https://commons.wikimedia.org/wiki/Special:FilePath/Artea%20Bank%20Logo%202025.svg"
+    "LT": "https://commons.wikimedia.org/wiki/Special:FilePath/Artea%20Bank%20Logo%202025.svg",
+    "LV": "https://commons.wikimedia.org/wiki/Special:FilePath/Luminor%20Bank%20Logo.jpg",
+    "SI": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Banka%20Slovenije%202020.svg",
+    "SK": "https://commons.wikimedia.org/wiki/Special:FilePath/Tatra%20banka%20logo.svg",
+    "AM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Armenia_logo.svg"
   },
   "themes": {
     "HK": {
@@ -713,6 +745,26 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#003781",
       "accent": "#00A3E0",
       "soft": "#00378118"
+    },
+    "LV": {
+      "primary": "#00A3AD",
+      "accent": "#173A5E",
+      "soft": "#00A3AD18"
+    },
+    "SI": {
+      "primary": "#005CA9",
+      "accent": "#D5A900",
+      "soft": "#005CA918"
+    },
+    "SK": {
+      "primary": "#E30613",
+      "accent": "#111111",
+      "soft": "#E3061318"
+    },
+    "AM": {
+      "primary": "#D0972A",
+      "accent": "#231F20",
+      "soft": "#D0972A18"
     }
   }
 };
