@@ -511,3 +511,8 @@ body[data-region] #customerView .quick-action.secondary-action{
 .activation-mark{display:grid;place-items:center;width:76px;height:76px;border-radius:22px;background:#102b55;color:#fff;font-weight:800;font-size:20px;letter-spacing:.08em;box-shadow:0 12px 30px #102b5526}
 #activationStatus{margin:0;font-size:clamp(24px,5vw,32px);font-weight:750;color:#102b55}
 .customer-id-option{cursor:default}
+
+/* Country selector: preserve partner-bank marks, add flags, and allow long country lists to scroll. */
+.region-choices{max-height:min(62vh,680px);overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 8px 2px;scrollbar-gutter:stable}
+.region-choice .country-flag{position:absolute;right:12px;top:12px;display:grid;place-items:center;font-size:22px;line-height:1;background:transparent;box-shadow:none;z-index:2}
+.brand-small-logo{display:block;width:28px;height:28px;object-fit:contain;margin-top:3px}
