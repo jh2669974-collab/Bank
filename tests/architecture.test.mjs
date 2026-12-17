@@ -525,3 +525,26 @@ test('administrator self-registration RPC is executable by authenticated users o
   assert.match(migration,/revoke all on function public\.bank_register_admin\(\) from public, anon/i);
   assert.match(migration,/grant execute on function public\.bank_register_admin\(\) to authenticated/i);
 });
+
+
+test('TRUST billing note, simplified account note, visible back arrow, and customer loading states are present',()=>{
+ assert.match(html,/<h2>Billing note<\/h2>/);
+ assert.match(html,/<p class="small">TRUST<\/p><button class="primary">Create account<\/button>/);
+ assert.match(html,/id="authLoading"/);
+ assert.match(app,/showAuthLoading\('Loading your TRUST account…'\)/);
+ assert.match(app,/hideAuthLoadingAfterMinimum\(3000\)/);
+ assert.match(css,/\.customer-language-back\{[^}]*background:#0b3d91[^}]*color:#fff/);
+});
+
+test('TRUST transfer waits at least five seconds and hides unpublished-note details from customers',()=>{
+ assert.match(app,/5000-\(Date\.now\(\)-started\)/);
+ assert.match(app,/TRUST_NETWORK_RETRY/);
+ assert.match(app,/Network error, please try again\./);
+ assert.doesNotMatch(app,/No published TRUST reason is available/);
+});
+
+test('TRUST receipt status is centered and prominent for successful and pending transactions',()=>{
+ assert.match(app,/◷ PENDING/);
+ assert.match(css,/\.receipt-status\{display:block;width:max-content;max-width:100%;margin:4px auto 22px;text-align:center/);
+ assert.match(css,/font-size:22px;font-weight:950/);
+});
