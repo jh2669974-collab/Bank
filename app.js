@@ -351,7 +351,7 @@ async function load(){
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   $('logoutBtn').textContent='Sign out';
   await loadAccount();
-  const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
+  const customerId=account.account_number||('TRUST-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
   $('customerIdOption').classList.add('selected');
   $('continueCustomerId').disabled=false;
@@ -1105,7 +1105,7 @@ async function load(){
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   $('logoutBtn').textContent='Sign out';
   await loadAccount();
-  const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
+  const customerId=account.account_number||('TRUST-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
   $('customerIdOption').classList.add('selected');
   $('continueCustomerId').disabled=false;
@@ -1859,7 +1859,7 @@ async function load(){
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   $('logoutBtn').textContent='Sign out';
   await loadAccount();
-  const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
+  const customerId=account.account_number||('TRUST-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
   $('customerIdOption').classList.add('selected');
   $('continueCustomerId').disabled=false;
@@ -2613,7 +2613,7 @@ async function load(){
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   $('logoutBtn').textContent='Sign out';
   await loadAccount();
-  const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
+  const customerId=account.account_number||('TRUST-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
   $('customerIdOption').classList.add('selected');
   $('continueCustomerId').disabled=false;
@@ -3367,7 +3367,7 @@ async function load(){
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   $('logoutBtn').textContent='Sign out';
   await loadAccount();
-  const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
+  const customerId=account.account_number||('TRUST-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
   $('customerIdOption').classList.add('selected');
   $('continueCustomerId').disabled=false;
@@ -4121,7 +4121,7 @@ async function load(){
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   $('logoutBtn').textContent='Sign out';
   await loadAccount();
-  const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
+  const customerId=account.account_number||('TRUST-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
   $('customerIdOption').classList.add('selected');
   $('continueCustomerId').disabled=false;
@@ -4875,7 +4875,7 @@ async function load(){
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   $('logoutBtn').textContent='Sign out';
   await loadAccount();
-  const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
+  const customerId=account.account_number||('TRUST-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
   $('customerIdOption').classList.add('selected');
   $('continueCustomerId').disabled=false;
@@ -5629,7 +5629,7 @@ async function load(){
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   $('logoutBtn').textContent='Sign out';
   await loadAccount();
-  const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
+  const customerId=account.account_number||('TRUST-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
   $('customerIdOption').classList.add('selected');
   $('continueCustomerId').disabled=false;
@@ -6383,7 +6383,7 @@ async function load(){
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   $('logoutBtn').textContent='Sign out';
   await loadAccount();
-  const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
+  const customerId=account.account_number||('TRUST-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
   $('customerIdOption').classList.add('selected');
   $('continueCustomerId').disabled=false;
@@ -7137,7 +7137,7 @@ async function load(){
   if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);
   $('logoutBtn').textContent='Sign out';
   await loadAccount();
-  const customerId=account.account_number||('BANK-'+account.id.slice(0,8).toUpperCase());
+  const customerId=account.account_number||('TRUST-'+account.id.slice(0,8).toUpperCase());
   $('customerIdValue').textContent=customerId;
   $('customerIdOption').classList.add('selected');
   $('continueCustomerId').disabled=false;
