@@ -385,7 +385,7 @@ async function loadCustomer(){
  $('accountHolder').textContent=profile.full_name||'—';
  $('customerEmail2').textContent=current.email||'—';
  $('customerRegion').textContent=r[0];
- $('accountRef').textContent=a.account_number||('BANK-'+a.id.slice(0,8).toUpperCase());
+ $('accountRef').textContent=a.account_number||('TRUST-'+a.id.slice(0,8).toUpperCase());
  $('profilePhoto').src=await photoUrl(profile.avatar_url)||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="64"%3E%3Ccircle cx="32" cy="32" r="32" fill="%23e7eef7"/%3E%3C/svg%3E';
  $('recipientCurrency').innerHTML='<option value="'+esc(a.currency)+'">'+esc(a.currency)+'</option>';$('recipientCurrency').value=a.currency;const transferAmount=$('transferForm').elements.amount;transferAmount.min=['KRW','JPY'].includes(a.currency)?'1':'0.01';transferAmount.step=['KRW','JPY'].includes(a.currency)?'1':'0.01'
  const {data:t,error:te}=await sb.from('bank_activity').select('*').eq('account_id',a.id).order('created_at',{ascending:false}).limit(30);
@@ -393,7 +393,7 @@ async function loadCustomer(){
  const activityHtml=(t||[]).filter(x=>!String(x.activity_type||'').toLowerCase().includes('transfer')||String(x.activity_type||'').toLowerCase().endsWith('transfer_sent')||String(x.activity_type||'').toLowerCase().endsWith('transfer_received')).map(x=>{
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
-  const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const kind=outgoing?'Debited':incoming?'Credit alert':'Activity';
   const activityStatus=String(x.status||'').toUpperCase();
   const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
   const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus);
@@ -615,9 +615,10 @@ function showPendingTransferReceipt(details){
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
  const normalizedStatus=String(details.status||'PENDING').toUpperCase();
- const credited=normalizedStatus==='CREDITED'||(String(details.transactionType||'').toLowerCase()==='credit_received'&&['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus));
+ const transactionType=String(details.transactionType||'').toLowerCase();
+ const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
  const isPending=normalizedStatus==='PENDING';
- const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
+ const isSuccessful=normalizedStatus==='CREDITED'||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
   :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
