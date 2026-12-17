@@ -517,7 +517,7 @@ test('administrator signup finishes membership registration before auth reload a
 test('customer sign-in and account creation have an always-visible arrow back to language selection',()=>{
   assert.match(html,/id="backToLanguageBtn"[^>]*aria-label="Back to language selector"[^>]*>←<\/button>/);
   assert.match(app,/backToLanguageBtn[\s\S]*?showRegionPicker\('login'\)/);
-  assert.match(css,/\.customer-language-back\{position:sticky/);
+  assert.match(styles,/\.customer-language-back\{position:sticky/);
 });
 
 test('administrator self-registration RPC is executable by authenticated users only',async()=>{
