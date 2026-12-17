@@ -504,6 +504,42 @@ window.BANK_REGION_ADDITIONS = {
       "XOF",
       "CFA",
       "en"
+    ],
+    "LR": [
+      "Liberia",
+      "LRD",
+      "L$",
+      "en"
+    ],
+    "TG": [
+      "Togo",
+      "XOF",
+      "CFA",
+      "en"
+    ],
+    "BJ": [
+      "Bénin",
+      "XOF",
+      "CFA",
+      "en"
+    ],
+    "GA": [
+      "Gabon",
+      "XAF",
+      "FCFA",
+      "en"
+    ],
+    "CG": [
+      "République du Congo",
+      "XAF",
+      "FCFA",
+      "en"
+    ],
+    "AO": [
+      "Angola",
+      "AOA",
+      "Kz",
+      "en"
     ]
   },
   "names": {
@@ -590,7 +626,13 @@ window.BANK_REGION_ADDITIONS = {
     "UG": "Bank of Uganda",
     "GM": "Central Bank of The Gambia",
     "SL": "Bank of Sierra Leone",
-    "SN": "BCEAO — Central Bank of West African States"
+    "SN": "BCEAO — Central Bank of West African States",
+    "LR": "Central Bank of Liberia",
+    "TG": "BCEAO — Central Bank of West African States",
+    "BJ": "BCEAO — Central Bank of West African States",
+    "GA": "Bank of Central African States (BEAC)",
+    "CG": "Bank of Central African States (BEAC)",
+    "AO": "Banco Nacional de Angola"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -676,7 +718,13 @@ window.BANK_REGION_ADDITIONS = {
     "UG": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Uganda_logo.svg",
     "GM": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_The_Gambia_logo.png",
     "SL": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Sierra_Leone_logo.png",
-    "SN": "https://commons.wikimedia.org/wiki/Special:FilePath/BCEAO_logo.svg"
+    "SN": "https://commons.wikimedia.org/wiki/Special:FilePath/BCEAO_logo.svg",
+    "LR": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Liberia_logo.png",
+    "TG": "https://commons.wikimedia.org/wiki/Special:FilePath/BCEAO_logo.svg",
+    "BJ": "https://commons.wikimedia.org/wiki/Special:FilePath/BCEAO_logo.svg",
+    "GA": "https://commons.wikimedia.org/wiki/Special:FilePath/BEAC_logo.svg",
+    "CG": "https://commons.wikimedia.org/wiki/Special:FilePath/BEAC_logo.svg",
+    "AO": "https://commons.wikimedia.org/wiki/Special:FilePath/Banco_Nacional_de_Angola_logo.svg"
   },
   "themes": {
     "HK": {
@@ -1233,6 +1281,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#176B48",
       "accent": "#D4A72C",
       "soft": "#176B4818"
+    },
+    "LR": {
+      "primary": "#164A7B",
+      "accent": "#B52B36",
+      "soft": "#164A7B18"
+    },
+    "TG": {
+      "primary": "#176B48",
+      "accent": "#D4A72C",
+      "soft": "#176B4818"
+    },
+    "BJ": {
+      "primary": "#176B48",
+      "accent": "#D4A72C",
+      "soft": "#176B4818"
+    },
+    "GA": {
+      "primary": "#176B48",
+      "accent": "#D4A72C",
+      "soft": "#176B4818"
+    },
+    "CG": {
+      "primary": "#176B48",
+      "accent": "#D4A72C",
+      "soft": "#176B4818"
+    },
+    "AO": {
+      "primary": "#9E2028",
+      "accent": "#D6B13B",
+      "soft": "#9E202818"
     }
   }
 };
