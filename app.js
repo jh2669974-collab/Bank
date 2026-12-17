@@ -4,7 +4,7 @@ const regions={US:['United States','USD','$','en'],KR:['대한민국','KRW','₩
 Object.assign(regions,window.BANK_REGION_ADDITIONS?.regions||{});
 const trustTransferHintCopy={en:'Enter the recipient details to continue with TRUST.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
 function updateTrustNetworkNotice(){const notice=$('trustNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('trustTransferHint');if(hint)hint.textContent=trustTransferHintCopy[selectedLanguage]||trustTransferHintCopy.en}
-let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
+let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=localStorage.getItem('bankAdminMode')==='true',adminSignupInProgress=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
 const say=s=>{const el=$('globalMessage');if(!el)return;clearTimeout(globalMessageTimer);el.textContent=s||'';el.classList.toggle('visible',Boolean(s));if(s)globalMessageTimer=setTimeout(()=>el.classList.remove('visible'),5500)};
@@ -221,7 +221,39 @@ $('signupForm').onsubmit=async e=>{
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
  }catch(err){$('authMessage').textContent=err.message||'Account setup failed.'}
 };
-$('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
+$('adminSignupForm').onsubmit=async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target);
+ if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';
+ if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';
+ $('authMessage').textContent='Creating administrator workspace…';
+ adminSignupInProgress=true;
+ try{
+  const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});
+  if(error)throw error;
+  if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');
+  const {data:code,error:adminError}=await sb.rpc('bank_register_admin');
+  if(adminError){
+   const {data:{session:failedSession}}=await sb.auth.getSession();
+   if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});
+   await sb.auth.signOut({scope:'local'});
+   throw adminError;
+  }
+  adminJoinCode=String(code||'');
+  localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());
+  localStorage.setItem('bankAdminMode','true');
+  adminLoginRequested=true;
+  await load();
+  if(!isAdmin)throw Error('Your administrator account was created but could not be confirmed. Please sign in again.');
+  const payment=await callBankFunction('create-admin-payment',{});
+  if(!payment.authorization_url)throw Error('Paystack did not return a bank-transfer payment page.');
+  window.location.assign(payment.authorization_url);
+ }catch(err){
+  $('authMessage').textContent=err.message||'Administrator registration failed.';
+ }finally{
+  adminSignupInProgress=false;
+ }
+};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
  $('authMessage').textContent='Checking your TRUST password…';
@@ -756,7 +788,7 @@ Object.entries(submitLabels).forEach(([id,label])=>{
  };
 });
 
-sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT'){if(localStorage.getItem('bankAdminMode')==='true')showAdminAuthScreen();else showLoginScreen()}else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event))setTimeout(load,0)});
+sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){view('authView');$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');document.querySelector('.tabs').classList.add('hidden');$('setPasswordForm').classList.remove('hidden')}else if(event==='SIGNED_OUT'){if(localStorage.getItem('bankAdminMode')==='true')showAdminAuthScreen();else showLoginScreen()}else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event)&&!adminSignupInProgress)setTimeout(load,0)});
 const passwordRecoveryLink=/type=recovery/i.test(location.hash)||new URLSearchParams(location.search).has('code');
 const magicLinkReturn=/type=magiclink/i.test(location.hash)||(/access_token=/i.test(location.hash)&&!passwordRecoveryLink);
 const isAdminPaymentReturn=new URLSearchParams(location.search).get('admin_payment')==='return';
