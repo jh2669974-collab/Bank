@@ -936,6 +936,42 @@ window.BANK_REGION_ADDITIONS = {
       "USD",
       "$",
       "en"
+    ],
+    "NR": [
+      "Nauru",
+      "AUD",
+      "A$",
+      "en"
+    ],
+    "PW": [
+      "Palau",
+      "USD",
+      "$",
+      "en"
+    ],
+    "AD": [
+      "Andorra",
+      "EUR",
+      "€",
+      "ca"
+    ],
+    "MC": [
+      "Monaco",
+      "EUR",
+      "€",
+      "fr"
+    ],
+    "LI": [
+      "Liechtenstein",
+      "CHF",
+      "CHF",
+      "de"
+    ],
+    "SM": [
+      "San Marino",
+      "EUR",
+      "€",
+      "it"
     ]
   },
   "names": {
@@ -1094,7 +1130,13 @@ window.BANK_REGION_ADDITIONS = {
     "KI": "Development Bank of Kiribati",
     "TV": "National Bank of Tuvalu",
     "MH": "Bank of the Marshall Islands",
-    "FM": "Federated States of Micronesia Development Bank"
+    "FM": "Federated States of Micronesia Development Bank",
+    "NR": "Bank of Nauru",
+    "PW": "National Development Bank of Palau",
+    "AD": "Andbank",
+    "MC": "CMB Monaco",
+    "LI": "Liechtensteinische Landesbank",
+    "SM": "Cassa di Risparmio della Repubblica di San Marino"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -1252,7 +1294,13 @@ window.BANK_REGION_ADDITIONS = {
     "KI": "https://www.google.com/s2/favicons?domain=dbk.com.ki&sz=128",
     "TV": "https://www.google.com/s2/favicons?domain=Tuvalu&sz=128",
     "MH": "https://www.google.com/s2/favicons?domain=bankofmarshallislands.com&sz=128",
-    "FM": "https://www.google.com/s2/favicons?domain=fsmdb.fm&sz=128"
+    "FM": "https://www.google.com/s2/favicons?domain=fsmdb.fm&sz=128",
+    "NR": "https://www.google.com/s2/favicons?domain=naurugov.nr&sz=128",
+    "PW": "https://www.google.com/s2/favicons?domain=palau-bank.com&sz=128",
+    "AD": "https://www.google.com/s2/favicons?domain=andbank.com&sz=128",
+    "MC": "https://www.google.com/s2/favicons?domain=cmb.mc&sz=128",
+    "LI": "https://www.google.com/s2/favicons?domain=llb.li&sz=128",
+    "SM": "https://www.google.com/s2/favicons?domain=bsm.sm&sz=128"
   },
   "themes": {
     "HK": {
@@ -2169,6 +2217,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#28719a",
       "accent": "#d9b13b",
       "soft": "#eef6fa"
+    },
+    "NR": {
+      "primary": "#246b91",
+      "accent": "#d9b43c",
+      "soft": "#edf5fa"
+    },
+    "PW": {
+      "primary": "#2471a3",
+      "accent": "#e0b83d",
+      "soft": "#edf5fa"
+    },
+    "AD": {
+      "primary": "#285c9b",
+      "accent": "#caa43b",
+      "soft": "#edf2f9"
+    },
+    "MC": {
+      "primary": "#9b2637",
+      "accent": "#c6a34a",
+      "soft": "#f8eef0"
+    },
+    "LI": {
+      "primary": "#235b9b",
+      "accent": "#d3a93a",
+      "soft": "#eef3fa"
+    },
+    "SM": {
+      "primary": "#256b4c",
+      "accent": "#d5ae39",
+      "soft": "#eef6ef"
     }
   }
 };
