@@ -905,3 +905,33 @@ body[data-bank-layout="ing"] #customerView .region-dashboard{
  grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);
  grid-template-areas:"balance history" "welcome history" "actions actions" "transfer transfer" "settings settings";align-items:start
 }
+
+
+/* Individual dashboard grid compositions for each supported bank identity. */
+body[data-bank-layout="access"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"welcome welcome" "balance balance" "actions actions" "history history";align-items:start}
+body[data-bank-layout="chase"] #customerView .region-dashboard{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);grid-template-areas:"balance welcome" "balance actions" "history history";align-items:start}
+body[data-bank-layout="hsbc"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"welcome welcome" "balance balance" "actions actions" "history history";align-items:start}
+body[data-bank-layout="deutsche"] #customerView .region-dashboard{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);grid-template-areas:"welcome welcome" "balance history" "actions history";align-items:start}
+body[data-bank-layout="bnp"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);grid-template-areas:"balance balance" "welcome actions" "history history";align-items:start}
+body[data-bank-layout="itau"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"welcome balance" "actions balance" "history history";align-items:start}
+body[data-bank-layout="rbc"] #customerView .region-dashboard{grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);grid-template-areas:"welcome balance" "actions balance" "history history";align-items:start}
+body[data-bank-layout="commbank"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"balance balance" "welcome actions" "history history";align-items:start}
+body[data-bank-layout="sbi"] #customerView .region-dashboard{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"welcome welcome" "actions balance" "history history";align-items:start}
+body[data-bank-layout="mufg"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"balance welcome" "actions welcome" "history history";align-items:start}
+body[data-bank-layout="kb"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"welcome actions" "balance balance" "history history";align-items:start}
+body[data-bank-layout="kasikorn"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"actions welcome" "balance balance" "history history";align-items:start}
+body[data-bank-layout="dbs"] #customerView .region-dashboard{grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);grid-template-areas:"welcome balance" "history balance" "actions actions";align-items:start}
+body[data-bank-layout="maybank"] #customerView .region-dashboard{grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);grid-template-areas:"balance welcome" "history actions" "history history";align-items:start}
+body[data-bank-layout="mandiri"] #customerView .region-dashboard{grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);grid-template-areas:"welcome balance" "actions balance" "history history";align-items:start}
+body[data-bank-layout="bdo"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"welcome welcome" "actions actions" "balance balance" "history history";align-items:start}
+body[data-bank-layout="icbc"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(260px,1fr);grid-template-areas:"balance history" "welcome history" "actions actions";align-items:start}
+body[data-bank-layout="rajhi"] #customerView .region-dashboard{grid-template-columns:minmax(260px,1fr) minmax(0,1fr);grid-template-areas:"history balance" "history welcome" "actions actions";align-items:start}
+body[data-bank-layout="qnb"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"balance welcome" "history actions" "history history";align-items:start}
+body[data-bank-layout="capitec"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(260px,1fr);grid-template-areas:"welcome history" "balance history" "actions actions";align-items:start}
+body[data-bank-layout="santander"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"welcome welcome" "history balance" "actions actions";align-items:start}
+body[data-bank-layout="unicredit"] #customerView .region-dashboard{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);grid-template-areas:"welcome balance" "history balance" "actions actions";align-items:start}
+body[data-bank-layout="ing"] #customerView .region-dashboard{grid-template-columns:minmax(260px,1fr) minmax(0,1fr);grid-template-areas:"history welcome" "history balance" "actions actions";align-items:start}
+body[data-bank-layout="ubs"] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr) minmax(260px,1fr);grid-template-areas:"welcome welcome" "balance history" "actions history";align-items:start}
+@media(max-width:700px){
+ body[data-bank-layout] #customerView .region-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"welcome" "balance" "actions" "history" "transfer" "settings"}
+}
