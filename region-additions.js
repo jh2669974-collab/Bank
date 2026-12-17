@@ -438,6 +438,36 @@ window.BANK_REGION_ADDITIONS = {
       "USD",
       "$",
       "en"
+    ],
+    "ET": [
+      "ኢትዮጵያ",
+      "ETB",
+      "Br",
+      "en"
+    ],
+    "RW": [
+      "Rwanda",
+      "RWF",
+      "FRw",
+      "en"
+    ],
+    "LA": [
+      "ລາວ",
+      "LAK",
+      "₭",
+      "en"
+    ],
+    "BW": [
+      "Botswana",
+      "BWP",
+      "P",
+      "en"
+    ],
+    "MU": [
+      "Mauritius",
+      "MUR",
+      "₨",
+      "en"
     ]
   },
   "names": {
@@ -513,7 +543,12 @@ window.BANK_REGION_ADDITIONS = {
     "SC": "Central Bank of Seychelles",
     "KH": "National Bank of Cambodia",
     "DZ": "Bank of Algeria",
-    "TL": "Banco Central de Timor-Leste"
+    "TL": "Banco Central de Timor-Leste",
+    "ET": "National Bank of Ethiopia",
+    "RW": "National Bank of Rwanda",
+    "LA": "Bank of the Lao P.D.R.",
+    "BW": "Bank Gaborone",
+    "MU": "State Bank of Mauritius"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -588,7 +623,12 @@ window.BANK_REGION_ADDITIONS = {
     "SC": "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20Bank%20of%20Seychelles%20logo.png",
     "KH": "https://commons.wikimedia.org/wiki/Special:FilePath/National%20bank%20of%20Cambodia%20logo.svg",
     "DZ": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20of%20the%20Bank%20of%20Algeria.png",
-    "TL": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Banco%20Central%20de%20Timor-Leste.png"
+    "TL": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Banco%20Central%20de%20Timor-Leste.png",
+    "ET": "https://commons.wikimedia.org/wiki/Special:FilePath/National_Bank_of_Ethiopia_logo.png",
+    "RW": "https://commons.wikimedia.org/wiki/Special:FilePath/Bnr_logo.jpg",
+    "LA": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-bank-of-laos.jpg",
+    "BW": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_Gaborone_logo.svg",
+    "MU": "https://commons.wikimedia.org/wiki/Special:FilePath/State_Bank_of_Mauritius_Logo.svg"
   },
   "themes": {
     "HK": {
@@ -1090,6 +1130,31 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#D5A000",
       "accent": "#B82025",
       "soft": "#D5A00018"
+    },
+    "ET": {
+      "primary": "#0B6B45",
+      "accent": "#F2C230",
+      "soft": "#0B6B4518"
+    },
+    "RW": {
+      "primary": "#176B9A",
+      "accent": "#F2C230",
+      "soft": "#176B9A18"
+    },
+    "LA": {
+      "primary": "#174A8B",
+      "accent": "#D6293E",
+      "soft": "#174A8B18"
+    },
+    "BW": {
+      "primary": "#006B69",
+      "accent": "#E2A72E",
+      "soft": "#006B6918"
+    },
+    "MU": {
+      "primary": "#007A8A",
+      "accent": "#E5A72F",
+      "soft": "#007A8A18"
     }
   }
 };
