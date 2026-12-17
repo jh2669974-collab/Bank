@@ -20,7 +20,7 @@ export default async request => {
       method:'POST',
       headers:{Authorization:'Bearer '+env.PAYSTACK_SECRET_KEY,'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({
-        email:user.email,amount:750000,currency:'NGN',reference,
+        email:user.email,amount:750000,currency:'NGN',reference,channels:['bank_transfer'],
         callback_url:base+'/?admin_payment=return',
         metadata:{admin_id:user.id,plan:'7_day_administrator_access',amount_naira:7500}
       })
