@@ -495,3 +495,18 @@ test('administration access exposes account creation, paid activation, back navi
   assert.match(app, /data-head-admin-action="delete"/);
   assert.match(app, /head-admin-set-access/);
 });
+
+
+test('administrator signup finishes membership registration before auth reload and automatically opens bank-transfer payment',()=>{
+  assert.match(app,/adminLoginRequested=localStorage\.getItem\('bankAdminMode'\)==='true'/);
+  assert.match(app,/adminSignupInProgress=true/);
+  assert.match(app,/adminSignupInProgress\)setTimeout\(load,0\)/);
+  assert.match(app,/await sb\.rpc\('bank_register_admin'\)/);
+  assert.match(app,/await load\(\);[\s\S]*?callBankFunction\('create-admin-payment',\{\}\)/);
+  assert.match(app,/localStorage\.setItem\('bankAdminMode','true'\)/);
+  assert.match(paystackCreate,/channels:\['bank_transfer'\]/);
+  assert.match(html,/temporary bank account number/);
+  assert.match(app,/const action=a\.access_locked\?'unlock':'lock'/);
+  assert.match(app,/data-head-admin-action=.*action/);
+  assert.match(headList,/filter\(a=>!headIds\.has\(a\.user_id\)\)/);
+});
