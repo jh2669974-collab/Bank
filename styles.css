@@ -359,12 +359,12 @@ body[data-region="GB"]{--region-accent:#DB0011;--region-action-text:#fff;--regio
 .region-choice[data-region="TH"] .region-mark img{width:100%;height:100%}
 
 /* TRUST identity, group notices and signed account activity. */
-#fastNetworkNotice{margin:14px auto 0;max-width:1100px;border:1px solid #e2d7ad;border-radius:10px;background:#fff9e8;color:#624d14;font-weight:650;line-height:1.55}
-body.admin-mode #fastNetworkNotice{display:none}
+#trustNetworkNotice{margin:14px auto 0;max-width:1100px;border:1px solid #e2d7ad;border-radius:10px;background:#fff9e8;color:#624d14;font-weight:650;line-height:1.55}
+body.admin-mode #trustNetworkNotice{display:none}
 body.admin-mode #topbarBankLogo{display:none!important}
 body.admin-mode .brand-copy span{display:inline-block!important;color:#fff;font-size:18px;font-weight:900;letter-spacing:2px}
 body.admin-mode .brand-service-label{display:none}
-.fast-admin-mark{font-size:24px;font-weight:950;letter-spacing:4px;color:#145da0;margin:0 0 18px}
+.trust-admin-mark{font-size:24px;font-weight:950;letter-spacing:4px;color:#145da0;margin:0 0 18px}
 body[data-region] #adminAuthView .primary{background:#145da0!important;color:#fff!important}
 body[data-region] #adminAuthView .eyebrow{color:#4675a9!important}
 body.admin-mode .topbar{background:#102b55!important}
@@ -391,7 +391,7 @@ body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;bor
 #announcementForm textarea{min-height:120px;resize:vertical}
 #announcementStatus{margin:10px 0 0}
 #announcementDelete{min-width:120px}
-#fastNetworkNotice{text-align:center;font-size:18px;font-weight:900;letter-spacing:3px;padding:10px 14px}
+#trustNetworkNotice{text-align:center;font-size:18px;font-weight:900;letter-spacing:3px;padding:10px 14px}
 #transferLoading .transfer-loading-card{min-height:180px;justify-content:center}
 #sendCustomerInviteBtn{margin:0 0 12px}
 @media(max-width:620px){.admin-create-customer-panel form{grid-template-columns:1fr}.admin-create-customer-panel form button{width:100%}}
@@ -410,7 +410,7 @@ body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;bor
 /* Professional pending TRUST receipt: the regional mark is an identifier, not a bank-issued receipt. */
 .pending-receipt-card{width:min(100%,560px)!important;max-height:min(92vh,850px);overflow:auto;padding:0!important;background:#fff!important;color:#202a38!important;border:1px solid #dce3ec!important;border-radius:18px!important;box-shadow:0 28px 90px rgba(0,0,0,.28)!important}
 .receipt-brand-bar{background:#101820;border-bottom:5px solid var(--receipt-accent);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.receipt-fast-mark{color:#fff;font-size:25px;font-weight:950;letter-spacing:4px}
+.receipt-trust-mark{color:#fff;font-size:25px;font-weight:950;letter-spacing:4px}
 .receipt-bank-mark{display:flex;align-items:center;gap:9px;background:#fff;border-radius:8px;padding:8px 10px;color:#283445;font-size:11px;font-weight:700;max-width:58%}
 .receipt-bank-mark img{max-width:110px;max-height:34px;object-fit:contain}
 .receipt-body{padding:26px 28px 28px;text-align:left}
@@ -444,7 +444,7 @@ body.admin-mode .tab.active{color:#fff!important;border-color:#aeb8c6!important}
 body.admin-mode input,body.admin-mode select,body.admin-mode textarea{background:#0b1017!important;color:#f3f6fa!important;border-color:#3a4554!important}
 body.admin-mode input::placeholder,body.admin-mode textarea::placeholder{color:#8894a4!important}
 body.admin-mode #topbarBankLogo,body.admin-mode #authBankLogo,body.admin-mode #dashboardBankLogo,body.admin-mode #splashBankLogo,body.admin-mode .auth-bank-logo,body.admin-mode .dashboard-bank-logo,body.admin-mode #brandSplash{display:none!important}
-body.admin-mode .fast-admin-mark{color:#fff!important}
+body.admin-mode .trust-admin-mark{color:#fff!important}
 
 /* Seven-second debit confirmation shown above the pending receipt. */
 .debit-alert-toast{position:fixed;z-index:11000;top:14px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),560px);padding:15px 18px;border-radius:12px;background:#102b55;color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.24);font-size:14px;font-weight:750;line-height:1.55;text-align:center}
