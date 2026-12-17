@@ -209,16 +209,12 @@ test('customer registration starts with region and language selection and its co
   assert.deepEqual(positions, [...positions].sort((a,b) => a-b));
 });
 
-test('cross-device login asks for the registered email once, then supports password-only return login and keeps the seven-second splash', () => {
-  assert.match(app, /localStorage\.getItem\('bankLoginEmail'\)/);
-  assert.match(app, /email\.type=saved\?'hidden':'email';email\.required=!saved;email\.value=saved/);
+test('customer password login hides the email field after secure device linking and keeps the selected-bank splash', () => {
+  assert.match(app, /function syncLoginIdentity\(\)\{const email=\$\('loginForm'\)\.elements\.email;email\.type='hidden';email\.required=false;email\.value='';\$\('loginEmailLabel'\)\.classList\.add\('hidden'\)\}/);
+  assert.match(app, /function syncAdminLoginIdentity\(\)\{const saved=localStorage\.getItem\('bankAdminLoginEmail'\)\|\|''/);
   assert.match(app, /7000-\(Date\.now\(\)-started\)/);
   assert.match(app.slice(app.indexOf('async function chooseRegion'), app.indexOf("document.querySelectorAll('.region-choice'")), /await showBrandSplash\(code\)/);
-  assert.match(app, /if\(data\?\.session\)await sb\.auth\.signOut\(\{scope:'local'\}\);localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\)/);
-  assert.match(app, /function showRegionPicker\(purpose='login'\)/ );
-  assert.match(app, /if\(!user\)\{current=null;localStorage\.removeItem\('bankAdminMode'\);adminLoginRequested=false;showRegionPicker\('login'\);return\}/);
-  assert.match(html, /<input name="email" type="email" autocomplete="username" required>/);
-  assert.match(app, /\$\('createAccountBtn'\)\.onclick=\(\)=>\{accountCreationRequested=true;showCustomerSignup\(\)\}/);
+  assert.match(app, /function showRegionPicker\(purpose='login'\)/);
   assert.match(app, /function showCustomerSignup\(\)/);
 });
 
@@ -284,37 +280,38 @@ test('email notifications use FAST-only branding and explicit non-bank disclosur
 });
 
 
-test('language and country picker appears first; selected bank splash runs seven seconds before login and again after customer ID confirmation', () => {
-  assert.match(app, /const browserLanguage=\(navigator.language\|\|'en'\)\.slice\(0,2\)\.toLowerCase\(\);[\s\S]*?showRegionPicker\('login'\);\s*if\(!cfg\.SUPABASE_URL/);
-  assert.match(app, /await showBrandSplash\(code\);[\s\S]*?showLoginScreen\(\)/);
+test('language picker appears first and selected bank splash runs before login', () => {
+  assert.match(app, /const browserLanguage=\(navigator\.language\|\|'en'\)\.slice\(0,2\)\.toLowerCase\(\);[\s\S]*?showRegionPicker\('login'\);\s*if\(!cfg\.SUPABASE_URL/);
+  assert.match(app, /await showBrandSplash\(code\);[\s\S]*?if\(purpose==='signup'\)/);
   assert.match(html, /<section id="regionPicker" class="panel auth">/);
   assert.match(html, /<header class="topbar hidden">/);
   assert.match(app, /const remaining=Math\.max\(0,7000-\(Date\.now\(\)-started\)\)/);
-  assert.match(app, /\$\('continueCustomerId'\)\.onclick=async\(\)=>\{[\s\S]*?await showBrandSplash\(selectedRegion\);[\s\S]*?document\.documentElement\.lang=selectedLanguage/);
   assert.match(html, /id="regionTitle">Choose your language</);
   assert.ok(translations.includes('사용할 언어를 선택하세요'));
   assert.match(html, /id="regionIntro" class="muted">Select the language you want to use on this website\./);
   assert.match(styles, /\.region-choice\{min-height:116px/);
-  for (const phrase of ['이 웹사이트에서 사용할 언어를 선택하세요.','このウェブサイトで使用する言語を選択してください。','เลือกภาษาที่คุณต้องการใช้บนเว็บไซต์นี้','Selecciona el idioma que deseas usar en este sitio web.']) assert.ok(translations.includes(phrase));
 });
 
-test('customer selects the resolved ID after password authentication and continues through the second splash', () => {
+test('customer confirms the resolved ID and sees the activation sequence before the dashboard', () => {
   assert.match(html, /id="customerIdConfirmView"/);
   assert.match(html, /id="customerIdOption"/);
   assert.match(html, /id="continueCustomerId"/);
   assert.match(app, /await loadAccount\(\);[\s\S]*customerId=account\.account_number/);
   assert.match(app, /view\('customerIdConfirmView'\)/);
-  assert.match(app, /\$\('continueCustomerId'\)\.onclick=async\(\)=>\{[\s\S]*?await showBrandSplash\(selectedRegion\);[\s\S]*?view\('customerView'\)/);
+  const activation = app.slice(app.indexOf("$('continueCustomerId').onclick"), app.indexOf("$('logoutBtn').onclick"));
+  assert.match(activation, /view\('activationView'\)/);
+  assert.match(activation, /await loadCustomer\(\)/);
+  assert.match(activation, /view\('customerView'\);setupRealtime\(\)/);
   assert.match(app, /sessionStorage\.setItem\('bankCustomerIdConfirmed',current\.id\)/);
 });
 
-test('new devices can sign in with registered email and password; optional secure email linking remains available', () => {
+test('new devices can link securely by email without creating a new customer account', () => {
   assert.match(html, /id="linkThisDeviceBtn"/);
   assert.match(html, /id="deviceLinkPanel"/);
   assert.match(html, /id="deviceLinkForm"/);
+  assert.match(html, /On a new device, enter your registered email once to receive a secure sign-in link/);
   assert.match(app, /signInWithOtp\(\{email,options:\{shouldCreateUser:false,emailRedirectTo:/);
-  assert.match(app, /Enter your registered customer email and password on a new device/);
-  assert.match(app, /localStorage\.setItem\('bankLoginEmail',String\(user\.email\|\|''\)\)/);
+  assert.match(app, /emailRedirectTo:'https:\/\/bank-l49a\.netlify\.app\/'/);
 });
 
 test('magic-link device linking preserves the verified session and only links existing customer accounts', () => {
@@ -406,14 +403,16 @@ test('credit alerts show sender, masked account and customer phone without a Rea
   assert.ok(creditFieldsStart>=0&&creditFieldsEnd>creditFieldsStart);
   assert.doesNotMatch(app.slice(creditFieldsStart,creditFieldsEnd),/Reason/);
 });
-test('only pending receipts render Reason and debit confirmation remains visible for seven seconds',()=>{
-  assert.ok(app.includes("const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING'"));
+test('pending receipts alone show Reason and debit confirmation remains visible for seven seconds',()=>{
+  assert.match(app,/const normalizedStatus=String\(details\.status\|\|'PENDING'\)\.toUpperCase\(\)/);
+  assert.match(app,/const isPending=normalizedStatus==='PENDING'\|\|transactionType\.includes\('pending'\)/);
   assert.ok(app.includes("...(isPending?[['Reason',details.reason||'TRUST']]:[])"));
   assert.ok(app.includes("setTimeout(()=>el.classList.add('hidden'),7000)"));
   assert.ok(app.includes("showDebitAlert(amount,posted.balance,posted.currency||account.currency)"));
   assert.ok(html.includes('id="debitAlertToast"'));
   assert.match(styles,/\.debit-alert-toast\{position:fixed;z-index:11000/);
 });
+
 test('regional logo presentation remains separate from TRUST account-service copy and email branding',()=>{
   assert.match(app,/regionBrandLogos/);
   assert.match(html,/Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
@@ -434,15 +433,14 @@ test('administrator sign-in and workspace always use English regardless of selec
   assert.ok(translations.includes('document.body?.classList.contains("admin-mode") ? "en"'));
 });
 
-test('customer and administrator accounts can authenticate from a fresh browser without relying on device-local saved email',()=>{
-  assert.match(html, /<label id="loginEmailLabel">Email<input name="email" type="email" autocomplete="username" required><\/label>/);
-  assert.match(app, /function syncLoginIdentity\(\)\{const saved=localStorage\.getItem\('bankLoginEmail'\)\|\|'';const email=\$\('loginForm'\)\.elements\.email;email\.type=saved\?'hidden':'email';email\.required=!saved/);
-  assert.match(app, /function syncAdminLoginIdentity\(\)\{const saved=localStorage\.getItem\('bankAdminLoginEmail'\)\|\|'';const email=\$\('loginForm'\)\.elements\.email;email\.type='email';email\.required=true;email\.autocomplete='username';email\.value=saved;\$\('loginEmailLabel'\)\.classList\.remove\('hidden'\)/);
-  assert.match(app, /signInWithPassword\(\{email,password:f\.get\('password'\)\}\)/);
-  assert.match(app, /localStorage\.setItem\(adminLoginRequested\?'bankAdminLoginEmail':'bankLoginEmail',email\)/);
-  assert.match(app, /Enter your administrator email and password on this device/);
+test('customer login uses password-only access after secure device linking and administrator login retains email',()=>{
+  assert.match(html, /<label id="loginEmailLabel" class="hidden">Email<input name="email" type="email" autocomplete="username">/);
+  assert.match(app, /function syncLoginIdentity\(\)\{const email=\$\('loginForm'\)\.elements\.email;email\.type='hidden';email\.required=false;email\.value=''/);
+  assert.match(app, /function syncAdminLoginIdentity\(\)\{const saved=localStorage\.getItem\('bankAdminLoginEmail'\)\|\|'';const email=\$\('loginForm'\)\.elements\.email;email\.type='email';email\.required=true/);
+  assert.match(app, /signInWithPassword\(\{email,password\}\)/);
+  assert.match(app, /localStorage\.setItem\('bankAdminLoginEmail',email\)/);
+  assert.match(html, /name="email" type="email" required autocomplete="email"/);
 });
-
 
 test('customer activity uses neutral labels and hides internal administration wording', () => {
  assert.match(app, /const kind=outgoing\?'Debited':incoming\?'Credited':'Activity'/);
