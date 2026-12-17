@@ -673,7 +673,7 @@ $('transferForm').onsubmit=async e=>{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
    p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
    p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
-   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_email:String(current?.email||'').trim(),
    p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
    p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
   });
@@ -1427,7 +1427,7 @@ $('transferForm').onsubmit=async e=>{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
    p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
    p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
-   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_email:String(current?.email||'').trim(),
    p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
    p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
   });
@@ -2181,7 +2181,7 @@ $('transferForm').onsubmit=async e=>{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
    p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
    p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
-   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_email:String(current?.email||'').trim(),
    p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
    p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
   });
@@ -2935,7 +2935,7 @@ $('transferForm').onsubmit=async e=>{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
    p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
    p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
-   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_email:String(current?.email||'').trim(),
    p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
    p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
   });
@@ -3689,7 +3689,7 @@ $('transferForm').onsubmit=async e=>{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
    p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
    p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
-   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_email:String(current?.email||'').trim(),
    p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
    p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
   });
@@ -4443,7 +4443,7 @@ $('transferForm').onsubmit=async e=>{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
    p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
    p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
-   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_email:String(current?.email||'').trim(),
    p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
    p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
   });
@@ -5197,7 +5197,7 @@ $('transferForm').onsubmit=async e=>{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
    p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
    p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
-   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_email:String(current?.email||'').trim(),
    p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
    p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
   });
@@ -5951,7 +5951,7 @@ $('transferForm').onsubmit=async e=>{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
    p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
    p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
-   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_email:String(current?.email||'').trim(),
    p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
    p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
   });
@@ -6705,7 +6705,7 @@ $('transferForm').onsubmit=async e=>{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
    p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
    p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
-   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_email:String(current?.email||'').trim(),
    p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
    p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
   });
@@ -7459,7 +7459,7 @@ $('transferForm').onsubmit=async e=>{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
    p_recipient_account_name:String(formData.get('recipient_account_name')||'').trim(),
    p_recipient_account_number:String(formData.get('recipient_account_number')||'').trim(),
-   p_recipient_email:String(formData.get('recipient_email')||'').trim(),
+   p_recipient_email:String(current?.email||'').trim(),
    p_recipient_currency:String(formData.get('recipient_currency')||account.currency).toUpperCase(),
    p_amount:amount,p_request_id:requestId,p_reason:String(latestAnnouncement.message).trim()
   });
