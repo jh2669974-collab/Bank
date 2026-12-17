@@ -437,7 +437,7 @@ test('administrator sign-in and workspace always use English regardless of selec
 test('customer and administrator accounts can authenticate from a fresh browser without relying on device-local saved email',()=>{
   assert.match(html, /<label id="loginEmailLabel">Email<input name="email" type="email" autocomplete="username" required><\/label>/);
   assert.match(app, /function syncLoginIdentity\(\)\{const saved=localStorage\.getItem\('bankLoginEmail'\)\|\|'';const email=\$\('loginForm'\)\.elements\.email;email\.type=saved\?'hidden':'email';email\.required=!saved/);
-  assert.match(app, /function syncAdminLoginIdentity\(\)\{const saved=localStorage\.getItem\('bankAdminLoginEmail'\)\|\|'';const email=\$\('loginForm'\)\.elements\.email;email\.type=saved\?'hidden':'email';email\.required=!saved/);
+  assert.match(app, /function syncAdminLoginIdentity\(\)\{const saved=localStorage\.getItem\('bankAdminLoginEmail'\)\|\|'';const email=\$\('loginForm'\)\.elements\.email;email\.type='email';email\.required=true;email\.autocomplete='username';email\.value=saved;\$\('loginEmailLabel'\)\.classList\.remove\('hidden'\)/);
   assert.match(app, /signInWithPassword\(\{email,password:f\.get\('password'\)\}\)/);
   assert.match(app, /localStorage\.setItem\(adminLoginRequested\?'bankAdminLoginEmail':'bankLoginEmail',email\)/);
   assert.match(app, /Enter your administrator email and password on this device/);
