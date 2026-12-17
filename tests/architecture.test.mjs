@@ -175,7 +175,7 @@ test('TRUST customer-facing copy uses TRUST branding for the debit workflow', ()
   assert.match(app, /Debited/);
   assert.match(app, /Credited/);
   assert.match(translations, /TRUST transfer successful/);
-  assert.match(app,/FAST/);
+  assert.match(app,/TRUST/);
 });
 
 
@@ -228,7 +228,7 @@ test('email regional accents match the approved website regional colors', () => 
 
 test('account emails use FAST branding and the correct production website', () => {
   assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
-  assert.match(emailBrand, /const dashboard='https:\/\/bank-m261\.netlify\.app\/'/);
+  assert.match(emailBrand, /const dashboard='https:\/\/bank-l49a\.netlify\.app\/'/);
   assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
   assert.match(emailBrand, /not a bank and not affiliated/);
 });
