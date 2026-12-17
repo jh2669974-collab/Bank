@@ -597,3 +597,35 @@ body[data-region="NG"]{--region-accent:#087443;--region-action-text:#fff;--regio
   font-size:22px!important;
   line-height:1!important;
 }
+
+
+/* Correct country-picker first row: bank artwork and flag sit side by side. */
+#regionPicker .region-choice{
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:76px auto auto auto!important;
+  align-items:center!important;
+}
+#regionPicker .region-choice .region-mark{
+  grid-column:1!important;
+  grid-row:1!important;
+  width:100%!important;
+  height:76px!important;
+  min-height:76px!important;
+  max-height:76px!important;
+}
+#regionPicker .region-choice .country-flag{
+  position:static!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:center!important;
+  justify-self:end!important;
+  margin:0 3px 0 0!important;
+  font-size:22px!important;
+}
+#regionPicker .region-choice b,
+#regionPicker .region-choice small,
+#regionPicker .region-choice em,
+#regionPicker .region-choice .region-prompt{
+  grid-column:1 / -1!important;
+  justify-self:stretch!important;
+}
