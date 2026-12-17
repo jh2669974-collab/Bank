@@ -1119,7 +1119,19 @@ async function load(){
 }
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
- const a=await loadAccount(),r=regions[profile.country]||regions.US;
+ const regionCode=profile.country||selectedRegion||'US';
+ selectedRegion=regionCode;
+ document.body.dataset.region=regionCode;
+ const regionTheme=window.BANK_REGION_ADDITIONS?.themes?.[regionCode]||{};
+ const regionPrimary=regionTheme.primary||'#145da0';
+ const regionAccent=regionTheme.accent||regionPrimary;
+ const regionSoft=regionTheme.soft||regionPrimary+'18';
+ document.documentElement.style.setProperty('--region-accent',regionAccent);
+ document.documentElement.style.setProperty('--region-navy',regionPrimary);
+ document.documentElement.style.setProperty('--region-border',regionPrimary+'35');
+ document.documentElement.style.setProperty('--region-soft',regionSoft);
+ const brand=applyRegionBrand(regionCode);
+ const a=await loadAccount(),r=regions[regionCode]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
  $('regionLabel').textContent=r[0];
  $('currencyLabel').textContent=a.currency;
@@ -1861,7 +1873,19 @@ async function load(){
 }
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
- const a=await loadAccount(),r=regions[profile.country]||regions.US;
+ const regionCode=profile.country||selectedRegion||'US';
+ selectedRegion=regionCode;
+ document.body.dataset.region=regionCode;
+ const regionTheme=window.BANK_REGION_ADDITIONS?.themes?.[regionCode]||{};
+ const regionPrimary=regionTheme.primary||'#145da0';
+ const regionAccent=regionTheme.accent||regionPrimary;
+ const regionSoft=regionTheme.soft||regionPrimary+'18';
+ document.documentElement.style.setProperty('--region-accent',regionAccent);
+ document.documentElement.style.setProperty('--region-navy',regionPrimary);
+ document.documentElement.style.setProperty('--region-border',regionPrimary+'35');
+ document.documentElement.style.setProperty('--region-soft',regionSoft);
+ const brand=applyRegionBrand(regionCode);
+ const a=await loadAccount(),r=regions[regionCode]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
  $('regionLabel').textContent=r[0];
  $('currencyLabel').textContent=a.currency;
@@ -2603,7 +2627,19 @@ async function load(){
 }
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
- const a=await loadAccount(),r=regions[profile.country]||regions.US;
+ const regionCode=profile.country||selectedRegion||'US';
+ selectedRegion=regionCode;
+ document.body.dataset.region=regionCode;
+ const regionTheme=window.BANK_REGION_ADDITIONS?.themes?.[regionCode]||{};
+ const regionPrimary=regionTheme.primary||'#145da0';
+ const regionAccent=regionTheme.accent||regionPrimary;
+ const regionSoft=regionTheme.soft||regionPrimary+'18';
+ document.documentElement.style.setProperty('--region-accent',regionAccent);
+ document.documentElement.style.setProperty('--region-navy',regionPrimary);
+ document.documentElement.style.setProperty('--region-border',regionPrimary+'35');
+ document.documentElement.style.setProperty('--region-soft',regionSoft);
+ const brand=applyRegionBrand(regionCode);
+ const a=await loadAccount(),r=regions[regionCode]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
  $('regionLabel').textContent=r[0];
  $('currencyLabel').textContent=a.currency;
@@ -3345,7 +3381,19 @@ async function load(){
 }
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
- const a=await loadAccount(),r=regions[profile.country]||regions.US;
+ const regionCode=profile.country||selectedRegion||'US';
+ selectedRegion=regionCode;
+ document.body.dataset.region=regionCode;
+ const regionTheme=window.BANK_REGION_ADDITIONS?.themes?.[regionCode]||{};
+ const regionPrimary=regionTheme.primary||'#145da0';
+ const regionAccent=regionTheme.accent||regionPrimary;
+ const regionSoft=regionTheme.soft||regionPrimary+'18';
+ document.documentElement.style.setProperty('--region-accent',regionAccent);
+ document.documentElement.style.setProperty('--region-navy',regionPrimary);
+ document.documentElement.style.setProperty('--region-border',regionPrimary+'35');
+ document.documentElement.style.setProperty('--region-soft',regionSoft);
+ const brand=applyRegionBrand(regionCode);
+ const a=await loadAccount(),r=regions[regionCode]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
  $('regionLabel').textContent=r[0];
  $('currencyLabel').textContent=a.currency;
@@ -4087,7 +4135,19 @@ async function load(){
 }
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
- const a=await loadAccount(),r=regions[profile.country]||regions.US;
+ const regionCode=profile.country||selectedRegion||'US';
+ selectedRegion=regionCode;
+ document.body.dataset.region=regionCode;
+ const regionTheme=window.BANK_REGION_ADDITIONS?.themes?.[regionCode]||{};
+ const regionPrimary=regionTheme.primary||'#145da0';
+ const regionAccent=regionTheme.accent||regionPrimary;
+ const regionSoft=regionTheme.soft||regionPrimary+'18';
+ document.documentElement.style.setProperty('--region-accent',regionAccent);
+ document.documentElement.style.setProperty('--region-navy',regionPrimary);
+ document.documentElement.style.setProperty('--region-border',regionPrimary+'35');
+ document.documentElement.style.setProperty('--region-soft',regionSoft);
+ const brand=applyRegionBrand(regionCode);
+ const a=await loadAccount(),r=regions[regionCode]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
  $('regionLabel').textContent=r[0];
  $('currencyLabel').textContent=a.currency;
@@ -4829,7 +4889,19 @@ async function load(){
 }
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
- const a=await loadAccount(),r=regions[profile.country]||regions.US;
+ const regionCode=profile.country||selectedRegion||'US';
+ selectedRegion=regionCode;
+ document.body.dataset.region=regionCode;
+ const regionTheme=window.BANK_REGION_ADDITIONS?.themes?.[regionCode]||{};
+ const regionPrimary=regionTheme.primary||'#145da0';
+ const regionAccent=regionTheme.accent||regionPrimary;
+ const regionSoft=regionTheme.soft||regionPrimary+'18';
+ document.documentElement.style.setProperty('--region-accent',regionAccent);
+ document.documentElement.style.setProperty('--region-navy',regionPrimary);
+ document.documentElement.style.setProperty('--region-border',regionPrimary+'35');
+ document.documentElement.style.setProperty('--region-soft',regionSoft);
+ const brand=applyRegionBrand(regionCode);
+ const a=await loadAccount(),r=regions[regionCode]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
  $('regionLabel').textContent=r[0];
  $('currencyLabel').textContent=a.currency;
@@ -5571,7 +5643,19 @@ async function load(){
 }
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
- const a=await loadAccount(),r=regions[profile.country]||regions.US;
+ const regionCode=profile.country||selectedRegion||'US';
+ selectedRegion=regionCode;
+ document.body.dataset.region=regionCode;
+ const regionTheme=window.BANK_REGION_ADDITIONS?.themes?.[regionCode]||{};
+ const regionPrimary=regionTheme.primary||'#145da0';
+ const regionAccent=regionTheme.accent||regionPrimary;
+ const regionSoft=regionTheme.soft||regionPrimary+'18';
+ document.documentElement.style.setProperty('--region-accent',regionAccent);
+ document.documentElement.style.setProperty('--region-navy',regionPrimary);
+ document.documentElement.style.setProperty('--region-border',regionPrimary+'35');
+ document.documentElement.style.setProperty('--region-soft',regionSoft);
+ const brand=applyRegionBrand(regionCode);
+ const a=await loadAccount(),r=regions[regionCode]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
  $('regionLabel').textContent=r[0];
  $('currencyLabel').textContent=a.currency;
@@ -6313,7 +6397,19 @@ async function load(){
 }
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
- const a=await loadAccount(),r=regions[profile.country]||regions.US;
+ const regionCode=profile.country||selectedRegion||'US';
+ selectedRegion=regionCode;
+ document.body.dataset.region=regionCode;
+ const regionTheme=window.BANK_REGION_ADDITIONS?.themes?.[regionCode]||{};
+ const regionPrimary=regionTheme.primary||'#145da0';
+ const regionAccent=regionTheme.accent||regionPrimary;
+ const regionSoft=regionTheme.soft||regionPrimary+'18';
+ document.documentElement.style.setProperty('--region-accent',regionAccent);
+ document.documentElement.style.setProperty('--region-navy',regionPrimary);
+ document.documentElement.style.setProperty('--region-border',regionPrimary+'35');
+ document.documentElement.style.setProperty('--region-soft',regionSoft);
+ const brand=applyRegionBrand(regionCode);
+ const a=await loadAccount(),r=regions[regionCode]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
  $('regionLabel').textContent=r[0];
  $('currencyLabel').textContent=a.currency;
@@ -7055,7 +7151,19 @@ async function load(){
 }
 async function loadAccount(){const {data,error}=await sb.from('bank_accounts').select('*').or('user_id.eq.'+current.id+',customer_id.eq.'+current.id).maybeSingle();if(error)throw error;if(!data)throw Error('BANK account not found.');account=data;return data}
 async function loadCustomer(){
- const a=await loadAccount(),r=regions[profile.country]||regions.US;
+ const regionCode=profile.country||selectedRegion||'US';
+ selectedRegion=regionCode;
+ document.body.dataset.region=regionCode;
+ const regionTheme=window.BANK_REGION_ADDITIONS?.themes?.[regionCode]||{};
+ const regionPrimary=regionTheme.primary||'#145da0';
+ const regionAccent=regionTheme.accent||regionPrimary;
+ const regionSoft=regionTheme.soft||regionPrimary+'18';
+ document.documentElement.style.setProperty('--region-accent',regionAccent);
+ document.documentElement.style.setProperty('--region-navy',regionPrimary);
+ document.documentElement.style.setProperty('--region-border',regionPrimary+'35');
+ document.documentElement.style.setProperty('--region-soft',regionSoft);
+ const brand=applyRegionBrand(regionCode);
+ const a=await loadAccount(),r=regions[regionCode]||regions.US;
  $('hello').textContent=profile.full_name||'Account holder';
  $('regionLabel').textContent=r[0];
  $('currencyLabel').textContent=a.currency;
