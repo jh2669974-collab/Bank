@@ -633,6 +633,46 @@ body[data-region="NG"]{--region-accent:#007A53;--region-action-text:#fff;--regio
 
 /* TRUST regional dashboard identities: distinct layouts using each region's public brand cues. */
 body[data-region="US"] #customerView .account-brand-strip{border-left:5px solid #117aca;background:#f2f7fc;border-radius:8px;padding:16px 18px}
+/* Bank-identity styling fallback: every selected bank uses its own logo and loaded brand palette.
+   Country-specific layout treatments below this block take precedence where defined. */
+body[data-region] #customerView .account-brand-strip{
+  border:1px solid var(--region-border,var(--bank-soft));
+  border-left:5px solid var(--region-navy,var(--bank-primary));
+  background:var(--region-soft,var(--bank-soft));
+  border-radius:12px;
+  padding:16px 18px;
+}
+body[data-region] #customerView .region-balance{
+  border:1px solid color-mix(in srgb,var(--region-accent,var(--bank-accent)) 30%,transparent);
+  border-radius:16px;
+  background:linear-gradient(125deg,var(--region-navy,var(--bank-primary)),var(--region-accent,var(--bank-accent)))!important;
+  box-shadow:0 12px 28px color-mix(in srgb,var(--region-navy,var(--bank-primary)) 16%,transparent);
+}
+body[data-region] #customerView .customer-quick-actions .quick-action{
+  border:1px solid var(--region-border,var(--bank-soft));
+  border-bottom:3px solid var(--region-accent,var(--bank-accent));
+  border-radius:10px;
+  color:var(--region-navy,var(--bank-primary));
+  background:#fff;
+}
+body[data-region] #customerView #activity{
+  border-top:3px solid var(--region-accent,var(--bank-accent));
+  border-color:var(--region-border,var(--bank-soft));
+  border-top-color:var(--region-accent,var(--bank-accent));
+  border-radius:12px;
+}
+body[data-region] #customerView .section-heading h2,
+body[data-region] #customerView .welcome-row h1{
+  color:var(--region-navy,var(--bank-primary));
+}
+body[data-region] #customerView .customer-tabs .tab.active,
+body[data-region] #customerView .customer-tabs .tab[aria-selected="true"]{
+  color:var(--region-navy,var(--bank-primary));
+  border-bottom-color:var(--region-accent,var(--bank-accent));
+}
+body[data-region] #customerView .primary{
+  background:var(--region-navy,var(--bank-primary));
+}
 body[data-region="US"] #customerView .region-balance{border-radius:10px;background:linear-gradient(125deg,#00345f,#117aca);box-shadow:0 12px 28px #00345f22;padding:30px}
 body[data-region="US"] #customerView .customer-quick-actions .quick-action{border-radius:9px;font-weight:750;letter-spacing:.01em}
 body[data-region="US"] #customerView #activity{border-top:3px solid #117aca;padding-top:8px}
