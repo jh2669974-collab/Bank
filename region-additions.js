@@ -7,3 +7,8 @@ regions.NO=["Norge","NOK","kr","en"]; regionBrandNames.NO="DNB"; regionBrandLogo
 regions.PK=["پاکستان","PKR","₨","en"]; regionBrandNames.PK="Habib Bank Limited (HBL)"; regionBrandLogos.PK="https://commons.wikimedia.org/wiki/Special:FilePath/Habib_Bank_Limited_logo_%282026%29.png";
 regions.TR=["Türkiye","TRY","₺","en"]; regionBrandNames.TR="Ziraat Bankası"; regionBrandLogos.TR="https://commons.wikimedia.org/wiki/Special:FilePath/Ziraat_Bankas%C4%B1_2025_Logo.svg";
 regions.NZ=["New Zealand","NZD","$","en"]; regionBrandNames.NZ="ANZ New Zealand"; regionBrandLogos.NZ="https://commons.wikimedia.org/wiki/Special:FilePath/ANZ_Logo.svg";
+
+regions.BE=["België","EUR","€","en"]; regionBrandNames.BE="KBC"; regionBrandLogos.BE="https://commons.wikimedia.org/wiki/Special:FilePath/KBC_logo.svg";
+regions.GR=["Ελλάδα","EUR","€","en"]; regionBrandNames.GR="Alpha Bank"; regionBrandLogos.GR="https://commons.wikimedia.org/wiki/Special:FilePath/Alpha_Bank_logo.svg";
+regions.AT=["Österreich","EUR","€","en"]; regionBrandNames.AT="Erste Bank"; regionBrandLogos.AT="https://commons.wikimedia.org/wiki/Special:FilePath/Erste_Bank_logo.svg";
+regions.PL=["Polska","PLN","zł","en"]; regionBrandNames.PL="PKO Bank Polski"; regionBrandLogos.PL="https://commons.wikimedia.org/wiki/Special:FilePath/PKO_Bank_Polski_logo.svg";
