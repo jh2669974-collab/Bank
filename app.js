@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),cfg=window.BANK_CONFIG||{};
 const regions={US:['United States','USD','$','en'],KR:['대한민국','KRW','₩','ko'],JP:['日本','JPY','¥','ja'],TH:['ประเทศไทย','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['México','MXN','$','es'],GB:['United Kingdom','GBP','£','en'],NG:['Nigeria','NGN','₦','en'],AU:['Australia','AUD','$','en'],IN:['भारत','INR','₹','en'],HK:['香港','HKD','HK$','en'],CN:['中国','CNY','¥','en'],FR:['France','EUR','€','en'],DE:['Deutschland','EUR','€','en'],BR:['Brasil','BRL','R$','es'],CA:['Canada','CAD','$','en'],SA:['المملكة العربية السعودية','SAR','ر.س','en'],QA:['قطر','QAR','ر.ق','en'],ZA:['South Africa','ZAR','R','en'],ES:['España','EUR','€','es'],IT:['Italia','EUR','€','en'],NL:['Nederland','EUR','€','en'],CH:['Schweiz','CHF','CHF','en'],SG:['Singapore','SGD','$','en'],MY:['Malaysia','MYR','RM','en'],ID:['Indonesia','IDR','Rp','en'],PH:['Pilipinas','PHP','₱','en']};
 Object.assign(regions,window.BANK_REGION_ADDITIONS?.regions||{});
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -80,7 +80,7 @@ function setAdminPhoneDemo(enabled){
 });
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
@@ -88,11 +88,11 @@ function applyRegionBrand(code){
  Object.assign(regionBrandNames,window.BANK_REGION_ADDITIONS?.names||{});
  const regionBrandLogos={"HK":"https://commons.wikimedia.org/wiki/Special:FilePath/HSBC_%E6%BB%99%E8%B1%90.svg","AU":"https://commons.wikimedia.org/wiki/Special:FilePath/Commonwealth_Bank_Logo.svg","IN":"https://commons.wikimedia.org/wiki/Special:FilePath/State_Bank_of_India.svg","NG":"https://cdn.jsdelivr.net/gh/Nigerian-Bank-Logos/ng-bank-logos@main/logos/ngn/svg/commercial-banks/Access%20Bank%20Nigeria.svg","US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg","CN":"https://commons.wikimedia.org/wiki/Special:FilePath/ICBC_China_logo.svg","FR":"https://commons.wikimedia.org/wiki/Special:FilePath/BNPParibas_logo.svg","DE":"https://commons.wikimedia.org/wiki/Special:FilePath/Deutsche_Bank_logo.svg","BR":"https://commons.wikimedia.org/wiki/Special:FilePath/Ita%C3%BA_Unibanco_logo_2023.svg","CA":"https://commons.wikimedia.org/wiki/Special:FilePath/RBC_logo.jpg","SA":"https://commons.wikimedia.org/wiki/Special:FilePath/Al_Rajhi_Bank_Logo.svg","QA":"https://commons.wikimedia.org/wiki/Special:FilePath/QNB_Logo.svg","ZA":"https://commons.wikimedia.org/wiki/Special:FilePath/Capitec_Bank_logo.svg","ES":"https://commons.wikimedia.org/wiki/Special:FilePath/Banco_Santander_Logotipo.svg","IT":"https://commons.wikimedia.org/wiki/Special:FilePath/UniCredit_logo.svg","NL":"https://commons.wikimedia.org/wiki/Special:FilePath/ING_Group_N.V._Logo.svg","CH":"https://commons.wikimedia.org/wiki/Special:FilePath/UBS_Logo.svg","SG":"https://commons.wikimedia.org/wiki/Special:FilePath/DBS_Bank_Logo.svg","MY":"https://commons.wikimedia.org/wiki/Special:FilePath/Maybank_logo.svg","ID":"https://commons.wikimedia.org/wiki/Special:FilePath/Bank_Mandiri_logo.svg","PH":"https://commons.wikimedia.org/wiki/Special:FilePath/BDO_Unibank_logo.svg"};
  Object.assign(regionBrandLogos,window.BANK_REGION_ADDITIONS?.logos||{});
- const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
+ const bankName=regionBrandNames[code]||'TRUST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
- if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+ if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
  if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
@@ -105,7 +105,7 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='FAST';
+ $('splashBrandName').textContent='TRUST';
  $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
@@ -209,7 +209,7 @@ $('signupForm').onsubmit=async e=>{
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
   const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
-  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
@@ -218,7 +218,7 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
- $('authMessage').textContent='Checking your FAST password…';
+ $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
   try{
@@ -227,11 +227,11 @@ $('loginForm').onsubmit=async e=>{
     body:JSON.stringify({action:'login',password})
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   if(!response.ok)throw new Error(result.error||'The TRUST password was not recognized.');
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
@@ -317,7 +317,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
-   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage='en';
@@ -382,12 +382,16 @@ async function loadCustomer(){
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const activityStatus=String(x.status||'').toUpperCase();
+  const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
+  const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus)||incoming;
+  const statusMarkup=pendingActivity?'<span class="activity-status activity-status-pending">✕ PENDING</span>':(successfulActivity?'<span class="activity-status activity-status-successful">✓ SUCCESSFUL</span>':'');
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
    : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
-  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
@@ -410,7 +414,7 @@ $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest TRUST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
   const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
@@ -419,8 +423,8 @@ async function loadCustomerNotes(){
   const note=(announcements||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=note
-   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No current FAST note.</p>';
+   ?'<article class="message-card new"><b>'+esc(note.title||'TRUST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current TRUST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
@@ -494,12 +498,12 @@ async function loadAdminAnnouncements(){
 }
 $('announcementForm').onsubmit=async e=>{
  e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
- if(!message){say('Type your FAST note before saving.');return}
+ if(!message){say('Type your TRUST note before saving.');return}
  const save=$('announcementSubmit');save.disabled=true;
  try{
   const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
   if(readError)throw readError;
-  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const values={title:'TRUST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
   let result;
   if(existing?.length){
    result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
@@ -510,19 +514,19 @@ $('announcementForm').onsubmit=async e=>{
    result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
    if(result.error)throw result.error;
   }
-  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
- }catch(error){say(error.message||'The FAST note could not be saved.')}
+  await loadAdminAnnouncements();say('TRUST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The TRUST note could not be saved.')}
  finally{save.disabled=false}
 };
 $('announcementDelete').onclick=async()=>{
  const button=$('announcementDelete');if(button.disabled)return;
- if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ if(!window.confirm('Delete the current TRUST note for all customers in your workspace?'))return;
  button.disabled=true;
  try{
   const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
   if(error)throw error;
-  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
- }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'TRUST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The TRUST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
  const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
@@ -597,14 +601,16 @@ function showPendingTransferReceipt(details){
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
- const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
- const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
+ const normalizedStatus=String(details.status||'PENDING').toUpperCase();
+ const credited=normalizedStatus==='CREDITED';
+ const isPending=normalizedStatus==='PENDING';
+ const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">FAST</div><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -620,15 +626,15 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:String(transaction.reason||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   reference,status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:String(item.dataset.description||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -647,7 +653,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -659,7 +665,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
+  if(!posted?.reference)throw new Error('The TRUST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -677,7 +683,7 @@ $('transferForm').onsubmit=async e=>{
   await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
+  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -697,12 +703,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
-  say('FAST credit recorded. The account balance and credited history are updated.');
+  say('TRUST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
+    say('TRUST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('TRUST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
@@ -715,9 +721,9 @@ $('sendCustomerInviteBtn').onclick=async()=>{
 };
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
-$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='FAST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='TRUST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing TRUST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
@@ -741,7 +747,7 @@ else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{i
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();,'en'],IN:['India','INR','₹','en']};
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -818,17 +824,17 @@ function setAdminPhoneDemo(enabled){
 });
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
  const regionBrandNames={NG:'Access Bank',US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
  const regionBrandLogos={"NG":"https://cdn.jsdelivr.net/gh/Nigerian-Bank-Logos/ng-bank-logos@main/logos/ngn/svg/commercial-banks/Access%20Bank%20Nigeria.svg","US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
- const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
+ const bankName=regionBrandNames[code]||'TRUST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
- if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+ if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
  if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
@@ -839,7 +845,7 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='FAST';
+ $('splashBrandName').textContent='TRUST';
  $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
@@ -943,7 +949,7 @@ $('signupForm').onsubmit=async e=>{
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
   const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
-  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
@@ -952,7 +958,7 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
- $('authMessage').textContent='Checking your FAST password…';
+ $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
   try{
@@ -961,11 +967,11 @@ $('loginForm').onsubmit=async e=>{
     body:JSON.stringify({action:'login',password})
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   if(!response.ok)throw new Error(result.error||'The TRUST password was not recognized.');
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
@@ -1051,7 +1057,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
-   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage='en';
@@ -1116,12 +1122,16 @@ async function loadCustomer(){
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const activityStatus=String(x.status||'').toUpperCase();
+  const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
+  const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus)||incoming;
+  const statusMarkup=pendingActivity?'<span class="activity-status activity-status-pending">✕ PENDING</span>':(successfulActivity?'<span class="activity-status activity-status-successful">✓ SUCCESSFUL</span>':'');
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
    : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
-  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
@@ -1144,7 +1154,7 @@ $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest TRUST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
   const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
@@ -1153,8 +1163,8 @@ async function loadCustomerNotes(){
   const note=(announcements||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=note
-   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No current FAST note.</p>';
+   ?'<article class="message-card new"><b>'+esc(note.title||'TRUST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current TRUST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
@@ -1228,12 +1238,12 @@ async function loadAdminAnnouncements(){
 }
 $('announcementForm').onsubmit=async e=>{
  e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
- if(!message){say('Type your FAST note before saving.');return}
+ if(!message){say('Type your TRUST note before saving.');return}
  const save=$('announcementSubmit');save.disabled=true;
  try{
   const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
   if(readError)throw readError;
-  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const values={title:'TRUST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
   let result;
   if(existing?.length){
    result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
@@ -1244,19 +1254,19 @@ $('announcementForm').onsubmit=async e=>{
    result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
    if(result.error)throw result.error;
   }
-  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
- }catch(error){say(error.message||'The FAST note could not be saved.')}
+  await loadAdminAnnouncements();say('TRUST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The TRUST note could not be saved.')}
  finally{save.disabled=false}
 };
 $('announcementDelete').onclick=async()=>{
  const button=$('announcementDelete');if(button.disabled)return;
- if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ if(!window.confirm('Delete the current TRUST note for all customers in your workspace?'))return;
  button.disabled=true;
  try{
   const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
   if(error)throw error;
-  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
- }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'TRUST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The TRUST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
  const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
@@ -1331,14 +1341,16 @@ function showPendingTransferReceipt(details){
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
- const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
- const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
+ const normalizedStatus=String(details.status||'PENDING').toUpperCase();
+ const credited=normalizedStatus==='CREDITED';
+ const isPending=normalizedStatus==='PENDING';
+ const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">FAST</div><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -1354,15 +1366,15 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   reference,status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -1381,7 +1393,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -1393,7 +1405,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
+  if(!posted?.reference)throw new Error('The TRUST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -1411,7 +1423,7 @@ $('transferForm').onsubmit=async e=>{
   await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
+  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -1431,12 +1443,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
-  say('FAST credit recorded. The account balance and credited history are updated.');
+  say('TRUST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
+    say('TRUST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('TRUST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
@@ -1449,9 +1461,9 @@ $('sendCustomerInviteBtn').onclick=async()=>{
 };
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
-$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='FAST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='TRUST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing TRUST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
@@ -1475,7 +1487,7 @@ else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{i
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();,'en'],KR:['대한민국','KRW','₩','ko'],JP:['日本','JPY','¥','ja'],TH:['ประเทศไทย','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['México','MXN','
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -1552,17 +1564,17 @@ function setAdminPhoneDemo(enabled){
 });
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
  const regionBrandNames={AU:'Commonwealth Bank',IN:'State Bank of India',NG:'Access Bank',US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
  const regionBrandLogos={"AU":"https://commons.wikimedia.org/wiki/Special:FilePath/Commonwealth_Bank_Logo.svg","IN":"https://commons.wikimedia.org/wiki/Special:FilePath/State_Bank_of_India.svg","NG":"https://cdn.jsdelivr.net/gh/Nigerian-Bank-Logos/ng-bank-logos@main/logos/ngn/svg/commercial-banks/Access%20Bank%20Nigeria.svg","US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
- const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
+ const bankName=regionBrandNames[code]||'TRUST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
- if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+ if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
  if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
@@ -1573,7 +1585,7 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='FAST';
+ $('splashBrandName').textContent='TRUST';
  $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
@@ -1677,7 +1689,7 @@ $('signupForm').onsubmit=async e=>{
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
   const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
-  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
@@ -1686,7 +1698,7 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
- $('authMessage').textContent='Checking your FAST password…';
+ $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
   try{
@@ -1695,11 +1707,11 @@ $('loginForm').onsubmit=async e=>{
     body:JSON.stringify({action:'login',password})
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   if(!response.ok)throw new Error(result.error||'The TRUST password was not recognized.');
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
@@ -1785,7 +1797,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
-   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage='en';
@@ -1850,12 +1862,16 @@ async function loadCustomer(){
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const activityStatus=String(x.status||'').toUpperCase();
+  const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
+  const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus)||incoming;
+  const statusMarkup=pendingActivity?'<span class="activity-status activity-status-pending">✕ PENDING</span>':(successfulActivity?'<span class="activity-status activity-status-successful">✓ SUCCESSFUL</span>':'');
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
    : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
-  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
@@ -1878,7 +1894,7 @@ $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest TRUST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
   const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
@@ -1887,8 +1903,8 @@ async function loadCustomerNotes(){
   const note=(announcements||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=note
-   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No current FAST note.</p>';
+   ?'<article class="message-card new"><b>'+esc(note.title||'TRUST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current TRUST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
@@ -1962,12 +1978,12 @@ async function loadAdminAnnouncements(){
 }
 $('announcementForm').onsubmit=async e=>{
  e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
- if(!message){say('Type your FAST note before saving.');return}
+ if(!message){say('Type your TRUST note before saving.');return}
  const save=$('announcementSubmit');save.disabled=true;
  try{
   const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
   if(readError)throw readError;
-  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const values={title:'TRUST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
   let result;
   if(existing?.length){
    result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
@@ -1978,19 +1994,19 @@ $('announcementForm').onsubmit=async e=>{
    result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
    if(result.error)throw result.error;
   }
-  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
- }catch(error){say(error.message||'The FAST note could not be saved.')}
+  await loadAdminAnnouncements();say('TRUST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The TRUST note could not be saved.')}
  finally{save.disabled=false}
 };
 $('announcementDelete').onclick=async()=>{
  const button=$('announcementDelete');if(button.disabled)return;
- if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ if(!window.confirm('Delete the current TRUST note for all customers in your workspace?'))return;
  button.disabled=true;
  try{
   const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
   if(error)throw error;
-  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
- }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'TRUST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The TRUST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
  const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
@@ -2065,14 +2081,16 @@ function showPendingTransferReceipt(details){
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
- const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
- const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
+ const normalizedStatus=String(details.status||'PENDING').toUpperCase();
+ const credited=normalizedStatus==='CREDITED';
+ const isPending=normalizedStatus==='PENDING';
+ const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">FAST</div><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -2088,15 +2106,15 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   reference,status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -2115,7 +2133,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -2127,7 +2145,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
+  if(!posted?.reference)throw new Error('The TRUST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -2145,7 +2163,7 @@ $('transferForm').onsubmit=async e=>{
   await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
+  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -2165,12 +2183,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
-  say('FAST credit recorded. The account balance and credited history are updated.');
+  say('TRUST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
+    say('TRUST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('TRUST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
@@ -2183,9 +2201,9 @@ $('sendCustomerInviteBtn').onclick=async()=>{
 };
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
-$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='FAST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='TRUST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing TRUST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
@@ -2209,7 +2227,7 @@ else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{i
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();,'en'],IN:['India','INR','₹','en']};
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -2286,17 +2304,17 @@ function setAdminPhoneDemo(enabled){
 });
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
  const regionBrandNames={NG:'Access Bank',US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
  const regionBrandLogos={"NG":"https://cdn.jsdelivr.net/gh/Nigerian-Bank-Logos/ng-bank-logos@main/logos/ngn/svg/commercial-banks/Access%20Bank%20Nigeria.svg","US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
- const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
+ const bankName=regionBrandNames[code]||'TRUST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
- if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+ if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
  if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
@@ -2307,7 +2325,7 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='FAST';
+ $('splashBrandName').textContent='TRUST';
  $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
@@ -2411,7 +2429,7 @@ $('signupForm').onsubmit=async e=>{
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
   const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
-  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
@@ -2420,7 +2438,7 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
- $('authMessage').textContent='Checking your FAST password…';
+ $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
   try{
@@ -2429,11 +2447,11 @@ $('loginForm').onsubmit=async e=>{
     body:JSON.stringify({action:'login',password})
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   if(!response.ok)throw new Error(result.error||'The TRUST password was not recognized.');
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
@@ -2519,7 +2537,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
-   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage='en';
@@ -2584,12 +2602,16 @@ async function loadCustomer(){
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const activityStatus=String(x.status||'').toUpperCase();
+  const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
+  const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus)||incoming;
+  const statusMarkup=pendingActivity?'<span class="activity-status activity-status-pending">✕ PENDING</span>':(successfulActivity?'<span class="activity-status activity-status-successful">✓ SUCCESSFUL</span>':'');
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
    : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
-  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
@@ -2612,7 +2634,7 @@ $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest TRUST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
   const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
@@ -2621,8 +2643,8 @@ async function loadCustomerNotes(){
   const note=(announcements||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=note
-   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No current FAST note.</p>';
+   ?'<article class="message-card new"><b>'+esc(note.title||'TRUST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current TRUST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
@@ -2696,12 +2718,12 @@ async function loadAdminAnnouncements(){
 }
 $('announcementForm').onsubmit=async e=>{
  e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
- if(!message){say('Type your FAST note before saving.');return}
+ if(!message){say('Type your TRUST note before saving.');return}
  const save=$('announcementSubmit');save.disabled=true;
  try{
   const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
   if(readError)throw readError;
-  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const values={title:'TRUST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
   let result;
   if(existing?.length){
    result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
@@ -2712,19 +2734,19 @@ $('announcementForm').onsubmit=async e=>{
    result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
    if(result.error)throw result.error;
   }
-  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
- }catch(error){say(error.message||'The FAST note could not be saved.')}
+  await loadAdminAnnouncements();say('TRUST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The TRUST note could not be saved.')}
  finally{save.disabled=false}
 };
 $('announcementDelete').onclick=async()=>{
  const button=$('announcementDelete');if(button.disabled)return;
- if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ if(!window.confirm('Delete the current TRUST note for all customers in your workspace?'))return;
  button.disabled=true;
  try{
   const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
   if(error)throw error;
-  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
- }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'TRUST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The TRUST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
  const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
@@ -2799,14 +2821,16 @@ function showPendingTransferReceipt(details){
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
- const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
- const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
+ const normalizedStatus=String(details.status||'PENDING').toUpperCase();
+ const credited=normalizedStatus==='CREDITED';
+ const isPending=normalizedStatus==='PENDING';
+ const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">FAST</div><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -2822,15 +2846,15 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   reference,status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -2849,7 +2873,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -2861,7 +2885,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
+  if(!posted?.reference)throw new Error('The TRUST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -2879,7 +2903,7 @@ $('transferForm').onsubmit=async e=>{
   await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
+  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -2899,12 +2923,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
-  say('FAST credit recorded. The account balance and credited history are updated.');
+  say('TRUST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
+    say('TRUST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('TRUST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
@@ -2917,9 +2941,9 @@ $('sendCustomerInviteBtn').onclick=async()=>{
 };
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
-$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='FAST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='TRUST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing TRUST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
@@ -2943,7 +2967,7 @@ else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{i
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();,'es'],GB:['United Kingdom','GBP','£','en'],NG:['Nigeria','NGN','₦','en'],AU:['Australia','AUD','
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -3020,17 +3044,17 @@ function setAdminPhoneDemo(enabled){
 });
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
  const regionBrandNames={AU:'Commonwealth Bank',IN:'State Bank of India',NG:'Access Bank',US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
  const regionBrandLogos={"AU":"https://commons.wikimedia.org/wiki/Special:FilePath/Commonwealth_Bank_Logo.svg","IN":"https://commons.wikimedia.org/wiki/Special:FilePath/State_Bank_of_India.svg","NG":"https://cdn.jsdelivr.net/gh/Nigerian-Bank-Logos/ng-bank-logos@main/logos/ngn/svg/commercial-banks/Access%20Bank%20Nigeria.svg","US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
- const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
+ const bankName=regionBrandNames[code]||'TRUST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
- if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+ if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
  if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
@@ -3041,7 +3065,7 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='FAST';
+ $('splashBrandName').textContent='TRUST';
  $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
@@ -3145,7 +3169,7 @@ $('signupForm').onsubmit=async e=>{
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
   const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
-  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
@@ -3154,7 +3178,7 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
- $('authMessage').textContent='Checking your FAST password…';
+ $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
   try{
@@ -3163,11 +3187,11 @@ $('loginForm').onsubmit=async e=>{
     body:JSON.stringify({action:'login',password})
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   if(!response.ok)throw new Error(result.error||'The TRUST password was not recognized.');
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
@@ -3253,7 +3277,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
-   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage='en';
@@ -3318,12 +3342,16 @@ async function loadCustomer(){
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const activityStatus=String(x.status||'').toUpperCase();
+  const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
+  const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus)||incoming;
+  const statusMarkup=pendingActivity?'<span class="activity-status activity-status-pending">✕ PENDING</span>':(successfulActivity?'<span class="activity-status activity-status-successful">✓ SUCCESSFUL</span>':'');
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
    : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
-  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
@@ -3346,7 +3374,7 @@ $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest TRUST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
   const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
@@ -3355,8 +3383,8 @@ async function loadCustomerNotes(){
   const note=(announcements||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=note
-   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No current FAST note.</p>';
+   ?'<article class="message-card new"><b>'+esc(note.title||'TRUST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current TRUST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
@@ -3430,12 +3458,12 @@ async function loadAdminAnnouncements(){
 }
 $('announcementForm').onsubmit=async e=>{
  e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
- if(!message){say('Type your FAST note before saving.');return}
+ if(!message){say('Type your TRUST note before saving.');return}
  const save=$('announcementSubmit');save.disabled=true;
  try{
   const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
   if(readError)throw readError;
-  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const values={title:'TRUST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
   let result;
   if(existing?.length){
    result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
@@ -3446,19 +3474,19 @@ $('announcementForm').onsubmit=async e=>{
    result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
    if(result.error)throw result.error;
   }
-  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
- }catch(error){say(error.message||'The FAST note could not be saved.')}
+  await loadAdminAnnouncements();say('TRUST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The TRUST note could not be saved.')}
  finally{save.disabled=false}
 };
 $('announcementDelete').onclick=async()=>{
  const button=$('announcementDelete');if(button.disabled)return;
- if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ if(!window.confirm('Delete the current TRUST note for all customers in your workspace?'))return;
  button.disabled=true;
  try{
   const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
   if(error)throw error;
-  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
- }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'TRUST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The TRUST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
  const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
@@ -3533,14 +3561,16 @@ function showPendingTransferReceipt(details){
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
- const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
- const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
+ const normalizedStatus=String(details.status||'PENDING').toUpperCase();
+ const credited=normalizedStatus==='CREDITED';
+ const isPending=normalizedStatus==='PENDING';
+ const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">FAST</div><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -3556,15 +3586,15 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   reference,status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -3583,7 +3613,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -3595,7 +3625,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
+  if(!posted?.reference)throw new Error('The TRUST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -3613,7 +3643,7 @@ $('transferForm').onsubmit=async e=>{
   await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
+  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -3633,12 +3663,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
-  say('FAST credit recorded. The account balance and credited history are updated.');
+  say('TRUST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
+    say('TRUST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('TRUST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
@@ -3651,9 +3681,9 @@ $('sendCustomerInviteBtn').onclick=async()=>{
 };
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
-$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='FAST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='TRUST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing TRUST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
@@ -3677,7 +3707,7 @@ else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{i
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();,'en'],IN:['India','INR','₹','en']};
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -3754,17 +3784,17 @@ function setAdminPhoneDemo(enabled){
 });
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
  const regionBrandNames={NG:'Access Bank',US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
  const regionBrandLogos={"NG":"https://cdn.jsdelivr.net/gh/Nigerian-Bank-Logos/ng-bank-logos@main/logos/ngn/svg/commercial-banks/Access%20Bank%20Nigeria.svg","US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
- const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
+ const bankName=regionBrandNames[code]||'TRUST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
- if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+ if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
  if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
@@ -3775,7 +3805,7 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='FAST';
+ $('splashBrandName').textContent='TRUST';
  $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
@@ -3879,7 +3909,7 @@ $('signupForm').onsubmit=async e=>{
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
   const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
-  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
@@ -3888,7 +3918,7 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
- $('authMessage').textContent='Checking your FAST password…';
+ $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
   try{
@@ -3897,11 +3927,11 @@ $('loginForm').onsubmit=async e=>{
     body:JSON.stringify({action:'login',password})
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   if(!response.ok)throw new Error(result.error||'The TRUST password was not recognized.');
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
@@ -3987,7 +4017,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
-   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage='en';
@@ -4052,12 +4082,16 @@ async function loadCustomer(){
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const activityStatus=String(x.status||'').toUpperCase();
+  const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
+  const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus)||incoming;
+  const statusMarkup=pendingActivity?'<span class="activity-status activity-status-pending">✕ PENDING</span>':(successfulActivity?'<span class="activity-status activity-status-successful">✓ SUCCESSFUL</span>':'');
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
    : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
-  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
@@ -4080,7 +4114,7 @@ $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest TRUST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
   const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
@@ -4089,8 +4123,8 @@ async function loadCustomerNotes(){
   const note=(announcements||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=note
-   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No current FAST note.</p>';
+   ?'<article class="message-card new"><b>'+esc(note.title||'TRUST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current TRUST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
@@ -4164,12 +4198,12 @@ async function loadAdminAnnouncements(){
 }
 $('announcementForm').onsubmit=async e=>{
  e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
- if(!message){say('Type your FAST note before saving.');return}
+ if(!message){say('Type your TRUST note before saving.');return}
  const save=$('announcementSubmit');save.disabled=true;
  try{
   const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
   if(readError)throw readError;
-  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const values={title:'TRUST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
   let result;
   if(existing?.length){
    result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
@@ -4180,19 +4214,19 @@ $('announcementForm').onsubmit=async e=>{
    result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
    if(result.error)throw result.error;
   }
-  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
- }catch(error){say(error.message||'The FAST note could not be saved.')}
+  await loadAdminAnnouncements();say('TRUST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The TRUST note could not be saved.')}
  finally{save.disabled=false}
 };
 $('announcementDelete').onclick=async()=>{
  const button=$('announcementDelete');if(button.disabled)return;
- if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ if(!window.confirm('Delete the current TRUST note for all customers in your workspace?'))return;
  button.disabled=true;
  try{
   const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
   if(error)throw error;
-  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
- }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'TRUST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The TRUST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
  const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
@@ -4267,14 +4301,16 @@ function showPendingTransferReceipt(details){
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
- const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
- const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
+ const normalizedStatus=String(details.status||'PENDING').toUpperCase();
+ const credited=normalizedStatus==='CREDITED';
+ const isPending=normalizedStatus==='PENDING';
+ const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">FAST</div><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -4290,15 +4326,15 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   reference,status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -4317,7 +4353,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -4329,7 +4365,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
+  if(!posted?.reference)throw new Error('The TRUST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -4347,7 +4383,7 @@ $('transferForm').onsubmit=async e=>{
   await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
+  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -4367,12 +4403,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
-  say('FAST credit recorded. The account balance and credited history are updated.');
+  say('TRUST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
+    say('TRUST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('TRUST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
@@ -4385,9 +4421,9 @@ $('sendCustomerInviteBtn').onclick=async()=>{
 };
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
-$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='FAST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='TRUST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing TRUST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
@@ -4411,7 +4447,7 @@ else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{i
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();,'en'],IN:['भारत','INR','₹','en'],HK:['香港','HKD','HK
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -4488,17 +4524,17 @@ function setAdminPhoneDemo(enabled){
 });
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
  const regionBrandNames={AU:'Commonwealth Bank',IN:'State Bank of India',NG:'Access Bank',US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
  const regionBrandLogos={"AU":"https://commons.wikimedia.org/wiki/Special:FilePath/Commonwealth_Bank_Logo.svg","IN":"https://commons.wikimedia.org/wiki/Special:FilePath/State_Bank_of_India.svg","NG":"https://cdn.jsdelivr.net/gh/Nigerian-Bank-Logos/ng-bank-logos@main/logos/ngn/svg/commercial-banks/Access%20Bank%20Nigeria.svg","US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
- const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
+ const bankName=regionBrandNames[code]||'TRUST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
- if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+ if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
  if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
@@ -4509,7 +4545,7 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='FAST';
+ $('splashBrandName').textContent='TRUST';
  $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
@@ -4613,7 +4649,7 @@ $('signupForm').onsubmit=async e=>{
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
   const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
-  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
@@ -4622,7 +4658,7 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
- $('authMessage').textContent='Checking your FAST password…';
+ $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
   try{
@@ -4631,11 +4667,11 @@ $('loginForm').onsubmit=async e=>{
     body:JSON.stringify({action:'login',password})
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   if(!response.ok)throw new Error(result.error||'The TRUST password was not recognized.');
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
@@ -4721,7 +4757,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
-   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage='en';
@@ -4786,12 +4822,16 @@ async function loadCustomer(){
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const activityStatus=String(x.status||'').toUpperCase();
+  const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
+  const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus)||incoming;
+  const statusMarkup=pendingActivity?'<span class="activity-status activity-status-pending">✕ PENDING</span>':(successfulActivity?'<span class="activity-status activity-status-successful">✓ SUCCESSFUL</span>':'');
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
    : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
-  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
@@ -4814,7 +4854,7 @@ $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest TRUST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
   const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
@@ -4823,8 +4863,8 @@ async function loadCustomerNotes(){
   const note=(announcements||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=note
-   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No current FAST note.</p>';
+   ?'<article class="message-card new"><b>'+esc(note.title||'TRUST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current TRUST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
@@ -4898,12 +4938,12 @@ async function loadAdminAnnouncements(){
 }
 $('announcementForm').onsubmit=async e=>{
  e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
- if(!message){say('Type your FAST note before saving.');return}
+ if(!message){say('Type your TRUST note before saving.');return}
  const save=$('announcementSubmit');save.disabled=true;
  try{
   const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
   if(readError)throw readError;
-  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const values={title:'TRUST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
   let result;
   if(existing?.length){
    result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
@@ -4914,19 +4954,19 @@ $('announcementForm').onsubmit=async e=>{
    result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
    if(result.error)throw result.error;
   }
-  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
- }catch(error){say(error.message||'The FAST note could not be saved.')}
+  await loadAdminAnnouncements();say('TRUST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The TRUST note could not be saved.')}
  finally{save.disabled=false}
 };
 $('announcementDelete').onclick=async()=>{
  const button=$('announcementDelete');if(button.disabled)return;
- if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ if(!window.confirm('Delete the current TRUST note for all customers in your workspace?'))return;
  button.disabled=true;
  try{
   const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
   if(error)throw error;
-  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
- }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'TRUST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The TRUST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
  const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
@@ -5001,14 +5041,16 @@ function showPendingTransferReceipt(details){
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
- const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
- const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
+ const normalizedStatus=String(details.status||'PENDING').toUpperCase();
+ const credited=normalizedStatus==='CREDITED';
+ const isPending=normalizedStatus==='PENDING';
+ const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">FAST</div><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -5024,15 +5066,15 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   reference,status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -5051,7 +5093,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -5063,7 +5105,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
+  if(!posted?.reference)throw new Error('The TRUST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -5081,7 +5123,7 @@ $('transferForm').onsubmit=async e=>{
   await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
+  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -5101,12 +5143,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
-  say('FAST credit recorded. The account balance and credited history are updated.');
+  say('TRUST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
+    say('TRUST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('TRUST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
@@ -5119,9 +5161,9 @@ $('sendCustomerInviteBtn').onclick=async()=>{
 };
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
-$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='FAST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='TRUST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing TRUST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
@@ -5145,7 +5187,7 @@ else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{i
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();,'en'],IN:['India','INR','₹','en']};
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -5222,17 +5264,17 @@ function setAdminPhoneDemo(enabled){
 });
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
  const regionBrandNames={NG:'Access Bank',US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
  const regionBrandLogos={"NG":"https://cdn.jsdelivr.net/gh/Nigerian-Bank-Logos/ng-bank-logos@main/logos/ngn/svg/commercial-banks/Access%20Bank%20Nigeria.svg","US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
- const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
+ const bankName=regionBrandNames[code]||'TRUST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
- if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+ if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
  if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
@@ -5243,7 +5285,7 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='FAST';
+ $('splashBrandName').textContent='TRUST';
  $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
@@ -5347,7 +5389,7 @@ $('signupForm').onsubmit=async e=>{
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
   const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
-  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
@@ -5356,7 +5398,7 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
- $('authMessage').textContent='Checking your FAST password…';
+ $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
   try{
@@ -5365,11 +5407,11 @@ $('loginForm').onsubmit=async e=>{
     body:JSON.stringify({action:'login',password})
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   if(!response.ok)throw new Error(result.error||'The TRUST password was not recognized.');
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
@@ -5455,7 +5497,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
-   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage='en';
@@ -5520,12 +5562,16 @@ async function loadCustomer(){
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const activityStatus=String(x.status||'').toUpperCase();
+  const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
+  const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus)||incoming;
+  const statusMarkup=pendingActivity?'<span class="activity-status activity-status-pending">✕ PENDING</span>':(successfulActivity?'<span class="activity-status activity-status-successful">✓ SUCCESSFUL</span>':'');
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
    : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
-  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
@@ -5548,7 +5594,7 @@ $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest TRUST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
   const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
@@ -5557,8 +5603,8 @@ async function loadCustomerNotes(){
   const note=(announcements||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=note
-   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No current FAST note.</p>';
+   ?'<article class="message-card new"><b>'+esc(note.title||'TRUST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current TRUST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
@@ -5632,12 +5678,12 @@ async function loadAdminAnnouncements(){
 }
 $('announcementForm').onsubmit=async e=>{
  e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
- if(!message){say('Type your FAST note before saving.');return}
+ if(!message){say('Type your TRUST note before saving.');return}
  const save=$('announcementSubmit');save.disabled=true;
  try{
   const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
   if(readError)throw readError;
-  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const values={title:'TRUST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
   let result;
   if(existing?.length){
    result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
@@ -5648,19 +5694,19 @@ $('announcementForm').onsubmit=async e=>{
    result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
    if(result.error)throw result.error;
   }
-  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
- }catch(error){say(error.message||'The FAST note could not be saved.')}
+  await loadAdminAnnouncements();say('TRUST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The TRUST note could not be saved.')}
  finally{save.disabled=false}
 };
 $('announcementDelete').onclick=async()=>{
  const button=$('announcementDelete');if(button.disabled)return;
- if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ if(!window.confirm('Delete the current TRUST note for all customers in your workspace?'))return;
  button.disabled=true;
  try{
   const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
   if(error)throw error;
-  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
- }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'TRUST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The TRUST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
  const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
@@ -5735,14 +5781,16 @@ function showPendingTransferReceipt(details){
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
- const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
- const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
+ const normalizedStatus=String(details.status||'PENDING').toUpperCase();
+ const credited=normalizedStatus==='CREDITED';
+ const isPending=normalizedStatus==='PENDING';
+ const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">FAST</div><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -5758,15 +5806,15 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   reference,status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -5785,7 +5833,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -5797,7 +5845,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
+  if(!posted?.reference)throw new Error('The TRUST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -5815,7 +5863,7 @@ $('transferForm').onsubmit=async e=>{
   await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
+  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -5835,12 +5883,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
-  say('FAST credit recorded. The account balance and credited history are updated.');
+  say('TRUST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
+    say('TRUST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('TRUST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
@@ -5853,9 +5901,9 @@ $('sendCustomerInviteBtn').onclick=async()=>{
 };
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
-$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='FAST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='TRUST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing TRUST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
@@ -5879,7 +5927,7 @@ else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{i
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();,'en']};
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -5956,17 +6004,17 @@ function setAdminPhoneDemo(enabled){
 });
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
  const regionBrandNames={AU:'Commonwealth Bank',IN:'State Bank of India',NG:'Access Bank',US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
  const regionBrandLogos={"AU":"https://commons.wikimedia.org/wiki/Special:FilePath/Commonwealth_Bank_Logo.svg","IN":"https://commons.wikimedia.org/wiki/Special:FilePath/State_Bank_of_India.svg","NG":"https://cdn.jsdelivr.net/gh/Nigerian-Bank-Logos/ng-bank-logos@main/logos/ngn/svg/commercial-banks/Access%20Bank%20Nigeria.svg","US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
- const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
+ const bankName=regionBrandNames[code]||'TRUST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
- if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+ if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
  if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
@@ -5977,7 +6025,7 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='FAST';
+ $('splashBrandName').textContent='TRUST';
  $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
@@ -6081,7 +6129,7 @@ $('signupForm').onsubmit=async e=>{
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
   const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
-  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
@@ -6090,7 +6138,7 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
- $('authMessage').textContent='Checking your FAST password…';
+ $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
   try{
@@ -6099,11 +6147,11 @@ $('loginForm').onsubmit=async e=>{
     body:JSON.stringify({action:'login',password})
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   if(!response.ok)throw new Error(result.error||'The TRUST password was not recognized.');
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
@@ -6189,7 +6237,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
-   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage='en';
@@ -6254,12 +6302,16 @@ async function loadCustomer(){
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const activityStatus=String(x.status||'').toUpperCase();
+  const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
+  const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus)||incoming;
+  const statusMarkup=pendingActivity?'<span class="activity-status activity-status-pending">✕ PENDING</span>':(successfulActivity?'<span class="activity-status activity-status-successful">✓ SUCCESSFUL</span>':'');
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
    : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
-  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
@@ -6282,7 +6334,7 @@ $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest TRUST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
   const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
@@ -6291,8 +6343,8 @@ async function loadCustomerNotes(){
   const note=(announcements||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=note
-   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No current FAST note.</p>';
+   ?'<article class="message-card new"><b>'+esc(note.title||'TRUST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current TRUST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
@@ -6366,12 +6418,12 @@ async function loadAdminAnnouncements(){
 }
 $('announcementForm').onsubmit=async e=>{
  e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
- if(!message){say('Type your FAST note before saving.');return}
+ if(!message){say('Type your TRUST note before saving.');return}
  const save=$('announcementSubmit');save.disabled=true;
  try{
   const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
   if(readError)throw readError;
-  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const values={title:'TRUST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
   let result;
   if(existing?.length){
    result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
@@ -6382,19 +6434,19 @@ $('announcementForm').onsubmit=async e=>{
    result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
    if(result.error)throw result.error;
   }
-  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
- }catch(error){say(error.message||'The FAST note could not be saved.')}
+  await loadAdminAnnouncements();say('TRUST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The TRUST note could not be saved.')}
  finally{save.disabled=false}
 };
 $('announcementDelete').onclick=async()=>{
  const button=$('announcementDelete');if(button.disabled)return;
- if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ if(!window.confirm('Delete the current TRUST note for all customers in your workspace?'))return;
  button.disabled=true;
  try{
   const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
   if(error)throw error;
-  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
- }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'TRUST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The TRUST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
  const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
@@ -6469,14 +6521,16 @@ function showPendingTransferReceipt(details){
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
- const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
- const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
+ const normalizedStatus=String(details.status||'PENDING').toUpperCase();
+ const credited=normalizedStatus==='CREDITED';
+ const isPending=normalizedStatus==='PENDING';
+ const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">FAST</div><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -6492,15 +6546,15 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   reference,status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -6519,7 +6573,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -6531,7 +6585,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
+  if(!posted?.reference)throw new Error('The TRUST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -6549,7 +6603,7 @@ $('transferForm').onsubmit=async e=>{
   await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
+  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -6569,12 +6623,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
-  say('FAST credit recorded. The account balance and credited history are updated.');
+  say('TRUST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
+    say('TRUST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('TRUST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
@@ -6587,9 +6641,9 @@ $('sendCustomerInviteBtn').onclick=async()=>{
 };
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
-$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='FAST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='TRUST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing TRUST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
@@ -6613,7 +6667,7 @@ else if(!passwordRecoveryLink){sb.auth.getSession().then(async({data,error})=>{i
 // Supabase keeps each browser/device session separately; the explicit sign-out button remains local.
 })();,'en'],IN:['India','INR','₹','en']};
 const fastTransferHintCopy={en:'Enter the recipient details and submit to receive your account notice.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='FAST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
+function updateFastNetworkNotice(){const notice=$('fastNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('fastTransferHint');if(hint)hint.textContent=fastTransferHintCopy[selectedLanguage]||fastTransferHintCopy.en}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -6690,17 +6744,17 @@ function setAdminPhoneDemo(enabled){
 });
 function showRegionPicker(purpose='login'){regionPickerPurpose=purpose;view('regionPicker');if(languageToggle)languageToggle.hidden=false}
 function moveAdminControls(target){const mount=$(target);if(!mount)return;['loginForm','adminSignupForm','createAdminAccountBtn','backToCustomerLogin','authMessage'].forEach(id=>{const node=$(id);if(node)mount.appendChild(node)});}
-function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='FAST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
+function showAdminAuthScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.add('admin-mode');adminLoginRequested=true;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage='en';document.body.dataset.region=selectedRegion;document.documentElement.lang='en';if(window.BANK_I18N)window.BANK_I18N.apply('en');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';moveAdminControls('adminAuthMount');view('adminAuthView');$('loginForm').classList.remove('hidden');$('adminSignupForm').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.remove('hidden');syncAdminLoginIdentity();$('createAccountBtn').classList.add('hidden');$('signupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;$('authMessage').textContent='';}
 function showLoginScreen(){document.querySelector('.topbar')?.classList.remove('hidden');document.body.classList.remove('admin-mode');adminLoginRequested=false;$('deviceLinkPanel').classList.add('hidden');$('linkThisDeviceBtn').classList.add('hidden');$('forgotPasswordBtn').classList.add('hidden');selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';selectedLanguage=regions[selectedRegion]?.[3]||'en';updateFastNetworkNotice();document.body.dataset.region=selectedRegion;document.documentElement.lang=selectedLanguage;const brand=applyRegionBrand(selectedRegion);$('authBankName').textContent=brand.bankName;$('authBankRegion').textContent=brand.region;if(window.BANK_I18N)window.BANK_I18N.apply(selectedLanguage);$('authRegionLabel').textContent='Selected language and region: '+regions[selectedRegion][0]+' · '+regions[selectedRegion][1];moveAdminControls('authView');view('authView');$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden');$('adminSignupForm').classList.add('hidden');$('setPasswordForm').classList.add('hidden');$('createAccountBtn').classList.add('hidden');$('createAdminAccountBtn').classList.add('hidden');$('backToCustomerLogin').classList.add('hidden');if(languageToggle)languageToggle.hidden=true;syncLoginIdentity();$('logoutBtn').textContent='Sign out';localStorage.removeItem('bankAdminMode');$('authMessage').textContent=''}
 function applyRegionBrand(code){
  const region=regions[code]?.[0]||'';
  const regionBrandNames={NG:'Access Bank',US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC'};
  const regionBrandLogos={"NG":"https://cdn.jsdelivr.net/gh/Nigerian-Bank-Logos/ng-bank-logos@main/logos/ngn/svg/commercial-banks/Access%20Bank%20Nigeria.svg","US":"https://upload.wikimedia.org/wikipedia/commons/e/ed/Chase_logo_2007.svg","KR":"https://oimg1.kbstar.com/img/about/2020/img_ci_about_02.gif","JP":"https://www.mufg.jp/dam/profile/philosophy/index_img_003_en.gif","TH":"https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg","EU":"https://storage.googleapis.com/revolut-prod-apps_cdn/Brand/Retail/Logos/Wordmark/Revolut_Black.svg","MX":"https://upload.wikimedia.org/wikipedia/commons/0/05/BBVA_2019.svg","GB":"https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg"};
- const bankName=regionBrandNames[code]||'FAST',logo=regionBrandLogos[code]||'';
+ const bankName=regionBrandNames[code]||'TRUST',logo=regionBrandLogos[code]||'';
  ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo'].forEach(id=>{
   const img=$(id);if(img){img.src=logo;img.alt=bankName+' logo';img.hidden=!logo;img.style.visibility=logo?'visible':'hidden';}
  });
- if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+ if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
  if($('dashboardBankName'))$('dashboardBankName').textContent=bankName;
  if($('authBankName'))$('authBankName').textContent=bankName;
  if($('authBankRegion'))$('authBankRegion').textContent=bankName+' · '+region;
@@ -6711,7 +6765,7 @@ function applyRegionBrand(code){
 async function showBrandSplash(code){
  const splash=$('brandSplash');if(!splash)return;
  const brand=applyRegionBrand(code);
- $('splashBrandName').textContent='FAST';
+ $('splashBrandName').textContent='TRUST';
  $('splashBrandRegion').textContent='BANK · '+brand.region;
  document.body.dataset.region=code;
  splash.classList.remove('hidden');splash.setAttribute('aria-hidden','false');
@@ -6815,7 +6869,7 @@ $('signupForm').onsubmit=async e=>{
   const {error:pe}=await sb.from('bank_profiles').upsert({id:signupUser.id,full_name:f.get('full_name'),phone:f.get('phone'),dob:f.get('dob')||null,address:f.get('address'),country:selectedRegion,avatar_url:avatar});if(pe)throw pe;
   const {data:{session}}=await sb.auth.getSession();if(!session)throw Error('Your account session is missing. Please try again.');
   const passwordResponse=await fetch(cfg.SUPABASE_URL+'/functions/v1/fast-password-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'enroll',password:String(f.get('password')||'')})});
-  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your FAST password could not be activated.');
+  const passwordResult=await passwordResponse.json().catch(()=>({}));if(!passwordResponse.ok)throw Error(passwordResult.error||'Your TRUST password could not be activated.');
   let welcomeEmailNotice='';
   if(session){try{const response=await fetch('/.netlify/functions/send-account-welcome',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({user_id:signupUser.id})});const result=await response.json().catch(()=>({}));if(!response.ok)welcomeEmailNotice=result.error||'Your account was created, but the welcome email could not be sent.'}catch{welcomeEmailNotice='Your account was created, but the welcome email could not be sent.'}}
   await load();if(welcomeEmailNotice)say(welcomeEmailNotice);
@@ -6824,7 +6878,7 @@ $('signupForm').onsubmit=async e=>{
 $('adminSignupForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Administrator passwords do not match.';if(String(f.get('password')).length<8)return $('authMessage').textContent='Use at least 8 characters.';$('authMessage').textContent='Creating administrator workspace…';try{const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password')});if(error)throw error;if(!data.session)throw Error('Immediate sign-in is not enabled. Supabase Confirm email must be OFF.');const {data:code,error:adminError}=await sb.rpc('bank_register_admin');if(adminError){const {data:{session:failedSession}}=await sb.auth.getSession();if(failedSession)await fetch('/.netlify/functions/cleanup-unjoined-user',{method:'POST',headers:{'Authorization':'Bearer '+failedSession.access_token}}).catch(()=>{});await sb.auth.signOut({scope:'local'});throw adminError;}adminJoinCode=String(code||'');localStorage.setItem('bankAdminLoginEmail',String(f.get('email')).trim().toLowerCase());await load();$('adminJoinCode').textContent=adminJoinCode}catch(err){$('authMessage').textContent=err.message||'Administrator registration failed.'}};
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target),password=String(f.get('password')||'');
- $('authMessage').textContent='Checking your FAST password…';
+ $('authMessage').textContent='Checking your TRUST password…';
  if(!adminLoginRequested){
   sessionStorage.removeItem('bankCustomerIdConfirmed');
   try{
@@ -6833,11 +6887,11 @@ $('loginForm').onsubmit=async e=>{
     body:JSON.stringify({action:'login',password})
    });
    const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||'The FAST password was not recognized.');
+   if(!response.ok)throw new Error(result.error||'The TRUST password was not recognized.');
    const {error}=await sb.auth.verifyOtp({token_hash:result.token_hash,type:'magiclink'});
    if(error)throw error;
    localStorage.removeItem('bankLoginEmail');localStorage.removeItem('bankAdminMode');
-  }catch(error){$('authMessage').textContent=error.message||'Could not open your FAST account.'}
+  }catch(error){$('authMessage').textContent=error.message||'Could not open your TRUST account.'}
   return;
  }
  const email=String(f.get('email')||localStorage.getItem('bankAdminLoginEmail')||'').trim().toLowerCase();
@@ -6923,7 +6977,7 @@ async function load(){
    showLoginScreen();$('authMessage').textContent='Administrators must sign in through the yellow Admin button.';return;
   }
   if(isAdmin){
-   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='FAST';
+   document.body.classList.add('admin-mode');if($('topbarBankName'))$('topbarBankName').textContent='TRUST';
    localStorage.setItem('bankAdminLoginEmail',String(user.email||''));
    selectedRegion=localStorage.getItem('bankSelectedRegion')||'US';
    selectedLanguage='en';
@@ -6988,12 +7042,16 @@ async function loadCustomer(){
   const type=String(x.activity_type||'').toLowerCase();
   const outgoing=/transfer_sent|withdrawal|debit/.test(type),incoming=/transfer_received|deposit|credit|refund|admin_credit/.test(type);
   const kind=outgoing?'Debited':incoming?'Credited':'Activity';
+  const activityStatus=String(x.status||'').toUpperCase();
+  const pendingActivity=activityStatus==='PENDING'||type.includes('pending');
+  const successfulActivity=['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(activityStatus)||incoming;
+  const statusMarkup=pendingActivity?'<span class="activity-status activity-status-pending">✕ PENDING</span>':(successfulActivity?'<span class="activity-status activity-status-successful">✓ SUCCESSFUL</span>':'');
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
    : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
-  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b><small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
+  return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
  $('activity').innerHTML=activityHtml||'No activity yet.';
 }
@@ -7016,7 +7074,7 @@ $('deleteCustomerButton').onclick=async()=>{if(!selectedAdminCustomer)return;if(
 let customerNotesFetchPromise=null,customerNotesUserId=null;
 async function loadCustomerNotes(){
  const userId=current?.id;if(!userId)return;
- if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest FAST note…'}
+ if(customerNotesUserId!==userId){customerNotesUserId=userId;customerNotesFetchPromise=null;$('customerNotes').textContent='Loading latest TRUST note…'}
  if(customerNotesFetchPromise)return customerNotesFetchPromise;
  const requestPromise=(async()=>{
   const {data:announcements,error}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
@@ -7025,8 +7083,8 @@ async function loadCustomerNotes(){
   const note=(announcements||[])[0];
   $('customerNotesPanel').classList.remove('hidden');
   $('customerNotes').innerHTML=note
-   ?'<article class="message-card new"><b>'+esc(note.title||'FAST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
-   :'<p class="muted">No current FAST note.</p>';
+   ?'<article class="message-card new"><b>'+esc(note.title||'TRUST')+'</b><p>'+esc(note.message||'')+'</p><small>'+new Date(note.created_at).toLocaleString(selectedLanguage)+'</small></article>'
+   :'<p class="muted">No current TRUST note.</p>';
  })();
  customerNotesFetchPromise=requestPromise;
  try{return await requestPromise}finally{if(customerNotesFetchPromise===requestPromise)customerNotesFetchPromise=null}
@@ -7100,12 +7158,12 @@ async function loadAdminAnnouncements(){
 }
 $('announcementForm').onsubmit=async e=>{
  e.preventDefault();const message=String(new FormData(e.target).get('message')||'').trim();
- if(!message){say('Type your FAST note before saving.');return}
+ if(!message){say('Type your TRUST note before saving.');return}
  const save=$('announcementSubmit');save.disabled=true;
  try{
   const {data:existing,error:readError}=await sb.from('bank_announcements').select('id,created_at').eq('created_by',current.id).order('created_at',{ascending:false}).limit(20);
   if(readError)throw readError;
-  const values={title:'FAST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
+  const values={title:'TRUST',message,body:message,language:selectedLanguage,language_code:selectedLanguage,is_published:true};
   let result;
   if(existing?.length){
    result=await sb.from('bank_announcements').update(values).eq('id',existing[0].id).eq('created_by',current.id).select('id');
@@ -7116,19 +7174,19 @@ $('announcementForm').onsubmit=async e=>{
    result=await sb.from('bank_announcements').insert({...values,created_by:current.id}).select('id');
    if(result.error)throw result.error;
   }
-  await loadAdminAnnouncements();say('FAST note saved. Customers in your workspace can now see it.');
- }catch(error){say(error.message||'The FAST note could not be saved.')}
+  await loadAdminAnnouncements();say('TRUST note saved. Customers in your workspace can now see it.');
+ }catch(error){say(error.message||'The TRUST note could not be saved.')}
  finally{save.disabled=false}
 };
 $('announcementDelete').onclick=async()=>{
  const button=$('announcementDelete');if(button.disabled)return;
- if(!window.confirm('Delete the current FAST note for all customers in your workspace?'))return;
+ if(!window.confirm('Delete the current TRUST note for all customers in your workspace?'))return;
  button.disabled=true;
  try{
   const {data,error}=await sb.from('bank_announcements').delete().eq('created_by',current.id).select('id');
   if(error)throw error;
-  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'FAST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
- }catch(error){say(error.message||'The FAST note could not be deleted.');button.disabled=false}
+  adminFastNoteId=null;$('announcementForm').reset();$('announcementStatus').textContent='No saved note.';say(data?.length?'TRUST note deleted. It is no longer visible to customers.':'There was no saved note to delete.');
+ }catch(error){say(error.message||'The TRUST note could not be deleted.');button.disabled=false}
 };
 async function loadAdmin(){
  const listPanel=$('customers')?.parentElement,detailPanel=$('customerAdminPanel'),adminView=$('adminView');
@@ -7203,14 +7261,16 @@ function showPendingTransferReceipt(details){
  const currency=details.currency||'USD';
  const amount=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:2}).format(details.amount);
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(details.createdAt instanceof Date?details.createdAt:new Date(details.createdAt));
- const credited=String(details.status||'PENDING').toUpperCase()==='CREDITED';
- const isPending=!credited&&String(details.status||'').toUpperCase()==='PENDING';
+ const normalizedStatus=String(details.status||'PENDING').toUpperCase();
+ const credited=normalizedStatus==='CREDITED';
+ const isPending=normalizedStatus==='PENDING';
+ const isSuccessful=credited||['SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const fields=credited
   ?[['Sender',details.senderName],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'FAST']]:[])];
+  :[['Recipient name',details.recipientName],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">FAST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">FAST</div><p class="receipt-kicker">FAST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(credited?'receipt-status-credited':(isPending?'':'receipt-status-debited'))+'">'+(credited?'CREDITED':(isPending?'PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">FAST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+accents[code]+'"><div class="receipt-fast-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · INTERNAL ACCOUNT ACTIVITY</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'✕ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST is an internal account service. This receipt does not confirm external bank settlement.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -7226,15 +7286,15 @@ $('activity').addEventListener('click',async e=>{
   const details=transaction?{
    amount:Number(transaction.amount),currency:transaction.currency_code||account.currency,
    createdAt:new Date(transaction.created_at),reference:transaction.reference,
-   status:credited?'CREDITED':'PENDING',senderName:transaction.sender_name||transaction.recipient_name,
+   status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:transaction.sender_name||transaction.recipient_name,
    recipientName:transaction.recipient_name,recipientBank:transaction.recipient_bank,
    accountNumber:credited?account.account_number:transaction.recipient_account,
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:transaction.reason||'TRUST'
   }:{
    amount:Number(item.dataset.amount),currency:account.currency,createdAt:new Date(item.dataset.createdAt),
-   reference,status:credited?'CREDITED':'PENDING',senderName:'—',
+   reference,status:transaction.status|| (credited?'CREDITED':'PENDING'),senderName:'—',
    recipientName:'—',recipientBank:'—',accountNumber:account.account_number||'—',
-   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'FAST'
+   phoneNumber:profile.phone||'—',availableBalance:account.balance,reason:item.dataset.description||'TRUST'
   };
   await showPendingTransferReceipt(details);
  }catch(error){say(error.message||'This receipt could not be opened.')}
@@ -7253,7 +7313,7 @@ $('transferForm').onsubmit=async e=>{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;
   const latestAnnouncement=(announcements||[])[0]||null;
-  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published FAST reason is available. Ask your administrator to publish the reason before submitting.');
+  if(!latestAnnouncement||!String(latestAnnouncement.message||'').trim())throw new Error('No published TRUST reason is available. Ask your administrator to publish the reason before submitting.');
   const requestId=crypto.randomUUID();
   const {data,error}=await sb.rpc('bank_create_demo_transfer_request',{
    p_recipient_bank_name:String(formData.get('recipient_bank_name')||'').trim(),
@@ -7265,7 +7325,7 @@ $('transferForm').onsubmit=async e=>{
   });
   if(error)throw error;
   const posted=Array.isArray(data)?data[0]:data;
-  if(!posted?.reference)throw new Error('The FAST debit could not be verified.');
+  if(!posted?.reference)throw new Error('The TRUST debit could not be verified.');
   e.target.reset();
   await loadCustomer().catch(()=>{
    account.balance=Number(posted.balance);
@@ -7283,7 +7343,7 @@ $('transferForm').onsubmit=async e=>{
   await receiptPromise;
  }catch(err){
   $('transferLoading').classList.add('hidden');
-  await showTransferNotice('FAST request not completed',err.message||'The FAST request could not be completed.');
+  await showTransferNotice('TRUST request not completed',err.message||'The TRUST request could not be completed.');
  }finally{
   $('transferLoading').classList.add('hidden');
   transferBusy=false;
@@ -7303,12 +7363,12 @@ $('creditForm').onsubmit=async e=>{
   if(error)throw error;
   const chosen=customers.find(c=>c.account_id===f.get('account_id')),credit=Array.isArray(data)?data[0]:data;
   e.target.reset();if(isHeadAdmin)await loadHeadAdminCustomers();else await loadAdmin();
-  say('FAST credit recorded. The account balance and credited history are updated.');
+  say('TRUST credit recorded. The account balance and credited history are updated.');
   if(chosen&&credit){
    try{
     await callBankFunction('send-credit-alert',{profile_id:chosen.profile_id,reference:credit.reference});
-    say('FAST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
-   }catch(mailError){say('FAST credit recorded, but the email could not be sent: '+mailError.message)}
+    say('TRUST credit recorded. The email server accepted the notification; inbox delivery is not yet confirmed.');
+   }catch(mailError){say('TRUST credit recorded, but the email could not be sent: '+mailError.message)}
   }
  }catch(err){say(err.message)}
 };
@@ -7321,9 +7381,9 @@ $('sendCustomerInviteBtn').onclick=async()=>{
 };
 $('emailForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const result=await callBankFunction('send-customer-email',{user_id:f.get('user_id'),subject:f.get('subject'),message:f.get('message')});say(result.message||'BANK email sent.');e.target.reset()}catch(err){say(err.message)}};
 
-$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='FAST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
+$('setPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('password')!==f.get('confirm_password'))return $('authMessage').textContent='Passwords do not match.';const {error}=await sb.auth.updateUser({password:f.get('password')});if(error)return $('authMessage').textContent=error.message;$('authMessage').textContent='TRUST password saved.';$('setPasswordForm').classList.add('hidden');await load()};
 /* Give every asynchronous form action immediate, consistent feedback. */
-const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing FAST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
+const submitLabels={loginForm:'Signing in…',signupForm:'Creating account…',adminSignupForm:'Creating administrator workspace…',setPasswordForm:'Saving password…',transferForm:'Processing TRUST transfer…',creditForm:'Crediting account…',emailForm:'Sending email…'};
 Object.entries(submitLabels).forEach(([id,label])=>{
  const form=$(id),handler=form?.onsubmit,button=form?.querySelector('button[type="submit"],button:not([type])');
  if(!form||typeof handler!=='function'||!button)return;
