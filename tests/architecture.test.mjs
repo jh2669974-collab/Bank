@@ -188,7 +188,11 @@ test('API roles cannot truncate exposed public tables', () => {
 
 test('customer and administrator entry points are separated', () => {
   assert.ok(html.includes('id="adminHoldButton" class="admin-hold-button" type="button" aria-label="Open separate sign-in" title="Separate sign-in">↗</button>'));
-  assert.ok(html.includes('id="createAccountBtn" class="text-button" type="button">Create New Account</button>'));
+  assert.ok(html.includes('<button id="createAccountBtn" class="create-account-button" type="button">Create New Account</button>'));
+  const loginForm = html.slice(html.indexOf('id="loginForm"'), html.indexOf('</form>', html.indexOf('id="loginForm"')));
+  assert.ok(loginForm.indexOf('>Continue</button>') < loginForm.indexOf('id="createAccountBtn"'));
+  assert.match(app, /function showLoginScreen\(\)[\s\S]*?\$\('createAccountBtn'\)\.classList\.remove\('hidden'\)/);
+  assert.match(app, /\$\('createAccountBtn'\)\.onclick=\(\)=>\{accountCreationRequested=true;showCustomerSignup\(\)\}/);
   assert.match(html, /id="createAdminAccountBtn" class="text-button hidden"/);
   assert.match(html, /id="adminSignupForm" class="hidden"/);
   assert.match(app, /if\(isAdmin&&!adminLoginRequested\)/);
