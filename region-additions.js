@@ -792,6 +792,42 @@ window.BANK_REGION_ADDITIONS = {
       "WST",
       "T",
       "sm"
+    ],
+    "AG": [
+      "Antigua and Barbuda",
+      "XCD",
+      "EC$",
+      "en"
+    ],
+    "DM": [
+      "Dominica",
+      "XCD",
+      "EC$",
+      "en"
+    ],
+    "GD": [
+      "Grenada",
+      "XCD",
+      "EC$",
+      "en"
+    ],
+    "LC": [
+      "Saint Lucia",
+      "XCD",
+      "EC$",
+      "en"
+    ],
+    "KN": [
+      "Saint Kitts and Nevis",
+      "XCD",
+      "EC$",
+      "en"
+    ],
+    "VC": [
+      "Saint Vincent and the Grenadines",
+      "XCD",
+      "EC$",
+      "en"
     ]
   },
   "names": {
@@ -926,7 +962,13 @@ window.BANK_REGION_ADDITIONS = {
     "SY": "Commercial Bank of Syria",
     "PS": "Bank of Palestine",
     "TO": "Tonga Development Bank",
-    "WS": "Samoa Commercial Bank"
+    "WS": "Samoa Commercial Bank",
+    "AG": "Eastern Caribbean Central Bank",
+    "DM": "National Bank of Dominica",
+    "GD": "Republic Bank Grenada",
+    "LC": "Bank of Saint Lucia",
+    "KN": "St. Kitts-Nevis-Anguilla National Bank",
+    "VC": "Bank of Saint Vincent and the Grenadines"
   },
   "logos": {
     "IE": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Ireland_Logo_2020.svg",
@@ -1060,7 +1102,13 @@ window.BANK_REGION_ADDITIONS = {
     "SY": "https://commons.wikimedia.org/wiki/Special:FilePath/Commercial_Bank_of_Syria_logo.png",
     "PS": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Palestine_logo.svg",
     "TO": "https://commons.wikimedia.org/wiki/Special:FilePath/Tonga_Development_Bank_logo.png",
-    "WS": "https://commons.wikimedia.org/wiki/Special:FilePath/Samoa_Commercial_Bank_logo.png"
+    "WS": "https://commons.wikimedia.org/wiki/Special:FilePath/Samoa_Commercial_Bank_logo.png",
+    "AG": "https://commons.wikimedia.org/wiki/Special:FilePath/Eastern_Caribbean_Central_Bank_logo.png",
+    "DM": "https://commons.wikimedia.org/wiki/Special:FilePath/National_Bank_of_Dominica_logo.png",
+    "GD": "https://commons.wikimedia.org/wiki/Special:FilePath/Republic_Bank_logo.svg",
+    "LC": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Saint_Lucia_logo.png",
+    "KN": "https://commons.wikimedia.org/wiki/Special:FilePath/St_Kitts-Nevis-Anguilla_National_Bank_logo.png",
+    "VC": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Saint_Vincent_and_the_Grenadines_logo.png"
   },
   "themes": {
     "HK": {
@@ -1857,6 +1905,36 @@ window.BANK_REGION_ADDITIONS = {
       "primary": "#1C4D8C",
       "accent": "#D94A4A",
       "soft": "#1C4D8C18"
+    },
+    "AG": {
+      "primary": "#145DA0",
+      "accent": "#E6B84A",
+      "soft": "#145DA018"
+    },
+    "DM": {
+      "primary": "#176B45",
+      "accent": "#D8B24C",
+      "soft": "#176B4518"
+    },
+    "GD": {
+      "primary": "#9B1C31",
+      "accent": "#D6B35A",
+      "soft": "#9B1C3118"
+    },
+    "LC": {
+      "primary": "#087E70",
+      "accent": "#E6B84A",
+      "soft": "#087E7018"
+    },
+    "KN": {
+      "primary": "#183A67",
+      "accent": "#D9B34A",
+      "soft": "#183A6718"
+    },
+    "VC": {
+      "primary": "#176B45",
+      "accent": "#E0B84C",
+      "soft": "#176B4518"
     }
   }
 };
