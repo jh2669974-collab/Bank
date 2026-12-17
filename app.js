@@ -110,7 +110,7 @@ async function showBrandSplash(code){
  splash.classList.add('hidden');splash.setAttribute('aria-hidden','true');
 }
 function syncLoginIdentity(){const saved=localStorage.getItem('bankLoginEmail')||'';const email=$('loginForm').elements.email;email.type=saved?'hidden':'email';email.required=!saved;email.value=saved;$('loginEmailLabel').classList.toggle('hidden',Boolean(saved))}
-function syncAdminLoginIdentity(){const saved=localStorage.getItem('bankAdminLoginEmail')||'';const email=$('loginForm').elements.email;email.type=saved?'hidden':'email';email.required=!saved;email.value=saved;$('loginEmailLabel').classList.toggle('hidden',Boolean(saved))}
+function syncAdminLoginIdentity(){const saved=localStorage.getItem('bankAdminLoginEmail')||'';const email=$('loginForm').elements.email;email.type='email';email.required=true;email.autocomplete='username';email.value=saved;$('loginEmailLabel').classList.remove('hidden')}
 async function chooseRegion(code){
  selectedRegion=code;selectedLanguage=regions[code][3];updateFastNetworkNotice();localStorage.setItem('bankSelectedRegion',code);
  document.body.dataset.region=code;document.documentElement.lang=selectedLanguage;
