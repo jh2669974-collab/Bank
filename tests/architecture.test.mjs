@@ -73,11 +73,11 @@ test('account history signs outgoing entries negative and incoming entries posit
   assert.ok(app.includes("outgoing?'−':incoming?'+':''"));
 });
 
-test('FAST email uses FAST-only branding, region palette and an explicit internal-service disclosure', () => {
+test('TRUST email uses selected-bank logos and regional palette without internal-service claims', () => {
   assert.match(emailBrand, /regionNames/);
-  assert.doesNotMatch(emailBrand, /regionalBrand|brand\.logo|Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC/);
-  assert.match(emailBrand, /footer:'FAST'/);
-  assert.match(emailBrand, /not a bank and not affiliated/);
+  assert.match(emailBrand, /bankLogos/); assert.match(emailBrand, /emailLogo/);
+  assert.match(emailBrand, /footer:'TRUST'/);
+  assert.doesNotMatch(emailBrand, /not a bank and not affiliated|not settled through external bank networks/);
 });
 
 test('transfer form stores a pending TRUST ledger receipt and waits 15 seconds',()=>{
@@ -155,7 +155,7 @@ test('retired customer money RPCs are removed by the cleanup migration', () => {
 
 
 test('regional identity selection restores approved bank logos with TRUST service branding', () => {
-  assert.match(app, /regionBrandLogos/);
+  assert.match(app, /choice\?\.querySelector\('img\.bank-logo'\)/); assert.match(app, /additions\.logos\?\.\[code\]/);
   for (const brand of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(app.includes(brand));
   assert.match(html, /id="trustNetworkNotice" class="notice" role="note">TRUST<\/div>/);
   assert.match(styles, /body\[data-region="EU"\]\{--region-accent:#161618/);
@@ -222,11 +222,11 @@ test('email regional accents match the approved website regional colors', () => 
   for (const color of ['#FFBC00','#E60000','#00A950','#005EB8','#161618','#001391','#DB0011']) assert.ok(emailBrand.includes(color), color);
 });
 
-test('account emails use FAST branding and the correct production website', () => {
-  assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
+test('account emails use TRUST branding and the correct production website', () => {
+  assert.match(emailBrand, /TRUST ACCOUNT UPDATE/);
   assert.match(emailBrand, /const dashboard='https:\/\/bank-l49a\.netlify\.app\/'/);
   assert.doesNotMatch(emailBrand, /bank-god9\.netlify\.app/i);
-  assert.match(emailBrand, /not a bank and not affiliated/);
+  assert.doesNotMatch(emailBrand, /not a bank and not affiliated|not settled through external bank networks/);
 });
 
 test('administrator and customer remembered logins remain separate on the same device', () => {
@@ -248,7 +248,7 @@ test('administrator sign-in uses a separate TRUST design without a regional bank
   assert.ok(app.includes('function showAdminAuthScreen()'));
   assert.ok(app.includes("document.body.classList.add('admin-mode')"));
   assert.ok(app.includes("moveAdminControls('adminAuthMount')"));
-  assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
+  assert.match(emailBrand, /TRUST ACCOUNT UPDATE/);
   const adminView = html.slice(html.indexOf('id="adminAuthView"'), html.indexOf('id="adminAuthView"') + 1800);
   assert.doesNotMatch(adminView, /Chase|HSBC|BBVA|Revolut|KB Kookmin|MUFG|Kasikornbank/);
 });
@@ -272,10 +272,10 @@ test('administrator shortcut routes to its separate screen after sign-out and su
   assert.match(html, /id="adminAuthMount"/);
 });
 
-test('email notifications use FAST-only branding and explicit non-bank disclosure', () => {
-  assert.match(emailBrand, /FAST ACCOUNT UPDATE/);
-  assert.match(emailBrand, /FAST Account Services/);
-  assert.match(emailBrand, /not a bank and not affiliated/);
+test('email notifications use TRUST branding and selected bank logos', () => {
+  assert.match(emailBrand, /TRUST ACCOUNT UPDATE/);
+  assert.match(emailBrand, /TRUST Account Services/);
+  assert.doesNotMatch(emailBrand, /not a bank and not affiliated|not settled through external bank networks/);
   assert.doesNotMatch(emailBrand, /Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
 });
 
@@ -367,14 +367,14 @@ test('administrator experience uses a black monochrome theme and skips regional 
   assert.match(styles,/body\.admin-mode #brandSplash\{display:none!important/);
   assert.match(styles,/body\.admin-mode \.topbar\{background:#05070a!important/);
 });
-test('credit email uses FAST identity and clear internal-service disclosure',()=>{
+test('credit email uses TRUST identity and selected-bank email branding',()=>{
   assert.match(sendCreditAlert,/receipt\.sender_name/);
   assert.match(sendCreditAlert,/was created to your account/);
   assert.match(sendCreditAlert,/Your available account balance is/);
   assert.match(sendCreditAlert,/Thanks for banking with us/);
-  assert.match(emailBrand,/not a bank and not affiliated/);
+  assert.doesNotMatch(emailBrand,/not a bank and not affiliated|not settled through external bank networks/);
   assert.match(emailBrand,/linear-gradient\(135deg,#eef2f7 0%,#e7edf5 100%\)/);
-  assert.match(emailBrand,/not a bank and not affiliated/);
+  assert.doesNotMatch(emailBrand,/not a bank and not affiliated|not settled through external bank networks/);
 });
 
 test('FAST transfer and sender-aware credit RPCs use an atomic ledger and store receipt metadata',()=>{
@@ -414,9 +414,9 @@ test('pending receipts alone show Reason and debit confirmation remains visible 
 });
 
 test('regional logo presentation remains separate from TRUST account-service copy and email branding',()=>{
-  assert.match(app,/regionBrandLogos/);
+  assert.match(app,/additions\.logos\?\.\[code\]/);
   assert.match(html,/Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
-  assert.doesNotMatch(emailBrand,/Chase|KB Kookmin|MUFG|Kasikornbank|Revolut|BBVA|HSBC|\.logo/);
+  assert.match(emailBrand,/bankLogos/); assert.match(emailBrand,/emailLogo/);
   assert.match(html,/Never enter a bank password, PIN, one-time code/);
   assert.match(html,/class="service-disclosure" role="note">→ TRUST<\/p>/);
 });
@@ -457,7 +457,7 @@ test('Phone Demo buttons are restricted to administrator dashboard markup', () =
 test('customer sign-in and dashboard display the selected region bank logos', () => {
   assert.match(html, /id="authBankLogo"/);
   assert.match(html, /id="dashboardBankLogo"/);
-  assert.match(app, /regionBrandLogos/);
+  assert.match(app, /choice\?\.querySelector\('img\.bank-logo'\)/); assert.match(app, /additions\.logos\?\.\[code\]/);
   assert.match(app, /img\.src=logo/);
 });
 
@@ -466,5 +466,5 @@ test('restores all seven original regional bank logo brands and logo image targe
  const html=await read('index.html'),app=await read('app.js');
  for(const id of ['splashBankLogo','dashboardBankLogo','authBankLogo','topbarBankLogo']) assert.ok(html.includes('id="'+id+'"'),'missing '+id);
  for(const name of ['Chase','KB Kookmin Bank','MUFG Bank','Kasikornbank','Revolut','BBVA','HSBC']) assert.ok(app.includes(name),'missing '+name);
- assert.match(app,/regionBrandLogos/);
+ assert.match(app,/additions\.logos\?\.\[code\]/);
 });
