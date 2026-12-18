@@ -641,7 +641,7 @@ function setupRealtime(){
 }
 
 
-function hideCustomerPanels(){['transactionPanel','settingsPanel','logoutPanel'].forEach(id=>$(id)?.classList.add('hidden'))}
+function hideCustomerPanels(){['transactionPanel','settingsPanel'].forEach(id=>$(id)?.classList.add('hidden'))}
 function openTransferScreen(){hideCustomerPanels();$('transactionPanel').classList.remove('hidden');$('transactionPanel').scrollTop=0;}
 $('transferButton').onclick=openTransferScreen;
 $('plusNavButton').onclick=openTransferScreen;
@@ -651,8 +651,7 @@ $('historyNavButton').onclick=()=>{hideCustomerPanels();$('activityPanel').scrol
 $('closeServiceNotice').onclick=()=> $('serviceNoticeModal').classList.add('hidden');
 $('settingsButton')?.addEventListener('click',()=>{hideCustomerPanels();$('settingsPanel').classList.remove('hidden');$('settingsPanel').scrollTop=0});
 $('closeSettingsPanel').onclick=()=>{hideCustomerPanels();window.scrollTo({top:0,behavior:'auto'})};
-$('logoutNavButton')?.addEventListener('click',()=>{hideCustomerPanels();$('logoutPanel').classList.remove('hidden');$('logoutPanel').scrollTop=0});
-$('closeLogoutPanel')?.addEventListener('click',()=>{hideCustomerPanels();window.scrollTo({top:0,behavior:'auto'})});
+$('logoutNavButton')?.addEventListener('click',()=>{hideCustomerPanels();$('settingsPanel').classList.remove('hidden');$('settingsPanel').scrollTop=0});
 $('customerSignOutButton')?.addEventListener('click',async()=>{
  const button=$('customerSignOutButton');button.disabled=true;$('customerSignOutMessage').textContent='Signing out…';
  try{sessionStorage.removeItem('bankCustomerIdConfirmed');current=null;const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;hideCustomerPanels();showLoginScreen()}

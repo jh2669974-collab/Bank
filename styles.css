@@ -1140,7 +1140,7 @@ body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;bor
 .receipt-disclaimer{display:block;text-align:center}
 .receipt-status{font-size:24px;padding:15px 26px}
 @media(max-width:520px){
- .region-balance{margin-top:-12px;padding:18px 17px}
+ .region-balance{margin-top:-18px;padding:18px 17px}
  .region-balance .balance{font-size:31px}
  .customer-quick-actions{gap:8px}
  .customer-quick-actions .quick-action{min-height:50px;padding:10px 8px}
@@ -1155,3 +1155,10 @@ body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;bor
 .customer-bottom-nav button small{white-space:nowrap}
 .customer-bottom-nav .nav-plus{grid-column:3}
 @media(max-width:390px){.customer-bottom-nav button>small{font-size:9px}.customer-bottom-nav{gap:1px;padding-left:3px;padding-right:3px}}
+
+/* Keep all five dashboard destinations visible, with the transfer action centered. */
+.customer-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.customer-bottom-nav #plusNavButton{grid-column:3;justify-self:center}
+.customer-bottom-nav #settingsButton{grid-column:4}
+.customer-bottom-nav #logoutNavButton{grid-column:5;display:flex!important;visibility:visible!important;opacity:1!important}
+#customerSignOutSection{margin-top:28px}
