@@ -573,7 +573,7 @@ test('TRUST customer transfer receipts are clearly identified as internal record
  assert.match(app,/TRUST account record\. External bank transfer settlement is not verified by this record\./);
   assert.match(app,/containsDemoLabel=\/\\bdemo\\b\/i\.test\(rawDescription\)/);
   assert.match(app,/containsDemoLabel\?\(pendingActivity\?'Transfer pending':'Transfer'\)/);
-  assert.match(app,/details\.reason\|\|'TRUST'\)\.replace\(\/\\bdemo\\b\/gi,' '\)/);
+  assert.match(app,/details\.reason\|\|'TRUST'\)\.replace\(\/\\bdemo\\b\/gi,''\)/);
  assert.match(styles,/\.transaction-panel,\.settings-panel,\.logout-panel\{position:fixed!important;inset:0!important/);
 });
 
