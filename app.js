@@ -503,7 +503,7 @@ async function loadHeadAdminCustomers(){
  customers=data||[];
  $('customers').innerHTML=customers.map(c=>'<button type="button" class="customer-admin-card" data-account-id="'+esc(c.account_id)+'"><span class="customer-admin-card-top"><b>'+esc(c.full_name)+'</b><span>'+esc(c.country)+'</span></span><span class="customer-admin-email">'+esc(c.email)+'</span><span class="customer-admin-card-bottom"><b>'+money(c.balance,c.currency)+'</b><span>'+esc(c.currency)+' · Open account ›</span></span></button>').join('')||'<p>No customer accounts yet.</p>';
  if(selectedAdminCustomer){
-  const fresh=customers.find(c=>c.account_id===selectedAdminCustomer.account_id);
+  const fresh=customers.find(c=>c.profile_id===selectedAdminCustomer.profile_id);
   if(fresh)selectAdminCustomer(fresh);
   else{detailPanel.classList.add('hidden');selectedAdminCustomer=null}
  }
@@ -599,7 +599,7 @@ async function loadAdmin(){
  $('rotateAdminJoinCode').onclick=async()=>{if(!window.confirm('Create a new customer security code? The old code will stop working.'))return;try{const {data,error}=await sb.rpc('bank_rotate_join_code');if(error)throw error;adminJoinCode=String(data||'');$('adminJoinCode').textContent=adminJoinCode;say('New customer security code created.')}catch(err){say(err.message)}};
  const {data,error}=await sb.rpc('bank_admin_customer_list');if(error)throw error;customers=data||[];
  $('customers').innerHTML=customers.map(c=>'<button type="button" class="customer-admin-card" data-account-id="'+esc(c.account_id)+'"><span class="customer-admin-card-top"><b>'+esc(c.full_name)+'</b><span>'+esc(c.country)+'</span></span><span class="customer-admin-email">'+esc(c.email)+'</span><span class="customer-admin-card-bottom"><b>'+money(c.balance,c.currency)+'</b><span>'+esc(c.currency)+' · Open account ›</span></span></button>').join('')||'<p>No accounts yet.</p>';
- if(selectedAdminCustomer){const fresh=customers.find(c=>c.account_id===selectedAdminCustomer.account_id);if(fresh)selectAdminCustomer(fresh);else{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null}}
+ if(selectedAdminCustomer){const fresh=customers.find(c=>c.profile_id===selectedAdminCustomer.profile_id);if(fresh)selectAdminCustomer(fresh);else{$('customerAdminPanel').classList.add('hidden');selectedAdminCustomer=null}}
 
 }
 let realtimeRefreshBound=false,refreshTimer=null;
