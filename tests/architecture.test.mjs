@@ -570,7 +570,9 @@ test('TRUST customer dashboard has nonfunctional deposit, bottom navigation, and
 });
 
 test('TRUST customer transfer receipts are clearly identified as internal records, not external payment proof',()=>{
- assert.match(app,/TRUST internal account record only/);
+ assert.match(app,/TRUST account record\. External bank transfer settlement is not verified by this record\./);
+  assert.match(app,/containsDemoLabel=\/\\bdemo\\b\/i\.test\(rawDescription\)/);
+  assert.match(app,/containsDemoLabel\?\(pendingActivity\?'Transfer pending':'Transfer'\)/);
  assert.match(styles,/\.transaction-panel,\.settings-panel,\.logout-panel\{position:fixed!important;inset:0!important/);
 });
 
