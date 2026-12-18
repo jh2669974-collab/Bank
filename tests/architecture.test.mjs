@@ -404,9 +404,9 @@ test('credit alerts show sender, masked account and customer phone without a Rea
   assert.match(sendCreditAlert,/account_number/);
   assert.match(sendCreditAlert,/maskedAccountNumber/);
   assert.match(sendCreditAlert,/language.phoneLabel/);
-  assert.ok(app.includes("['Account number',maskAccountNumber(details.accountNumber)]"));
-  assert.ok(app.includes("['Phone number',details.phoneNumber||'—']"));
-  assert.ok(app.includes("['Available balance',money(details.availableBalance??0,currency)]"));
+  assert.ok(app.includes("[t.account,maskAccountNumber(details.accountNumber)]"));
+  assert.ok(app.includes("[t.phone,details.phoneNumber||'—']"));
+  assert.ok(app.includes("[t.balance,money(details.availableBalance??0,currency)]"));
   const creditFieldsStart=app.indexOf("const fields=credited");
   const creditFieldsEnd=app.indexOf(":[['Recipient name'",creditFieldsStart);
   assert.ok(creditFieldsStart>=0&&creditFieldsEnd>creditFieldsStart);
