@@ -587,7 +587,8 @@ test('Customer navigation has five items with transfer plus centred and sign-out
  assert.match(customerView,/id="plusNavButton"/);
  assert.match(customerView,/id="settingsButton"/);
  assert.match(customerView,/id="logoutNavButton"/);
- assert.match(customerView,/id="logoutPanel"/);
+ assert.match(customerView,/id="settingsPanel"/);
+ assert.match(customerView,/id="customerSignOutSection"/);
  assert.match(customerView,/id="customerSignOutButton"/);
  assert.match(customerView,/DANGER ZONE/);
  assert.match(styles,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
