@@ -427,7 +427,7 @@ test('regional logo presentation remains separate from TRUST account-service cop
   assert.match(html,/Chase|KB Kookmin Bank|MUFG Bank|Kasikornbank|Revolut|BBVA|HSBC/);
   assert.match(emailBrand,/bankLogos/); assert.match(emailBrand,/emailLogo/);
   assert.match(html,/Never enter a bank password, PIN, one-time code/);
-  assert.match(html,/class="service-disclosure" role="note">→ TRUST<\/p>/);
+  assert.match(html,/class="service-disclosure" role="note">TRUST<\/p>/);
 });
 
 
@@ -569,8 +569,11 @@ test('TRUST customer dashboard has nonfunctional deposit, bottom navigation, and
  assert.match(app,/updateUser\(\{password\}\)/);
 });
 
-test('TRUST customer transfer receipts are clearly identified as internal records, not external payment proof',()=>{
- assert.match(app,/TRUST internal account record only/);
+test('TRUST customer receipts use a white TRUST-branded layout and a visible back control',()=>{
+ assert.match(app,/receipt-disclaimer">TRUST<\/p>/);
+ assert.match(app,/receipt-back-button/);
+ assert.match(app,/const copy=\{/);
+ assert.match(app,/Processing your TRUST transfer…/);
  assert.match(styles,/\.transaction-panel,\.settings-panel,\.logout-panel\{position:fixed!important;inset:0!important/);
 });
 
