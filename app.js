@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),cfg=window.BANK_CONFIG||{};
 const regions={US:['United States','USD','$','en'],KR:['대한민국','KRW','₩','ko'],JP:['日本','JPY','¥','ja'],TH:['ประเทศไทย','THB','฿','th'],EU:['European Union','EUR','€','en'],MX:['México','MXN','$','es'],GB:['United Kingdom','GBP','£','en'],NG:['Nigeria','NGN','₦','en'],AU:['Australia','AUD','$','en'],IN:['भारत','INR','₹','en'],HK:['香港','HKD','HK$','en'],CN:['中国','CNY','¥','en'],FR:['France','EUR','€','en'],DE:['Deutschland','EUR','€','en'],BR:['Brasil','BRL','R$','es'],CA:['Canada','CAD','$','en'],SA:['المملكة العربية السعودية','SAR','ر.س','en'],QA:['قطر','QAR','ر.ق','en'],ZA:['South Africa','ZAR','R','en'],ES:['España','EUR','€','es'],IT:['Italia','EUR','€','en'],NL:['Nederland','EUR','€','en'],CH:['Schweiz','CHF','CHF','en'],SG:['Singapore','SGD','$','en'],MY:['Malaysia','MYR','RM','en'],ID:['Indonesia','IDR','Rp','en'],PH:['Pilipinas','PHP','₱','en']};
 Object.assign(regions,window.BANK_REGION_ADDITIONS?.regions||{});
 const trustTransferHintCopy={en:'Enter the recipient details to continue with TRUST.',ko:'받는 사람 정보를 입력하고 제출하여 계정 안내를 확인하세요.',ja:'受取人情報を入力して送信すると、アカウント通知が表示されます。',th:'กรอกรายละเอียดผู้รับแล้วส่งเพื่อดูประกาศบัญชีของคุณ',es:'Introduce los datos del destinatario y envía para recibir el aviso de tu cuenta.'};
-function updateTrustNetworkNotice(){const notice=$('trustNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('trustTransferHint');if(hint)hint.textContent=trustTransferHintCopy[selectedLanguage]||trustTransferHintCopy.en}
+function updateTrustNetworkNotice(){const notice=$('trustNetworkNotice');if(notice)notice.textContent='TRUST';const hint=$('trustTransferHint');if(hint)hint.textContent='TRUST'}
 let sb,current,profile,account,isAdmin=false,isHeadAdmin=false,adminLoginRequested=localStorage.getItem('bankAdminMode')==='true',adminSignupInProgress=false,accountCreationRequested=false,regionPickerPurpose='login',customers=[],selectedAdminCustomer=null,channel=null,selectedRegion='US',selectedLanguage='en',adminJoinCode='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let globalMessageTimer=null;
@@ -75,7 +75,7 @@ function setAdminPhoneDemo(enabled){
  ['adminPhoneDemoButton','headAdminPhoneDemoButton'].forEach(id=>{
   const button=$(id);if(!button)return;
   button.setAttribute('aria-pressed',String(enabled));
-  button.textContent=enabled?'Exit Phone Demo':'Phone Demo';
+  button.textContent=enabled?'Exit phone preview':'Phone preview';
  });
 }
 ['adminPhoneDemoButton','headAdminPhoneDemoButton'].forEach(id=>{
@@ -451,7 +451,7 @@ async function loadCustomer(){
   const rawDescription=String(x.description||'');
   const description=/admin(?:istration|istrator)?/i.test(rawDescription)||/account\s+credit/i.test(rawDescription)
    ? (incoming?'Credit received':'Activity')
-   : rawDescription.replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
+   : rawDescription.replace(/\bdemo\b/gi,'TRUST').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim();
   const sign=outgoing?'−':incoming?'+':'',amountClass=outgoing?'amount-negative':incoming?'amount-positive':'';
   return '<button type="button" class="activity-item activity-receipt-trigger" data-reference="'+esc(x.reference||'')+'" data-type="'+esc(type)+'" data-status="'+esc(activityStatus)+'" data-amount="'+esc(Math.abs(Number(x.amount||0)))+'" data-created-at="'+esc(x.created_at||'')+'" data-description="'+esc(description)+'" aria-label="Open '+esc(kind)+' receipt"><div class="activity-line"><span class="activity-symbol">'+(incoming?'＋':outgoing?'−':'•')+'</span><div class="activity-copy"><b>'+esc(kind)+'</b>'+statusMarkup+'<small>'+new Date(x.created_at).toLocaleString(selectedLanguage)+'</small></div><strong class="'+amountClass+'">'+sign+money(Math.abs(Number(x.amount||0)),a.currency)+'</strong></div>'+(description?'<p>'+esc(description)+'</p>':'')+'</button>';
  }).join('');
@@ -686,12 +686,20 @@ function showPendingTransferReceipt(details){
  const isPending=normalizedStatus==='PENDING'||transactionType.includes('pending');
  const isSuccessful=!isPending&&['CREDITED','SUCCESS','SUCCESSFUL','COMPLETED','SETTLED'].includes(normalizedStatus);
  const credited=normalizedStatus==='CREDITED'||['credit_received','admin_credit','deposit','credit'].includes(transactionType);
+ const copy={
+  en:{activity:'TRUST ACCOUNT ACTIVITY',credit:'Credit alert',pending:'Pending transfer receipt',debit:'Debit receipt',success:'✓ SUCCESSFUL',waiting:'◷ PENDING',debited:'DEBITED',sender:'Sender',recipient:'Recipient name',bank:'Recipient bank',account:'Account number',phone:'Phone number',amount:'Amount',balance:'Available balance',date:'Date',reference:'Reference',reason:'Reason',back:'← Back to history'},
+  ko:{activity:'TRUST 계정 활동',credit:'입금 알림',pending:'이체 대기 영수증',debit:'출금 영수증',success:'✓ 성공',waiting:'◷ 대기 중',debited:'출금 완료',sender:'보낸 사람',recipient:'받는 사람 이름',bank:'받는 은행',account:'계좌 번호',phone:'전화번호',amount:'금액',balance:'사용 가능 잔액',date:'날짜',reference:'참조 번호',reason:'사유',back:'← 거래 내역으로 돌아가기'},
+  ja:{activity:'TRUST 口座の取引',credit:'入金通知',pending:'振込保留の明細',debit:'出金明細',success:'✓ 成功',waiting:'◷ 保留中',debited:'出金済み',sender:'送金者',recipient:'受取人名',bank:'受取銀行',account:'口座番号',phone:'電話番号',amount:'金額',balance:'利用可能残高',date:'日付',reference:'照会番号',reason:'理由',back:'← 取引履歴に戻る'},
+  th:{activity:'รายการบัญชี TRUST',credit:'แจ้งเตือนเงินเข้า',pending:'ใบรายการโอนที่รอดำเนินการ',debit:'ใบรายการเงินออก',success:'✓ สำเร็จ',waiting:'◷ รอดำเนินการ',debited:'หักบัญชีแล้ว',sender:'ผู้ส่ง',recipient:'ชื่อผู้รับ',bank:'ธนาคารผู้รับ',account:'เลขบัญชี',phone:'หมายเลขโทรศัพท์',amount:'จำนวนเงิน',balance:'ยอดเงินคงเหลือ',date:'วันที่',reference:'เลขอ้างอิง',reason:'เหตุผล',back:'← กลับไปประวัติรายการ'},
+  es:{activity:'MOVIMIENTOS DE LA CUENTA TRUST',credit:'Aviso de abono',pending:'Comprobante de transferencia pendiente',debit:'Comprobante de débito',success:'✓ EXITOSA',waiting:'◷ PENDIENTE',debited:'DEBITADO',sender:'Remitente',recipient:'Nombre del destinatario',bank:'Banco destinatario',account:'Número de cuenta',phone:'Teléfono',amount:'Importe',balance:'Saldo disponible',date:'Fecha',reference:'Referencia',reason:'Motivo',back:'← Volver al historial'}
+ };
+ const t=copy[selectedLanguage]||copy.en;
  const fields=credited
-  ?[['Sender',String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Account number',maskAccountNumber(details.accountNumber)],['Phone number',details.phoneNumber||'—'],['Amount',amount],['Available balance',money(details.availableBalance??0,currency)],['Date',date],['Reference',details.reference]]
-  :[['Recipient name',String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],['Recipient bank',details.recipientBank],['Account number',details.accountNumber],['Amount',amount],['Date',date],['Reference',details.reference],...(isPending?[['Reason',details.reason||'TRUST']]:[])];
+  ?[[t.sender,String(details.senderName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],[t.account,maskAccountNumber(details.accountNumber)],[t.phone,details.phoneNumber||'—'],[t.amount,amount],[t.balance,money(details.availableBalance??0,currency)],[t.date,date],[t.reference,details.reference]]
+  :[[t.recipient,String(details.recipientName||'').replace(/\badmin(?:istration|istrator)?\b/gi,'').replace(/\s{2,}/g,' ').trim()||'—'],[t.bank,details.recipientBank],[t.account,details.accountNumber],[t.amount,amount],[t.date,date],[t.reference,details.reference],...(isPending?[[t.reason,String(details.reason||'TRUST').replace(/\bdemo\b/gi,'TRUST').replace(/\s{2,}/g,' ').trim()||'TRUST']]:[])];
  const card=$('transferNoticeModal').querySelector('.transfer-notice-card');
  card.classList.add('pending-receipt-card');
- card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+' · → TRUST</span></div><div class="receipt-body"><div class="receipt-watermark">TRUST</div><p class="receipt-kicker">TRUST ACCOUNT ACTIVITY</p><h2 id="transferNoticeTitle">'+(credited?'Credit alert':(isPending?'Pending transfer receipt':'Debit receipt'))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?'✓ SUCCESSFUL':(isPending?'◷ PENDING':'DEBITED'))+'</span><p class="receipt-disclaimer">TRUST internal account record only. This is not confirmation of a transfer through an external bank network or proof of external payment.</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label==='Reason'?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary" type="button">Close receipt</button></div>';
+ card.innerHTML='<div class="receipt-brand-bar" style="--receipt-accent:'+receiptAccent+'"><div class="receipt-trust-mark">TRUST</div><span class="receipt-region-label">'+esc(region)+'</span></div><div class="receipt-body"><div class="receipt-watermark" aria-hidden="true">TRUST</div><p class="receipt-kicker">'+t.activity+'</p><h2 id="transferNoticeTitle">'+(credited?t.credit:(isPending?t.pending:t.debit))+'</h2><span class="receipt-status '+(isSuccessful?'receipt-status-credited':(isPending?'receipt-status-pending':'receipt-status-debited'))+'">'+(isSuccessful?t.success:(isPending?t.waiting:t.debited))+'</span><p class="receipt-disclaimer">TRUST</p><dl class="receipt-details">'+fields.map(([label,value])=>'<div'+(label===t.reason?' class="receipt-reason"':'')+'><dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd></div>').join('')+'</dl><button id="transferNoticeOk" class="primary receipt-back-button" type="button">'+t.back+'</button></div>';
  $('transferNoticeModal').classList.remove('hidden');
  return new Promise(resolve=>{$('transferNoticeOk').onclick=()=>{$('transferNoticeModal').classList.add('hidden');card.classList.remove('pending-receipt-card');resolve(true)}});
 }
@@ -729,7 +737,7 @@ $('transferForm').onsubmit=async e=>{
  const formData=new FormData(e.target),started=Date.now();
  const amount=Number(formData.get('amount'));
  $('transactionPanel').classList.add('hidden');
- $('transferLoading').classList.remove('hidden');$('transferLoading').querySelector('p').textContent='Processing your TRUST internal demo transfer…';
+ $('transferLoading').classList.remove('hidden');const loadingCopy={en:'Processing your TRUST transfer…',ko:'TRUST 이체를 처리하고 있습니다…',ja:'TRUST の振込を処理しています…',th:'กำลังดำเนินการโอน TRUST…',es:'Procesando tu transferencia TRUST…'};$('transferLoading').querySelector('p').textContent=loadingCopy[selectedLanguage]||loadingCopy.en;
  try{
   const {data:announcements,error:noticeError}=await sb.from('bank_announcements').select('title,message,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(1);
   if(noticeError)throw noticeError;

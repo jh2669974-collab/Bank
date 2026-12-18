@@ -409,8 +409,8 @@ body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;bor
 
 /* Professional pending TRUST receipt: the regional mark is an identifier, not a bank-issued receipt. */
 .pending-receipt-card{width:min(100%,560px)!important;max-height:min(92vh,850px);overflow:auto;padding:0!important;background:#fff!important;color:#202a38!important;border:1px solid #dce3ec!important;border-radius:18px!important;box-shadow:0 28px 90px rgba(0,0,0,.28)!important}
-.receipt-brand-bar{background:#101820;border-bottom:5px solid var(--receipt-accent);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.receipt-trust-mark{color:#fff;font-size:25px;font-weight:950;letter-spacing:4px}
+.receipt-brand-bar{background:#fff;border-bottom:2px solid #eef1f5;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.receipt-trust-mark{color:#145da0;font-size:25px;font-weight:950;letter-spacing:4px}
 .receipt-bank-mark{display:flex;align-items:center;gap:9px;background:#fff;border-radius:8px;padding:8px 10px;color:#283445;font-size:11px;font-weight:700;max-width:58%}
 .receipt-bank-mark img{max-width:110px;max-height:34px;object-fit:contain}
 .receipt-body{padding:26px 28px 28px;text-align:left}
@@ -450,7 +450,7 @@ body.admin-mode .trust-admin-mark{color:#fff!important}
 .debit-alert-toast{position:fixed;z-index:11000;top:14px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),560px);padding:15px 18px;border-radius:12px;background:#102b55;color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.24);font-size:14px;font-weight:750;line-height:1.55;text-align:center}
 /* TRUST receipt watermark and tappable account history rows. */
 .pending-receipt-card .receipt-body{position:relative;isolation:isolate;overflow:hidden}
-.receipt-watermark{position:absolute;z-index:-1;right:22px;top:80px;width:210px;height:210px;object-fit:contain;opacity:.055;pointer-events:none}
+.receipt-watermark{position:absolute;z-index:-1;right:18px;top:78px;width:260px;height:220px;display:grid;place-items:center;color:#145da0;font-size:54px;font-weight:950;letter-spacing:8px;opacity:.045;transform:rotate(-28deg);pointer-events:none;user-select:none}
 .receipt-status-credited{background:#e7f7ed;color:#176b3b;border-color:#b9e4c8}.receipt-status-debited{background:#eaf2fb;color:#174a83;border:1px solid #c9dbee}
 button.activity-item.activity-receipt-trigger{display:block;width:100%;text-align:left;background:transparent;border:0;color:inherit;cursor:pointer}
 button.activity-item.activity-receipt-trigger:focus-visible{outline:2px solid var(--region-accent,#145da0);outline-offset:2px}
@@ -1162,3 +1162,5 @@ body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;bor
 .customer-bottom-nav #settingsButton{grid-column:4}
 .customer-bottom-nav #logoutNavButton{grid-column:5;display:flex!important;visibility:visible!important;opacity:1!important}
 #customerSignOutSection{margin-top:28px}
+
+.pending-receipt-card .receipt-back-button{display:block;position:sticky;bottom:0;width:100%;min-height:48px;margin-top:18px;background:#145da0!important;color:#fff!important;border-radius:10px!important;font-weight:800}
