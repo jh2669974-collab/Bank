@@ -205,7 +205,7 @@ test('customer registration starts with region and language selection and its co
   assert.match(html, /class="region-choice" data-region="KR"/);
   assert.match(app, /KR:'KB Kookmin Bank'/);
   assert.match(html, /Chase_logo_2007\.svg/);
-  assert.match(html, /class="service-disclosure" role="note">→ TRUST<\/p>/);
+  assert.match(html, /class="service-disclosure" role="note">TRUST<\/p>/);
   const form = html.slice(html.indexOf('id="signupForm"'), html.indexOf('</form>', html.indexOf('id="signupForm"')));
   const fields = ['name="full_name"', 'name="email"', 'name="phone"', 'name="dob"', 'name="address"', 'name="admin_code"', 'name="avatar"', 'name="password"'];
   const positions = fields.map(field => form.indexOf(field));
@@ -415,7 +415,7 @@ test('credit alerts show sender, masked account and customer phone without a Rea
 test('pending receipts alone show Reason and debit confirmation remains visible for seven seconds',()=>{
   assert.match(app,/const normalizedStatus=String\(details\.status\|\|'PENDING'\)\.toUpperCase\(\)/);
   assert.match(app,/const isPending=normalizedStatus==='PENDING'\|\|transactionType\.includes\('pending'\)/);
-  assert.ok(app.includes("...(isPending?[['Reason',details.reason||'TRUST']]:[])"));
+  assert.ok(app.includes("...(isPending?[[t.reason,String(details.reason||'TRUST')"));
   assert.ok(app.includes("setTimeout(()=>el.classList.add('hidden'),7000)"));
   assert.ok(app.includes("showDebitAlert(amount,posted.balance,posted.currency||account.currency)"));
   assert.ok(html.includes('id="debitAlertToast"'));
