@@ -404,7 +404,7 @@ body.admin-mode .quick-action.secondary-action{background:#fff;color:#102b55;bor
 #customerView .account-brand-strip{margin-bottom:8px}
 #customerView .welcome-row.customer-welcome{margin:4px 0 8px}
 #customerView .region-dashboard{gap:14px}
-#customerView .region-balance{margin-top:0}
+#customerView .region-balance{margin-top:-8px}
 @media(max-width:520px){#customerView .account-brand-strip{margin-bottom:5px}#customerView .welcome-row.customer-welcome{margin:2px 0 6px}}
 
 /* Professional pending TRUST receipt: the regional mark is an identifier, not a bank-issued receipt. */
