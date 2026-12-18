@@ -580,7 +580,7 @@ test('Customer forgot-password control is visible on password-only login',()=>{
  assert.match(app,/forgotPasswordBtn'\)\.classList\.remove\('hidden'\)/);
 });
 
-test('Customer navigation has five items with transfer plus centred and a separate logout screen',()=>{
+test('Customer navigation has five items with transfer plus centred and sign-out inside settings',()=>{
  const customerView=html.slice(html.indexOf('<section id="customerView"'),html.indexOf('<section id="headAdminView"'));
  assert.match(customerView,/id="homeNavButton"/);
  assert.match(customerView,/id="historyNavButton"/);
