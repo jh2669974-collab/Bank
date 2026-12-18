@@ -408,7 +408,7 @@ test('credit alerts show sender, masked account and customer phone without a Rea
   assert.ok(app.includes("[t.phone,details.phoneNumber||'—']"));
   assert.ok(app.includes("[t.balance,money(details.availableBalance??0,currency)]"));
   const creditFieldsStart=app.indexOf("const fields=credited");
-  const creditFieldsEnd=app.indexOf(":[['Recipient name'",creditFieldsStart);
+  const creditFieldsEnd=app.indexOf(":[[t.recipient",creditFieldsStart);
   assert.ok(creditFieldsStart>=0&&creditFieldsEnd>creditFieldsStart);
   assert.doesNotMatch(app.slice(creditFieldsStart,creditFieldsEnd),/Reason/);
 });
