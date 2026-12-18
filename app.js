@@ -66,7 +66,7 @@ async function callBankFunction(name,payload){
  return result;
 }
 
-function view(id){['regionPicker','authView','adminAuthView','customerIdConfirmView','activationView','customerView','adminView','adminBillingView','headAdminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerIdConfirmView','customerView','adminView','adminBillingView','headAdminView'].includes(id))}
+function view(id){['regionPicker','authView','adminAuthView','customerIdConfirmView','activationView','customerView','adminView','adminBillingView','headAdminView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logoutBtn').classList.toggle('hidden',!['customerIdConfirmView','adminView','adminBillingView','headAdminView'].includes(id))}
 let authLoadingStarted=0;
 function showAuthLoading(message){authLoadingStarted=Date.now();$('authLoadingMessage').textContent=message||'Loading your TRUST account…';$('authLoading').classList.remove('hidden')}
 async function hideAuthLoadingAfterMinimum(minimum=3000){const remaining=Math.max(0,minimum-(Date.now()-authLoadingStarted));if(remaining)await new Promise(resolve=>setTimeout(resolve,remaining));$('authLoading')?.classList.add('hidden')}
@@ -350,11 +350,15 @@ async function load(){
    }catch(paymentError){$('adminBillingMessage').textContent=paymentError.message||'Payment verification is still pending.'}
    history.replaceState({},document.title,location.pathname);
   }
-  const {data:statusRows,error:statusError}=await sb.rpc('bank_admin_access_status');
-  if(statusError)throw statusError;
-  const adminStatus=Array.isArray(statusRows)?statusRows[0]:statusRows;
-  isAdmin=!!adminStatus?.is_admin;
-  isHeadAdmin=!!adminStatus?.is_head_admin;
+  let adminStatus=null;
+  isAdmin=false;isHeadAdmin=false;
+  if(adminLoginRequested){
+   const {data:statusRows,error:statusError}=await sb.rpc('bank_admin_access_status');
+   if(statusError)throw statusError;
+   adminStatus=Array.isArray(statusRows)?statusRows[0]:statusRows;
+   isAdmin=!!adminStatus?.is_admin;
+   isHeadAdmin=!!adminStatus?.is_head_admin;
+  }
   if(adminLoginRequested&&!isAdmin){
    adminLoginRequested=false;current=null;await sb.auth.signOut({scope:'local'});
    showAdminAuthScreen();$('authMessage').textContent='This account does not have administrator access.';return;
@@ -637,16 +641,24 @@ function setupRealtime(){
 }
 
 
-function openTransferScreen(){$('settingsPanel').classList.add('hidden');$('transactionPanel').classList.remove('hidden');$('transactionPanel').scrollTop=0;}
+function hideCustomerPanels(){['transactionPanel','settingsPanel','logoutPanel'].forEach(id=>$(id)?.classList.add('hidden'))}
+function openTransferScreen(){hideCustomerPanels();$('transactionPanel').classList.remove('hidden');$('transactionPanel').scrollTop=0;}
 $('transferButton').onclick=openTransferScreen;
 $('plusNavButton').onclick=openTransferScreen;
-$('closeTransactionPanel').onclick=()=>{$('transactionPanel').classList.add('hidden');window.scrollTo({top:0,behavior:'auto'})};
-$('homeNavButton').onclick=()=>{$('transactionPanel').classList.add('hidden');$('settingsPanel').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})};
-$('historyNavButton').onclick=()=>{$('transactionPanel').classList.add('hidden');$('settingsPanel').classList.add('hidden');$('activityPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+$('closeTransactionPanel').onclick=()=>{hideCustomerPanels();window.scrollTo({top:0,behavior:'auto'})};
+$('homeNavButton').onclick=()=>{hideCustomerPanels();window.scrollTo({top:0,behavior:'smooth'})};
+$('historyNavButton').onclick=()=>{hideCustomerPanels();$('activityPanel').scrollIntoView({behavior:'smooth',block:'start'})};
 $('closeServiceNotice').onclick=()=> $('serviceNoticeModal').classList.add('hidden');
-$('closeTransactionPanel').onclick=()=> $('transactionPanel').classList.add('hidden');
-$('settingsButton')?.addEventListener('click',()=>{$('transactionPanel').classList.add('hidden');$('settingsPanel').classList.remove('hidden');$('settingsPanel').scrollTop=0});
-$('closeSettingsPanel').onclick=()=>{$('settingsPanel').classList.add('hidden');window.scrollTo({top:0,behavior:'auto'})};
+$('settingsButton')?.addEventListener('click',()=>{hideCustomerPanels();$('settingsPanel').classList.remove('hidden');$('settingsPanel').scrollTop=0});
+$('closeSettingsPanel').onclick=()=>{hideCustomerPanels();window.scrollTo({top:0,behavior:'auto'})};
+$('logoutNavButton')?.addEventListener('click',()=>{hideCustomerPanels();$('logoutPanel').classList.remove('hidden');$('logoutPanel').scrollTop=0});
+$('closeLogoutPanel')?.addEventListener('click',()=>{hideCustomerPanels();window.scrollTo({top:0,behavior:'auto'})});
+$('customerSignOutButton')?.addEventListener('click',async()=>{
+ const button=$('customerSignOutButton');button.disabled=true;$('customerSignOutMessage').textContent='Signing out…';
+ try{sessionStorage.removeItem('bankCustomerIdConfirmed');current=null;const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;hideCustomerPanels();showLoginScreen()}
+ catch(error){$('customerSignOutMessage').textContent=error.message||'Sign out failed. Please try again.'}
+ finally{button.disabled=false}
+});
 $('customerEmailForm').onsubmit=async e=>{e.preventDefault();const message=$('customerEmailMessage');const email=String(new FormData(e.target).get('email')||'').trim().toLowerCase();if(!email){message.textContent='Enter a valid email address.';return}message.textContent='Requesting email change…';try{const {error}=await sb.auth.updateUser({email});if(error)throw error;message.textContent='A confirmation link has been sent to the new email address. The change takes effect after confirmation.'}catch(error){message.textContent=error.message||'Email could not be updated.'}};
 $('customerPasswordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),message=$('customerPasswordMessage'),password=String(f.get('password')||''),confirm=String(f.get('confirm_password')||'');if(password.length<8){message.textContent='Use at least 8 characters.';return}if(password!==confirm){message.textContent='Passwords do not match.';return}message.textContent='Saving password…';try{const {error}=await sb.auth.updateUser({password});if(error)throw error;message.textContent='Your TRUST password has been updated.';e.target.reset()}catch(error){message.textContent=error.message||'Password could not be updated.'}};
 $('customerLanguageSelect').value=selectedLanguage;

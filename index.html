@@ -564,6 +564,12 @@
   <form id="customerEmailForm" class="settings-edit-form"><h3>Change email</h3><label>New email address<input name="email" type="email" required autocomplete="email"></label><button class="primary" type="submit">Update email</button><p id="customerEmailMessage" class="message" role="status"></p><p class="small">You may need to confirm the new address from your email inbox.</p></form>
   <form id="customerPasswordForm" class="settings-edit-form"><h3>Change password</h3><label>New TRUST password<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><label>Confirm new password<input name="confirm_password" type="password" minlength="8" required autocomplete="new-password"></label><button class="primary" type="submit">Save password</button><p id="customerPasswordMessage" class="message" role="status"></p></form>
   <div class="settings-edit-form"><h3>Language</h3><label>Display language<select id="customerLanguageSelect"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="th">ไทย</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label></div>
+  <section class="settings-danger-zone" aria-labelledby="dangerZoneTitle"><p class="eyebrow">DANGER ZONE</p><h3 id="dangerZoneTitle">Account deletion</h3><p>Deleting a TRUST account is permanent and cannot be undone. Do not continue unless you understand that account access and account records may be affected.</p><p class="small">Account deletion is not enabled in this prototype. Contact TRUST support to request account closure.</p></section>
+ </section>
+ <section id="logoutPanel" class="panel logout-panel hidden" aria-label="Sign out">
+  <div class="section-heading"><div><p class="eyebrow">ACCOUNT SESSION</p><h2>Logout</h2></div><button id="closeLogoutPanel" class="customer-panel-back" type="button" aria-label="Back to dashboard" title="Back to dashboard">←</button></div>
+  <h3>Sign out of TRUST?</h3><p class="muted">Your account information will remain saved. You can sign in again with your usual login details.</p>
+  <button id="customerSignOutButton" class="primary sign-out-action" type="button">Sign out</button><p id="customerSignOutMessage" class="message" role="status"></p>
  </section>
  <section id="activityPanel" class="panel activity-panel region-details">
   <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Transaction history</h2></div></div>
@@ -576,6 +582,7 @@
   <button id="historyNavButton" type="button" aria-label="History"><span aria-hidden="true">↻</span><small>History</small></button>
   <button id="plusNavButton" class="nav-plus" type="button" aria-label="Make a transfer"><span aria-hidden="true">＋</span></button>
   <button id="settingsButton" type="button" aria-label="Settings"><span aria-hidden="true">⚙</span><small>Settings</small></button>
+  <button id="logoutNavButton" type="button" aria-label="Logout"><span aria-hidden="true">↪</span><small>Logout</small></button>
  </nav>
  <div id="transferNoticeModal" class="transfer-notice-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferNoticeTitle"><div class="transfer-notice-card"><p class="eyebrow" id="transferNoticeEyebrow">ACCOUNT NOTICE</p><h2 id="transferNoticeTitle">Account notice</h2><p id="transferNoticeMessage"></p><button id="transferNoticeOk" class="primary" type="button">OK</button></div></div>
 </div>

@@ -10,7 +10,29 @@ const palettes={
   MX:{accent:'#001391',deep:'#123D32',soft:'#F3F7F4',glow:'#E0F0E7'},
   GB:{accent:'#DB0011',deep:'#4A1820',soft:'#F8F3F4',glow:'#FADDE1'}
 };
-const regionNames={US:'United States',KR:'South Korea',JP:'Japan',TH:'Thailand',EU:'European Union',MX:'Mexico',GB:'United Kingdom'};
+Object.assign(palettes,{
+  NG:{accent:'#F58220',deep:'#17324D',soft:'#F5F7FA',glow:'#FFE8D2'},
+  AU:{accent:'#FFCC00',deep:'#202020',soft:'#FAF8EF',glow:'#FFF3BF'},
+  IN:{accent:'#00A9E0',deep:'#003A70',soft:'#F1F7FC',glow:'#D8F1FB'},
+  HK:{accent:'#DB0011',deep:'#3B1A1D',soft:'#FAF4F4',glow:'#F9DDE0'},
+  CN:{accent:'#C8102E',deep:'#4A1018',soft:'#FAF3F4',glow:'#F8DDE2'},
+  FR:{accent:'#00965E',deep:'#00523B',soft:'#F1F8F4',glow:'#D8F0E3'},
+  DE:{accent:'#0018A8',deep:'#101B45',soft:'#F3F4FA',glow:'#DFE4FA'},
+  BR:{accent:'#EC7000',deep:'#003B71',soft:'#F5F7FA',glow:'#FFE6D1'},
+  CA:{accent:'#0051A5',deep:'#003168',soft:'#F1F5FA',glow:'#DCE9F8'},
+  SA:{accent:'#006C35',deep:'#0B3B26',soft:'#F1F7F3',glow:'#D9EDE1'},
+  QA:{accent:'#6A1B9A',deep:'#2E154A',soft:'#F6F2F9',glow:'#EADCF4'},
+  ZA:{accent:'#003A70',deep:'#072746',soft:'#F1F5F9',glow:'#DCE8F4'},
+  ES:{accent:'#EC0000',deep:'#4A0000',soft:'#FAF2F2',glow:'#F8DADA'},
+  IT:{accent:'#E2001A',deep:'#4A0B14',soft:'#FAF2F4',glow:'#F8DDE2'},
+  NL:{accent:'#FF6200',deep:'#3B2600',soft:'#FAF5EF',glow:'#FFE6D1'},
+  CH:{accent:'#E60000',deep:'#151515',soft:'#F6F6F6',glow:'#F8DEDE'},
+  SG:{accent:'#D71920',deep:'#4A1114',soft:'#FAF3F3',glow:'#F8DDE0'},
+  MY:{accent:'#F7C600',deep:'#242424',soft:'#FAF8ED',glow:'#FFF2B8'},
+  ID:{accent:'#003D79',deep:'#00264B',soft:'#F1F5F9',glow:'#DCE9F7'},
+  PH:{accent:'#007A3D',deep:'#003C2A',soft:'#F1F8F4',glow:'#D8F0E2'}
+});
+const regionNames={US:'United States',KR:'South Korea',JP:'Japan',TH:'Thailand',EU:'European Union',MX:'Mexico',GB:'United Kingdom',NG:'Nigeria',AU:'Australia',IN:'India',HK:'Hong Kong',CN:'China',FR:'France',DE:'Germany',BR:'Brazil',CA:'Canada',SA:'Saudi Arabia',QA:'Qatar',ZA:'South Africa',ES:'Spain',IT:'Italy',NL:'Netherlands',CH:'Switzerland',SG:'Singapore',MY:'Malaysia',ID:'Indonesia',PH:'Philippines'};
 const bankNames={
   US:'Chase',KR:'KB Kookmin Bank',JP:'MUFG Bank',TH:'Kasikornbank',EU:'Revolut',MX:'BBVA',GB:'HSBC',
   NG:'Access Bank',HK:'HSBC',DE:'Deutsche Bank',FR:'BNP Paribas',BR:'Itaú Unibanco',CA:'RBC',AU:'Commonwealth Bank',

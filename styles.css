@@ -1113,11 +1113,11 @@ body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;bor
 #authLoading .transfer-loading-card{min-height:150px}
 
 /* TRUST customer dashboard: compact balance, dedicated transfer screen and fixed mobile navigation. */
-.region-balance{margin-top:-9px;padding:21px 22px}
+.region-balance{margin-top:-14px;padding:21px 22px}
 .customer-quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
 .customer-quick-actions .quick-action{min-height:54px}
 .quick-action:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.35);box-shadow:none}
-.transaction-panel,.settings-panel{position:fixed!important;inset:0!important;z-index:6500!important;width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important;overflow-y:auto!important;overscroll-behavior:contain;background:#f7f9fc!important;padding:calc(18px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom))!important}
+.transaction-panel,.settings-panel,.logout-panel{position:fixed!important;inset:0!important;z-index:6500!important;width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important;overflow-y:auto!important;overscroll-behavior:contain;background:#f7f9fc!important;padding:calc(18px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom))!important}
 .transaction-panel .transaction-form{width:100%;max-width:560px;margin:16px auto}
 .transaction-panel .transaction-form label{display:block;margin:0 0 14px}
 .transaction-panel .transaction-form input{width:100%}
@@ -1130,7 +1130,7 @@ body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;bor
 .history-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .history-filters button{border:1px solid var(--region-border,#dce5ef);border-radius:999px;background:#fff;color:#26364a;padding:8px 14px;font-weight:700}
 .history-filters button.active{background:var(--region-accent,#145da0);border-color:var(--region-accent,#145da0);color:#fff}
-.customer-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:4200;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:4px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #dce5ef;box-shadow:0 -5px 20px rgba(16,43,85,.09);backdrop-filter:blur(12px)}
+.customer-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:4200;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:4px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #dce5ef;box-shadow:0 -5px 20px rgba(16,43,85,.09);backdrop-filter:blur(12px)}
 .customer-bottom-nav button{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:transparent;color:#24466d;font-weight:750;padding:3px}
 .customer-bottom-nav button>span{font-size:22px;line-height:1.1}
 .customer-bottom-nav button>small{font-size:10px}
@@ -1140,10 +1140,18 @@ body[data-bank-layout="ubs"] #customerView .region-details{border-radius:8px;bor
 .receipt-disclaimer{display:block;text-align:center}
 .receipt-status{font-size:24px;padding:15px 26px}
 @media(max-width:520px){
- .region-balance{margin-top:-7px;padding:18px 17px}
+ .region-balance{margin-top:-12px;padding:18px 17px}
  .region-balance .balance{font-size:31px}
  .customer-quick-actions{gap:8px}
  .customer-quick-actions .quick-action{min-height:50px;padding:10px 8px}
  .transaction-panel,.settings-panel{padding-left:15px!important;padding-right:15px!important}
  .customer-bottom-nav{padding-left:6px;padding-right:6px}
 }
+
+.settings-danger-zone{margin:28px 0 8px;padding:18px;border:1px solid #e6a3a3;border-left:5px solid #b42318;border-radius:12px;background:#fff7f6;color:#6f1d1b}
+.settings-danger-zone .eyebrow{color:#b42318;font-weight:850}
+.settings-danger-zone h3{color:#8f1d18;margin:4px 0 10px}
+.logout-panel .sign-out-action{display:block;width:100%;max-width:560px;margin:28px auto 10px;background:#0b3d91}
+.customer-bottom-nav button small{white-space:nowrap}
+.customer-bottom-nav .nav-plus{grid-column:3}
+@media(max-width:390px){.customer-bottom-nav button>small{font-size:9px}.customer-bottom-nav{gap:1px;padding-left:3px;padding-right:3px}}

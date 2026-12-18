@@ -571,11 +571,25 @@ test('TRUST customer dashboard has nonfunctional deposit, bottom navigation, and
 
 test('TRUST customer transfer receipts are clearly identified as internal records, not external payment proof',()=>{
  assert.match(app,/TRUST internal account record only/);
- assert.match(styles,/\.transaction-panel,\.settings-panel\{position:fixed!important;inset:0!important/);
+ assert.match(styles,/\.transaction-panel,\.settings-panel,\.logout-panel\{position:fixed!important;inset:0!important/);
 });
 
 test('Customer forgot-password control is visible on password-only login',()=>{
  const login=html.slice(html.indexOf('<form id="loginForm"'),html.indexOf('</form>',html.indexOf('<form id="loginForm"')));
  assert.match(login,/id="forgotPasswordBtn"/);
  assert.match(app,/forgotPasswordBtn'\)\.classList\.remove\('hidden'\)/);
+});
+
+test('Customer navigation has five items with transfer plus centred and a separate logout screen',()=>{
+ const customerView=html.slice(html.indexOf('<section id="customerView"'),html.indexOf('<section id="headAdminView"'));
+ assert.match(customerView,/id="homeNavButton"/);
+ assert.match(customerView,/id="historyNavButton"/);
+ assert.match(customerView,/id="plusNavButton"/);
+ assert.match(customerView,/id="settingsButton"/);
+ assert.match(customerView,/id="logoutNavButton"/);
+ assert.match(customerView,/id="logoutPanel"/);
+ assert.match(customerView,/id="customerSignOutButton"/);
+ assert.match(customerView,/DANGER ZONE/);
+ assert.match(styles,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+ assert.match(app,/logoutNavButton'\)\?\.addEventListener/);
 });
