@@ -1242,7 +1242,7 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
  background-image:url("/flight-ticket-assets/aircraft-transfer.png")!important;
  background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;
  transform:translate(-50%,-50%) scale(1)!important;transform-origin:center!important;
- animation:aircraftRecedesForward 24s linear infinite!important;
+ animation:aircraftRecedesForward 24s ease-out forwards!important;
  filter:drop-shadow(0 8px 12px #00172b66)!important;pointer-events:none!important;
 }
 #flightResult .sky-scene .aircraft-forward::before,
@@ -1250,8 +1250,8 @@ $('addUpdateForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e
 @keyframes aircraftRecedesForward{
  0%{top:76%;transform:translate(-50%,-50%) scale(1);opacity:1}
  75%{top:29%;transform:translate(-50%,-50%) scale(.43);opacity:1}
- 94%{top:20%;transform:translate(-50%,-50%) scale(.32);opacity:.9}
- 100%{top:18%;transform:translate(-50%,-50%) scale(.3);opacity:0}
+ 94%{top:20%;transform:translate(-50%,-50%) scale(.32);opacity:1}
+ 100%{top:18%;transform:translate(-50%,-50%) scale(.3);opacity:1}
 }
 #flightResult .sky-scene>*:not(.flight-photo):not(.aircraft-forward):not(.sound-control):not(.sky-label):not(.region-trail){display:none!important}
 @media(max-width:700px){
